@@ -9,6 +9,10 @@ const sources = {
   calc: 'https://calc.mmoshowdown.cc/',
   calcRepo: 'https://github.com/PokeMMO-Showdown/mmoshowdown-damage-calc',
   stats: 'https://stats.mmoshowdown.cc/',
+  stratdex: 'https://www.mmoshowdown.com/dex/',
+  typeChart: 'https://pokemmo.help/type-coverage',
+  smogonCores: 'https://www.smogon.com/smog/issue39/synergy-cores-teambuilding',
+  smogonApproaches: 'https://www.smogon.com/articles/uu-teambuilding',
   communityGuide: 'https://www.mmoshowdown.com/resources/teambuilding',
   forumTeams: 'https://forums.pokemmo.com/index.php?/topic/191536-pokemmo-ou-samples-teams/',
 } as const;
@@ -20,7 +24,7 @@ const link = (value: string, href: string, fragment?: string): InlineRun => ({ t
 const term = (value: string, id: string): InlineRun => ({ text: value, marks: [{ kind: 'glossary', term: id }] });
 const runs = (values: (InlineRun | string)[]): InlineRun[] => values.map(value => typeof value === 'string' ? text(value) : value);
 const p = (id: string, ...values: (InlineRun | string)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(values) });
-const heading = (id: string, value: string, level: 2 | 3 = 2): GuideBlock => ({ kind: 'heading', id, level, runs: [text(value)] });
+const heading = (id: string, value: string, level: 2 | 3 | 4 = 2): GuideBlock => ({ kind: 'heading', id, level, runs: [text(value)] });
 const list = (id: string, ordered: boolean, items: (InlineRun | string)[][]): GuideBlock => ({
   kind: 'list', id, ordered, items: items.map((item, index) => ({ id: `${id}-${index + 1}`, runs: runs(item) })),
 });
@@ -39,6 +43,13 @@ const introduction: readonly GuideBlock[] = [
 const plan: readonly GuideBlock[] = [
   p('plan-virizion', 'Nuestro ejemplo es el equipo ', link('Bulky Offense – Ground + Water Core', sources.samples), ' de PokeMMO Showdown. Una ', term('win condition', 'win-condition'), ' del equipo es cerrar con Virizion: primero hay que desgastar a quienes lo frenan y, después, encontrarle un turno para usar Danza Espada. Si Virizion no tiene esa oportunidad, el equipo aún puede ganar presionando con sus atacantes o rematando con prioridad.'),
   p('plan-arquetipo', 'Se llama ', term('bulky offense', 'bulky-offense'), ' porque no se limita a atacar sin parar. Tiene un ', term('core', 'core'), ' que puede recibir ciertos golpes y permitir que los atacantes vuelvan a entrar. La pregunta no es «¿quién pega más?», sino «¿qué oportunidad crea cada compañero?».'),
+  p('plan-reconstruccion', 'No conocemos el orden en que el autor eligió los seis Pokémon ni sus movimientos. Lo que sigue es una forma de reconstruir ese equipo para aprender el método. No tienes que acertar a la primera: empieza con una idea que puedas poner a prueba.'),
+  list('construir-borrador', true, [
+    [strong('Fija el formato y el objetivo.'), ' Empieza por Singles OU, no por una lista de seis nombres. Para este borrador, escribe una frase: «Quiero abrir huecos con mis atacantes para que Virizion pueda cerrar con Danza Espada». También puedes partir de un Pokémon que disfrutes, pero pregúntate cómo ayudará a ganar.'],
+    [strong('Anota qué le impide cumplirlo.'), ' Virizion necesita un turno para usar Danza Espada y puede tener problemas si el rival conserva defensores en buen estado o atacantes que lo fuerzan a salir. Mira las ', link('estadísticas de PokeMMO Showdown', sources.stats), ' para elegir rivales que merezca la pena estudiar. Revisa formato, período y número de combates: son datos comunitarios, no cifras oficiales del cliente.'],
+    [strong('Dale apoyo antes de llenar los seis huecos.'), ' Prueba a Garchomp para colocar Trampa Rocas y a Rotom-Wash para retirar peligros y facilitar entradas. Luego añade a Dragonite y Heatran para presionar por lados distintos. Jirachi con Pañuelo Elegido responde a una pregunta que todavía quedaba abierta: «¿Qué hago si enfrente hay algo más rápido?». No todos los equipos necesitan estos mismos roles.'],
+    [strong('Fija los movimientos que definen el plan y deja margen para ajustar.'), ' Danza Espada en Virizion y Trampa Rocas en Garchomp tienen sentido desde el principio: sin esos movimientos, cambiarían sus tareas. Para el resto, parte de un set razonable del ', link('StratDex de PokeMMO Showdown', sources.stratdex), '. Antes de cambiar un movimiento de cobertura, escribe a qué rival quieres golpear y qué opción perderías. Haz lo mismo con el objeto y los EV: afínalos cuando tengas un problema concreto, no para llenar casillas.'],
+  ]),
 ];
 
 const team: readonly GuideBlock[] = [
@@ -62,7 +73,12 @@ const importing: readonly GuideBlock[] = [
     ['Pulsa ', english('Validate'), '. El simulador aceptó el PokéPaste original para ese formato el 28 de noviembre de 2026. Si hoy aparece un aviso, lee qué set o restricción indica antes de sustituir nada.'],
   ]),
   { kind: 'tip', tone: 'warning', id: 'importar-limite', title: 'Antes de criar, comprar o entrenar', runs: runs(['Que el simulador acepte el equipo no confirma las restricciones vigentes ni la disponibilidad de esos sets en el cliente de PokeMMO. Comprueba allí la tier, los movimientos, habilidades y objetos antes de invertir recursos.']) },
-  p('importar-estadisticas', 'Para encontrar amenazas que valga la pena probar, consulta las ', link('estadísticas de PokeMMO Showdown', sources.stats), '. Selecciona OU y mira el período, el filtro y cuántos combates recoge la página. Es una referencia comunitaria: no trates sus porcentajes como cifras oficiales del cliente ni como una lista de los únicos rivales que importan.'),
+  heading('borrador-en-showdown', 'Cómo montar tu propio borrador', 4),
+  p('importar-manual', 'En un equipo nuevo, elige el formato y pulsa ', english('Add Pokémon'), '. Empieza por Virizion si quieres seguir el ejercicio. En su ficha, usa ', english('Moves'), ' para añadir Danza Espada y sus ataques, ', english('Item'), ' para elegir Vidasfera y ', english('Ability'), ' para revisar la habilidad. En ', english('Stats'), ' ajusta naturaleza, EV e IV. Añade los compañeros uno a uno, con una tarea para cada uno. Valida cuando tengas un borrador completo; para comparar con el ejemplo, importa el PokéPaste en otro equipo y conserva esa copia sin cambios.'),
+  heading('cobertura-de-tipos', 'Cómo detectar debilidades con la tabla de tipos', 4),
+  p('importar-tabla', 'Con el equipo cargado, pulsa ', english('Type Chart'), ' para abrir ', english('Defensive Coverage'), '. Las filas son los tipos de ataque y las columnas son tus Pokémon. ', english('Weak'), ' cuenta las debilidades y ', english('Resist'), ' agrupa resistencias e inmunidades. Mira las casillas individuales antes de quedarte con el total.'),
+  p('importar-tabla-ejemplo', 'Mira la fila Hielo del ejemplo: Garchomp y Dragonite reciben ×4 y Virizion ×2. Heatran resiste Hielo, pero eso no lo convierte en una entrada segura ante ese mismo rival si también puede usar un ataque de Tierra. En la fila Tierra, el Teambuilder marca inmunidad para Rotom-Wash con Levitación y para Dragonite por su tipo Volador. Dos inmunidades son útiles; aún necesitas saber a cuál puedes permitirte cambiar con los PS y el campo de esa partida.'),
+  p('importar-tabla-limite', 'Si quieres consultar un Pokémon o una combinación de tipos sin cargar un equipo, abre ', link('la tabla de tipos de PokeMMO Help', sources.typeChart), ' y mira ', english('Defending'), ' o ', english('Attacking'), ' según tu pregunta. Es una referencia de tipos, no de sets. En ambos casos, pasa de la casilla a una situación real: ¿qué rival usa ese ataque y qué otras opciones tiene? La calculadora del siguiente apartado sirve para comprobar cuánto daño harían.'),
 ];
 
 const calculations: readonly GuideBlock[] = [
@@ -89,10 +105,10 @@ const practice: readonly GuideBlock[] = [
 const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> = {
   introduccion: introduction,
   'equipo-de-ejemplo': [
-    subsection('elegir-un-plan', 'Cómo quiere ganar el equipo', plan),
+    subsection('elegir-un-plan', 'Construye el borrador paso a paso', plan),
     heading('los-seis-puestos', 'Qué hace cada Pokémon', 3),
     ...team,
-    subsection('importar-y-validar', 'Cómo importarlo y comprobar el formato', importing),
+    subsection('importar-y-validar', 'Monta y revisa el equipo en el Teambuilder', importing),
   ],
   'probar-y-ajustar': [
     subsection('calcular-el-cambio', 'Qué cambia al repartir los EV de otra manera', calculations),
@@ -109,8 +125,10 @@ export const TEAMBUILDING_SOURCES: readonly GuideBlock[] = [
   heading('teambuilding-fuentes-titulo', 'Fuentes'),
   list('teambuilding-fuentes', false, [
     [link('Equipos de ejemplo', sources.samples), ' y ', link('PokéPaste del equipo', sources.paste), ': plantilla comunitaria y sets originales. Las funciones de cada puesto se explican en esta guía.'],
-    [link('Guía de construcción de PokeMMO Showdown', sources.communityGuide), ' y ', link('estadísticas de uso', sources.stats), ': estrategias, roles y referencia comunitaria sobre amenazas.'],
+    [link('Guía de construcción de PokeMMO Showdown', sources.communityGuide), ', ', link('StratDex', sources.stratdex), ' y ', link('estadísticas de uso', sources.stats), ': roles, sets y referencia comunitaria sobre amenazas.'],
+    [link('Sinergia y núcleos', sources.smogonCores), ' y ', link('Enfoques de construcción en UU', sources.smogonApproaches), ' de Smogon: método y ejemplos de razonamiento, no reglas ni sets vigentes de PokeMMO.'],
+    [link('Tabla de tipos de PokeMMO Help', sources.typeChart), ': consulta de tipos ofensivos y defensivos para un Pokémon o combinación.'],
     [link('Teambuilder', sources.builder), ', ', link('calculadora de daño', sources.calc), ' y ', link('repositorio de la calculadora', sources.calcRepo), ': importación, validación del simulador y cálculos del ejercicio.'],
   ]),
-  p('teambuilding-fecha', 'Consulta, importación y cálculos en las herramientas comunitarias: ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '.'),
+  p('teambuilding-fecha', 'Consulta de fuentes, Teambuilder y cálculos en las herramientas comunitarias: ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '.'),
 ];

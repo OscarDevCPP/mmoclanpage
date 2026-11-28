@@ -45,6 +45,15 @@ describe('Catálogo compartido de guías', () => {
     const details = page.querySelector<HTMLDetailsElement>('#calcular-el-cambio details')!;
     expect(details.open).toBe(false);
     expect(details.textContent).toContain('Hydreigon (Choice Specs)');
+    const steps = page.querySelectorAll('#elegir-un-plan ol li');
+    expect(steps).toHaveLength(4);
+    expect(steps[0].textContent).toContain('Virizion pueda cerrar con Danza Espada');
+    expect(steps[3].textContent).toContain('deja margen para ajustar');
+    const tools = page.querySelector('#importar-y-validar')!;
+    expect(tools.textContent).toContain('Add Pokémon');
+    expect(tools.textContent).toContain('Defensive Coverage');
+    expect(tools.textContent).toContain('Garchomp y Dragonite reciben ×4 y Virizion ×2');
+    expect(tools.querySelector('a[href="https://pokemmo.help/type-coverage"]')).toBeTruthy();
   });
   it('abre un popup sin navegar y muestra exactamente la definición del diccionario de PvP', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
