@@ -7,7 +7,7 @@ export type InlineMark =
   | { readonly kind: 'language'; readonly value: string }
   | { readonly kind: 'time'; readonly datetime: string }
   | { readonly kind: 'strong' }
-  | { readonly kind: 'link'; readonly href: string };
+  | { readonly kind: 'link'; readonly href: string; readonly fragment?: string };
 export interface InlineRun { readonly text: string; readonly marks: readonly InlineMark[]; }
 export type GuideNoteTone = 'info' | 'recommendation' | 'trick' | 'warning';
 export type GuideBlock =

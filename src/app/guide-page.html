@@ -71,7 +71,7 @@
       <span class="glossary"><button type="button" class="glossary-trigger" [attr.data-term]="name" [attr.aria-expanded]="openTerm() === name" [attr.aria-controls]="openTerm() === name ? definitionId(name) : null" [attr.aria-describedby]="openTerm() === name ? definitionId(name) : null" #trigger (click)="toggle(name, trigger)">{{ run.text }}</button>@if (openTerm() === name) { <span class="glossary-definition" [id]="definitionId(name)" role="note">{{ guide().glossary?.[name] }}</span> }</span>
     }
     @else if (href(run); as url) {
-      @if (url.startsWith('/') && !url.startsWith('//')) { <a [routerLink]="url"><ng-container *ngTemplateOutlet="marked; context: { $implicit: run }" /></a> }
+      @if (url.startsWith('/') && !url.startsWith('//')) { <a [routerLink]="url" [fragment]="fragment(run)"><ng-container *ngTemplateOutlet="marked; context: { $implicit: run }" /></a> }
       @else { <a [href]="url"><ng-container *ngTemplateOutlet="marked; context: { $implicit: run }" /></a> }
     }
     @else { <ng-container *ngTemplateOutlet="marked; context: { $implicit: run }" /> }

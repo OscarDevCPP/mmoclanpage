@@ -56,6 +56,7 @@ describe('El Compendio', () => {
     expect(index.textContent).not.toMatch(/Pendiente|Parcial|Eventos del juego/i);
     expect(index.textContent).toContain('Guías de PvE');
     expect(index.querySelector('#pvp [aria-label="Ver Diccionario de PvP"]')?.getAttribute('href')).toBe('/compendio/pvp/diccionario');
+    expect(index.querySelector('#pvp [aria-label="Ver Construcción de equipos"]')?.getAttribute('href')).toBe('/compendio/pvp/construccion-de-equipos');
     const pveToggle = page.querySelector<HTMLButtonElement>('#pve .chapter-toggle[aria-controls="pve-pillars-topics"]')!;
     expect(pveToggle.textContent?.trim()).toBe('LOS SEIS PILARES, FARMEO DE GYMS (AVANZADO)');
     const pveTopics = page.querySelector<HTMLUListElement>('#pve-pillars-topics')!;

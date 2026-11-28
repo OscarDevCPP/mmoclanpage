@@ -17,6 +17,18 @@ export const GUIDE_CATALOG = {
     subtitle: 'Consulta la jerga del competitivo de PokeMMO y sus variantes.',
     contents: [{ id: 'buscar-terminos', title: 'Buscar términos' }],
   },
+  teambuilding: {
+    topicsId: 'pvp-teambuilding-topics', loadComponent: () => import('./pvp-teambuilding').then(m => m.PvpTeambuilding),
+    title: 'Construcción de equipos', category: 'PvP', path: '/compendio/pvp/construccion-de-equipos',
+    subtitle: 'Aprende a leer, probar y ajustar un equipo de Singles OU de PokeMMO.',
+    contents: [
+      { id: 'elegir-un-plan', title: 'Elige un plan' },
+      { id: 'equipo-de-ejemplo', title: 'Entiende los seis puestos' },
+      { id: 'importar-y-validar', title: 'Importa y revisa el equipo' },
+      { id: 'calcular-el-cambio', title: 'Calcula qué ganas y qué pierdes' },
+      { id: 'probar-y-ajustar', title: 'Prueba y ajusta' },
+    ],
+  },
   breeding: {
     topicsId: 'breeding-topics', loadComponent: () => import('./breeding-guide').then(m => m.BreedingGuide),
     title: 'CRIANZA EN POKEMMO', category: 'PvE', path: '/compendio/pve/crianza',

@@ -45,6 +45,8 @@ Los recursos se incorporarán progresivamente. En PvP, el Compendio incluye la i
 
 El Diccionario de PvP (`/compendio/pvp/diccionario`) reúne jerga competitiva con definiciones en español, variantes buscables, referencias entre términos y un índice alfabético. Es un recurso de consulta, independiente de la introducción.
 
+Construcción de equipos (`/compendio/pvp/construccion-de-equipos`) es una guía intermedia de Singles OU. Usa un equipo de seis publicado por PokeMMO Showdown para enseñar a identificar su plan, importarlo, comparar un ajuste con la calculadora y orientar su prueba posterior. La validación de ejemplo corresponde al simulador comunitario, no al cliente de PokeMMO.
+
 ## 4. Recuerdos
 
 Publicaciones con imágenes y capturas de eventos y momentos compartidos por el clan.

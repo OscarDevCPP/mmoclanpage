@@ -120,6 +120,7 @@ export class GuidePage {
   definitionId(term: string): string { return 'definition-' + encodeURIComponent(term); }
 
   href(run: InlineRun): string | undefined { return run.marks.find(mark => mark.kind === 'link')?.href; }
+  fragment(run: InlineRun): string | undefined { return run.marks.find(mark => mark.kind === 'link')?.fragment; }
   has(run: InlineRun, kind: 'strong' | 'emphasis' | 'italic'): boolean { return run.marks.some(mark => mark.kind === kind); }
   language(run: InlineRun): string | null { return run.marks.find(mark => mark.kind === 'language')?.value ?? null; }
   date(run: InlineRun): string | undefined { return run.marks.find(mark => mark.kind === 'time')?.datetime; }
