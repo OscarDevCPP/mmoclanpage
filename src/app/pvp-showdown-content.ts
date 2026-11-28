@@ -5,6 +5,7 @@ const guide = GUIDE_CATALOG.showdown;
 const urls = {
   play: 'https://mmoshowdown.cc/',
   original: 'https://play.pokemonshowdown.com/',
+  announcement: 'https://forums.pokemmo.com/index.php?/topic/198014-introducing-pokemmo-showdown-a-pokemon-showdown-server-tailored-for-pokemmo/',
   builder: 'https://mmoshowdown.cc/teambuilder',
   paste: 'https://pokepast.es/c05d7eccc50c64e2',
   resources: 'https://mmoshowdown.com/resources/',
@@ -34,7 +35,7 @@ const image = (id: string, file: string, width: number, height: number, alt: str
 
 const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> = {
   'cuenta-y-acceso': [
-    p('para-que-sirve', link('PokeMMO Showdown', urls.play), ' es un simulador de combates hecho por la comunidad. Usa el motor de ', link('Pokémon Showdown', urls.original), ' y adapta formatos y mecánicas a PokeMMO. Puedes probar un equipo con un amigo antes de criarlo, comprarlo o entrenarlo. No es el cliente de PokeMMO y sus resultados no sustituyen una comprobación dentro del juego.'),
+    p('para-que-sirve', link('PokeMMO Showdown', urls.play), ' es un simulador de combates creado por ', link('suhleam', urls.announcement), ' para la comunidad de PvP de PokeMMO. Usa el motor de ', link('Pokémon Showdown', urls.original), ' y adapta formatos y mecánicas a PokeMMO. Puedes probar un equipo con un amigo antes de criarlo, comprarlo o entrenarlo. No es el cliente de PokeMMO y sus resultados no sustituyen una comprobación dentro del juego.'),
     p('acceso-sin-cuenta', 'Puedes abrir el Teambuilder sin iniciar sesión. Cuando quieras combatir, pulsa ', label('Choose name'), ' en la parte superior y elige una de estas vías:'),
     list('opciones-de-acceso', false, [
       [label('Choose name'), ': escribe el nombre que quieras usar y confírmalo. Elegir un nombre no lo registra. Si quieres conservarlo y el cliente te ofrece ', label('Register'), ', abre ese formulario, elige una contraseña propia para el simulador, repítela, resuelve el CAPTCHA y espera la confirmación. Si el nombre ya está registrado en Pokémon Showdown, usa el acceso de abajo con tu cuenta o elige otro nombre.'],
@@ -86,7 +87,7 @@ export const SHOWDOWN_SECTIONS: readonly GuideSection[] = guide.contents.map(({ 
 export const SHOWDOWN_SOURCES: readonly GuideBlock[] = [
   h('showdown-fuentes-titulo', 'Fuentes y capturas', 2),
   list('showdown-fuentes', false, [
-    [link('Presentación del creador', 'https://forums.pokemmo.com/index.php?/profile/527321-suhleam/reputation/&page=3&type=forums_topic_post'), ': origen del simulador y adaptación del motor.'],
+    [link('Anuncio original de suhleam en el foro de PokeMMO', urls.announcement), ': origen del simulador y adaptación del motor.'],
     [link('Pantalla de acceso', urls.play), ' y ', link('Teambuilder', urls.builder), ': capturas realizadas el 28 de noviembre de 2026.'],
     [link('Código público del cliente: acceso', `${urls.play}js/client-topbar.js`), ', ', link('registro', `${urls.play}js/client.js`), ' y ', link('retos', `${urls.play}js/client-mainmenu.js`), ': botones y opciones. Se verificaron las pantallas públicas; no se creó una cuenta ni se envió un reto.'],
     [link('Privacidad de equipos y partidas', urls.privacy), ' y ', link('anuncio de League match', urls.news), ': documentación del operador consultada el 28 de noviembre de 2026.'],
