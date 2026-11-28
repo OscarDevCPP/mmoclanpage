@@ -1,0 +1,94 @@
+import { GUIDE_CATALOG } from './guide-catalog';
+import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+
+const guide = GUIDE_CATALOG.showdown;
+const urls = {
+  play: 'https://mmoshowdown.cc/',
+  original: 'https://play.pokemonshowdown.com/',
+  builder: 'https://mmoshowdown.cc/teambuilder',
+  paste: 'https://pokepast.es/c05d7eccc50c64e2',
+  resources: 'https://mmoshowdown.com/resources/',
+  samples: 'https://mmoshowdown.com/resources/sample-teams',
+  dex: 'https://mmoshowdown.com/dex',
+  calc: 'https://calc.mmoshowdown.cc/',
+  stats: 'https://stats.mmoshowdown.cc/',
+  replays: 'https://replay.mmoshowdown.cc/',
+  privacy: 'https://mmoshowdown.com/team-privacy/',
+  news: 'https://mmoshowdown.com/',
+} as const;
+
+const text = (text: string): InlineRun => ({ text, marks: [] });
+const label = (text: string): InlineRun => ({ text, marks: [{ kind: 'strong' }, { kind: 'language', value: 'en' }] });
+const term = (text: string, term: string): InlineRun => ({ text, marks: [{ kind: 'glossary', term }] });
+const link = (text: string, href: string, fragment?: string): InlineRun => ({ text, marks: [{ kind: 'link', href, fragment }] });
+type Run = InlineRun | string;
+const runs = (items: readonly Run[]) => items.map(item => typeof item === 'string' ? text(item) : item);
+const p = (id: string, ...items: Run[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(items) });
+const h = (id: string, title: string, level: 2 | 3 = 3): GuideBlock => ({ kind: 'heading', id, level, runs: [text(title)] });
+const list = (id: string, ordered: boolean, items: Run[][]): GuideBlock => ({
+  kind: 'list', id, ordered, items: items.map((item, i) => ({ id: `${id}-${i + 1}`, runs: runs(item) })),
+});
+const image = (id: string, file: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
+  kind: 'image', id, src: `compendio/pvp/showdown/${file}.webp`, width, height, alt, caption, layout: 'wide',
+});
+
+const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> = {
+  'cuenta-y-acceso': [
+    p('para-que-sirve', link('PokeMMO Showdown', urls.play), ' es un simulador de combates hecho por la comunidad. Usa el motor de ', link('Pokémon Showdown', urls.original), ' y adapta formatos y mecánicas a PokeMMO. Puedes probar un equipo con un amigo antes de criarlo, comprarlo o entrenarlo. No es el cliente de PokeMMO y sus resultados no sustituyen una comprobación dentro del juego.'),
+    p('acceso-sin-cuenta', 'Puedes abrir el Teambuilder sin iniciar sesión. Cuando quieras combatir, pulsa ', label('Choose name'), ' en la parte superior y elige una de estas vías:'),
+    list('opciones-de-acceso', false, [
+      [label('Choose name'), ': escribe el nombre que quieras usar y confírmalo. Elegir un nombre no lo registra. Si quieres conservarlo y el cliente te ofrece ', label('Register'), ', abre ese formulario, elige una contraseña propia para el simulador, repítela, resuelve el CAPTCHA y espera la confirmación. Si el nombre ya está registrado en Pokémon Showdown, usa el acceso de abajo con tu cuenta o elige otro nombre.'],
+      [label('Login with Showdown'), ': si ya tienes una cuenta de Pokémon Showdown, no hace falta crear otra para usar esta vía. Inicia sesión en el sitio original, vuelve a PokeMMO Showdown y pulsa ese botón. Sigue la autorización si aparece. Si prefieres crear una cuenta del servicio original, hazlo en ', link('Pokémon Showdown', urls.original), ' antes de volver al simulador. No introduzcas tu contraseña del juego PokeMMO.'],
+    ]),
+    image('captura-acceso', 'login', 339, 185, 'Cuadro Choose a name, con un campo de nombre y el botón Login with Showdown.', 'El cuadro separa elegir un nombre de iniciar sesión con una cuenta de Pokémon Showdown.'),
+  ],
+  'preparar-equipo': [
+    p('builder-empezar', 'Abre el ', link('Teambuilder', urls.builder), ' y pulsa ', label('New Team'), '. En ', label('Format'), ', elige la tier que vas a jugar. Para el ejemplo de ', link('Construcción de equipos', GUIDE_CATALOG.teambuilding.path, 'equipo-de-ejemplo'), ', selecciona ', label('[Gen 5] PokeMMO OU'), ', no un OU del simulador original.'),
+    h('importar-un-equipo', 'Importar y exportar un equipo'),
+    list('pasos-importacion', true, [
+      ['Abre el ', link('PokéPaste del ejemplo', urls.paste), ' y copia el texto de los seis Pokémon. En el equipo nuevo, pulsa ', label('Import/Export'), ', pega el texto completo y pulsa ', label('Save'), '.'],
+      ['Comprueba que estén los seis con sus objetos. Pulsa ', label('Validate'), ' para comprobar el borrador en el formato seleccionado. Si hay un aviso, lee qué Pokémon, objeto o regla señala antes de cambiar nada. Que el simulador lo acepte no confirma la disponibilidad ni la legalidad en el juego.'],
+      ['Para exportar, vuelve a ', label('Import/Export'), ' y copia el texto. Puedes guardarlo como respaldo o enviarlo a un amigo. No hace falta subir el equipo para tener una copia. Si decides subirlo al servidor, consulta las ', link('opciones de privacidad', urls.privacy), ' antes de compartirlo.'],
+    ]),
+    image('captura-importar', 'import', 635, 274, 'Editor Import/Export con texto de sets pegado y el botón Save encima.', 'Pega el texto entero del equipo en Import/Export y usa Save para volver a la lista de los seis.'),
+    h('armar-desde-cero', 'Armar o modificar un set'),
+    p('editar-set', 'Pulsa ', label('Add Pokémon'), ' y busca el integrante. En su ficha puedes elegir el objeto (', label('Item'), '), la habilidad (', label('Ability'), ') y hasta cuatro movimientos (', label('Moves'), '). En ', label('Stats'), ' ajusta naturaleza, IV y el ', term('spread', 'spread'), '. Si vas a experimentar, conserva una copia del ', term('set', 'set'), ' original para poder comparar.'),
+    { kind: 'subsection', id: 'tabla-de-tipos', blocks: [
+      h('tabla-de-tipos-titulo', 'Revisar la defensa del equipo'),
+      p('leer-tabla', 'Con el equipo listo, pulsa ', label('Type Chart'), ' para abrir ', label('Defensive Coverage'), '. Cada fila representa un tipo de ataque. ', label('Weak'), ' cuenta los miembros débiles y ', label('Resist'), ' agrupa resistencias e inmunidades. Mira las casillas individuales: en la fila Hielo, Garchomp y Dragonite reciben ×4 y Virizion ×2.'),
+      image('captura-tipos', 'types', 642, 505, 'Matriz defensiva de seis Pokémon. En la fila Hielo hay dos casillas ×4 y una ×2; Weak muestra 3.', 'En la fila ICE, compara las casillas de cada Pokémon, no solo el total de Weak. La tabla no comprueba si un Pokémon puede entrar ante todos los movimientos de un rival.'),
+    ] },
+  ],
+  'retar-a-un-amigo': [
+    list('pasos-reto', true, [
+      ['Pídele el nombre que usa en PokeMMO Showdown. En ', label('Home'), ', pulsa ', label('Find a user'), ', escríbelo y elige ', label('Challenge'), ' en su ficha.'],
+      ['En el formulario, comprueba ', label('Format'), ' y elige tu equipo en ', label('Team'), '. Cuando esté todo listo, usa ', label('Challenge'), ' para enviar el reto. Tu amigo podrá elegir su equipo y pulsar ', label('Accept'), ' o ', label('Reject'), '.'],
+      ['Si solo quieren practicar entre ustedes, marca ', label("Don't allow spectators"), ' y deja ', label('League match'), ' desmarcado. Según el operador, ocultar los espectadores quita el combate del listado, pero quien tenga el enlace secreto puede verlo.'],
+    ]),
+    { kind: 'tip', tone: 'warning', id: 'replay-publico', title: 'League match publica el replay', runs: runs(['Aunque no permitan espectadores, ', label('League match'), ' guarda automáticamente un replay público al terminar. En un reto normal, cualquiera de los dos puede guardar la repetición: acuerden antes si quieren compartirla. Si solo quieres conservar una copia local, utiliza ', label('Download Replay'), ' en vez de subirla.']) },
+    p('practicar-un-cambio', 'Para que el reto te enseñe algo, prueba un solo cambio. Por ejemplo, conserva cinco sets y cambia únicamente el spread de Rotom-Wash. Después de varias partidas, pregúntate si sigue entrando ante las amenazas que debía cubrir. Puedes usar el ', link('ejercicio de la guía de construcción', GUIDE_CATALOG.teambuilding.path, 'calcular-el-cambio'), ' para decidir qué observar.'),
+  ],
+  'recursos-del-simulador': [
+    list('recursos-showdown', false, [
+      [link('Guías de PvP', urls.resources), ': lecturas en inglés sobre los primeros pasos, construcción, estrategia y EV. Si quieres empezar en español, visita la ', link('Introducción al competitivo', GUIDE_CATALOG.pvp.path), ' o el ', link('Diccionario de PvP', GUIDE_CATALOG.pvpDictionary.path), '.'],
+      [link('StratDex', urls.dex), ' y ', link('equipos de ejemplo', urls.samples), ': busca sets y plantillas de la tier que quieras practicar. Úsalos como punto de partida, no como receta fija.'],
+      [link('Calculadora de daño', urls.calc), ': compara cuánto daño hace un ataque y comprueba un ajuste antes de probarlo en combate.'],
+      [link('Estadísticas de uso', urls.stats), ': consulta qué se juega en la ladder del simulador. No son cifras oficiales del cliente ni incluyen los retos privados.'],
+      [link('Replays', urls.replays), ': revisa combates guardados y fíjate en los turnos donde cambia el plan, no solo en quién ganó.'],
+    ]),
+  ],
+};
+
+export const SHOWDOWN_SECTIONS: readonly GuideSection[] = guide.contents.map(({ id, title }) => ({
+  id, blocks: [h(`${id}-titulo`, title, 2), ...body[id]],
+}));
+
+export const SHOWDOWN_SOURCES: readonly GuideBlock[] = [
+  h('showdown-fuentes-titulo', 'Fuentes y capturas', 2),
+  list('showdown-fuentes', false, [
+    [link('Presentación del creador', 'https://forums.pokemmo.com/index.php?/profile/527321-suhleam/reputation/&page=3&type=forums_topic_post'), ': origen del simulador y adaptación del motor.'],
+    [link('Pantalla de acceso', urls.play), ' y ', link('Teambuilder', urls.builder), ': capturas realizadas el 28 de noviembre de 2026.'],
+    [link('Código público del cliente: acceso', `${urls.play}js/client-topbar.js`), ', ', link('registro', `${urls.play}js/client.js`), ' y ', link('retos', `${urls.play}js/client-mainmenu.js`), ': botones y opciones. Se verificaron las pantallas públicas; no se creó una cuenta ni se envió un reto.'],
+    [link('Privacidad de equipos y partidas', urls.privacy), ' y ', link('anuncio de League match', urls.news), ': documentación del operador consultada el 28 de noviembre de 2026.'],
+  ]),
+];

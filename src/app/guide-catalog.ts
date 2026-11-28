@@ -27,6 +27,17 @@ export const GUIDE_CATALOG = {
       { id: 'probar-y-ajustar', title: 'Prueba y ajusta el equipo' },
     ],
   },
+  showdown: {
+    topicsId: 'pvp-showdown-topics', loadComponent: () => import('./pvp-showdown').then(m => m.PvpShowdown),
+    title: 'PokeMMO Showdown', category: 'PvP', path: '/compendio/pvp/pokemmo-showdown',
+    subtitle: 'Prepara un equipo en el simulador y pruébalo con un amigo antes de montarlo en el juego.',
+    contents: [
+      { id: 'cuenta-y-acceso', title: 'Qué es y cómo entrar' },
+      { id: 'preparar-equipo', title: 'Prepara el equipo en el Teambuilder' },
+      { id: 'retar-a-un-amigo', title: 'Reta a un amigo' },
+      { id: 'recursos-del-simulador', title: 'Recursos para seguir practicando' },
+    ],
+  },
   breeding: {
     topicsId: 'breeding-topics', loadComponent: () => import('./breeding-guide').then(m => m.BreedingGuide),
     title: 'CRIANZA EN POKEMMO', category: 'PvE', path: '/compendio/pve/crianza',

@@ -7,6 +7,7 @@ import { PvePilares } from './pve-pilares';
 import { BreedingGuide } from './breeding-guide';
 import { PvpFundamentos } from './pvp-fundamentos';
 import { PvpTeambuilding } from './pvp-teambuilding';
+import { PvpShowdown } from './pvp-showdown';
 import { PvpDictionary } from './pvp-dictionary';
 import { PVP_DICTIONARY } from './pvp-dictionary-data';
 
@@ -14,7 +15,7 @@ describe('Catálogo compartido de guías', () => {
   it('resuelve las rutas e índices a los mismos destinos en las guías', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
-    for (const [guide, component] of [[GUIDE_CATALOG.pvp, PvpFundamentos], [GUIDE_CATALOG.teambuilding, PvpTeambuilding], [GUIDE_CATALOG.pve, PvePilares], [GUIDE_CATALOG.breeding, BreedingGuide]] as const) {
+    for (const [guide, component] of [[GUIDE_CATALOG.pvp, PvpFundamentos], [GUIDE_CATALOG.teambuilding, PvpTeambuilding], [GUIDE_CATALOG.showdown, PvpShowdown], [GUIDE_CATALOG.pve, PvePilares], [GUIDE_CATALOG.breeding, BreedingGuide]] as const) {
       await harness.navigateByUrl(guide.path, component);
       const page = harness.routeNativeElement as HTMLElement;
       expect(page.querySelector('h1')?.textContent).toBe(guide.title);
@@ -50,10 +51,28 @@ describe('Catálogo compartido de guías', () => {
     expect(steps[0].textContent).toContain('Virizion pueda cerrar con Danza Espada');
     expect(steps[3].textContent).toContain('deja margen para ajustar');
     const tools = page.querySelector('#importar-y-validar')!;
-    expect(tools.textContent).toContain('Add Pokémon');
-    expect(tools.textContent).toContain('Defensive Coverage');
+    expect(tools.querySelector(`a[href="${GUIDE_CATALOG.showdown.path}#preparar-equipo"]`)).toBeTruthy();
+    expect(tools.querySelector(`a[href="${GUIDE_CATALOG.showdown.path}#tabla-de-tipos"]`)).toBeTruthy();
+    expect(tools.querySelector('img')).toBeNull();
+    expect(page.querySelector(`#probar-y-ajustar a[href="${GUIDE_CATALOG.showdown.path}#retar-a-un-amigo"]`)).toBeTruthy();
+    expect(page.querySelector('#calcular-el-cambio figure img')?.getAttribute('alt')).toContain('57 y 67 PS');
     expect(tools.textContent).toContain('Garchomp y Dragonite reciben ×4 y Virizion ×2');
     expect(tools.querySelector('a[href="https://pokemmo.help/type-coverage"]')).toBeTruthy();
+  });
+  it('separa las instrucciones ilustradas de Showdown y distingue los retos privados de League match', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(`${GUIDE_CATALOG.showdown.path}#preparar-equipo`, PvpShowdown);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#cuenta-y-acceso')?.textContent).toContain('Login with Showdown');
+    expect(page.querySelector('#preparar-equipo')?.textContent).toContain('Import/Export');
+    expect(page.querySelector('#tabla-de-tipos')).toBeTruthy();
+    expect(page.querySelector('#retar-a-un-amigo')?.textContent).toContain('Find a user');
+    expect(page.querySelector('#replay-publico')?.textContent).toContain('replay público');
+    expect(page.querySelector(`a[href="${GUIDE_CATALOG.teambuilding.path}#calcular-el-cambio"]`)).toBeTruthy();
+    const images = [...page.querySelectorAll<HTMLImageElement>('figure img')];
+    expect(images.map(img => img.getAttribute('src'))).toEqual(['login', 'import', 'types'].map(file => `compendio/pvp/showdown/${file}.webp`));
+    expect(images.every(img => img.alt && img.width > 0 && img.height > 0 && img.closest('figure')?.querySelector('figcaption')?.textContent)).toBe(true);
   });
   it('abre un popup sin navegar y muestra exactamente la definición del diccionario de PvP', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
