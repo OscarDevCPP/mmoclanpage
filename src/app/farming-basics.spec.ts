@@ -6,7 +6,7 @@ import { FarmingBasics } from './farming-basics';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { Resources } from './resources';
 
-const { farmingBasics, gymIntro, pve } = GUIDE_CATALOG;
+const { farmingBasics, gymIntro, pve, breeding, pvp } = GUIDE_CATALOG;
 
 describe('Guía básica de farmeo para principiantes', () => {
   beforeEach(() => {
@@ -67,7 +67,22 @@ describe('Guía básica de farmeo para principiantes', () => {
     const details = [...page.querySelectorAll<HTMLDetailsElement>('details')];
     expect(details.map(item => item.open)).toEqual([false, false]);
     expect(details[0].textContent).toContain('un Gyarados Firme con 27 o más');
-    const gymLinks = [...page.querySelectorAll<HTMLAnchorElement>('#otros-farmeos a')].filter(link => link.pathname.startsWith('/compendio/'));
+    const gymLinks = [...page.querySelectorAll<HTMLAnchorElement>('#otros-farmeos a')].filter(link => [gymIntro.path, pve.path].some(path => link.pathname === path));
     expect(gymLinks.map(link => link.getAttribute('href'))).toEqual([gymIntro.path, pve.path]);
+  });
+  it('ofrece crianza y PvP como lecturas opcionales, en su contexto', async () => {
+    const harness = await RouterTestingHarness.create();
+    for (const [section, guide] of [['mejorar-equipo', breeding], ['otros-farmeos', pvp]] as const) {
+      await harness.navigateByUrl(farmingBasics.path, FarmingBasics);
+      const page = harness.routeNativeElement!;
+      const link = page.querySelector<HTMLAnchorElement>(`#${section} details a[href="${guide.path}"]`)!;
+      const details = link.closest('details')!;
+      expect(details.open).toBe(false);
+      details.open = true;
+      link.click();
+      await harness.fixture.whenStable();
+      expect(TestBed.inject(Router).url).toBe(guide.path);
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(guide.title);
+    }
   });
 });

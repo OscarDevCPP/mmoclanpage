@@ -49,7 +49,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
     { kind: 'disclosure', id: 'equipo-detalles', title: 'Si quieres criar, entrenar o comparar más Pokémon', blocks: [
       paragraph('equipo-presupuesto', 'Para comparar precios, fíjate en la ', term('naturaleza'), ' y los ', term('IV'), ' que más te interesan. Por ejemplo, un Gyarados Firme con 27 o más en Ataque y Velocidad puede servir sin pagar por dos 31. No es un mínimo obligatorio. Si el que tienes ya gana con regularidad, puedes seguir usándolo.'),
       paragraph('equipo-entrenamiento', 'Si quieres entrenar los ', term('EV'), ', puedes tomar 252 en cada una de dos estadísticas como meta a largo plazo: Ataque y Velocidad para un ', term('atacante físico'), ' o Ataque Especial y Velocidad para un ', term('atacante especial'), '. Ni el entrenamiento completo ni las vitaminas son requisitos para seguir la historia.'),
-      paragraph('equipo-crianza', 'Si decides invertir en ', term('crianza'), ', elige primero para qué combates quieres usar al Pokémon. Además de comparar el precio, comprueba en la Pokédex cuándo podrás enseñarle los movimientos que necesitas.'),
+      paragraph('equipo-crianza', 'Si decides invertir en ', term('crianza'), ', elige primero para qué combates quieres usar al Pokémon. Además de comparar el precio, comprueba en la Pokédex cuándo podrás enseñarle los movimientos que necesitas. En la ', link('guía de crianza en PokeMMO', GUIDE_CATALOG.breeding.path), ' puedes ver cómo heredar la naturaleza y los IV y cómo ahorrar al preparar el cruce.'),
       paragraph('equipo-ajustes', 'Como punto de partida, Gyarados y Krookodile pueden ser Firmes para pegar más fuerte o Alegres para ganar Velocidad. Gyarados puede usar Danza Dragón con Intimidación sin tener que buscar Autoestima. Para Starmie, considera Modesta si prefieres más daño o Miedosa si prefieres más Velocidad.'),
       heading('equipo-alternativas', 'Otros Pokémon que puedes considerar'),
       list('equipo-alternativas-pokemon', [
@@ -88,7 +88,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
       list('metodos-avanzados-lista', [
         [strong('Gimnasios optimizados y revanchas del Alto Mando.'), ' Los gimnasios rápidos requieren un equipo preparado para dobles. Las ligas usan estrategias distintas y pueden gastar más en curas. ', link('Estrategia comunitaria del Alto Mando', 'https://forums.pokemmo.com/index.php?/topic/196709-tsinna-e4-rerun-20-an-in-depth-guide-to-elite-4-reruns-post-nerf/'), '.'],
         [strong('Rojo (Red).'), ' Es una revancha de posjuego en el Monte Plateado. Déjala para cuando hayas superado las ligas y completado la Pokédex Nacional de capturas propias que exige el acceso.'],
-        [term('PvP'), '. Las victorias en el emparejamiento pueden dar ', term('Puntos de Batalla'), ' y otras recompensas. No es una ganancia fija y tendrás que aprender a competir.'],
+        [term('PvP'), '. Ganar combates clasificatorios puede darte ', term('Puntos de Batalla', 'Puntos de Batalla (PB)'), '. Si te interesa probar este modo, empieza por la ', link('introducción al competitivo', GUIDE_CATALOG.pvp.path), ' para conocer las modalidades y cómo se prepara un equipo.'],
         [term('flipping', 'Flipping'), ' y ', term('sniping'), ' en el ', term('GTL'), '. Puedes observar precios desde temprano; para comprar y revender necesitas capital y puedes perderlo si calculas mal la comisión, el precio o la demanda.'],
       ]),
     ] },
