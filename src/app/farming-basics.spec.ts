@@ -57,12 +57,17 @@ describe('Guía básica de farmeo para principiantes', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`${farmingBasics.path}#lideres`, FarmingBasics);
     const page = harness.routeNativeElement!;
-    expect(page.querySelector('#entrenadores')?.textContent).toContain('6 horas');
-    expect(page.querySelector('#lideres')?.textContent).toContain('18 horas');
-    for (const section of ['entrenadores', 'lideres']) {
-      expect(page.querySelector(`#${section}`)?.textContent).toContain('otros cinco entrenadores elegibles');
+    const rematches = page.querySelector('#entrenadores')!;
+    expect(rematches.textContent).toContain('6 horas');
+    expect(rematches.textContent).toContain('18 horas');
+    expect(rematches.textContent?.match(/otros cinco entrenadores elegibles/g)).toHaveLength(2);
+    for (const [alias, section] of [['lideres', 'entrenadores'], ['eventos', 'mejorar-equipo'], ['equipo-gimnasios', 'otros-farmeos']]) {
+      expect(page.querySelector(`#${alias}`)?.closest('section')?.id).toBe(section);
     }
-    const gymLinks = [...page.querySelectorAll('#equipo-gimnasios a')];
+    const details = [...page.querySelectorAll<HTMLDetailsElement>('details')];
+    expect(details.map(item => item.open)).toEqual([false, false]);
+    expect(details[0].textContent).toContain('un Gyarados Firme con 27 o más');
+    const gymLinks = [...page.querySelectorAll<HTMLAnchorElement>('#otros-farmeos a')].filter(link => link.pathname.startsWith('/compendio/'));
     expect(gymLinks.map(link => link.getAttribute('href'))).toEqual([gymIntro.path, pve.path]);
   });
 });

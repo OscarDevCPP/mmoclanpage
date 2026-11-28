@@ -12,5 +12,10 @@ export class FarmingBasics {
     sections: FARMING_BASICS_SECTIONS,
     footer: FARMING_BASICS_FOOTER,
     glossary: FARMING_BASICS_GLOSSARY,
+    aliases: {
+      entrenadores: 'lideres',
+      'mejorar-equipo': 'eventos',
+      'otros-farmeos': 'equipo-gimnasios',
+    },
   };
 }
