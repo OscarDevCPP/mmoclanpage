@@ -22,11 +22,9 @@ export const GUIDE_CATALOG = {
     title: 'Construcción de equipos', category: 'PvP', path: '/compendio/pvp/construccion-de-equipos',
     subtitle: 'Aprende a leer, probar y ajustar un equipo de Singles OU de PokeMMO.',
     contents: [
-      { id: 'elegir-un-plan', title: 'Elige un plan' },
-      { id: 'equipo-de-ejemplo', title: 'Entiende los seis puestos' },
-      { id: 'importar-y-validar', title: 'Importa y revisa el equipo' },
-      { id: 'calcular-el-cambio', title: 'Calcula qué ganas y qué pierdes' },
-      { id: 'probar-y-ajustar', title: 'Prueba y ajusta' },
+      { id: 'introduccion', title: 'Introducción' },
+      { id: 'equipo-de-ejemplo', title: 'Del plan al equipo de seis' },
+      { id: 'probar-y-ajustar', title: 'Prueba y ajusta el equipo' },
     ],
   },
   breeding: {

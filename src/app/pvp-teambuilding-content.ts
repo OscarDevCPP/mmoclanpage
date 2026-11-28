@@ -17,7 +17,7 @@ const text = (value: string): InlineRun => ({ text: value, marks: [] });
 const strong = (value: string): InlineRun => ({ text: value, marks: [{ kind: 'strong' }] });
 const english = (value: string): InlineRun => ({ text: value, marks: [{ kind: 'italic' }, { kind: 'language', value: 'en' }] });
 const link = (value: string, href: string, fragment?: string): InlineRun => ({ text: value, marks: [{ kind: 'link', href, fragment }] });
-const term = (value: string, fragment: string): InlineRun => link(value, GUIDE_CATALOG.pvpDictionary.path, fragment);
+const term = (value: string, id: string): InlineRun => ({ text: value, marks: [{ kind: 'glossary', term: id }] });
 const runs = (values: (InlineRun | string)[]): InlineRun[] => values.map(value => typeof value === 'string' ? text(value) : value);
 const p = (id: string, ...values: (InlineRun | string)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(values) });
 const heading = (id: string, value: string, level: 2 | 3 = 2): GuideBlock => ({ kind: 'heading', id, level, runs: [text(value)] });
@@ -25,53 +25,79 @@ const list = (id: string, ordered: boolean, items: (InlineRun | string)[][]): Gu
   kind: 'list', id, ordered, items: items.map((item, index) => ({ id: `${id}-${index + 1}`, runs: runs(item) })),
 });
 
+const subsection = (id: string, title: string, blocks: readonly GuideBlock[]): GuideBlock => ({
+  kind: 'subsection', id, blocks: [heading(`${id}-titulo`, title, 3), ...blocks],
+});
+
+const introduction: readonly GuideBlock[] = [
+  p('introduccion-objetivo', 'Construir un equipo es decidir cómo quieres ganar y elegir seis Pokémon que se ayuden a conseguirlo. En esta guía partiremos de un equipo real de ejemplo: primero entenderás por qué está cada integrante y luego probarás un ajuste sin tener que criar ni comprar nada.'),
+  p('introduccion-bases', 'Si todavía no tienes claras las modalidades, las tiers o la diferencia entre IV y EV, empieza por la ', link('Introducción al competitivo', GUIDE_CATALOG.pvp.path), '. Aquí nos centraremos en ', term('Singles', 'singles'), ' ', term('OU', 'ou'), ' de PokeMMO. Lo que aprendas sobre cómo evaluar un equipo te servirá en otros formatos, aunque cambien sus reglas y amenazas.'),
+  p('introduccion-preparacion', 'La ', link('guía de crianza', GUIDE_CATALOG.breeding.path, 'antes-de-criar'), ' te servirá si decides criar algún integrante: explica cómo planear la naturaleza, los IV y otros rasgos antes del cruce. No hace falta completarla para practicar en el simulador, y no todos los Pokémon se consiguen criando.'),
+  p('introduccion-presupuesto', 'Si luego quieres montar el equipo en el juego, separa el presupuesto de combate —conseguir, preparar y equipar a los Pokémon— del que quieras dedicar a su apariencia. Las partículas son opcionales: no mejoran el rendimiento en combate. Define primero el set que necesitas y comprueba su disponibilidad antes de gastar.'),
+];
+
+const plan: readonly GuideBlock[] = [
+  p('plan-virizion', 'Nuestro ejemplo es el equipo ', link('Bulky Offense – Ground + Water Core', sources.samples), ' de PokeMMO Showdown. Una ', term('win condition', 'win-condition'), ' del equipo es cerrar con Virizion: primero hay que desgastar a quienes lo frenan y, después, encontrarle un turno para usar Danza Espada. Si Virizion no tiene esa oportunidad, el equipo aún puede ganar presionando con sus atacantes o rematando con prioridad.'),
+  p('plan-arquetipo', 'Se llama ', term('bulky offense', 'bulky-offense'), ' porque no se limita a atacar sin parar. Tiene un ', term('core', 'core'), ' que puede recibir ciertos golpes y permitir que los atacantes vuelvan a entrar. La pregunta no es «¿quién pega más?», sino «¿qué oportunidad crea cada compañero?».'),
+];
+
+const team: readonly GuideBlock[] = [
+  p('equipo-import', 'Estos son los seis del equipo publicado. Consulta el ', link('PokéPaste original con los sets completos', sources.paste), ' para ver los cuatro movimientos, habilidades, naturalezas, IV y EV sin tener que copiarlos de esta guía.'),
+  list('equipo-roles', false, [
+    [strong('Garchomp — Casco Dentado.'), ' Coloca Trampa Rocas para que cambiar tenga un coste y castiga movimientos de contacto. En este equipo cumple una tarea defensiva; no es el Garchomp con Pañuelo Elegido que enfrentaremos luego.'],
+    [strong('Rotom-Wash — Restos.'), ' Entra ante ciertas amenazas, quita peligros con Despejar y usa Voltiocambio para colocar a un compañero. El reparto original prioriza la Defensa Especial.'],
+    [strong('Dragonite — Cinta Elegida.'), ' Presiona por el lado físico. Velocidad Extrema le da prioridad para rematar a un rival que ya recibió daño, aunque sea más rápido.'],
+    [strong('Heatran — Gafas Elegidas.'), ' Presiona por el lado especial y obliga al rival a buscar respuestas distintas de las que usa contra Dragonite. Para aprovechar Estallido, interesa que Heatran entre con muchos PS.'],
+    [strong('Virizion — Vidasfera.'), ' Busca un turno de Danza Espada para cerrar el combate una vez debilitadas sus respuestas. No hace falta forzar ese intento mientras el rival aún pueda frenarlo.'],
+    [strong('Jirachi — Pañuelo Elegido.'), ' Aporta ', term('control de Velocidad', 'speed-control'), ' y puede usar Truco para limitar a un defensor. Si entrega su Pañuelo, pierde la ventaja de Velocidad del objeto: hay que decidir cuál de esas tareas importa más en la partida.'],
+  ]),
+  p('equipo-secuencia', 'Imagina que el rival cambia para frenar a Dragonite. Si ya hay Trampa Rocas, esa entrada puede acercarlo al rango de otro ataque. Rotom-Wash o Jirachi pueden ayudarte a volver a colocar al atacante adecuado. De ahí sale la sinergia: cada turno de presión puede dejar una defensa menos preparada para frenar a Virizion después.'),
+];
+
+const importing: readonly GuideBlock[] = [
+  p('importar-distincion', 'Usa ', link('PokeMMO Showdown', sources.builder), ', el simulador comunitario adaptado a PokeMMO. Tiene una interfaz parecida a ', link('Pokémon Showdown', 'https://pokemonshowdown.com/'), ', pero no son el mismo entorno. Elige el formato de PokeMMO; no sustituyas ese paso por el OU de otra generación.'),
+  list('importar-pasos', true, [
+    ['Abre el PokéPaste y copia el texto del equipo. En el Teambuilder elige ', english('New Team'), ' y revisa que el formato sea ', english('[Gen 5] PokeMMO OU'), '.'],
+    ['Abre ', english('Import/Export'), ', pega el texto y pulsa ', english('Save'), '. Comprueba que aparecen Garchomp, Rotom-Wash, Dragonite, Heatran, Virizion y Jirachi, con sus objetos.'],
+    ['Pulsa ', english('Validate'), '. El simulador aceptó el PokéPaste original para ese formato el 28 de noviembre de 2026. Si hoy aparece un aviso, lee qué set o restricción indica antes de sustituir nada.'],
+  ]),
+  { kind: 'tip', tone: 'warning', id: 'importar-limite', title: 'Antes de criar, comprar o entrenar', runs: runs(['Que el simulador acepte el equipo no confirma las restricciones vigentes ni la disponibilidad de esos sets en el cliente de PokeMMO. Comprueba allí la tier, los movimientos, habilidades y objetos antes de invertir recursos.']) },
+  p('importar-estadisticas', 'Para encontrar amenazas que valga la pena probar, consulta las ', link('estadísticas de PokeMMO Showdown', sources.stats), '. Selecciona OU y mira el período, el filtro y cuántos combates recoge la página. Es una referencia comunitaria: no trates sus porcentajes como cifras oficiales del cliente ni como una lista de los únicos rivales que importan.'),
+];
+
+const calculations: readonly GuideBlock[] = [
+  p('calcular-pregunta', 'Supón que tu problema es tener que entrar repetidamente con Rotom-Wash ante un Garchomp rival con Pañuelo Elegido. Frente a Terremoto, Levitación le da inmunidad en este escenario. Pero si todavía no sabes qué movimiento va a elegir el rival, también tienes que contemplar Garra Dragón. ¿Serviría pasar parte de los EV de Defensa Especial a Defensa?'),
+  p('calcular-derecha', 'En la ', link('calculadora de PokeMMO Showdown', sources.calc), ', elige ', english('PokeMMO Officials'), ', Singles, nivel 50 y sin clima. Coloca a Rotom-Wash a la derecha, sano, a PS completos, sin peligros, pantallas ni aumentos, y no actives el crítico. Usa Levitación, Restos, naturaleza Serena (Calm), 0 IV de Ataque y 31 en las demás estadísticas.'),
+  p('calcular-evs', strong('Reparto del equipo:'), ' 252 EV en PS, 252 en Defensa Especial y 4 en Velocidad. ', strong('Reparto de prueba:'), ' 252 en PS, 164 en Defensa, 88 en Defensa Especial y 4 en Velocidad. Deja iguales el objeto, la naturaleza y el estado del campo para medir solo el efecto de ese cambio.'),
+  list('calcular-resultado', false, [
+    [strong('Garra Dragón de Garchomp: '), 'con el reparto original hace 66–78 PS (42–49,6 %); con el de prueba, 57–67 PS (36,3–42,6 %). Rotom recibe menos daño físico, pero no se convierte en un ', term('counter', 'counter'), ' de cualquier Garchomp.'],
+    [strong('Pulso Dragón de Hydreigon: '), 'con el reparto original hace 73–87 PS (46,4–55,4 %); con el de prueba, 84–100 PS (53,5–63,6 %). En el escenario de la calculadora, con Restos entre los golpes, pasa de un 15,6 % de probabilidad de ', term('2HKO', '2hko'), ' a un 2HKO seguro.'],
+  ]),
+  { kind: 'disclosure', id: 'calcular-atacantes', title: 'Datos de los atacantes para repetir el cálculo', blocks: [
+    p('calcular-garchomp', 'A la izquierda, elige Garchomp (Choice Scarf), 50, Alegre (Jolly), Piel Tosca y Pañuelo Elegido. Pon 31 IV en todas las estadísticas, 252 EV en Ataque, 4 en Defensa Especial y 252 en Velocidad. Selecciona Garra Dragón (Dragon Claw) o Terremoto (Earthquake).'),
+    p('calcular-hydreigon', 'Para la segunda comparación, reemplázalo por Hydreigon (Choice Specs), 50, Miedosa (Timid), Levitación y Gafas Elegidas. Pon 31 IV en todas las estadísticas, 252 EV en Ataque Especial, 4 en Defensa Especial y 252 en Velocidad. Selecciona Pulso Dragón (Dragon Pulse). Deja a cero los EV no indicados.'),
+  ] },
+  p('calcular-decision', 'El reparto de prueba no es «mejor» en general: intercambia aguante especial por físico. Si quieres que Rotom-Wash conserve el trabajo que tiene en este equipo, mantén el original como punto de partida. Si tus partidas apuntan a un problema físico repetido, prueba el ajuste y comprueba quién puede cubrir el hueco especial. El cálculo orienta esa decisión; no reemplaza una partida.'),
+];
+
+const practice: readonly GuideBlock[] = [
+  p('probar-partidas', 'Prueba primero el equipo tal como está. Después de varias partidas, anota una situación que se repita: qué amenaza viste, qué integrante debía responder, cuántos PS tenía y qué turno habría cambiado el resultado. Una derrota aislada no dice si el equipo necesita otro Pokémon o si necesitabas conservarlo para más tarde.'),
+  p('probar-ajuste', 'Cambia una sola cosa a la vez y escribe qué esperas ver. Por ejemplo: «Con más Defensa, Rotom-Wash debería quedar con margen después de Garra Dragón; si ahora no puedo sostener la presión especial, vuelvo al reparto inicial». Usa partidas de práctica o repeticiones para comprobarlo. No se jugaron partidas para este caso: el ajuste es una hipótesis respaldada por cálculos, no un resultado de combate.'),
+  p('probar-propio', 'Cuando armes tu propio equipo, repite el recorrido: plantea cómo puedes ganar, justifica los seis puestos, comprueba formato y sets, y usa un cálculo para contestar una pregunta concreta. Si prefieres otro arquetipo, los ', link('equipos de ejemplo de PokeMMO Showdown', sources.samples), ' y el ', link('hilo comunitario de equipos OU', sources.forumTeams), ' ofrecen otros puntos de partida; verifica su fecha y no des por hecho que siguen siendo válidos.'),
+];
+
 const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> = {
-  'elegir-un-plan': [
-    p('plan-diferencia', 'Construir un equipo no empieza por elegir seis Pokémon fuertes. Empieza por decidir qué quieres que ocurra en la partida y qué compañeros hacen posible ese plan. Si todavía estás aprendiendo el formato, desmontar un equipo de ejemplo te da un punto de partida: puedes ver qué resuelve cada integrante antes de inventar el tuyo.'),
-    p('plan-contexto', 'Aquí trabajaremos con ', term('Singles', 'singles'), ' ', term('OU', 'ou'), ' de PokeMMO. Si necesitas repasar los objetos, los EV o las modalidades, vuelve a la ', link('Introducción al competitivo', GUIDE_CATALOG.pvp.path), '. Las reglas y amenazas de otras tiers pueden ser distintas.'),
-    p('plan-virizion', 'Nuestro ejemplo es el equipo ', link('Bulky Offense – Ground + Water Core', sources.samples), ' de PokeMMO Showdown. Una ', term('win condition', 'win-condition'), ' del equipo es cerrar con Virizion: primero hay que desgastar a quienes lo frenan y, después, encontrarle un turno para usar Danza Espada. Si Virizion no tiene esa oportunidad, el equipo aún puede ganar presionando con sus atacantes o rematando con prioridad.'),
-    p('plan-arquetipo', 'Se llama ', term('bulky offense', 'bulky-offense'), ' porque no se limita a atacar sin parar. Tiene un ', term('core', 'core'), ' que puede recibir ciertos golpes y permitir que los atacantes vuelvan a entrar. La pregunta no es «¿quién pega más?», sino «¿qué oportunidad crea cada compañero?».'),
-  ],
+  introduccion: introduction,
   'equipo-de-ejemplo': [
-    p('equipo-import', 'Estos son los seis del equipo publicado. Consulta el ', link('PokéPaste original con los sets completos', sources.paste), ' para ver los cuatro movimientos, habilidades, naturalezas, IV y EV sin tener que copiarlos de esta guía.'),
-    list('equipo-roles', false, [
-      [strong('Garchomp — Casco Dentado.'), ' Coloca Trampa Rocas para que cambiar tenga un coste y castiga movimientos de contacto. En este equipo cumple una tarea defensiva; no es el Garchomp con Pañuelo Elegido que enfrentaremos luego.'],
-      [strong('Rotom-Wash — Restos.'), ' Entra ante ciertas amenazas, quita peligros con Despejar y usa Voltiocambio para colocar a un compañero. El reparto original prioriza la Defensa Especial.'],
-      [strong('Dragonite — Cinta Elegida.'), ' Presiona por el lado físico. Velocidad Extrema le da prioridad para rematar a un rival que ya recibió daño, aunque sea más rápido.'],
-      [strong('Heatran — Gafas Elegidas.'), ' Presiona por el lado especial y obliga al rival a buscar respuestas distintas de las que usa contra Dragonite. Para aprovechar Estallido, interesa que Heatran entre con muchos PS.'],
-      [strong('Virizion — Vidasfera.'), ' Busca un turno de Danza Espada para cerrar el combate una vez debilitadas sus respuestas. No hace falta forzar ese intento mientras el rival aún pueda frenarlo.'],
-      [strong('Jirachi — Pañuelo Elegido.'), ' Aporta ', term('control de Velocidad', 'speed-control'), ' y puede usar Truco para limitar a un defensor. Si entrega su Pañuelo, pierde la ventaja de Velocidad del objeto: hay que decidir cuál de esas tareas importa más en la partida.'],
-    ]),
-    p('equipo-secuencia', 'Imagina que el rival cambia para frenar a Dragonite. Si ya hay Trampa Rocas, esa entrada puede acercarlo al rango de otro ataque. Rotom-Wash o Jirachi pueden ayudarte a volver a colocar al atacante adecuado. De ahí sale la sinergia: cada turno de presión puede dejar una defensa menos preparada para frenar a Virizion después.'),
-  ],
-  'importar-y-validar': [
-    p('importar-distincion', 'Usa ', link('PokeMMO Showdown', sources.builder), ', el simulador comunitario adaptado a PokeMMO. Tiene una interfaz parecida a ', link('Pokémon Showdown', 'https://pokemonshowdown.com/'), ', pero no son el mismo entorno. Elige el formato de PokeMMO; no sustituyas ese paso por el OU de otra generación.'),
-    list('importar-pasos', true, [
-      ['Abre el PokéPaste y copia el texto del equipo. En el Teambuilder elige ', english('New Team'), ' y revisa que el formato sea ', english('[Gen 5] PokeMMO OU'), '.'],
-      ['Abre ', english('Import/Export'), ', pega el texto y pulsa ', english('Save'), '. Comprueba que aparecen Garchomp, Rotom-Wash, Dragonite, Heatran, Virizion y Jirachi, con sus objetos.'],
-      ['Pulsa ', english('Validate'), '. El simulador aceptó el PokéPaste original para ese formato el 28 de noviembre de 2026. Si hoy aparece un aviso, lee qué set o restricción indica antes de sustituir nada.'],
-    ]),
-    { kind: 'tip', tone: 'warning', id: 'importar-limite', title: 'Antes de criar, comprar o entrenar', runs: runs(['Que el simulador acepte el equipo no confirma las restricciones vigentes ni la disponibilidad de esos sets en el cliente de PokeMMO. Comprueba allí la tier, los movimientos, habilidades y objetos antes de invertir recursos.']) },
-    p('importar-estadisticas', 'Para encontrar amenazas que valga la pena probar, consulta las ', link('estadísticas de PokeMMO Showdown', sources.stats), '. Selecciona OU y mira el período, el filtro y cuántos combates recoge la página. Es una referencia comunitaria: no trates sus porcentajes como cifras oficiales del cliente ni como una lista de los únicos rivales que importan.'),
-  ],
-  'calcular-el-cambio': [
-    p('calcular-pregunta', 'Supón que tu problema es tener que entrar repetidamente con Rotom-Wash ante un Garchomp rival con Pañuelo Elegido. Frente a Terremoto, Levitación le da inmunidad en este escenario. Pero si todavía no sabes qué movimiento va a elegir el rival, también tienes que contemplar Garra Dragón. ¿Serviría pasar parte de los EV de Defensa Especial a Defensa?'),
-    p('calcular-derecha', 'En la ', link('calculadora de PokeMMO Showdown', sources.calc), ', elige ', english('PokeMMO Officials'), ', Singles, nivel 50 y sin clima. Coloca a Rotom-Wash a la derecha, sano, a PS completos, sin peligros, pantallas ni aumentos, y no actives el crítico. Usa Levitación, Restos, naturaleza Serena (Calm), 0 IV de Ataque y 31 en las demás estadísticas.'),
-    p('calcular-evs', strong('Reparto del equipo:'), ' 252 EV en PS, 252 en Defensa Especial y 4 en Velocidad. ', strong('Reparto de prueba:'), ' 252 en PS, 164 en Defensa, 88 en Defensa Especial y 4 en Velocidad. Deja iguales el objeto, la naturaleza y el estado del campo para medir solo el efecto de ese cambio.'),
-    list('calcular-resultado', false, [
-      [strong('Garra Dragón de Garchomp: '), 'con el reparto original hace 66–78 PS (42–49,6 %); con el de prueba, 57–67 PS (36,3–42,6 %). Rotom recibe menos daño físico, pero no se convierte en un ', term('counter', 'counter'), ' de cualquier Garchomp.'],
-      [strong('Pulso Dragón de Hydreigon: '), 'con el reparto original hace 73–87 PS (46,4–55,4 %); con el de prueba, 84–100 PS (53,5–63,6 %). En el escenario de la calculadora, con Restos entre los golpes, pasa de un 15,6 % de probabilidad de ', term('2HKO', '2hko'), ' a un 2HKO seguro.'],
-    ]),
-    { kind: 'disclosure', id: 'calcular-atacantes', title: 'Datos de los atacantes para repetir el cálculo', blocks: [
-      p('calcular-garchomp', 'A la izquierda, elige Garchomp (Choice Scarf), 50, Alegre (Jolly), Piel Tosca y Pañuelo Elegido. Pon 31 IV en todas las estadísticas, 252 EV en Ataque, 4 en Defensa Especial y 252 en Velocidad. Selecciona Garra Dragón (Dragon Claw) o Terremoto (Earthquake).'),
-      p('calcular-hydreigon', 'Para la segunda comparación, reemplázalo por Hydreigon (Choice Specs), 50, Miedosa (Timid), Levitación y Gafas Elegidas. Pon 31 IV en todas las estadísticas, 252 EV en Ataque Especial, 4 en Defensa Especial y 252 en Velocidad. Selecciona Pulso Dragón (Dragon Pulse). Deja a cero los EV no indicados.'),
-    ] },
-    p('calcular-decision', 'El reparto de prueba no es «mejor» en general: intercambia aguante especial por físico. Si quieres que Rotom-Wash conserve el trabajo que tiene en este equipo, mantén el original como punto de partida. Si tus partidas apuntan a un problema físico repetido, prueba el ajuste y comprueba quién puede cubrir el hueco especial. El cálculo orienta esa decisión; no reemplaza una partida.'),
+    subsection('elegir-un-plan', 'Cómo quiere ganar el equipo', plan),
+    heading('los-seis-puestos', 'Qué hace cada Pokémon', 3),
+    ...team,
+    subsection('importar-y-validar', 'Cómo importarlo y comprobar el formato', importing),
   ],
   'probar-y-ajustar': [
-    p('probar-partidas', 'Prueba primero el equipo tal como está. Después de varias partidas, anota una situación que se repita: qué amenaza viste, qué integrante debía responder, cuántos PS tenía y qué turno habría cambiado el resultado. Una derrota aislada no dice si el equipo necesita otro Pokémon o si necesitabas conservarlo para más tarde.'),
-    p('probar-ajuste', 'Cambia una sola cosa a la vez y escribe qué esperas ver. Por ejemplo: «Con más Defensa, Rotom-Wash debería quedar con margen después de Garra Dragón; si ahora no puedo sostener la presión especial, vuelvo al reparto inicial». Usa partidas de práctica o repeticiones para comprobarlo. No se jugaron partidas para este caso: el ajuste es una hipótesis respaldada por cálculos, no un resultado de combate.'),
-    p('probar-propio', 'Cuando armes tu propio equipo, repite el recorrido: plantea cómo puedes ganar, justifica los seis puestos, comprueba formato y sets, y usa un cálculo para contestar una pregunta concreta. Si prefieres otro arquetipo, los ', link('equipos de ejemplo de PokeMMO Showdown', sources.samples), ' y el ', link('hilo comunitario de equipos OU', sources.forumTeams), ' ofrecen otros puntos de partida; verifica su fecha y no des por hecho que siguen siendo válidos.'),
+    subsection('calcular-el-cambio', 'Qué cambia al repartir los EV de otra manera', calculations),
+    heading('pruebas-de-combate', 'Qué observar en las partidas', 3),
+    ...practice,
   ],
 };
 

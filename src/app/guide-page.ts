@@ -110,9 +110,10 @@ export class GuidePage {
     // an initial guide fragment after rendering; later navigation stays with Router.
     const initialFragment = router.lastSuccessfulNavigation() === null ? route.snapshot.fragment : null;
     afterNextRender(() => {
-      const guide = this.guide();
-      if (initialFragment && (guide.sections.some(section => section.id === initialFragment) || Object.values(guide.aliases ?? {}).includes(initialFragment)) && !destroyRef.destroyed && route.snapshot.fragment === initialFragment) {
-        document.getElementById(initialFragment)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (!initialFragment || destroyRef.destroyed || route.snapshot.fragment !== initialFragment) return;
+      const target = document.getElementById(initialFragment);
+      if (target?.matches('section, .anchor-alias') && this.hostElement.contains(target)) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     });
   }

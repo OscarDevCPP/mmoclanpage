@@ -7,6 +7,8 @@ import { PvePilares } from './pve-pilares';
 import { BreedingGuide } from './breeding-guide';
 import { PvpFundamentos } from './pvp-fundamentos';
 import { PvpTeambuilding } from './pvp-teambuilding';
+import { PvpDictionary } from './pvp-dictionary';
+import { PVP_DICTIONARY } from './pvp-dictionary-data';
 
 describe('Catálogo compartido de guías', () => {
   it('resuelve las rutas e índices a los mismos destinos en las guías', async () => {
@@ -22,20 +24,55 @@ describe('Catálogo compartido de guías', () => {
       for (const item of guide.contents) expect(page.querySelector(`[id="${item.id}"]`)).toBeTruthy();
     }
   });
-  it('muestra los seis puestos del equipo OU y enlaza al diccionario por fragmento', async () => {
+  it('ordena la guía desde la introducción y conserva los destinos de la versión anterior', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`${GUIDE_CATALOG.teambuilding.path}#calcular-el-cambio`, PvpTeambuilding);
     const page = harness.routeNativeElement!;
-    const roles = [...page.querySelectorAll('#equipo-de-ejemplo li strong')].map(role => role.textContent?.split(' — ')[0]);
+    const roles = [...page.querySelectorAll('#equipo-de-ejemplo > ul li strong')].map(role => role.textContent?.split(' — ')[0]);
     expect(roles).toEqual(['Garchomp', 'Rotom-Wash', 'Dragonite', 'Heatran', 'Virizion', 'Jirachi']);
     expect(page.querySelector('a[href="https://pokepast.es/c05d7eccc50c64e2"]')).toBeTruthy();
-    expect(page.querySelector(`a[href="${GUIDE_CATALOG.pvpDictionary.path}#win-condition"]`)?.textContent).toBe('win condition');
+    expect([...page.querySelectorAll('.guide > section > h2')].map(h => h.textContent)).toEqual([
+      'Introducción', 'Del plan al equipo de seis', 'Prueba y ajusta el equipo',
+    ]);
+    expect(page.querySelector(`#introduccion a[href="${GUIDE_CATALOG.pvp.path}"]`)).toBeTruthy();
+    expect(page.querySelector(`#introduccion a[href="${GUIDE_CATALOG.breeding.path}#antes-de-criar"]`)).toBeTruthy();
+    for (const id of ['elegir-un-plan', 'importar-y-validar', 'calcular-el-cambio']) {
+      expect(page.querySelector(`section section#${id}`)).toBeTruthy();
+    }
     expect(page.querySelector('#calcular-el-cambio')?.textContent).toContain('84–100 PS (53,5–63,6 %)');
     expect(page.querySelector('#importar-limite')?.textContent).toContain('no confirma las restricciones vigentes');
     const details = page.querySelector<HTMLDetailsElement>('#calcular-el-cambio details')!;
     expect(details.open).toBe(false);
     expect(details.textContent).toContain('Hydreigon (Choice Specs)');
+  });
+  it('abre un popup sin navegar y muestra exactamente la definición del diccionario de PvP', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(GUIDE_CATALOG.teambuilding.path, PvpTeambuilding);
+    const page = harness.routeNativeElement!;
+    const id = 'win-condition';
+    const triggers = [...page.querySelectorAll<HTMLButtonElement>('.glossary-trigger')];
+    expect(triggers.map(button => button.dataset['term'])).toEqual([
+      'singles', 'ou', 'win-condition', 'bulky-offense', 'core', 'speed-control', 'counter', '2hko',
+    ]);
+    for (const trigger of triggers) {
+      const term = PVP_DICTIONARY.find(term => term.id === trigger.dataset['term']);
+      expect(term).toBeDefined();
+      trigger.click();
+      harness.detectChanges();
+      const popup = page.ownerDocument.getElementById(trigger.getAttribute('aria-controls')!);
+      expect(popup?.textContent).toBe(term?.definition);
+      expect(trigger.getAttribute('aria-expanded')).toBe('true');
+      page.ownerDocument.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      harness.detectChanges();
+      expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    }
+    expect(page.querySelector(`a[href^="${GUIDE_CATALOG.pvpDictionary.path}"]`)).toBeNull();
+    await harness.navigateByUrl(`${GUIDE_CATALOG.pvpDictionary.path}#${id}`, PvpDictionary);
+    expect(harness.routeNativeElement?.querySelector(`#${id} h3 + a + p`)?.textContent).toBe(
+      PVP_DICTIONARY.find(term => term.id === id)?.definition,
+    );
   });
   it('vincula la ayuda emergente de términos con espacios a su definición', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });

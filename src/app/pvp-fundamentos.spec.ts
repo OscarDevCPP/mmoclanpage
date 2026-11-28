@@ -1,3 +1,4 @@
+import { PVP_DICTIONARY } from './pvp-dictionary-data';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -100,7 +101,7 @@ describe('Fundamentos del competitivo', () => {
     expect(button.getAttribute('aria-describedby')).toBe('definition-Singles');
     expect(page.querySelector('#definition-Singles')).toBeTruthy();
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(page.querySelector('[role="note"]')?.textContent).toContain('un Pokémon en el campo');
+    expect(page.querySelector('[role="note"]')?.textContent).toBe(PVP_DICTIONARY.find(term => term.id === 'singles')?.definition);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); harness.detectChanges();
     expect(button.getAttribute('aria-expanded')).toBe('false'); expect(document.activeElement).toBe(button);
     expect(button.hasAttribute('aria-controls')).toBe(false);
