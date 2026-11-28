@@ -30,7 +30,8 @@ const [find, market, projects, extras] = GUIDE_CATALOG.pokemmoHub.contents;
 
 export const HUB_SECTIONS: readonly GuideSection[] = [
   section(find,
-    paragraph('encontrar-introduccion', visit('PokeMMO Hub'), ' es una página creada por jugadores, independiente de PokeMMO. Puedes consultar la Pokédex, los precios y las calculadoras sin iniciar sesión. Al pie de la página, elige ', strong('Español'), '. Algunos botones seguirán en inglés.'),
+    paragraph('encontrar-introduccion', visit('PokeMMO Hub'), ' es una web creada por jugadores de PokeMMO. Reúne una Pokédex, un historial de precios del mercado y herramientas para preparar crianzas, capturas y sesiones de farmeo. En esta guía verás cuándo usar cada herramienta y qué conviene confirmar en el juego.'),
+    paragraph('encontrar-idioma', 'Puedes hacer estas consultas sin iniciar sesión. Al pie de la página, elige ', strong('Español'), '. Algunos botones seguirán en inglés.'),
     list('ditto-pasos', true,
       ['Abre la ', visit('Pokédex', '/tools/pokedex/'), ' y escribe ', strong('Ditto'), ' en el campo ', strong('Nombre'), '.'],
       ['En la ficha de Ditto, pulsa ', strong('Ubicación'), ' (', strong('Locations', true), ' en inglés). Fíjate en la región, el lugar y, si el nombre incluye una planta, en cuál debes buscar.'],

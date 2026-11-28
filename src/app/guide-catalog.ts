@@ -36,7 +36,7 @@ export const GUIDE_CATALOG = {
   },
   pokemmoHub: {
     topicsId: 'pokemmo-hub-topics', loadComponent: () => import('./pokemmo-hub').then(m => m.PokemmoHub),
-    title: 'POKEMMO HUB: UNA AYUDA PARA EMPEZAR', category: 'PvE', path: '/compendio/pve/pokemmo-hub',
+    title: 'POKEMMO HUB: GUÍA PRÁCTICA', category: 'PvE', path: '/compendio/pve/pokemmo-hub',
     subtitle: 'Encuentra Pokémon, consulta el mercado y prepara tu próximo proyecto sin salir del navegador.',
     contents: [
       { id: 'encontrar-pokemon', title: 'Encuentra un Pokémon' },
