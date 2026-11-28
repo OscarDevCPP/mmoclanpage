@@ -50,7 +50,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         ],
       },
       {
-        kind: 'tip', id: 'pve-intro-pc', title: 'Recomendación: juega desde un ordenador', runs: [
+        kind: 'tip', id: 'pve-intro-pc', title: 'Juega desde un ordenador', runs: [
           { text: 'Si puedes, haz este recorrido desde un ordenador: es más fácil cambiar objetos y reorganizar el equipo entre combates.', marks: [] },
         ],
       }

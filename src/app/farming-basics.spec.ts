@@ -58,7 +58,8 @@ describe('Guía básica de farmeo para principiantes', () => {
     await harness.navigateByUrl(`${farmingBasics.path}#lideres`, FarmingBasics);
     const page = harness.routeNativeElement!;
     const rematches = page.querySelector('#entrenadores')!;
-    expect(rematches.textContent).toMatch(/Cloyster.*Encadenado.*Carámbano/);
+    expect(rematches.textContent).toContain('Shellder con Encadenado');
+    expect(rematches.textContent).toContain('Ataque principal: Carámbano');
     expect(rematches.querySelector('[data-term="Robustez"]')).toBeTruthy();
     expect(rematches.textContent).toContain('6 horas');
     expect(rematches.textContent).toContain('18 horas');
@@ -72,6 +73,21 @@ describe('Guía básica de farmeo para principiantes', () => {
     const gymLinks = [...page.querySelectorAll<HTMLAnchorElement>('#otros-farmeos a')].filter(link => [gymIntro.path, pve.path].some(path => link.pathname === path));
     expect(gymLinks.map(link => link.getAttribute('href'))).toEqual([gymIntro.path, pve.path]);
   });
+  it('presenta avisos con una etiqueta accesible además del color y el icono', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(farmingBasics.path, FarmingBasics);
+    const page = harness.routeNativeElement!;
+    for (const [tone, label] of [['recommendation', 'Recomendación'], ['trick', 'Truco'], ['info', 'Información'], ['warning', 'Precaución']]) {
+      const note = page.querySelector<HTMLElement>(`aside.guide-note[data-tone="${tone}"]`)!;
+      const title = note.querySelector('.guide-note-title')!;
+      expect(title.querySelector('strong')?.textContent).toBe(`${label}:`);
+      expect(note.getAttribute('aria-labelledby')).toBe(title.id);
+      expect(title.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+      expect(note.querySelector('.guide-note-body')?.textContent?.trim()).toBeTruthy();
+    }
+    expect(page.querySelector('.guide-note + .guide-note')).toBeNull();
+  });
+
   it('ofrece crianza y PvP como lecturas opcionales, en su contexto', async () => {
     const harness = await RouterTestingHarness.create();
     for (const [section, guide] of [['mejorar-equipo', breeding], ['otros-farmeos', pvp]] as const) {

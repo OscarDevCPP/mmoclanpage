@@ -1,6 +1,6 @@
 import { GUIDE_CATALOG } from './guide-catalog';
 import type { FARMING_BASICS_GLOSSARY } from './farming-basics-glossary';
-import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideNoteTone, GuideSection, InlineRun } from './guide-content';
 
 const plain = (text: string): InlineRun => ({ text, marks: [] });
 const strong = (text: string): InlineRun => ({ text, marks: [{ kind: 'strong' }] });
@@ -9,6 +9,9 @@ const link = (text: string, href: string): InlineRun => ({ text, marks: [{ kind:
 const runs = (parts: readonly (string | InlineRun)[]) => parts.map(part => typeof part === 'string' ? plain(part) : part);
 const heading = (id: string, label: string, level: 2 | 3 = 3): GuideBlock => ({ kind: 'heading', id, level, runs: [plain(label)] });
 const paragraph = (id: string, ...parts: (string | InlineRun)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(parts) });
+const note = (id: string, tone: GuideNoteTone, title: string, ...parts: (string | InlineRun)[]): GuideBlock => ({
+  kind: 'tip', id, tone, title, runs: runs(parts),
+});
 const list = (id: string, items: readonly (readonly (string | InlineRun)[])[]): GuideBlock => ({
   kind: 'list', id, ordered: false, items: items.map((parts, index) => ({ id: `${id}-${index + 1}`, runs: runs(parts) })),
 });
@@ -26,18 +29,29 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
       [strong('Ganar combates.'), ' Los entrenadores te pagan al vencerlos. Mientras avanzas en la historia, ese premio ya te ayuda a cubrir gastos. Más adelante puedes volver a enfrentarte a algunos.'],
       [strong('Vender lo que consigues.'), ' Puedes vender ciertos objetos a una tienda o anunciar objetos y Pokémon a otros jugadores en el ', term('GTL'), '. En este mercado pagas una comisión al publicar y cobras cuando alguien compra.'],
     ]),
-    paragraph('inicio-farmeo', 'La idea de ', term('farmear'), ' es que no dependas solo de los premios que encuentras al avanzar. Para probarlo, empieza por los combates: te pagan al ganar, no necesitas buscar comprador y puedes usar tu ', term('equipo de historia'), '.'),
+    paragraph('inicio-farmeo', 'Puedes ', term('farmear'), ' cuando los premios de la historia no te alcancen para lo que quieres comprar.'),
+    note('inicio-nota', 'recommendation', 'Empieza por los combates', 'Te pagan en el momento y no necesitas buscar comprador ni cambiar tu ', term('equipo de historia'), '.'),
   ),
   section(rematches,
     paragraph('revanchas-inicio', 'Al terminar tu primera región, prueba una ', term('revancha'), ' con un entrenador que ya conozcas. Si puedes ganar con los Pokémon que llevas, ya puedes ahorrar. No hace falta comprar otro equipo ni usar una ', term('Moneda Amuleto'), '.'),
     heading('entrenadores-tipos', 'Primero, los entrenadores normales'),
-    paragraph('entrenadores-elegir', 'Busca el icono de revancha sobre un entrenador al que ya hayas derrotado. Empieza por los que ganas con seguridad. Si un combate se te complica, elige otro y cura gratis en un Centro Pokémon en vez de gastar en pociones para cada combate.'),
-    paragraph('entrenadores-espera', 'Para volver a retar al mismo entrenador deben pasar ', strong('6 horas desde que ganaste'), ' y tienes que vencer a otros cinco ', term('entrenadores elegibles'), '. Si haces una tanda de seis y la repites en el mismo orden cuando termine la espera, ya cubres las otras cinco victorias. Mientras tanto, puedes seguir con la historia.'),
-    paragraph('entrenadores-cloyster', strong('Tu primera mejora para las revanchas: Cloyster.'), ' Cuando hayas ahorrado algo, puedes criar un Shellder con Encadenado y entrenarlo poco a poco en tus rondas. Ya como Cloyster, usa Carámbano: con esa habilidad golpea cinco veces, y los golpes siguientes pueden rematar a un rival que haya resistido el primero gracias a ', term('Robustez'), '. Con Encadenado no necesitas Dados Trucados para que Carámbano golpee cinco veces.'),
-    paragraph('entrenadores-cloyster-progreso', 'No hace falta esperar al nivel 100 para probarlo: empieza con los rivales que ya puedas vencer. Las configuraciones rápidas de la comunidad suelen usar a Cloyster al nivel 100, con Ataque y Velocidad entrenados y Cinta Elegida para pegar más fuerte. Surf puede servir contra algunos rivales, pero Carámbano es el ataque principal. El nivel rival varía y Cloyster no gana todos los combates por sí solo. Cuando termines otra región, podrás aprovecharlo allí si su límite de nivel ya te permite usarlo.'),
+    paragraph('entrenadores-elegir', 'Busca el icono de revancha sobre un entrenador al que ya hayas derrotado. Elige combates que puedas ganar con seguridad y cura gratis en un Centro Pokémon si lo necesitas.'),
+    paragraph('entrenadores-espera', 'Para volver a retar al mismo entrenador, deben cumplirse dos condiciones:'),
+    list('entrenadores-condiciones', [
+      ['Que hayan pasado ', strong('6 horas'), ' desde que le ganaste.'],
+      ['Que hayas vencido a otros cinco ', term('entrenadores elegibles'), '.'],
+    ]),
+    note('entrenadores-tanda', 'trick', 'Haz una tanda de seis', 'Repite el mismo orden cuando termine la espera. Así, entre una victoria y la siguiente contra cada entrenador, habrás vencido a los otros cinco.'),
+    heading('entrenadores-mejora', 'Cuando quieras hacer las rondas más rápido'),
+    paragraph('entrenadores-cloyster', strong('Cloyster.'), ' Cuando hayas ahorrado algo, puedes criar un Shellder con Encadenado y entrenarlo en tus rondas. No hace falta esperar al nivel 100: empieza con los rivales que ya puedas vencer.'),
+    list('entrenadores-cloyster-uso', [
+      [strong('Ataque principal: Carámbano.'), ' Con Encadenado da cinco golpes sin Dados Trucados y puede rematar a un rival con ', term('Robustez'), '. Surf puede servir contra otros rivales.'],
+      [strong('Una meta, no un requisito.'), ' Las configuraciones rápidas suelen usar a Cloyster al nivel 100, con Ataque y Velocidad entrenados y Cinta Elegida. No todos los rivales tienen el mismo nivel ni se derrotan con un solo Pokémon.'],
+    ]),
+    paragraph('entrenadores-cloyster-progreso', 'Puedes reutilizarlo en otra región cuando su límite de nivel te permita llevarlo.'),
     heading('lideres-tipo', 'Después, los líderes de gimnasio'),
     paragraph('lideres-desbloqueo', 'Cuando venzas al ', term('Alto Mando'), ' de una región, podrás volver a retar a los líderes de sus gimnasios. Habla con el líder para saber si está disponible: aquí no hay icono. Después de ganarle, espera ', strong('18 horas'), ' y derrota a otros cinco entrenadores elegibles. Las revanchas de entrenadores normales también te ayudan a cumplir ese requisito.'),
-    paragraph('lideres-equipo', 'Estas revanchas son en ', term('dobles'), '. Prueba un gimnasio con tu equipo de historia. Si tardas más que un jugador con un equipo especializado, no pasa nada: te interesa ganar sin depender de ', term('consumibles'), '. Si aún no puedes con ese líder, sigue ahorrando con entrenadores normales y vuelve más adelante.'),
+    paragraph('lideres-equipo', 'Estas revanchas son en ', term('dobles'), '. Prueba con tu equipo de historia y no te preocupes si el combate tarda más. Si todavía no puedes ganar sin depender de ', term('consumibles'), ', sigue ahorrando con entrenadores normales y vuelve más adelante.'),
   ),
   section(progress,
     paragraph('equipo-criterio', 'Cuando termines una tanda, guarda parte del premio y sigue con la siguiente región. No hace falta volver a pelear con todo el mundo. Deja los cosméticos para después y gasta solo si una mejora te ayuda a superar varios combates.'),
@@ -50,12 +64,12 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
       [strong('Gallade.'), ' Con Cortante, puede aprovechar Psicocorte y Hoja Aguda. Comprueba cuándo puedes enseñarle esos movimientos: no necesitas tenerlos desde el primer gimnasio.'],
     ]),
     { kind: 'disclosure', id: 'equipo-detalles', title: 'Si quieres criar, entrenar o comparar más Pokémon', blocks: [
-      paragraph('equipo-presupuesto', 'Para comparar precios, fíjate en la ', term('naturaleza'), ' y los ', term('IV'), ' que más te interesan. Por ejemplo, un Gyarados Firme con 27 o más en Ataque y Velocidad puede servir sin pagar por dos 31; incluso puedes valorar uno con 25 si cuesta menos. Son referencias de presupuesto, no mínimos para completar la historia. Para Gallade también puedes considerar Firme si quieres más daño físico o Alegre si prefieres Velocidad. Si el que tienes ya gana con regularidad, puedes seguir usándolo.'),
+      paragraph('equipo-presupuesto', 'Compara la ', term('naturaleza'), ' y los ', term('IV'), ' que más te interesan. Por ejemplo, un Gyarados Firme con 27 o más en Ataque y Velocidad puede servir sin pagar por dos 31. Incluso puedes valorar uno con 25 si cuesta menos. Son referencias de precio, no requisitos.'),
       paragraph('equipo-entrenamiento', 'Si quieres entrenar los ', term('EV'), ', puedes tomar 252 en cada una de dos estadísticas como meta a largo plazo: Ataque y Velocidad para un ', term('atacante físico'), ' o Ataque Especial y Velocidad para un ', term('atacante especial'), '. Ni el entrenamiento completo ni las vitaminas son requisitos para seguir la historia.'),
       paragraph('equipo-crianza', 'Si decides invertir en ', term('crianza'), ', elige primero para qué combates quieres usar al Pokémon. Además de comparar el precio, comprueba en la Pokédex cuándo podrás enseñarle los movimientos que necesitas. En la ', link('guía de crianza en PokeMMO', GUIDE_CATALOG.breeding.path), ' puedes ver cómo heredar la naturaleza y los IV y cómo ahorrar al preparar el cruce.'),
-      paragraph('equipo-ajustes', 'Como punto de partida, Gyarados y Krookodile pueden ser Firmes para pegar más fuerte o Alegres para ganar Velocidad. Gyarados puede usar Danza Dragón con Intimidación sin tener que buscar Autoestima. Para Starmie, considera Modesta si prefieres más daño o Miedosa si prefieres más Velocidad.'),
-      paragraph('equipo-ev-sin-nivel', 'Si quieres preparar un Pokémon para empezar otra región, puedes subir sus EV sin ganar experiencia con vitaminas o con el objeto Training Link. No es obligatorio: entrenar mientras avanzas cuesta menos si no te importa ganar niveles. Si pagas a alguien para conservar el nivel de tu Pokémon, elige a una persona de confianza, por ejemplo alguien del clan con quien ya tengas trato. Acordad por escrito los EV, el nivel que debe conservar, el precio y el plazo antes de intercambiarlo.'),
-      paragraph('equipo-ev-soporte', 'Si no te devuelven el Pokémon, guarda el acuerdo y presenta un reporte de jugador siguiendo las ', link('instrucciones de soporte sobre intercambios', 'https://support.pokemmo.com/knowledgebase/article/assets-lost'), '. Soporte puede investigar, pero no garantiza la devolución.'),
+      paragraph('equipo-ajustes', 'Como punto de partida, Gyarados y Krookodile pueden ser Firmes para pegar más fuerte o Alegres para ganar Velocidad. Gyarados puede usar Danza Dragón con Intimidación sin tener que buscar Autoestima. Para Gallade, elige entre Firme y Alegre; para Starmie, entre Modesta y Miedosa, según priorices el daño o la Velocidad.'),
+      paragraph('equipo-ev-sin-nivel', 'Para entrenar EV sin ganar experiencia, puedes usar vitaminas o el objeto Training Link. Si no te importa subir niveles, puedes ahorrar entrenando mientras avanzas.'),
+      note('equipo-ev-soporte', 'warning', 'Si encargas el entrenamiento', 'Elige a alguien de confianza y deja por escrito los EV, el nivel que debe conservar, el precio y el plazo. Si no te devuelven el Pokémon, guarda el acuerdo y presenta un reporte siguiendo las ', link('instrucciones de soporte sobre intercambios', 'https://support.pokemmo.com/knowledgebase/article/assets-lost'), '. La devolución no está garantizada.'),
       heading('equipo-alternativas', 'Otros Pokémon que puedes considerar'),
       list('equipo-alternativas-pokemon', [
         [strong('Excadrill.'), ' Alternativa física de Teselia si te falta un atacante de Tierra y Acero. Terremoto y Avalancha son opciones para cuando los tengas disponibles. Si Krookodile ya cubre lo que necesitas, no hace falta invertir en ambos.'],
@@ -64,7 +78,8 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
     ] },
     heading('eventos-motivo-titulo', 'Qué ganas al completar las cinco regiones'),
     paragraph('eventos-motivo', 'Cada región que terminas te deja más lugares para hacer revanchas y participar en eventos. De camino, captura especies que aún no tengas en la Pokédex. Algunas actividades que se abren después de la historia piden capturas registradas con tu ', term('EO'), '; comprar el Pokémon no sustituye esa captura.'),
-    paragraph('eventos-fechas', 'Halloween, Navidad y Año Nuevo Lunar suelen concentrarse entre finales de octubre y los primeros meses del año. Las fechas y los requisitos dependen de cada edición. No necesitas las cinco regiones para todo, pero haber avanzado te da más opciones. Guarda algo para las Poké Balls, curas u otros recursos que te pida el evento.'),
+    paragraph('eventos-fechas', 'Halloween, Navidad y Año Nuevo Lunar suelen caer entre finales de octubre y los primeros meses del año. Guarda algo de lo que ganes para las Poké Balls, curas u otros recursos que te pidan.'),
+    note('eventos-nota', 'info', 'Consulta el anuncio de cada edición', 'Las fechas y los requisitos cambian. No todos los eventos te piden completar las cinco regiones. Aun así, tener más zonas desbloqueadas te da más opciones.'),
   ),
   section(next,
     paragraph('metodos-cuando', 'Si las revanchas con tu equipo actual te permiten seguir avanzando, no tienes prisa por cambiar de método. Cuando tengas algo ahorrado, decide qué prefieres: combatir más rápido o probar otra forma de ganar dinero.'),
@@ -95,7 +110,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
         [term('flipping', 'Flipping'), ' y ', term('sniping'), ' en el ', term('GTL'), '. Puedes observar precios desde temprano; para comprar y revender necesitas capital y puedes perderlo si calculas mal la comisión, el precio o la demanda.'],
       ]),
     ] },
-    paragraph('metodos-cierre', 'Si vas a vender objetos o Pokémon, cuenta lo que de verdad cobraste después de descontar consumibles y comisiones. Antes de cambiar de método, compáralo con lo que ya consigues en una tanda de revanchas.')
+    note('metodos-cierre', 'recommendation', 'Compara lo que realmente te queda', 'Si vendes objetos o Pokémon, resta consumibles y comisiones de lo que cobraste. Compara ese resultado con lo que ganas en una tanda de revanchas antes de cambiar de método.'),
   ),
 ];
 

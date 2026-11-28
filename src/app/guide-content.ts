@@ -9,6 +9,7 @@ export type InlineMark =
   | { readonly kind: 'strong' }
   | { readonly kind: 'link'; readonly href: string };
 export interface InlineRun { readonly text: string; readonly marks: readonly InlineMark[]; }
+export type GuideNoteTone = 'info' | 'recommendation' | 'trick' | 'warning';
 export type GuideBlock =
   | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }
@@ -17,7 +18,7 @@ export type GuideBlock =
   | { readonly kind: 'breeding-simulator'; readonly id: string }
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }
   | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[] }
-  | { readonly kind: 'tip'; readonly id: string; readonly title: string; readonly runs: readonly InlineRun[] }
+  | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }
   | { readonly kind: 'disclosure'; readonly id: string; readonly title: string; readonly blocks: readonly GuideBlock[] };
 export interface GuideSection { readonly id: string; readonly blocks: readonly GuideBlock[]; }
