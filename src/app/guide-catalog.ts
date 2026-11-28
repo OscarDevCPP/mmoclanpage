@@ -40,8 +40,8 @@ export const GUIDE_CATALOG = {
     subtitle: 'Encuentra Pokémon, consulta el mercado y prepara tu próximo proyecto sin salir del navegador.',
     contents: [
       { id: 'introduccion', title: 'Introducción' },
-      { id: 'encontrar-pokemon', title: 'Encuentra un Pokémon' },
-      { id: 'consultar-precios', title: 'Consulta antes de gastar' },
+      { id: 'encontrar-pokemon', title: 'Buscador de Pokémon' },
+      { id: 'consultar-precios', title: 'Historial de precios de cosméticos' },
       { id: 'preparar-proyecto', title: 'Prepara tu próximo proyecto' },
       { id: 'otras-herramientas', title: 'Otras herramientas útiles' },
     ],
