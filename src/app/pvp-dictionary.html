@@ -1,0 +1,85 @@
+<article class="dictionary">
+  <header class="dictionary-header">
+    <a routerLink="/compendio" fragment="pvp">Volver al Compendio</a>
+    <h1>{{ guide.title }}</h1>
+    <p>¿Qué significa lo que acabas de leer en el chat? Busca una palabra, una abreviatura o una expresión del competitivo de PokeMMO.</p>
+  </header>
+
+  <section class="lookup" id="buscar-terminos" tabindex="-1" aria-labelledby="buscar-titulo">
+    <h2 id="buscar-titulo"><label for="dictionary-query">Buscar términos</label></h2>
+    <div class="search-row" role="search" aria-labelledby="buscar-titulo">
+      <input #search id="dictionary-query" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Ej.: wincon, estalear o 2HKO" [value]="query()" (input)="query.set(search.value)">
+      @if (query()) {
+        <button type="button" (click)="query.set(''); search.focus()">Limpiar</button>
+      }
+    </div>
+    <p class="result-count" role="status">{{ matches().length }} {{ matches().length === 1 ? 'término' : 'términos' }}</p>
+  </section>
+
+  <div class="lookup-layout">
+    <nav class="letter-index" aria-label="Índice alfabético">
+      <h2>Índice A–Z</h2>
+      <ul>
+        @for (group of groups(); track group.id) {
+          <li>
+            @if (group.entries.length) {
+              <a [routerLink]="[]" [fragment]="group.id" (click)="followFragment($event, group.id)" [attr.aria-label]="group.letter === '#' ? 'Números' : 'Letra ' + group.letter">{{ group.letter }}</a>
+            } @else {
+              <span aria-hidden="true">{{ group.letter }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="entries">
+      @if (!matches().length) {
+        <p class="empty">No encontramos esa palabra. Prueba con una abreviatura, el nombre del objeto o las primeras letras.</p>
+      }
+      @for (group of groups(); track group.id) {
+        @if (group.entries.length) {
+          <section class="letter-group" [id]="group.id" tabindex="-1" [attr.aria-label]="group.letter === '#' ? 'Números' : 'Letra ' + group.letter">
+            <h2>{{ group.letter === '#' ? '0–9' : group.letter }}</h2>
+            @for (entry of group.entries; track entry.id) {
+              <article class="entry" [id]="entry.id" tabindex="-1" [attr.aria-labelledby]="'term-' + entry.id">
+                <h3 [id]="'term-' + entry.id">{{ entry.term }}</h3>
+                <a class="permalink" [routerLink]="[]" [fragment]="entry.id" (click)="followFragment($event, entry.id)" [attr.aria-label]="'Enlace directo a ' + entry.term">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.7-5.7L12 6m0 12-2.3 2.2A4 4 0 0 1 4 14.5l4-4a4 4 0 0 1 6 .5"/></svg>
+                </a>
+                <p>{{ entry.definition }}</p>
+                @if (entry.aliases?.length) {
+                  <p class="aliases"><strong>También puedes buscar:</strong> {{ entry.aliases!.join(', ') }}.</p>
+                }
+                @if (entry.example) {
+                  <p class="example">{{ entry.example }}</p>
+                }
+                @if (entry.related?.length) {
+                  <p class="related"><strong>Ver también:</strong>{{ ' ' }}
+                    @for (relatedId of entry.related; track relatedId; let last = $last) {
+                      <a [routerLink]="[]" [fragment]="relatedId" (click)="followFragment($event, relatedId, true)">{{ titleById.get(relatedId) }}</a>{{ last ? '.' : ', ' }}
+                    }
+                  </p>
+                }
+              </article>
+            }
+          </section>
+        }
+      }
+    </div>
+  </div>
+
+  <footer>
+    <details>
+      <summary>Fuentes y criterio editorial</summary>
+      <p>Las definiciones son propias. Contrastamos el vocabulario, no las reglas vigentes del juego. Algunas variantes del buscador son abreviaturas, traducciones o grafías informales; no todas se usan igual de seguido.</p>
+      <ul>
+        <li><a href="https://www.mmoshowdown.com/resources/teambuilding">Construcción de equipos</a> y <a href="https://www.mmoshowdown.com/resources/battle-strategy">estrategia de combate</a> de PokeMMO Showdown: roles, estilos y jugadas.</li>
+        <li><a href="https://universopokemmo.foroactivo.com/t72-diccionario-de-palabras-pokemon-competitivo">Diccionario de Universo PokeMMO</a>: referencia histórica de la comunidad hispanohablante, incluidos <i>scarfer</i>, <i>bander</i> y <i>specs</i>.</li>
+        <li><a href="https://www.smogon.com/dp/articles/pokemon_dictionary">The Pokémon Dictionary</a> y <a href="https://www.smogon.com/translations/es/hackmons-cup-guide">guía de Hackmons Cup</a> de Smogon: términos generales y un ejemplo de uso de <i>wincon</i> en español.</li>
+        <li><a href="https://pokemex.com/videojuegos/estrategia/glosario-de-la-lengua-pokemon-profesional/">Glosario de Pokémex</a>: ejemplos de adaptaciones al español como <i>sweepear</i> y <i>sweepeo</i>.</li>
+      </ul>
+      <p>Fuentes consultadas el <time datetime="2026-11-28">28 de noviembre de 2026</time>.</p>
+    </details>
+  </footer>
+</article>

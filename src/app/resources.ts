@@ -37,7 +37,7 @@ export class Resources {
     { title: 'Preparar la jugada', image: 'academy/huron.svg', speaker: 'HuronVNLZ', text: 'Yo puedo aportar tanto en PvP como en PvE. Si algo no sale, lo revisamos y probamos otra vez.' },
     { title: 'La revancha', image: 'academy/maykelsito.svg', speaker: 'maykelsito', text: 'Y para PvP, aquí estoy, causa. A ver si la chama se anima a otra partida.' },
     { title: 'Seguimos aprendiendo', image: 'academy/huron.svg', speaker: 'HuronVNLZ', text: 'Me animo. Después vemos quién pide la revancha. 👊' },
-    { title: 'Un espacio abierto', image: 'academy/ensenar.svg', speaker: 'Socamaru', text: 'Hay muchas experiencias que compartir, no solo las nuestras. Ya puedes comenzar con la introducción al competitivo; los demás recursos siguen en preparación.' },
+    { title: 'Un espacio abierto', image: 'academy/ensenar.svg', speaker: 'Socamaru', text: 'Hay muchas experiencias que compartir, no solo las nuestras. Puedes empezar con la introducción al competitivo o consultar una palabra en el diccionario de PvP.' },
   ];
   constructor() {
     this.presentation.active.set(true);

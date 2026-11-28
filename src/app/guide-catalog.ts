@@ -11,6 +11,12 @@ export const GUIDE_CATALOG = {
       { id: 'introduccion-combate', title: 'La idea detrás de cada combate' },
     ],
   },
+  pvpDictionary: {
+    topicsId: 'pvp-dictionary-topics', loadComponent: () => import('./pvp-dictionary').then(m => m.PvpDictionary),
+    title: 'Diccionario de PvP', category: 'PvP', path: '/compendio/pvp/diccionario',
+    subtitle: 'Consulta la jerga del competitivo de PokeMMO y sus variantes.',
+    contents: [{ id: 'buscar-terminos', title: 'Buscar términos' }],
+  },
   breeding: {
     topicsId: 'breeding-topics', loadComponent: () => import('./breeding-guide').then(m => m.BreedingGuide),
     title: 'CRIANZA EN POKEMMO', category: 'PvE', path: '/compendio/pve/crianza',
