@@ -66,6 +66,23 @@ describe('Diccionario de PvP', () => {
     expect(page.querySelector('#revenge-killer h3')?.textContent).toBe('Revenge killer');
   });
 
+  it('regresa al buscador desde el listado sin borrar la consulta ni cambiar el enlace actual', async () => {
+    const { page, input, search } = await openDictionary('#stallear');
+    expect(search('estalear')).toEqual(['stallear']);
+    const lookup = page.querySelector('#buscar-terminos')!;
+    let scrollOptions: ScrollIntoViewOptions | undefined;
+    Object.defineProperty(lookup, 'scrollIntoView', { value: (options: ScrollIntoViewOptions) => { scrollOptions = options; } });
+    const bar = page.querySelector('#letra-s > .letter-bar')!;
+    expect(bar.querySelector('h2')?.textContent).toBe('S');
+    const button = bar.querySelector('button')!;
+    expect(button.textContent?.trim()).toBe('Volver al buscador');
+    button.click();
+    expect(scrollOptions).toEqual({ block: 'start' });
+    expect(page.ownerDocument.activeElement).toBe(input);
+    expect(input.value).toBe('estalear');
+    expect(TestBed.inject(Router).url).toBe(`${path}#stallear`);
+  });
+
   it('mantiene los identificadores únicos, las referencias válidas y las entradas ordenadas', async () => {
     const { page } = await openDictionary();
     const ids = new Set(PVP_DICTIONARY.map(entry => entry.id));

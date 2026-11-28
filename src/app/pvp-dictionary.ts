@@ -1,5 +1,5 @@
-import { ViewportScroller } from '@angular/common';
-import { afterNextRender, Component, computed, inject, Injector, signal } from '@angular/core';
+import { DOCUMENT, ViewportScroller } from '@angular/common';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { PVP_DICTIONARY, PvpTerm } from './pvp-dictionary-data';
@@ -42,6 +42,28 @@ export class PvpDictionary {
     }
     return alphabet.map(letter => ({ letter, id: groupId(letter), entries: groups.get(letter) ?? [] }));
   });
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const document = inject(DOCUMENT);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const header = document.querySelector<HTMLElement>('.site-header');
+      if (!header) return;
+      const sync = () => host.style.setProperty('--dictionary-sticky-top', `${header.getBoundingClientRect().bottom}px`);
+      sync();
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(sync);
+        observer.observe(header);
+        destroyRef.onDestroy(() => observer.disconnect());
+      }
+    });
+  }
+
+  returnToSearch(search: HTMLInputElement): void {
+    search.closest('.lookup')?.scrollIntoView({ block: 'start' });
+    search.focus({ preventScroll: true });
+  }
 
   followFragment(event: MouseEvent, id: string, clearSearch = false): void {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

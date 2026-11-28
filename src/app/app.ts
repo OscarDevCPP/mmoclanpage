@@ -35,7 +35,14 @@ export class App {
   constructor() {
     const router = this.router;
     const scroller = inject(ViewportScroller);
-    scroller.setOffset(() => [0, (this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 60) + 16]);
+    scroller.setOffset(() => {
+      const headerHeight = this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 60;
+      const fragment = router.parseUrl(router.url).fragment;
+      const target = fragment ? this.document.getElementById(fragment) : null;
+      // Pages with their own sticky bars can reserve extra room for a fragment.
+      const extra = target && this.document.defaultView?.getComputedStyle(target).getPropertyValue('--anchor-extra-offset');
+      return [0, headerHeight + 16 + (extra ? Number.parseFloat(extra) || 0 : 0)];
+    });
     let previousPath = '';
     let navigationSequence = 0;
     const destroyRef = inject(DestroyRef);

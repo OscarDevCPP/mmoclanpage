@@ -1,4 +1,4 @@
-.dictionary { max-width: 64rem; margin-inline: auto; padding-block: 1.75rem 3rem; line-height: 1.6; }
+.dictionary { --dictionary-letter-height: 56px; max-width: 64rem; margin-inline: auto; padding-block: 1.75rem 3rem; line-height: 1.6; }
 .dictionary a { color: var(--accent-text); text-underline-offset: .2em; }
 .dictionary-header { margin-bottom: 1.5rem; }
 h1 { margin-block: .45rem; font: bold clamp(2.35rem, 7vw, 4rem)/1 var(--font-title); }
@@ -19,8 +19,12 @@ h1 { margin-block: .45rem; font: bold clamp(2.35rem, 7vw, 4rem)/1 var(--font-tit
 .letter-index a { background: var(--bg); font-weight: bold; border-radius: .15rem; }
 .letter-index span { color: var(--muted); }
 .entries { min-width: 0; }
-.letter-group { margin-bottom: 1.6rem; }
-.letter-group > h2 { border-bottom: .15rem solid currentColor; color: var(--accent-text); margin: 0; padding: 0 0 .15em; font: bold 2.7rem/1 var(--font-title); }
+.letter-group + .letter-group { margin-top: 0; }
+.letter-bar { position: sticky; inset-block-start: var(--dictionary-sticky-top, 61px); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: var(--dictionary-letter-height); padding-inline: .25rem; background: var(--bg); border-bottom: .15rem solid var(--accent-text); }
+.letter-bar h2 { margin: 0; padding: 0; border: 0; color: var(--accent-text); font: bold 2.15rem/1 var(--font-title); }
+.back-to-search { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; padding-inline: .45rem; border: 0; background: transparent; color: var(--accent-text); font-size: .8125rem; }
+.back-to-search:hover { text-decoration: underline; text-underline-offset: .2em; }
+.back-to-search svg { width: 1rem; flex: none; }
 .entry { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem .5rem; padding: .85rem .25rem 1rem; border-bottom: 1px solid var(--border); }
 .entry h3 { margin: 0; font: bold 1.45rem/1.2 var(--font-title); }
 .entry p { grid-column: 1 / -1; max-width: 66ch; margin: 0; }
@@ -29,7 +33,7 @@ h1 { margin-block: .45rem; font: bold clamp(2.35rem, 7vw, 4rem)/1 var(--font-tit
 .entry:target { background: var(--surface); }
 .permalink { display: grid; place-items: center; width: 2rem; height: 2rem; }
 .permalink svg { width: 1.15rem; }
-.entry, .letter-group, .lookup { scroll-margin-block-start: 6rem; }
+.entry { --anchor-extra-offset: var(--dictionary-letter-height); scroll-margin-block-start: var(--dictionary-letter-height); }
 .empty { margin: 0; }
 footer { max-width: 66ch; margin-block-start: 1.5rem; color: var(--muted); font-size: .9rem; }
 summary { cursor: pointer; font-weight: bold; }

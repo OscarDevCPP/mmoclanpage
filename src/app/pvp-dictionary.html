@@ -40,7 +40,13 @@
       @for (group of groups(); track group.id) {
         @if (group.entries.length) {
           <section class="letter-group" [id]="group.id" tabindex="-1" [attr.aria-label]="group.letter === '#' ? 'Números' : 'Letra ' + group.letter">
-            <h2>{{ group.letter === '#' ? '0–9' : group.letter }}</h2>
+            <div class="letter-bar">
+              <h2>{{ group.letter === '#' ? '0–9' : group.letter }}</h2>
+              <button class="back-to-search" type="button" (click)="returnToSearch(search)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                Volver al buscador
+              </button>
+            </div>
             @for (entry of group.entries; track entry.id) {
               <article class="entry" [id]="entry.id" tabindex="-1" [attr.aria-labelledby]="'term-' + entry.id">
                 <h3 [id]="'term-' + entry.id">{{ entry.term }}</h3>
