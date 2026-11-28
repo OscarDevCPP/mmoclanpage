@@ -1,0 +1,78 @@
+import { GUIDE_CATALOG } from './guide-catalog';
+import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+
+export const HUB_GLOSSARY = {
+  GTL: 'Mercado del juego donde los jugadores anuncian objetos y Pokémon para venderlos.',
+  IV: 'Valores individuales de cada Pokémon que influyen en sus estadísticas. Van de 0 a 31.',
+  EV: 'Puntos de esfuerzo que mejoran estadísticas concretas. Puedes conseguirlos, por ejemplo, al derrotar Pokémon.',
+};
+
+const hub = 'https://pokemmohub.com';
+const visit = (text: string, path = '/') => link(text, `${hub}${path}`);
+const link = (text: string, href: string): InlineRun => ({ text, marks: [{ kind: 'link', href }] });
+const strong = (text: string, english = false): InlineRun => ({
+  text, marks: english ? [{ kind: 'strong' }, { kind: 'language', value: 'en' }] : [{ kind: 'strong' }],
+});
+const term = (text: keyof typeof HUB_GLOSSARY): InlineRun => ({ text, marks: [{ kind: 'glossary', term: text }] });
+type Part = string | InlineRun;
+const runs = (parts: readonly Part[]): InlineRun[] => parts.map(part => typeof part === 'string' ? { text: part, marks: [] } : part);
+const heading = (id: string, title: string, level: 2 | 3): GuideBlock => ({ kind: 'heading', id, level, runs: runs([title]) });
+const paragraph = (id: string, ...parts: Part[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(parts) });
+const list = (id: string, ordered: boolean, ...items: readonly Part[][]): GuideBlock => ({
+  kind: 'list', id, ordered, items: items.map((item, index) => ({ id: `${id}-${index + 1}`, runs: runs(item) })),
+});
+
+type Topic = typeof GUIDE_CATALOG.pokemmoHub.contents[number];
+const section = ({ id, title }: Topic, ...blocks: GuideBlock[]): GuideSection => ({
+  id, blocks: [heading(`${id}-titulo`, title, 2), ...blocks],
+});
+const [find, market, projects, extras] = GUIDE_CATALOG.pokemmoHub.contents;
+
+export const HUB_SECTIONS: readonly GuideSection[] = [
+  section(find,
+    paragraph('encontrar-introduccion', visit('PokeMMO Hub'), ' es una página creada por jugadores, independiente de PokeMMO. Puedes consultar la Pokédex, los precios y las calculadoras sin iniciar sesión. Al pie de la página, elige ', strong('Español'), '. Algunos botones seguirán en inglés.'),
+    list('ditto-pasos', true,
+      ['Abre la ', visit('Pokédex', '/tools/pokedex/'), ' y escribe ', strong('Ditto'), ' en el campo ', strong('Nombre'), '.'],
+      ['En la ficha de Ditto, pulsa ', strong('Ubicación'), ' (', strong('Locations', true), ' en inglés). Fíjate en la región, el lugar y, si el nombre incluye una planta, en cuál debes buscar.'],
+      ['Compara el tipo de encuentro, el rango de niveles y las columnas de mañana, día y noche. Por ejemplo, en Hoenn, la tabla del Hub muestra dos filas para ', strong('Desert Underpass', true), ': ', strong('Cueva'), ' y ', strong('CuevaX5'), '. La primera corresponde al encuentro normal; la segunda, a una horda de cinco. Si quieres capturar un Ditto, usa la fila de encuentro normal para planear la búsqueda.'],
+    ),
+    paragraph('ditto-captura', 'Para ver cómo influye el estado en la captura, abre ', visit('Catch Calculator', '/tools/catch-calculator/'), '. Selecciona Ditto y prueba con la misma Poké Ball y los mismos PS, primero sin estado alterado y luego dormido. El resultado es una estimación, no una garantía de captura. Si vas a hacer un viaje solo para buscarlo, confirma la ubicación en la Pokédex del juego.'),
+  ),
+  section(market,
+    paragraph('mercado-introduccion', 'Supongamos que quieres reponer los puntos de poder (PP) de tus movimientos para una sesión de farmeo. Antes de comprar varias bayas en el ', term('GTL'), ', usa el Hub para ver si el precio de hoy se parece al de las últimas semanas.'),
+    list('zanama-pasos', true,
+      ['Entra en ', visit('Todos los ítems', '/items'), ' y busca ', strong('Baya Zanama'), ' (', strong('Leppa Berry', true), ' si usas la web en inglés). Abre su ', visit('ficha de mercado', '/items/leppa-berry/'), '.'],
+      ['En la gráfica, elige ', strong('1m'), ' para mirar un mes. Sitúa el cursor sobre un punto y fíjate en la fecha: compara varios días, no solo el último dato.'],
+      ['Lee ', strong('Precio'), ' junto con ', strong('Oferta'), '. La oferta indica cuántas unidades hay anunciadas en los datos del Hub, no cuántas se vendieron. Si ves un pico de precio con poca oferta, no lo tomes como el precio habitual.'],
+      ['Abre el GTL en PokeMMO y comprueba cuánto cuesta comprar la cantidad que necesitas con los anuncios disponibles. Si vas a vender, ten en cuenta también la comisión.'],
+    ),
+    { kind: 'tip', id: 'mercado-aviso', tone: 'info', title: 'Si no aparece un ítem',
+      runs: runs(['El listado del Hub avisa que no muestra ítems que no estén anunciados en el GTL. Prueba con el nombre en el idioma de la web y confirma la disponibilidad en el juego.']) },
+  ),
+  section(projects,
+    heading('proyecto-crianza', 'Crianza y preparación de equipos', 3),
+    paragraph('proyecto-cruces', 'Abre el ', visit('Simulador de crianza', '/tools/breeding/'), ', indica cuántos ', term('IV'), ' perfectos quieres y si necesitas una naturaleza concreta. Usa el árbol para ordenar los cruces y la estimación para hacerte un presupuesto. Antes de comprar padres, revisa nuestra ', link('guía de crianza', GUIDE_CATALOG.breeding.path), ' y comprueba el cruce en la vista previa del criador.'),
+    paragraph('proyecto-busqueda', 'Para heredar un ataque, elige el Pokémon y el movimiento en la ', visit('Calculadora de movimientos huevo', '/tools/egg-moves-calculator/'), '. Si todavía buscas un Pokémon que reúna cierta habilidad y varios movimientos, empieza por ', visit('Pokemon Search', '/tools/pokemon-search/'), ' y revisa cómo aprende esos movimientos en la ficha de cada candidato.'),
+    heading('proyecto-gimnasios', 'Ingresos de las revanchas', 3),
+    paragraph('proyecto-ganancias', 'En la ', visit('portada del Hub'), ', abre ', strong('Información rápida'), ' → ', strong('Gym Earnings Calculator', true), '. Marca solo los gimnasios o entrenadores que piensas vencer y selecciona el multiplicador que usarás. El total estima ingresos: para calcular cuánto te queda, resta el coste de la bonificación y de los consumibles. Si aún no tienes equipo o ruta, empieza por nuestra ', link('introducción al farmeo de gimnasios', GUIDE_CATALOG.gymIntro.path), '.'),
+  ),
+  section(extras,
+    list('otras-consultas', false,
+      [visit('Herramienta de bayas', '/tools/berries/'), ': consulta las semillas, el tiempo de crecimiento y la cosecha estimada. Si registras una plantación, puedes llevar el seguimiento del riego y la cosecha; la página no riega por ti.'],
+      [strong('Información rápida'), ': consulta los límites de nivel y los próximos eventos. En ', strong('Herramienta de EVs y Baya'), ' puedes buscar hordas que den los ', term('EV'), ' que quieres entrenar y bayas para reducirlos. La tabla de hordas no incluye todas las regiones.'],
+      [strong('Herramientas de mercado'), ': usa ', visit('Wishlist', '/market/wishlist'), ' para guardar ítems de interés, ', visit('Multi Graph', '/market/multigraph'), ' para superponer sus gráficas e ', visit('Inversiones del GTL', '/market/investments'), ' para registrar compras.'],
+      [visit('Ayudante de cosméticos', '/tools/cosmetics/'), ': prueba combinaciones antes de comprar. ', visit('Archetype Counter', '/tools/archetype-counter/'), ' es una herramienta de terceros para contar encuentros.'],
+    ),
+  ),
+];
+
+export const HUB_FOOTER: readonly GuideBlock[] = [
+  heading('hub-fuentes-titulo', 'Fuentes y videos', 2),
+  paragraph('hub-fuentes-fecha', 'Interfaz consultada el ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '. Los videos pueden mostrar una versión anterior del sitio.'),
+  list('hub-fuentes-lista', false,
+    [visit('PokeMMO Hub'), ' y ', link('presentación de sus creadores en el foro de PokeMMO', 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/'), '.'],
+    [link('PaludaGameplays: datos del GTL, crianza, bayas y más', 'https://www.youtube.com/watch?v=BSnAshKmAL0'), ' (español).'],
+    [link('patrouski: presentación de PokeMMO Hub', 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s'), ' (inglés, desde 5:56).'],
+    [link('YoungCabbage: probador de cosméticos', 'https://www.youtube.com/watch?v=Di5o3EekbVg&t=150s'), ' (inglés, desde 2:30).'],
+  ),
+];

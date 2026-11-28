@@ -34,6 +34,17 @@ export const GUIDE_CATALOG = {
       { id: 'otros-farmeos', title: 'Qué probar cuando quieras dar el siguiente paso' },
     ],
   },
+  pokemmoHub: {
+    topicsId: 'pokemmo-hub-topics', loadComponent: () => import('./pokemmo-hub').then(m => m.PokemmoHub),
+    title: 'POKEMMO HUB: CÓMO USAR SUS HERRAMIENTAS', category: 'PvE', path: '/compendio/pve/pokemmo-hub',
+    subtitle: 'Encuentra Pokémon, consulta el mercado y prepara tu próximo proyecto sin salir del navegador.',
+    contents: [
+      { id: 'encontrar-pokemon', title: 'Encuentra un Pokémon' },
+      { id: 'consultar-precios', title: 'Consulta antes de gastar' },
+      { id: 'preparar-proyecto', title: 'Prepara tu próximo proyecto' },
+      { id: 'otras-herramientas', title: 'Otras herramientas útiles' },
+    ],
+  },
   gymIntro: {
     topicsId: 'pve-gym-intro-topics', loadComponent: () => import('./gym-intro').then(m => m.GymIntro),
     title: 'INTRODUCCION A RE-RUNS DE GYMS', category: 'PvE', path: '/compendio/pve/introduccion-farmeo-gimnasios',
