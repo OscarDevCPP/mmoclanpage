@@ -2,9 +2,8 @@ import { GUIDE_CATALOG } from './guide-catalog';
 import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
 
 export const HUB_GLOSSARY = {
-  GTL: 'Mercado del juego donde los jugadores anuncian objetos y Pokémon para venderlos.',
-  IV: 'Valores individuales de cada Pokémon que influyen en sus estadísticas. Van de 0 a 31.',
-  EV: 'Puntos de esfuerzo que mejoran estadísticas concretas. Puedes conseguirlos, por ejemplo, al derrotar Pokémon.',
+  Oferta: 'Cantidad de unidades del ítem anunciadas en el GTL en la fecha del dato que muestra la gráfica.',
+  multiplicador: 'Factor que aplica el Hub al pago de cada combate marcado para estimar los ingresos. Una bonificación del 50 % equivale a multiplicar por 1,5.',
 };
 
 const hub = 'https://pokemmohub.com';
@@ -20,7 +19,7 @@ const heading = (id: string, title: string, level: 2 | 3): GuideBlock => ({ kind
 const paragraph = (id: string, ...parts: Part[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(parts) });
 const screenshot = (id: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
   kind: 'image', id, src: `compendio/pokemmo-hub/${id}.png`, layout: 'wide', width, height, alt,
-  caption: `${caption} Captura propia de PokeMMO Hub.`,
+  caption,
 });
 const list = (id: string, ordered: boolean, ...items: readonly Part[][]): GuideBlock => ({
   kind: 'list', id, ordered, items: items.map((item, index) => ({ id: `${id}-${index + 1}`, runs: runs(item) })),
@@ -30,12 +29,17 @@ type Topic = typeof GUIDE_CATALOG.pokemmoHub.contents[number];
 const section = ({ id, title }: Topic, ...blocks: GuideBlock[]): GuideSection => ({
   id, blocks: [heading(`${id}-titulo`, title, 2), ...blocks],
 });
-const [find, market, projects, extras] = GUIDE_CATALOG.pokemmoHub.contents;
+const [intro, find, market, projects, extras] = GUIDE_CATALOG.pokemmoHub.contents;
 
 export const HUB_SECTIONS: readonly GuideSection[] = [
-  section(find,
+  section(intro,
     paragraph('encontrar-introduccion', visit('PokeMMO Hub'), ' es una web creada por jugadores de PokeMMO. Reúne una Pokédex, un historial de precios del mercado y herramientas para preparar crianzas, capturas y sesiones de farmeo. En esta guía verás cuándo usar cada herramienta y qué conviene confirmar en el juego.'),
-    paragraph('encontrar-idioma', 'Puedes hacer estas consultas sin iniciar sesión. Al pie de la página, elige ', strong('Español'), '. Algunos botones seguirán en inglés.'),
+    paragraph('encontrar-idioma', 'Puedes hacer estas consultas sin iniciar sesión. Para cambiar el idioma, baja al pie de la página, pulsa el botón que muestra el idioma actual (por ejemplo, ', strong('English', true), ') y elige ', strong('Spanish Español'), '. Algunos botones seguirán en inglés.'),
+    screenshot('cambiar-idioma', 307, 340,
+      'Menú de idiomas abierto sobre el botón English del pie de página. Spanish Español es la cuarta opción.',
+      'Busca el botón con la bandera y el nombre del idioma en el pie de página.'),
+  ),
+  section(find,
     list('ditto-pasos', true,
       ['Abre la ', visit('Pokédex', '/tools/pokedex/'), ' y escribe ', strong('Ditto'), ' en el campo ', strong('Nombre'), '.'],
       ['En la ficha de Ditto, pulsa ', strong('Ubicación'), ' (', strong('Locations', true), ' en inglés). Fíjate en la región, el lugar y, si el nombre incluye una planta, en cuál debes buscar.'],
@@ -47,11 +51,11 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
     paragraph('ditto-captura', 'Para ver cómo influye el estado en la captura, abre ', visit('Catch Calculator', '/tools/catch-calculator/'), '. Selecciona Ditto y prueba con la misma Poké Ball y los mismos PS, primero sin estado alterado y luego dormido. El resultado es una estimación, no una garantía de captura. Si vas a hacer un viaje solo para buscarlo, confirma la ubicación en la Pokédex del juego.'),
   ),
   section(market,
-    paragraph('mercado-introduccion', 'Supongamos que quieres reponer los puntos de poder (PP) de tus movimientos para una sesión de farmeo. Antes de comprar varias bayas en el ', term('GTL'), ', usa el Hub para ver si el precio de hoy se parece al de las últimas semanas.'),
+    paragraph('mercado-introduccion', 'Supongamos que quieres reponer los puntos de poder (PP) de tus movimientos para una sesión de farmeo. Antes de comprar varias bayas en el mercado del juego (GTL), usa el Hub para ver si el precio de hoy se parece al de las últimas semanas.'),
     list('zanama-pasos', true,
       ['Entra en ', visit('Todos los ítems', '/items'), ' y busca ', strong('Baya Zanama'), ' (', strong('Leppa Berry', true), ' si usas la web en inglés). Abre su ', visit('ficha de mercado', '/items/leppa-berry/'), '.'],
       ['En la gráfica, elige ', strong('1m'), ' para mirar un mes. Sitúa el cursor sobre un punto y fíjate en la fecha: compara varios días, no solo el último dato.'],
-      ['Lee ', strong('Precio'), ' junto con ', strong('Oferta'), '. La oferta indica cuántas unidades hay anunciadas en los datos del Hub, no cuántas se vendieron. Si ves un pico de precio con poca oferta, no lo tomes como el precio habitual.'],
+      ['Lee ', strong('Precio'), ' junto con ', term('Oferta'), '. No uses la oferta para deducir cuántas unidades se vendieron. Si ves un pico de precio con poca oferta, no lo tomes como el precio habitual.'],
       ['Abre el GTL en PokeMMO y comprueba cuánto cuesta comprar la cantidad que necesitas con los anuncios disponibles. Si vas a vender, ten en cuenta también la comisión.'],
     ),
     screenshot('zanama-precio-oferta', 1082, 401,
@@ -62,13 +66,13 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
   ),
   section(projects,
     heading('proyecto-crianza', 'Crianza y preparación de equipos', 3),
-    paragraph('proyecto-cruces', 'Abre el ', visit('Simulador de crianza', '/tools/breeding/'), ', indica cuántos ', term('IV'), ' perfectos quieres y si necesitas una naturaleza concreta. Usa el árbol para ordenar los cruces y la estimación para hacerte un presupuesto. Antes de comprar padres, revisa nuestra ', link('guía de crianza', GUIDE_CATALOG.breeding.path), ' y comprueba el cruce en la vista previa del criador.'),
+    paragraph('proyecto-cruces', 'Abre el ', visit('Simulador de crianza', '/tools/breeding/'), ', indica cuántos IV perfectos quieres y si necesitas una naturaleza concreta. Usa el árbol para ordenar los cruces y la estimación para hacerte un presupuesto. Antes de comprar padres, revisa nuestra ', link('guía de crianza', GUIDE_CATALOG.breeding.path), ' y comprueba el cruce en la vista previa del criador.'),
     screenshot('simulador-crianza', 1120, 570,
       'Simulación de dos padres, uno con 31 IV en PS y otro con 31 IV en Velocidad; el árbol une ambos rasgos en la cría.',
       'En este ejemplo, cada rama aporta un IV perfecto: PS (HP) o Velocidad (Speed). La cifra de arriba estima gastos del cruce, no la compra de los padres.'),
     paragraph('proyecto-busqueda', 'Para heredar un ataque, elige el Pokémon y el movimiento en la ', visit('Calculadora de movimientos huevo', '/tools/egg-moves-calculator/'), '. Si todavía buscas un Pokémon que reúna cierta habilidad y varios movimientos, empieza por ', visit('Pokemon Search', '/tools/pokemon-search/'), ' y revisa cómo aprende esos movimientos en la ficha de cada candidato.'),
     heading('proyecto-gimnasios', 'Ingresos de las revanchas', 3),
-    paragraph('proyecto-ganancias', 'En la ', visit('portada del Hub'), ', abre ', strong('Información rápida'), ' → ', strong('Gym Earnings Calculator', true), '. Marca solo los gimnasios o entrenadores que piensas vencer y selecciona el multiplicador que usarás. El total estima ingresos. Puedes introducir el coste de la bonificación para que el Hub lo descuente; resta aparte lo que gastes en otros consumibles. Si aún no tienes equipo o ruta, empieza por nuestra ', link('introducción al farmeo de gimnasios', GUIDE_CATALOG.gymIntro.path), '.'),
+    paragraph('proyecto-ganancias', 'En la ', visit('portada del Hub'), ', abre ', strong('Información rápida'), ' → ', strong('Gym Earnings Calculator', true), '. Marca solo los gimnasios o entrenadores que piensas vencer y selecciona el ', term('multiplicador'), ' que usarás. El total estima ingresos. Puedes introducir el coste de la bonificación para que el Hub lo descuente; resta aparte lo que gastes en otros consumibles. Si aún no tienes equipo o ruta, empieza por nuestra ', link('introducción al farmeo de gimnasios', GUIDE_CATALOG.gymIntro.path), '.'),
     screenshot('calculadora-gimnasios', 675, 365,
       'Calculadora con un gimnasio seleccionado, una bonificación del 50 % y un coste manual de 3.000. El resultado pasa de 12.948 de ingresos a 9.948 tras el descuento.',
       'Distingue los ingresos totales de lo que queda al descontar la bonificación. El coste de 3.000 se introdujo como ejemplo.'),
@@ -76,7 +80,7 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
   section(extras,
     list('otras-consultas', false,
       [visit('Herramienta de bayas', '/tools/berries/'), ': consulta las semillas, el tiempo de crecimiento y la cosecha estimada. Si registras una plantación, puedes llevar el seguimiento del riego y la cosecha; la página no riega por ti.'],
-      [strong('Información rápida'), ': consulta los límites de nivel y los próximos eventos. En ', strong('Herramienta de EVs y Baya'), ' puedes buscar hordas que den los ', term('EV'), ' que quieres entrenar y bayas para reducirlos. La tabla de hordas no incluye todas las regiones.'],
+      [strong('Información rápida'), ': consulta los límites de nivel y los próximos eventos. En ', strong('Herramienta de EVs y Baya'), ' puedes buscar hordas que den los EV que quieres entrenar y bayas para reducirlos. La tabla de hordas no incluye todas las regiones.'],
       [strong('Herramientas de mercado'), ': usa ', visit('Wishlist', '/market/wishlist'), ' para guardar ítems de interés, ', visit('Multi Graph', '/market/multigraph'), ' para superponer sus gráficas e ', visit('Inversiones del GTL', '/market/investments'), ' para registrar compras.'],
       [visit('Ayudante de cosméticos', '/tools/cosmetics/'), ': prueba combinaciones antes de comprar. ', visit('Archetype Counter', '/tools/archetype-counter/'), ' es una herramienta de terceros para contar encuentros.'],
     ),
@@ -85,9 +89,9 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
 
 export const HUB_FOOTER: readonly GuideBlock[] = [
   heading('hub-fuentes-titulo', 'Fuentes y videos', 2),
-  paragraph('hub-fuentes-fecha', 'Interfaz consultada y capturada el ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '. Las capturas son del Compendio y muestran la interfaz de ', visit('PokeMMO Hub'), ' en inglés. Los videos pueden mostrar una versión anterior del sitio.'),
+  paragraph('hub-fuentes-fecha', 'Capturas de ', visit('PokeMMO Hub'), ', del ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '. Los videos pueden mostrar una versión anterior del sitio.'),
   list('hub-fuentes-lista', false,
-    [visit('PokeMMO Hub'), ' y ', link('presentación de sus creadores en el foro de PokeMMO', 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/'), '.'],
+    [link('Presentación de PokeMMO Hub en el foro de PokeMMO', 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/'), '.'],
     [link('PaludaGameplays: datos del GTL, crianza, bayas y más', 'https://www.youtube.com/watch?v=BSnAshKmAL0'), ' (español).'],
     [link('patrouski: presentación de PokeMMO Hub', 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s'), ' (inglés, desde 5:56).'],
     [link('YoungCabbage: probador de cosméticos', 'https://www.youtube.com/watch?v=Di5o3EekbVg&t=150s'), ' (inglés, desde 2:30).'],

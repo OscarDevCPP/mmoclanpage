@@ -39,6 +39,7 @@ export const GUIDE_CATALOG = {
     title: 'POKEMMO HUB: GUÍA PRÁCTICA', category: 'PvE', path: '/compendio/pve/pokemmo-hub',
     subtitle: 'Encuentra Pokémon, consulta el mercado y prepara tu próximo proyecto sin salir del navegador.',
     contents: [
+      { id: 'introduccion', title: 'Introducción' },
       { id: 'encontrar-pokemon', title: 'Encuentra un Pokémon' },
       { id: 'consultar-precios', title: 'Consulta antes de gastar' },
       { id: 'preparar-proyecto', title: 'Prepara tu próximo proyecto' },
