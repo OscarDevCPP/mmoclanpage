@@ -7,6 +7,7 @@ export const FARMING_BASICS_GLOSSARY = {
   'revancha': 'Un nuevo combate contra un entrenador o líder al que ya derrotaste. No todos los rivales admiten revancha.',
   'entrenadores elegibles': 'Rivales que tienen tiempo de espera de revancha. No cuentan los combates del Alto Mando ni del Frente Batalla.',
   'Alto Mando': 'Los cuatro rivales de la recta final de la Liga Pokémon. Derrotarlos en una región habilita las revanchas de sus líderes de gimnasio.',
+  'Robustez': 'Si un Pokémon tiene todos sus PS, esta habilidad le permite sobrevivir con 1 PS a un golpe que lo debilitaría. No lo protege de los golpes siguientes cuando ya ha perdido PS.',
   'dobles': 'Formato en el que cada lado envía dos Pokémon al campo al mismo tiempo.',
   'consumibles': 'Objetos que se gastan al usarlos, como una poción. Comprarlos para cada ronda reduce lo que ahorras.',
   'crianza': 'Proceso para obtener un huevo y transmitir características de sus progenitores a la cría. En PokeMMO los progenitores se entregan al criador.',

@@ -58,6 +58,8 @@ describe('Guía básica de farmeo para principiantes', () => {
     await harness.navigateByUrl(`${farmingBasics.path}#lideres`, FarmingBasics);
     const page = harness.routeNativeElement!;
     const rematches = page.querySelector('#entrenadores')!;
+    expect(rematches.textContent).toMatch(/Cloyster.*Encadenado.*Carámbano/);
+    expect(rematches.querySelector('[data-term="Robustez"]')).toBeTruthy();
     expect(rematches.textContent).toContain('6 horas');
     expect(rematches.textContent).toContain('18 horas');
     expect(rematches.textContent?.match(/otros cinco entrenadores elegibles/g)).toHaveLength(2);
