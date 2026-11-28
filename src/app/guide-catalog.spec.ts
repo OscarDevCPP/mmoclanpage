@@ -63,8 +63,13 @@ describe('Catálogo compartido de guías', () => {
     const id = 'win-condition';
     const triggers = [...page.querySelectorAll<HTMLButtonElement>('.glossary-trigger')];
     expect(triggers.map(button => button.dataset['term'])).toEqual([
-      'singles', 'ou', 'win-condition', 'bulky-offense', 'core', 'speed-control', 'counter', '2hko',
+      'singles', 'ou', 'set', 'win-condition', 'bulky-offense', 'core', 'check', 'hazards', 'scarf', 'coverage',
+      'hazard-setter', 'pivot', 'defogger', 'wallbreaker', 'revenge-killer', 'setup-sweeper', 'sweepear', 'speed-control',
+      'stallbreaker', 'chip', 'spread', 'counter', '2hko',
     ]);
+    expect(page.querySelector('[data-term="speed-control"]')?.textContent).toBe('speed control');
+    expect(page.querySelector('[data-term="setup-sweeper"]')?.textContent).toBe('setup sweeper');
+    expect(page.querySelector('[data-term="sweepear"]')?.textContent).toBe('sweepear');
     for (const trigger of triggers) {
       const term = PVP_DICTIONARY.find(term => term.id === trigger.dataset['term']);
       expect(term).toBeDefined();
