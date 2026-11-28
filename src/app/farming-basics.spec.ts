@@ -36,6 +36,23 @@ describe('Guía básica de farmeo para principiantes', () => {
     }
   });
 
+  it('abre la definición contextual de un término y la cierra con Escape', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(farmingBasics.path, FarmingBasics);
+    const page = harness.routeNativeElement!;
+    const trigger = page.querySelector<HTMLButtonElement>('[data-term="entrenadores elegibles"]')!;
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    trigger.focus();
+    trigger.click();
+    await harness.fixture.whenStable();
+    const tooltipId = trigger.getAttribute('aria-describedby')!;
+    expect(page.ownerDocument.getElementById(tooltipId)?.textContent).toContain('No cuentan los combates del Alto Mando ni del Frente Batalla');
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await harness.fixture.whenStable();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(page.ownerDocument.getElementById(tooltipId)).toBeNull();
+  });
+
   it('distingue los requisitos de revancha y enlaza las guías de gimnasio existentes', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`${farmingBasics.path}#lideres`, FarmingBasics);
@@ -45,7 +62,7 @@ describe('Guía básica de farmeo para principiantes', () => {
     for (const section of ['entrenadores', 'lideres']) {
       expect(page.querySelector(`#${section}`)?.textContent).toContain('otros cinco entrenadores elegibles');
     }
-    expect(page.querySelector('#mejorar-equipo a')?.getAttribute('href')).toBe(gymIntro.path);
-    expect(page.querySelector('#otros-farmeos a')?.getAttribute('href')).toBe(pve.path);
+    const gymLinks = [...page.querySelectorAll('#equipo-gimnasios a')];
+    expect(gymLinks.map(link => link.getAttribute('href'))).toEqual([gymIntro.path, pve.path]);
   });
 });

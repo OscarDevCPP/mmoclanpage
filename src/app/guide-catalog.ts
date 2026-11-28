@@ -25,13 +25,15 @@ export const GUIDE_CATALOG = {
   },
   farmingBasics: {
     topicsId: 'farming-basics-topics', loadComponent: () => import('./farming-basics').then(m => m.FarmingBasics),
-    title: 'Guía básica de farmeo para principiantes', category: 'PvE', path: '/compendio/pve/farmeo-para-principiantes',
+    title: 'GUÍA BÁSICA DE FARMEO PARA PRINCIPIANTES', category: 'PvE', path: '/compendio/pve/farmeo-para-principiantes',
     subtitle: 'Gana pokéyen en revanchas con tu equipo de historia y ahorra para completar las cinco regiones.',
     contents: [
       { id: 'primeros-pokeyen', title: 'Empieza con tu equipo de historia' },
       { id: 'entrenadores', title: 'Revanchas de entrenadores' },
       { id: 'lideres', title: 'Revanchas de líderes de gimnasio' },
-      { id: 'mejorar-equipo', title: 'Mejora tu equipo poco a poco' },
+      { id: 'mejorar-equipo', title: 'Pokémon para avanzar en la historia' },
+      { id: 'eventos', title: 'Por qué completar las cinco regiones' },
+      { id: 'equipo-gimnasios', title: 'Prepara tu primer equipo de gimnasio' },
       { id: 'otros-farmeos', title: 'Otros farmeos para más adelante' },
     ],
   },
