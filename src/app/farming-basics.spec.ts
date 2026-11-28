@@ -1,0 +1,51 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
+import { FarmingBasics } from './farming-basics';
+import { GUIDE_CATALOG } from './guide-catalog';
+import { Resources } from './resources';
+
+const { farmingBasics, gymIntro, pve } = GUIDE_CATALOG;
+
+describe('Guía básica de farmeo para principiantes', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  });
+
+  it('enlaza los mismos apartados desde el Compendio y desde la guía', async () => {
+    const harness = await RouterTestingHarness.create();
+    const compendium = await harness.navigateByUrl('/compendio', Resources);
+    compendium.finish();
+    await harness.fixture.whenStable();
+    const category = harness.routeNativeElement!.querySelector<HTMLDetailsElement>('#pve')!;
+    category.open = true;
+    category.querySelector<HTMLButtonElement>(`[aria-controls="${farmingBasics.topicsId}"]`)!.click();
+    await harness.fixture.whenStable();
+    const links = [...category.querySelectorAll<HTMLAnchorElement>(`#${farmingBasics.topicsId} a`)];
+    const expectedHrefs = farmingBasics.contents.map(item => `${farmingBasics.path}#${item.id}`);
+    expect(links.map(link => link.getAttribute('href'))).toEqual(expectedHrefs);
+    links[1].click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe(expectedHrefs[1]);
+    const guide = harness.routeNativeElement!;
+    expect(guide.querySelector('h1')?.textContent).toBe(farmingBasics.title);
+    expect([...guide.querySelectorAll('.contents a')].map(link => link.getAttribute('href'))).toEqual(expectedHrefs);
+    for (const { id, title } of farmingBasics.contents) {
+      expect(guide.querySelector(`#${id} h2`)?.textContent).toBe(title);
+    }
+  });
+
+  it('distingue los requisitos de revancha y enlaza las guías de gimnasio existentes', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(`${farmingBasics.path}#lideres`, FarmingBasics);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#entrenadores')?.textContent).toContain('6 horas');
+    expect(page.querySelector('#lideres')?.textContent).toContain('18 horas');
+    for (const section of ['entrenadores', 'lideres']) {
+      expect(page.querySelector(`#${section}`)?.textContent).toContain('otros cinco entrenadores elegibles');
+    }
+    expect(page.querySelector('#mejorar-equipo a')?.getAttribute('href')).toBe(gymIntro.path);
+    expect(page.querySelector('#otros-farmeos a')?.getAttribute('href')).toBe(pve.path);
+  });
+});

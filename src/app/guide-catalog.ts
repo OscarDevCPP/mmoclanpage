@@ -23,6 +23,18 @@ export const GUIDE_CATALOG = {
       { id: 'simulador', title: 'Simulador de cruce' },
     ],
   },
+  farmingBasics: {
+    topicsId: 'farming-basics-topics', loadComponent: () => import('./farming-basics').then(m => m.FarmingBasics),
+    title: 'Guía básica de farmeo para principiantes', category: 'PvE', path: '/compendio/pve/farmeo-para-principiantes',
+    subtitle: 'Gana pokéyen en revanchas con tu equipo de historia y ahorra para completar las cinco regiones.',
+    contents: [
+      { id: 'primeros-pokeyen', title: 'Empieza con tu equipo de historia' },
+      { id: 'entrenadores', title: 'Revanchas de entrenadores' },
+      { id: 'lideres', title: 'Revanchas de líderes de gimnasio' },
+      { id: 'mejorar-equipo', title: 'Mejora tu equipo poco a poco' },
+      { id: 'otros-farmeos', title: 'Otros farmeos para más adelante' },
+    ],
+  },
   gymIntro: {
     topicsId: 'pve-gym-intro-topics', loadComponent: () => import('./gym-intro').then(m => m.GymIntro),
     title: 'INTRODUCCION A RE-RUNS DE GYMS', category: 'PvE', path: '/compendio/pve/introduccion-farmeo-gimnasios',
