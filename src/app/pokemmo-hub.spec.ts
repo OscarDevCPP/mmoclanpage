@@ -36,6 +36,27 @@ describe('Guía de PokeMMO Hub', () => {
     }
   });
 
+  it('ilustra cada ejemplo junto a su explicación con una captura atribuida', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(pokemmoHub.path, PokemmoHub);
+    const page = harness.routeNativeElement!;
+    const figures = [...page.querySelectorAll('figure')];
+    expect(figures.map(figure => figure.closest('section')?.id)).toEqual([
+      'encontrar-pokemon', 'consultar-precios', 'preparar-proyecto', 'preparar-proyecto',
+    ]);
+    expect(figures.map(figure => figure.querySelector('img')?.getAttribute('src'))).toEqual([
+      'compendio/pokemmo-hub/ditto-ubicaciones.png',
+      'compendio/pokemmo-hub/zanama-precio-oferta.png',
+      'compendio/pokemmo-hub/simulador-crianza.png',
+      'compendio/pokemmo-hub/calculadora-gimnasios.png',
+    ]);
+    for (const figure of figures) {
+      expect(figure.querySelector('img')?.alt).toBeTruthy();
+      expect(figure.querySelector('figcaption')?.textContent).toContain('Captura propia de PokeMMO Hub.');
+    }
+    expect(page.querySelector('footer a[href="https://pokemmohub.com/"]')).toBeTruthy();
+  });
+
   it('muestra los dos ejemplos completos sin desplegar contenido y conserva sus referencias', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(`${pokemmoHub.path}#encontrar-pokemon`, PokemmoHub);
