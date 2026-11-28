@@ -86,7 +86,7 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
       [visit('Herramienta de bayas', '/tools/berries/'), ': consulta las semillas, el tiempo de crecimiento y la cosecha estimada. Si registras una plantación, puedes llevar el seguimiento del riego y la cosecha; la página no riega por ti.'],
       [strong('Información rápida'), ': consulta los límites de nivel y los próximos eventos. En ', strong('Herramienta de EVs y Baya'), ' puedes buscar hordas que den los EV que quieres entrenar y bayas para reducirlos. La tabla de hordas no incluye todas las regiones.'],
       [strong('Herramientas de mercado'), ': usa ', visit('Wishlist', '/market/wishlist'), ' para guardar ítems de interés, ', visit('Multi Graph', '/market/multigraph'), ' para superponer sus gráficas e ', visit('Inversiones del GTL', '/market/investments'), ' para registrar compras.'],
-      [visit('Ayudante de cosméticos', '/tools/cosmetics/'), ': prueba combinaciones antes de comprar. ', visit('Archetype Counter', '/tools/archetype-counter/'), ' es una herramienta de terceros para contar encuentros.'],
+      [visit('Ayudante de cosméticos', '/tools/cosmetics/'), ': prueba combinaciones antes de comprar.'],
     ),
   ),
 ];
