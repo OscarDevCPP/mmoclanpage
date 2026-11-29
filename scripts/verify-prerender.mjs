@@ -1,9 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { prerenderPaths } from './prerender-paths.mjs';
 
 const root = 'dist/black-talon';
-const paths = Object.keys(JSON.parse(await readFile(join(root, 'prerendered-routes.json'), 'utf8')).routes);
+const paths = await prerenderPaths(root);
 assert.equal(paths.length, 24);
 const titles = new Set(), descriptions = new Set(), canonicals = new Set();
 for (const path of paths) {

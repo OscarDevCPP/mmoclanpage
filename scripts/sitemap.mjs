@@ -1,12 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { prerenderPaths } from './prerender-paths.mjs';
 
 // Angular's manifest is derived from the router catalogue used to prerender.
 // Read each route's canonical so the sitemap cannot invent a second URL policy.
 const output = 'dist/black-talon';
-const { routes } = JSON.parse(await readFile(join(output, 'prerendered-routes.json'), 'utf8'));
+const routes = await prerenderPaths(output);
 const urls = [];
-for (const path of Object.keys(routes)) {
+for (const path of routes) {
   const html = await readFile(join(output, 'browser', path, 'index.html'), 'utf8');
   const matches = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/g)];
   if (matches.length !== 1) throw new Error(`Expected exactly one canonical for ${path}`);
