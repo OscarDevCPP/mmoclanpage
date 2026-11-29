@@ -6,6 +6,10 @@
 .guide h2, .guide h3 { font-weight: 600; line-height: 1.2; margin: 1.5em 0 .5em; }
 .guide section h2 { font-size: 1.5em; text-transform: none; border-bottom: 2px solid currentColor; padding-bottom: .3em; }
 .guide h3 { font-size: 1.15em; }
+@media (min-width: 48rem) {
+  .guide { font-size: 1.25rem; }
+  .guide h3 { font-size: 1.2em; }
+}
 .guide p, .guide ul { margin: 0 0 1em; }
 .guide section > :is(p, ul, ol),
 .guide footer > :is(p, ul, ol),

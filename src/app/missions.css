@@ -2,4 +2,4 @@
 .creatures img { width: 100%; max-height: 120px; image-rendering: pixelated; }
 .finds span { background: #744642; color: white; padding: .4rem; }
 .papers span { flex: 1 1 120px; background: #ead1a4; color: #291d1b; border: 4px solid #b3946a; padding: 1rem; font-weight: bold; }
-.scene > p { max-inline-size: var(--reading-measure); font: 1.0625rem/1.7 var(--font-body); margin: 1rem 0; }
+.scene > p { max-inline-size: var(--reading-measure); font: max(1.0625rem, var(--body-size))/1.7 var(--font-body); margin: 1rem 0; }

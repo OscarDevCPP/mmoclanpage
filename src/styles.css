@@ -32,6 +32,7 @@
   --shadow: #d1b6aa;
   --font-title: 'Bricolage Grotesque', sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', sans-serif;
+  --body-size: 1rem;
   --reading-measure: 50ch;
   --space-small: 0.5rem;
   --space-medium: 1rem;
@@ -57,10 +58,13 @@
   --on-accent: #fff8f2; --border: #79534d; --focus: #ffd18f; --shadow: #5c1614;
 }
 :root[data-theme='light'] { color-scheme: light; }
+@media (min-width: 48rem) {
+  :root { --body-size: 1.1875rem; }
+}
 /* Minimal reset adapted from https://www.joshwcomeau.com/css/custom-css-reset/ */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, ul { margin: 0; }
-body { line-height: 1.6; }
+body { font-size: var(--body-size); line-height: 1.6; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); }
 h3, h4, h5, h6 { font-weight: 600; }
 img, svg { display: block; max-width: 100%; }
