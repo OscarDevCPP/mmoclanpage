@@ -1,4 +1,5 @@
-import { NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { PresentationState } from './presentation-state';
 import { SiteSearch } from './site-search';
 import { DOCUMENT, NgOptimizedImage, ViewportScroller } from '@angular/common';
@@ -35,6 +36,22 @@ export class App {
 
   constructor() {
     const router = this.router;
+    const meta = inject(Meta);
+    router.events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (!(event instanceof NavigationEnd)) return;
+      const route = router.routerState.snapshot.root.firstChild;
+      const path = route?.routeConfig?.path;
+      const description = route?.data['description'];
+      if (path === undefined || typeof description !== 'string') return;
+      meta.updateTag({ name: 'description', content: description });
+      let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = this.document.createElement('link');
+        canonical.rel = 'canonical';
+        this.document.head.appendChild(canonical);
+      }
+      canonical.href = `https://blacktalon.socamaru.site/${path}`;
+    });
     const scroller = inject(ViewportScroller);
     scroller.setOffset(() => {
       const headerHeight = this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 60;

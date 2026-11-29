@@ -9,7 +9,8 @@
       <div class="cinema-controls"><button class="icon-button" type="button" aria-label="Anterior" title="Anterior" data-tooltip="Anterior" (click)="step(-1)" [disabled]="index() === 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="icon-button" type="button" [attr.aria-label]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" [attr.title]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" [attr.data-tooltip]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" (click)="step(1)"><svg viewBox="0 0 24 24" aria-hidden="true">@if (index() === scenes.length - 1) { <path d="M4 12l5 5L20 5"/> } @else { <path d="M9 4l8 8-8 8"/> }</svg></button></div>
     </div>
   </div>
-} @else {
+}
+<div class="cinema-page" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Misiones</nav>
   <header class="intro"><p>El campamento · Guía de consulta</p><h1 tabindex="-1">Misiones semanales</h1><p>Todo lo que necesitas para participar. Consulta siempre el anuncio de la semana.</p></header>
   <nav class="index" aria-label="Índice de misiones"><ol>@for (scene of guideScenes; track scene.id) { <li><a routerLink="." [fragment]="scene.id">{{ scene.title }}</a></li> }</ol></nav>
@@ -18,7 +19,7 @@
     <section [id]="scene.id" tabindex="-1" class="scene"><h2>{{ scene.title }}</h2><ng-container *ngTemplateOutlet="art; context: { id: scene.id }" /><p>{{ guideText[scene.id] }}</p>@if (scene.id === 'correo') { <p>Demostración: esta web no envía correos ni entrega Pokémon u objetos.</p> } @if (scene.id === 'despedida') { <p>WhatsApp y Discord: enlaces pendientes de configurar; consulta los canales del clan.</p> }</section>
   }
   <p><a routerLink="/actividades">Volver a Actividades</a></p>
-}
+</div>
 <ng-template #art let-id="id">
   @switch (id) {
     @case ('bienvenida') { <div class="landscape clearing" role="img" aria-label="Meowth y Geodude junto a objetos ilustrativos"><div class="sun"></div><div class="mountains"></div><div class="creatures"><img src="missions/encounters.svg" alt=""></div><div class="supplies clearing-supplies" aria-hidden="true"><div class="bag"><i></i><b>✦</b></div><div class="ball"></div><div class="ball"></div></div><div class="finds"><span><i class="find-icon stone" aria-hidden="true"></i>Piedra Eterna</span><span><i class="find-icon coal" aria-hidden="true"></i>Carbón</span><span><i class="find-icon coin" aria-hidden="true"></i>Moneda Amuleto</span></div></div> }

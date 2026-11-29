@@ -10,6 +10,9 @@
       try {
         const theme = localStorage.getItem('black-talon.theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        const presentations = { 'misiones': 'missions', 'sorteos': 'sorteos', 'red-wings-academy': 'academy', 'eventos-semanales': 'events', 'recuerdos': 'memories' };
+        const presentation = presentations[location.pathname.replace(/\/$/, '').split('/').pop()];
+        if (presentation && localStorage.getItem('black-talon.' + presentation + '.presentation.v1') === 'seen') document.documentElement.dataset.presentationSeen = presentation;
         if (localStorage.getItem('black-talon.compendio.presentation.v1') === 'seen') document.documentElement.dataset.compendioSeen = 'true';
       } catch { /* Storage can be unavailable. CSS follows the system preference. */ }
     </script>

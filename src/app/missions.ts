@@ -51,6 +51,7 @@ export class Missions {
   constructor() {
     this.presentation.active.set(true);
     afterNextRender(() => {
+      setTimeout(() => delete this.host.ownerDocument.documentElement.dataset['presentationSeen']);
       if (this.initialGuide()) {
         this.guide.set(true);
         this.presentation.active.set(false);

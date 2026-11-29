@@ -248,7 +248,8 @@ describe('Aislamiento cinematográfico', () => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/actividades/misiones'); fixture.detectChanges(); await fixture.whenStable(); fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('.site-header, footer, .skip-link, nav')).toBeNull();
+    expect(page.querySelector('.site-header, footer, .skip-link')).toBeNull();
+    expect(page.querySelector('.cinema-page.cinema-active nav')).not.toBeNull();
     expect(page.querySelector('.cinema-top button')?.getAttribute('aria-label')).toBe('Saltar a la guía');
     expect(page.querySelector('.cinema-controls button:last-child')?.getAttribute('aria-label')).toBe('Siguiente');
     for (let i = 0; i < 8; i++) {

@@ -9,7 +9,8 @@
       <div class="cinema-controls"><button class="icon-button" type="button" aria-label="Anterior" title="Anterior" data-tooltip="Anterior" (click)="step(-1)" [disabled]="index() === 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="icon-button" type="button" [attr.aria-label]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" [attr.title]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" [attr.data-tooltip]="index() === scenes.length - 1 ? 'Ir a la guía' : 'Siguiente'" (click)="step(1)"><svg viewBox="0 0 24 24" aria-hidden="true">@if (index() === scenes.length - 1) { <path d="M4 12l5 5L20 5"/> } @else { <path d="M9 4l8 8-8 8"/> }</svg></button></div>
     </div>
   </div>
-} @else {
+}
+<div class="cinema-page" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Sorteos</nav>
   <header class="intro"><p>El sorteo · Guía de consulta</p><h1 tabindex="-1">Sorteos semanales</h1><p>Todo lo que necesitas para participar. Consulta siempre el anuncio de la semana.</p></header>
   <nav class="index" aria-label="Índice de sorteos"><ol>@for (scene of guideScenes; track scene.id) { <li><a routerLink="." [fragment]="scene.id">{{ scene.title }}</a></li> }</ol></nav>
@@ -18,7 +19,7 @@
     <section [id]="scene.id" tabindex="-1" class="scene"><h2>{{ scene.title }}</h2><ng-container *ngTemplateOutlet="art; context: { $implicit: scene, priority: first }" /><p>{{ guideText[scene.id] }}</p></section>
   }
   <p><a routerLink="/actividades">Volver a Actividades</a></p>
-}
+</div>
 <ng-template #art let-scene let-priority="priority">
   <div class="sorteos-art"><img [ngSrc]="scene.image" [alt]="scene.alt" fill [priority]="priority"></div>
 </ng-template>

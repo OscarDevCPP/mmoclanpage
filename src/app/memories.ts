@@ -29,7 +29,8 @@ export class Memories {
   readonly index = signal(0);
   readonly album = signal(false);
   private seen(): boolean { try { return localStorage.getItem(KEY) === 'seen'; } catch { return false; } }
-  constructor() { this.presentation.active.set(true); afterNextRender(() => { if (this.seen()) { this.album.set(true); this.presentation.active.set(false); } }); this.destroyRef.onDestroy(() => this.presentation.active.set(false)); }
+  constructor() { this.presentation.active.set(true); afterNextRender(() => {
+      setTimeout(() => delete this.host.ownerDocument.documentElement.dataset['presentationSeen']); if (this.seen()) { this.album.set(true); this.presentation.active.set(false); } }); this.destroyRef.onDestroy(() => this.presentation.active.set(false)); }
   private focus(selector: string) { setTimeout(() => { if (!this.destroyRef.destroyed) this.host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true }); }); }
   step(delta: number) { const next = this.index() + delta; if (next >= this.scenes.length) return this.finish(); if (next >= 0) { this.index.set(next); this.focus('.cinematic h2'); } }
   finish() { try { localStorage.setItem(KEY, 'seen'); } catch { /* storage can be unavailable */ } this.album.set(true); this.presentation.active.set(false); this.focus('.intro h1'); }

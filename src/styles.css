@@ -175,3 +175,13 @@ app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 
 :root[data-compendio-seen] app-resources .cinematic { visibility: hidden; }
 :root:not([data-js]) app-resources .cinematic { display: none; }
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
+
+/* Keep prerendered content readable without scripting and outside the cinematic interaction. */
+:root:not([data-js]) :is(app-missions, app-sorteos, app-academy, app-events, app-memories) .cinematic { display: none; }
+:root[data-js] .cinema-page.cinema-active { display: none; }
+:root[data-presentation-seen="missions"] app-missions .cinematic,
+:root[data-presentation-seen="sorteos"] app-sorteos .cinematic,
+:root[data-presentation-seen="academy"] app-academy .cinematic,
+:root[data-presentation-seen="events"] app-events .cinematic,
+:root[data-presentation-seen="memories"] app-memories .cinematic { display: none; }
+:root[data-presentation-seen] .cinema-page.cinema-active { display: block; }
