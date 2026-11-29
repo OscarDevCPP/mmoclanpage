@@ -26,11 +26,16 @@ describe('El Compendio', () => {
     expect(page.querySelector('.compendium')?.classList.contains('cinema-active')).toBe(false);
     expect(page.textContent).toContain('Recopilación de conocimientos prácticos con mucho cariño para la comunidad');
     expect(page.querySelector('nav')?.getAttribute('aria-label')).toBe('Contenido del Compendio');
-    const details = [...page.querySelectorAll<HTMLDetailsElement>('.compendium details')];
-    expect(details).toHaveLength(2);
-    expect(details[0].open).toBe(false);
-    expect(details[0].classList.contains('category')).toBe(true);
-    details[0].open = true;
+    const categories = [...page.querySelectorAll<HTMLDetailsElement>('.compendium details.category')];
+    expect(categories.map(({ id, open }) => [id, open])).toEqual([['pvp', true], ['pve', true]]);
+    for (const category of categories) {
+      const toggles = [...category.querySelectorAll<HTMLButtonElement>('.chapter-toggle')];
+      expect(toggles.length).toBeGreaterThan(0);
+      for (const chapter of toggles) {
+        expect(chapter.getAttribute('aria-expanded')).toBe('false');
+        expect(category.querySelector<HTMLUListElement>(`#${chapter.getAttribute('aria-controls')}`)?.hidden).toBe(true);
+      }
+    }
     const toggle = page.querySelector<HTMLButtonElement>('.chapter-toggle')!;
     const topics = page.querySelector<HTMLUListElement>('#pvp-introduction-topics')!;
     const eye = page.querySelector<HTMLAnchorElement>('.chapter-view')!;

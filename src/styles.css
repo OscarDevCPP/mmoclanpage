@@ -1,7 +1,7 @@
 @font-face {
-  font-family: 'Pixelify Sans';
-  src: url('../public/fonts/PixelifySans.ttf') format('truetype');
-  font-weight: 400 700;
+  font-family: 'Oxanium';
+  src: url('../public/fonts/Oxanium.ttf') format('truetype');
+  font-weight: 200 800;
   font-display: swap;
 }
 :root {
@@ -17,7 +17,7 @@
   --border: #a98c82;
   --focus: #781410;
   --shadow: #d1b6aa;
-  --font-title: 'Pixelify Sans', sans-serif;
+  --font-title: 'Oxanium', sans-serif;
   --space-small: 0.5rem;
   --space-medium: 1rem;
   --space-large: 2rem;

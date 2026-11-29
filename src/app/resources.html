@@ -19,7 +19,7 @@
   </header>
   <nav aria-label="Contenido del Compendio">
     @for (category of categories; track category.id) {
-      <details class="category" [id]="category.id">
+      <details class="category" [id]="category.id" open>
         <summary><h2>Guías de {{ category.name }}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         @for (entry of category.guides; track entry.path) {
           <div class="chapter">
