@@ -66,6 +66,9 @@ describe('Raids legendarias permanentes', () => {
       await harness.navigateByUrl(`${meta.path}#turnos`, RaidGuide);
       const page = harness.routeNativeElement!;
       expect(page.querySelector('h1')?.textContent).toBe(meta.title);
+      expect(page.querySelector('.guide > section')?.id).toBe('plan');
+      expect(page.querySelectorAll('#plan > p')).toHaveLength(2);
+      expect(page.querySelector('#plan a')).toBeNull();
       for (const item of meta.contents) {
         expect(page.querySelector(`.contents a[href="${meta.path}#${item.id}"]`)).toBeTruthy();
         expect(page.querySelector(`section[id="${item.id}"]`)).toBeTruthy();
@@ -80,6 +83,7 @@ describe('Raids legendarias permanentes', () => {
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
       expect(page.querySelector('#turnos')?.textContent).toContain('no prueba en cliente');
       expect(page.querySelector('#otras-estrategias a[href^="https://"]')).toBeTruthy();
+      expect(page.textContent).not.toMatch(/(?:Gafas|Pañuelo|Cinta) Elección|Banda Aguante/);
       expect(page.querySelector('#otras-estrategias')?.textContent).toContain('No mezclen equipos y turnos');
     }
   });
@@ -103,11 +107,14 @@ describe('Raids legendarias permanentes', () => {
     expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '-', '31', '31', '31', '31']);
     expect(ivs(2, 'Suicune')).toEqual(Array(6).fill('31'));
     expect(card(1, 'Krookodile').textContent).toContain('31 rec.');
+    expect(card(1, 'Nidoking').textContent).toContain('Gafas Elegidas');
+    expect(card(1, 'Heracross').textContent).toContain('Cinta Elegida');
+    expect(card(4, 'Nidoking').textContent).toContain('Banda Focus');
     expect(page().querySelector('#equipos a[href="https://pokepast.es/0f64fb12986f6d67"]')).toBeTruthy();
 
     await harness.navigateByUrl(raidCatalogEntry('meloetta').path, RaidGuide);
     expect(ivs(1, 'Suicune')).toEqual(['31', '-', '-', '-', '20', '31']);
-    expect(card(2, 'Mr. Mime').textContent).toContain('Pañuelo Elección');
+    expect(card(2, 'Mr. Mime').textContent).toContain('Pañuelo Elegido');
     expect(card(2, 'Mr. Mime').textContent).toContain('Neutra');
     expect(ivs(1, 'Crawdaunt').at(-1)).toBe('0');
     expect(ivs(1, 'Slowbro')[4]).toBe('≥ 20 y ≤ 25');
@@ -163,7 +170,7 @@ describe('Raids legendarias permanentes', () => {
     selectTurn(harness.routeNativeElement!, 4);
     harness.detectChanges();
     const turn4 = harness.routeNativeElement?.querySelector('.turn-panel');
-    expect(turn4?.textContent).toContain('Cambiafuerza');
+    expect(turn4?.textContent).toContain('Cambia Fuerza');
     expect(turn4?.textContent).toContain('Objetivo: Stoutland');
     expect(turn4?.textContent).toContain('Objetivo: Poliwrath de P1');
     await harness.navigateByUrl(raidCatalogEntry('virizion').path, RaidGuide);

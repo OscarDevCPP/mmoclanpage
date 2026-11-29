@@ -22,6 +22,7 @@ export function raidCatalogEntry(id: RaidId) {
     subtitle: `Ubicación, equipos y turnos para vencer a ${RAID_NAMES[id]} en PokeMMO.`,
     topicsId: `raid-${id}-topics`, loadComponent,
     contents: [
+      { id: 'plan', title: 'Cómo se juega esta raid' },
       { id: 'ubicacion', title: 'Dónde está y cómo llegar' },
       { id: 'mecanicas', title: `Qué hace ${RAID_NAMES[id]}` },
       { id: 'equipos', title: 'Qué lleva cada jugador' },

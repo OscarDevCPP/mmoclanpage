@@ -36,7 +36,7 @@ function introduction(): GuideDefinition {
   const [overview, requirements, group, preparation] = RAID_INTRO.contents;
   return { ...RAID_INTRO, glossary: RAID_GLOSSARY, sections: [
     section(overview,
-      paragraph('que-son', 'En una ', raidTerm('raid', 'raid'), ' legendaria, cuatro jugadores se enfrentan al ', raidTerm('boss', 'boss'), ' y a sus ', raidTerm('adds', 'adds'), '. Estas seis raids están disponibles fuera de temporada; no tienes que esperar al evento en el que salieron.'),
+      paragraph('que-son', '¿Quieres hacer tu primera ', raidTerm('raid', 'raid'), ' legendaria? Vas a jugar con otras tres personas contra un Pokémon legendario, el ', raidTerm('boss', 'boss'), ', y sus refuerzos, conocidos como ', raidTerm('adds', 'adds'), '. Aquí puedes elegir a cuál ir y ver qué necesitas antes de preparar el equipo. Las seis de la lista son permanentes: no tienes que esperar a un evento.'),
       list('seleccion-incursion', RAID_IDS.map(id => [link(RAID_NAMES[id], raidCatalogEntry(id).path), text(` — ${RAID_DETAILS[id].summary}`)]))),
     section(requirements,
       list('comprobar-acceso', [
@@ -46,14 +46,14 @@ function introduction(): GuideDefinition {
     section(group,
       paragraph('donde-buscar', 'Empieza por el chat de tu equipo. Si eres de Black Talon [URSS], pregunta quién quiere hacer la misma raid y acuerden horario. Si faltan personas, puedes consultar el chat del juego o una comunidad dedicada como Raid Den.'),
       paragraph('ejemplo-link', 'Ejemplo de chat: «+3 HEATRAN - STRAT DIG 4.0 - SOY P1».'),
-      paragraph('leer-el-chat', 'En el chat, +3 indica que faltan tres personas. Fíjate en la ', raidTerm('strat', 'strat'), ' y en qué puesto ofrece quien escribe: en este caso, ', raidTerm('puesto', 'P1'), '.'),
+      paragraph('leer-el-chat', 'En el chat, +3 indica que faltan tres personas. Fíjate en la ', raidTerm('strat', 'strat'), ' y en qué puesto ya tiene cubierto quien escribe: en este caso, ', raidTerm('puesto', 'P1'), '.'),
       paragraph('invitar', 'En PC, haz clic derecho en un amigo y elige «Invite to Link». Forma un ', raidTerm('link', 'Link'), ' de cuatro, incluyéndote, antes de abrir el combate: no cuentes con un emparejamiento automático.')),
     section(preparation,
       list('checklist', [
         [text('Elijan una estrategia y repartan P1–P4 antes de comprar o criar. No mezclen los '), raidTerm('set', 'sets'), text(' de una variante con los turnos de otra.')],
         [text('Si te toca hacer de '), raidTerm('support', 'support'), text(', respeta tu turno aunque no hagas daño: una pantalla a tiempo puede ser lo que permita atacar al resto.')],
-        'Comparen sus Pokémon con los sets originales. Revisen EO, habilidad, objeto, movimientos y las estadísticas que exige cada puesto; no siempre se quiere el máximo de Velocidad o de resistencia.',
-        'Acuerden quién avisa del turno, qué objetivo debe marcar cada jugador y cuándo reiniciar. Si el combate se desvía, identifiquen el primer turno que cambió antes de tocar un equipo.',
+        'Cada jugador compara su equipo con el set de su puesto. Revisen EO, habilidad, objeto, movimientos y las estadísticas que exige cada puesto; no siempre se quiere el máximo de Velocidad o de resistencia.',
+        'Acuerden quién avisa del turno, qué objetivo debe marcar cada jugador y cuándo reiniciar. Si algo sale distinto, revisen en qué turno se desvió el combate antes de cambiar un Pokémon.',
       ], true),
       paragraph('crianza-enlace', 'Si ya sabes qué puesto te toca y necesitas preparar un Pokémon con tu EO, consulta la ', link('guía de crianza', '/compendio/pve/crianza', 'antes-de-criar'), '.')),
   ], footer: sources(list('fuentes-generales', [
@@ -105,17 +105,18 @@ function build(id: RaidId, seat: number, pokemon: RaidPokemon): PokemonBuild {
 
 function bossGuide(id: RaidId): GuideDefinition {
   const meta = raidCatalogEntry(id);
-  const [location, mechanics, parties, turns, alternatives] = meta.contents;
+  const [plan, location, mechanics, parties, turns, alternatives] = meta.contents;
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
-    section(location, paragraph('resumen', raid.summary), paragraph('ruta', raid.location),
-      paragraph('antes-de-entrar', 'Antes de viajar, revisa ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('forma un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
+    section(plan, paragraph('resumen', raid.opening[0]), paragraph('plan-del-link', raid.opening[1])),
+    section(location, paragraph('ruta', raid.location),
+      paragraph('antes-de-entrar', 'Si es tu primera raid, consulta ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('cómo formar un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
     section(mechanics, list('mecanicas-raid', raid.mechanics)),
     section(parties,
-      paragraph('variante', `${raid.strategy}. ${raid.credit}`),
-      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Abre solo las fichas que quieras consultar. Las fichas distinguen valores exactos, rangos y recomendaciones. Un guion indica que la ficha no da un valor concreto; no equivale a 0. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
-      paragraph('comparar-set', 'No mezcles variantes. Comprueba el ', raidTerm('set', 'set'), ' y las alternativas con ', link('la estrategia escrita', raid.written), '.'),
+      paragraph('variante', `Los cuatro equipos de abajo corresponden a ${raid.strategy}. Estrategia de ${raid.credit}`),
+      paragraph('sets-originales', 'Abre tu puesto y luego la ficha del Pokémon que quieras consultar. Los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' pueden ser valores exactos, rangos o recomendaciones. Un guion no equivale a 0: la ficha no da un valor concreto. Si la nota marca una Velocidad u otra estadística final, comprueba ese valor en tu Pokémon con el set preparado.'),
+      paragraph('comparar-set', 'Antes de comprar o criar, contrasta el ', raidTerm('set', 'set'), ' de tu puesto con ', link('la estrategia original', raid.written), '.'),
       ...lineup.parties.map((party, i): GuideBlock => {
         const paste = SET_PASTES[id]?.[i];
         return { kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
@@ -124,7 +125,7 @@ function bossGuide(id: RaidId): GuideDefinition {
         ] };
       })),
     section(turns,
-      paragraph('leer-turnos', 'Los puestos ', raidTerm('puesto', 'P1–P4'), ' no son el orden de ataque. Si una acción requiere un objetivo concreto, lee las notas del turno y compruébalo en la estrategia antes de pulsar.'),
+      paragraph('leer-turnos', 'Usa las flechas para seguir el combate y elige tu puesto (', raidTerm('puesto', 'P1–P4'), ') si solo quieres ver tu acción. Los puestos no indican quién actúa primero. Lee la nota del turno y fíjate en el objetivo antes de confirmar el movimiento.'),
       note('revision-estrategia', 'Contraste documental, no prueba en cliente', 'La secuencia es una referencia de la variante indicada. Si el parche, un refuerzo o el orden de acciones no coinciden, detén el intento y revisa la fuente; no improvises un cruce de variantes.'),
       { kind: 'raid-turns', id: 'secuencia-incursion', turns: lineup.turns.map((actions, i) => ({
         number: i + 1, note: raid.notes[i + 1], actions: actions.map(([pokemon, move], j) => ({
@@ -139,6 +140,7 @@ function bossGuide(id: RaidId): GuideDefinition {
   ], footer: sources(list('fuentes-de-estrategia', [
     [link(`${raid.strategy} — estrategia escrita y sets`, raid.written)], [link('Contraste escrito', raid.crosscheck)],
     [link(raid.videoLabel, raid.video)], [link('Localización y disponibilidad', LEGENDS)],
+    [link('Nombres de movimientos de quinta generación', 'https://www.pkmnstats.com/dex/quinta/movimientos/'), text(' y '), link('referencia comunitaria de objetos de PokeMMO en español', 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json')],
   ]), paragraph('limite-video', 'Los vídeos se ofrecen como referencia visual; no se cotejaron fotograma a fotograma. Si el vídeo corresponde a otra revisión, sigue la fuente escrita de esta guía.')) };
 }
 

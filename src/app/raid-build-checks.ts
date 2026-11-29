@@ -4,7 +4,7 @@ import type { RaidId } from './raid-catalog';
 export const RAID_BUILD_NOTES: Readonly<Record<RaidId, Readonly<Partial<Record<string, string>>>>> = {
   heatran: {
     '1:Krookodile': 'Comprueba las estadísticas finales: al menos 310 PS y 181 de Defensa Especial.',
-    '1:Infernape': 'Necesita al menos 275 de Velocidad sin contar el Pañuelo Elección.',
+    '1:Infernape': 'Necesita al menos 275 de Velocidad sin contar el Pañuelo Elegido.',
     '3:Arcanine': 'Debe ser más lento que el Staraptor de P2.',
     '4:Arcanine': 'Debe ser más lento que el Staraptor de P2.',
   },
