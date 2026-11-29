@@ -6,6 +6,8 @@ import { GUIDE_CATEGORIES } from './guide-catalog';
 import { RAID_IDS, RAID_INTRO, raidCatalogEntry } from './raid-catalog';
 import { RaidGuide } from './raid-guide';
 import { PVP_GLOSSARY } from './pvp-glossary';
+import { RAID_LINEUPS } from './raid-lineups';
+import { RAID_SETS } from './raid-sets';
 
 async function openHarness() {
   TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
@@ -70,6 +72,40 @@ describe('Raids legendarias permanentes', () => {
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
       expect(page.querySelector('#turnos')?.textContent).toContain('no prueba en cliente');
     }
+  });
+
+  it('mantiene fuente y requisitos por puesto para los 144 Pokémon', async () => {
+    const harness = await openHarness();
+    for (const id of RAID_IDS) {
+      const keys = RAID_LINEUPS[id].parties.flatMap((party, index) => party.map(pokemon => `${index + 1}:${pokemon.name}`));
+      expect(Object.keys(RAID_SETS[id]).sort()).toEqual(keys.sort());
+      for (const key of keys) {
+        const set = RAID_SETS[id][key]!;
+        expect(set.iv || set.note).toBeTruthy();
+      }
+    }
+
+    await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
+    const page = () => harness.routeNativeElement!;
+    const card = (seat: number, name: string) => [...page().querySelectorAll(`#equipos > details:nth-of-type(${seat}) app-pokemon-build`)]
+      .find(element => element.querySelector('h3')?.textContent === name)!;
+    const ivs = (seat: number, name: string) => [...card(seat, name).querySelectorAll('tbody tr td:first-of-type')].map(cell => cell.textContent?.trim());
+    expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '≥ 1', '31', '31', '31', '31']);
+    expect(ivs(2, 'Suicune')).toEqual(Array(6).fill('31'));
+    expect(card(1, 'Krookodile').textContent).toContain('31 rec.');
+    expect(page().querySelector('#equipos a[href="https://pokepast.es/0f64fb12986f6d67"]')).toBeTruthy();
+
+    await harness.navigateByUrl(raidCatalogEntry('meloetta').path, RaidGuide);
+    expect(ivs(1, 'Suicune')).toEqual(['31', 'Libre', 'Libre', 'Libre', '20', '31']);
+    expect(card(2, 'Mr. Mime').textContent).toContain('Pañuelo Elección');
+    expect(card(2, 'Mr. Mime').textContent).toContain('Neutra');
+    expect(ivs(1, 'Crawdaunt').at(-1)).toBe('0');
+    expect(ivs(1, 'Slowbro')[4]).toBe('≥ 20 y ≤ 25');
+
+    await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
+    expect(ivs(2, 'Claydol').at(-1)).toBe('0 rec.');
+    expect(card(1, 'Poliwrath').textContent).toContain('Sin dato');
+    expect(card(1, 'Poliwrath').querySelector('.build-note')?.textContent).toContain('189+ Vel.');
   });
 
   it('distingue reinicios, objetivos aliados y movimientos automáticos', async () => {

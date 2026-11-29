@@ -22,6 +22,7 @@ export interface PokemonBuild {
   item: Requirement<string>;
   moves: readonly Requirement<string>[];
   note?: string;
+  explicitRequirements?: boolean;
 }
 export const STATS: readonly Stat[] = ['PS', 'Ataque', 'Defensa', 'Ataque Especial', 'Defensa Especial', 'Velocidad'];
 export function describeRequirement(value: NumericRequirement | NatureRequirement | Requirement<string>): string {
@@ -51,18 +52,21 @@ export class PokemonBuildCard {
   readonly imageFailed = signal(false);
   readonly stats = STATS;
   readonly statLabels: Record<Stat, string> = { PS: 'PS', Ataque: 'Atq', Defensa: 'Def', 'Ataque Especial': 'Atq. Esp', 'Defensa Especial': 'Def. Esp', Velocidad: 'Vel.' };
-  compact(value: NumericRequirement, iv = false): string {
-    if (value.kind === 'unknown' || value.kind === 'any') return '-';
+  compact(value: NumericRequirement, iv = false, explicit = false): string {
+    if (value.kind === 'unknown' || value.kind === 'any') return this.display(value, explicit);
+    if (explicit && value.kind === 'exact' && value.recommended) return `${value.value} rec.`;
     if (iv && value.kind === 'range') {
       const min = value.min?.inclusive && value.min.value === 0 ? undefined : value.min;
       const max = value.max?.inclusive && value.max.value === 31 ? undefined : value.max;
-      if (!min && !max) return value.optional ? '- *' : '-';
+      if (!min && !max) return explicit ? 'Libre' : value.optional ? '- *' : '-';
       value = { ...value, min, max };
     }
     return describeRequirement(value).replace(' (opcional)', ' *');
   }
   accessible(value: NumericRequirement | NatureRequirement | Requirement<string>): string { return describeRequirement(value).replaceAll('≥', 'mayor o igual que').replaceAll('≤', 'menor o igual que').replaceAll('>', 'mayor que').replaceAll('<', 'menor que'); }
-  display(value: NumericRequirement | NatureRequirement | Requirement<string>): string {
-    return value.kind === 'unknown' || value.kind === 'any' ? '-' : describeRequirement(value).replace(' (opcional)', ' *');
+  display(value: NumericRequirement | NatureRequirement | Requirement<string>, explicit = false): string {
+    if (value.kind === 'unknown') return explicit ? 'Sin dato' : '-';
+    if (value.kind === 'any') return explicit ? 'Libre' : '-';
+    return describeRequirement(value).replace(' (opcional)', ' *');
   }
 }

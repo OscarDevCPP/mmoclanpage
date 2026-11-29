@@ -2,9 +2,10 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import type { GuideBlock, GuideDefinition, GuideSection, InlineRun } from './guide-content';
 import { GuidePage } from './guide-page';
-import { STATS, type PokemonBuild, type Requirement } from './pokemon-build';
+import { STATS, type NumericRequirement, type PokemonBuild, type Requirement } from './pokemon-build';
 import { RAID_IDS, RAID_INTRO, RAID_NAMES, raidCatalogEntry, type RaidId } from './raid-catalog';
-import { RAID_BUILD_CHECKS } from './raid-build-checks';
+import { RAID_BUILD_NOTES } from './raid-build-checks';
+import { RAID_SETS, type RaidBuildValue, type RaidSet, type RaidStatValue } from './raid-sets';
 import { RAID_GLOSSARY, raidTerm } from './raid-glossary';
 import { RAID_DETAILS } from './raid-details';
 import { RAID_LINEUPS, type RaidPokemon } from './raid-lineups';
@@ -63,16 +64,43 @@ function introduction(): GuideDefinition {
   ])) };
 }
 
-function requirement(value?: string): Requirement<string> { return value ? { kind: 'exact', value } : { kind: 'unknown' }; }
+const SET_PASTES: Partial<Record<RaidId, readonly (string | null)[]>> = {
+  heatran: ['0f64fb12986f6d67', '1ea8e9cac231acb2', '36f2e46188f903cf', '9145e36c674749c3'],
+  cresselia: ['02d05b5fe3dcaf10', '56d8c266c54a9384', '4f8b5d5ad4943274', '8beb33286adae4c6'],
+  virizion: ['af8a0388587ea3c5', null, 'a354a9f597c57c35', 'e47f22044139c662'],
+};
+function requirement(value?: RaidBuildValue): Requirement<string> {
+  if (!value) return { kind: 'unknown' };
+  if (value === '*') return { kind: 'any' };
+  if (typeof value === 'string') return { kind: 'exact', value };
+  return value.length === 1 ? { kind: 'exact', value: value[0] } : { kind: 'allowed', values: value };
+}
+function statRequirement(value?: RaidStatValue): NumericRequirement {
+  if (!value) return { kind: 'unknown' };
+  if (value === '*') return { kind: 'any' };
+  const inclusive = (n: string) => ({ value: Number(n), inclusive: true });
+  if (value.startsWith('<=')) return { kind: 'range', max: inclusive(value.slice(2)) };
+  if (value.endsWith('+')) return { kind: 'range', min: inclusive(value.slice(0, -1)) };
+  if (value.endsWith('r')) return { kind: 'exact', value: Number(value.slice(0, -1)), recommended: true };
+  if (value.includes('-')) {
+    const [min, max] = value.split('-');
+    return { kind: 'range', min: inclusive(min), max: inclusive(max) };
+  }
+  return { kind: 'exact', value: Number(value) };
+}
+function stats(values: RaidSet['iv']): PokemonBuild['iv'] {
+  return Object.fromEntries(STATS.map(stat => [stat, statRequirement(values?.[stat])])) as PokemonBuild['iv'];
+}
 const localSprites: Readonly<Partial<Record<string, string>>> = { Garchomp: 'pokemon/garchomp.png', Weezing: 'pokemon/weezing.png', Blastoise: 'pokemon/blastoise.png', Togekiss: 'pokemon/togekiss.png', Typhlosion: 'pokemon/typhlosion.png', Vanilluxe: 'pokemon/vanilluxe.png' };
-const unknownStats = Object.fromEntries(STATS.map(stat => [stat, { kind: 'unknown' }])) as PokemonBuild['iv'];
 function build(id: RaidId, seat: number, pokemon: RaidPokemon): PokemonBuild {
-  const check = RAID_BUILD_CHECKS[id][`${seat}:${pokemon.name}`];
+  const key = `${seat}:${pokemon.name}`;
+  const set = RAID_SETS[id][key];
+  const notes = [set?.note, RAID_BUILD_NOTES[id][key]].filter(Boolean).join(' ');
   const src = localSprites[pokemon.name];
   return { name: pokemon.name === 'Rotom' ? 'Rotom Lavado' : pokemon.name, image: src ? { src, alt: '' } : undefined,
-    iv: { ...unknownStats, ...check?.iv }, ev: { ...unknownStats, ...check?.ev },
-    nature: requirement(pokemon.nature), ability: requirement(pokemon.ability),
-    item: requirement(pokemon.item), moves: pokemon.moves.map(requirement), note: check?.note };
+    iv: stats(set?.iv), ev: stats(set?.ev), explicitRequirements: true,
+    nature: requirement(set?.nature), ability: requirement(set?.ability), item: requirement(set?.item),
+    moves: pokemon.moves.map(requirement), note: notes };
 }
 
 function bossGuide(id: RaidId): GuideDefinition {
@@ -86,10 +114,15 @@ function bossGuide(id: RaidId): GuideDefinition {
     section(mechanics, list('mecanicas-raid', raid.mechanics)),
     section(parties,
       paragraph('variante', `${raid.strategy}. ${raid.credit}`),
-      paragraph('sets-originales', 'Las fichas muestran el equipo por puesto, los movimientos previstos y algunos valores clave. Los guiones indican datos no reproducidos, no libertad para elegir. Abre ', link('la estrategia escrita', raid.written), ' para comprobar cada ', raidTerm('set', 'set'), ': ', raidTerm('iv', 'IV'), ', ', raidTerm('ev', 'EV'), ', Velocidad final, objeto y sustituciones. Revísalo antes de criar o comprar.'),
-      ...lineup.parties.map((party, i): GuideBlock => ({ kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
-        { kind: 'builds', id: `equipo-j${i + 1}`, builds: party.map(pokemon => build(id, i + 1, pokemon)) },
-      ] }))),
+      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Las fichas distinguen valores exactos, rangos y recomendaciones. «Libre» indica que la fuente no fija ese valor; «Sin dato» indica que no está especificado en la ficha. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
+      paragraph('comparar-set', 'No mezcles variantes. Comprueba el ', raidTerm('set', 'set'), ' y las alternativas con ', link('la estrategia escrita', raid.written), '.'),
+      ...lineup.parties.map((party, i): GuideBlock => {
+        const paste = SET_PASTES[id]?.[i];
+        return { kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
+          paragraph(`fuente-p${i + 1}`, link(`Fuente del set de P${i + 1}`, paste ? `https://pokepast.es/${paste}` : raid.written)),
+          { kind: 'builds', id: `equipo-j${i + 1}`, builds: party.map(pokemon => build(id, i + 1, pokemon)) },
+        ] };
+      })),
     section(turns,
       paragraph('leer-turnos', 'Los puestos ', raidTerm('puesto', 'P1–P4'), ' no son el orden de ataque. Si una acción requiere un objetivo concreto, lee las notas del turno y compruébalo en la estrategia antes de pulsar.'),
       note('revision-estrategia', 'Contraste documental, no prueba en cliente', 'La secuencia es una referencia de la variante indicada. Si el parche, un refuerzo o el orden de acciones no coinciden, detén el intento y revisa la fuente; no improvises un cruce de variantes.'),

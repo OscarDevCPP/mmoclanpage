@@ -9,3 +9,5 @@ th, td { text-align:left; padding:.2rem .25rem; border-bottom:1px solid currentC
 dl { display:grid; grid-template-columns:auto 1fr; gap:.3rem .65rem; margin:.6rem 0; }
 dt { font-weight:bold; } dd { margin:0; overflow-wrap:anywhere; } ul { margin:0; padding-left:1.2em; }
 summary { cursor:pointer; font-weight:bold; } summary:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+
+.build-note { margin: .7rem 0 0; }
