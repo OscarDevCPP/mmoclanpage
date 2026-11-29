@@ -3,20 +3,6 @@
 .guide header { margin: 2rem 0; }
 .guide h1 { font-family: var(--font-title); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
 .guide > header p { color: var(--muted); margin-top: .5rem; font-family: var(--font-title); font-weight: 600; }
-.pokemon-motion-control {
-  display: none;
-  min-block-size: 44px;
-  padding: .35rem .65rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: .85em;
-}
-.pokemon-motion-control:hover { background: var(--surface); }
-@media (prefers-reduced-motion: no-preference) {
-  .pokemon-motion-control { display: inline-block; }
-}
 .guide h2, .guide h3 { font-weight: 600; line-height: 1.2; margin: 1.5em 0 .5em; }
 .guide section h2 { font-size: 1.5em; text-transform: none; border-bottom: 2px solid currentColor; padding-bottom: .3em; }
 .guide h3 { font-size: 1.15em; }

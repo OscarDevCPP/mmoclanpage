@@ -72,11 +72,11 @@ img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 .pokemon-api-sprite { image-rendering: pixelated; }
 @media (prefers-reduced-motion: no-preference) {
-  .pokemon-api-sprite.pokemon-sprite-loaded { animation: pokemon-float 2.8s ease-in-out infinite; }
-  .pokemon-motion-paused .pokemon-api-sprite.pokemon-sprite-loaded { animation-play-state: paused; }
+  .pokemon-api-sprite.pokemon-sprite-loaded { animation: pokemon-orbit 1.9s linear infinite; }
 }
-@keyframes pokemon-float {
-  50% { translate: 0 -3px; }
+@keyframes pokemon-orbit {
+  from { transform: rotate(0turn) translateX(2.5px) rotate(0turn); }
+  to { transform: rotate(1turn) translateX(2.5px) rotate(-1turn); }
 }
 button, input, select, textarea { font: inherit; }
 p, h1, h2, h3 { overflow-wrap: break-word; }

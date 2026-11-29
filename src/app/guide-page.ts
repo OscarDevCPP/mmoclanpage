@@ -1,11 +1,11 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
 import { RaidTurns } from './raid-turns';
 import { PokemonBuildCard } from './pokemon-build';
-import type { GuideBlock, GuideDefinition, GuideNoteTone } from './guide-content';
+import type { GuideDefinition, GuideNoteTone } from './guide-content';
 import type { InlineRun } from './guide-content';
 
 export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, height: number, headerBottom: number) {
@@ -17,18 +17,6 @@ export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, he
   const top = below + popup.height <= bottomLimit ? below : above >= topLimit ? above : Math.max(topLimit, bottomLimit - popup.height);
   const left = Math.max(gap, Math.min(anchor.left, width - gap - popup.width));
   return { top, left };
-}
-
-function containsPokemon(blocks: readonly GuideBlock[]): boolean {
-  return blocks.some(block => {
-    switch (block.kind) {
-      case 'builds': return block.builds.length > 0;
-      case 'raid-turns': return block.turns.length > 0;
-      case 'subsection':
-      case 'disclosure': return containsPokemon(block.blocks);
-      default: return false;
-    }
-  });
 }
 
 @Component({
@@ -44,11 +32,6 @@ export class GuidePage {
   };
   protected noteLabel(tone: GuideNoteTone): string { return this.noteLabels[tone]; }
   readonly guide = input.required<GuideDefinition>();
-  protected readonly pokemonMotionPaused = signal(false);
-  protected readonly hasPokemonSprites = computed(() => {
-    const guide = this.guide();
-    return guide.sections.some(section => containsPokemon(section.blocks)) || containsPokemon(guide.footer ?? []);
-  });
   private readonly meta = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
   ngOnInit() {

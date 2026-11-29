@@ -1,13 +1,8 @@
-<article class="guide" [class.pokemon-motion-paused]="pokemonMotionPaused()">
+<article class="guide">
   <nav aria-label="Ruta de navegación"><a routerLink="/compendio">El Compendio</a> / {{ guide().category }}</nav>
   <header>
     <h1>{{ guide().title }}</h1>
     <p>{{ guide().subtitle }}</p>
-    @if (hasPokemonSprites()) {
-      <button type="button" class="pokemon-motion-control" (click)="pokemonMotionPaused.set(!pokemonMotionPaused())">
-        {{ pokemonMotionPaused() ? 'Reanudar animación de Pokémon' : 'Pausar animación de Pokémon' }}
-      </button>
-    }
   </header>
   <nav class="contents" aria-label="Contenido de esta guía">
     <h2>En esta guía</h2>
