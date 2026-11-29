@@ -78,6 +78,8 @@ describe('Raids legendarias permanentes', () => {
       for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);
       expect(page.querySelectorAll('app-raid-turns option')).toHaveLength(counts[index]);
       expect(page.querySelectorAll('app-raid-turns .actions > li')).toHaveLength(4);
+      expect(page.querySelector('app-raid-turns details')).toBeNull();
+      expect(page.querySelectorAll('app-raid-turns .actor-sprite')).toHaveLength(4);
       expect(page.querySelector('app-raid-turns [role=status]')?.textContent).toBe(`Turno 1 de ${counts[index]}`);
       expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
@@ -108,7 +110,10 @@ describe('Raids legendarias permanentes', () => {
       .toEqual(['Objetivo: Cresselia', 'Objetivo: Lilligant']);
     selectTurn(page, 6);
     harness.detectChanges();
-    expect(page.querySelector('.actions [data-seat="3"]')?.textContent).toContain('Krookodile o Blissey');
+    const p3 = page.querySelector('.actions [data-seat="3"]')!;
+    expect(p3.querySelector('.pokemon')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Krookodile o Blissey');
+    expect([...p3.querySelectorAll('.actor-sprite')].map(img => img.getAttribute('src')?.split('/').at(-1)))
+      .toEqual(['553.png', '242.png']);
     expect(page.querySelector('.turn-note')?.textContent).toContain('cayó por un crítico');
   });
 
@@ -153,8 +158,14 @@ describe('Raids legendarias permanentes', () => {
     expect(page.querySelector('#otras-estrategias a')?.textContent).toContain('Dig 4.0');
     expect([...page.querySelectorAll('#equipos > details a')].map(a => a.getAttribute('href')))
       .toEqual(Array(4).fill('https://es.scribd.com/document/990522841/GUIA-DE-HEATRAN'));
-    expect([...page.querySelectorAll('.actions .pokemon')].map(p => p.textContent))
+    expect([...page.querySelectorAll('.actions .pokemon')].map(p => p.textContent?.trim()))
       .toEqual(['Weavile', 'Nidoking', 'Nidoking', 'Nidoking']);
+    const sprite = page.querySelector<HTMLImageElement>('.actions [data-seat="1"] .actor-sprite')!;
+    expect(sprite.getAttribute('src')).toMatch(/461\.png$/);
+    expect(sprite.alt).toBe('');
+    sprite.dispatchEvent(new Event('error'));
+    expect(sprite.hidden).toBe(true);
+    expect(sprite.parentElement?.textContent?.trim()).toBe('Weavile');
     expect(RAID_SETS.heatran['1:Rotom']?.item).toBe('Tabla Linfa');
     expect(RAID_SETS.heatran['1:Weavile']?.item).toBe('Sin objeto');
     expect(RAID_SETS.heatran['3:Politoed']?.item).toBe('Agua Mística');
@@ -167,12 +178,13 @@ describe('Raids legendarias permanentes', () => {
       selectTurn(page, i + 4);
       harness.detectChanges();
       const row = page.querySelector('.actions [data-seat="2"]')!;
-      expect([row.querySelector('.pokemon')?.textContent, row.querySelector('strong')?.textContent]).toEqual(action);
+      expect([row.querySelector('.pokemon')?.textContent?.trim(), row.querySelector('strong')?.textContent]).toEqual(action);
     }
     selectTurn(page, 9);
     harness.detectChanges();
     expect([...page.querySelectorAll('.actions li strong')].map(move => move.textContent))
       .toEqual(['Salmuera', '-', 'Salmuera', 'Salmuera']);
+    expect(page.querySelector('.actions [data-seat="2"] .actor-sprite')).toBeNull();
     expect(page.querySelector('.turn-note')?.textContent).toContain('P2 ya no tiene Pokémon');
   });
 

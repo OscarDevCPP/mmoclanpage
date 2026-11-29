@@ -19,28 +19,38 @@
         <span [class.is-past]="$index < turnIndex()" [class.is-current]="$index === turnIndex()"></span>
       }
     </div>
-    <details class="turn-details" open>
-      <summary>Acciones del turno</summary>
-      <div class="seat-filters" role="group" aria-label="Mostrar acciones por puesto">
-        @for (filter of filters; track filter) {
-          <button type="button" [attr.data-seat]="filter" [attr.aria-pressed]="seat() === filter" (click)="seat.set(filter)">
-            {{ filter === 0 ? 'Todos' : 'P' + filter }}
-          </button>
-        }
-      </div>
-      <ul class="actions" role="list" aria-label="Acciones por jugador">
-        @for (action of visibleActions(); track action.seat) {
-          <li [attr.data-seat]="action.seat">
-            <span class="seat">P{{ action.seat }}</span>
-            <div>
-              @if (action.pokemon) { <span class="pokemon">{{ action.pokemon }}</span> }
-              <strong>{{ action.move }}</strong>
-              @if (action.target) { <span class="target">Objetivo: {{ action.target }}</span> }
-            </div>
-          </li>
-        }
-      </ul>
-    </details>
+    <div class="seat-filters" role="group" aria-label="Mostrar acciones por puesto">
+      @for (filter of filters; track filter) {
+        <button type="button" [attr.data-seat]="filter" [attr.aria-pressed]="seat() === filter" (click)="seat.set(filter)">
+          {{ filter === 0 ? 'Todos' : 'P' + filter }}
+        </button>
+      }
+    </div>
+    <ul class="actions" role="list" aria-label="Acciones por jugador">
+      @for (action of visibleActions(); track action.seat) {
+        <li [attr.data-seat]="action.seat">
+          <span class="seat">P{{ action.seat }}</span>
+          <div>
+            @if (action.actors.length) {
+              <span class="pokemon">
+                @for (actor of action.actors; track actor.name; let first = $first) {
+                  @if (!first) { <span>{{ ' o ' }}</span> }
+                  <span class="actor">
+                    @if (actor.sprite; as url) {
+                      <img #sprite class="actor-sprite" [src]="url" alt="" width="32" height="32"
+                        decoding="async" referrerpolicy="no-referrer" (error)="sprite.hidden = true">
+                    }
+                    {{ actor.name }}
+                  </span>
+                }
+              </span>
+            }
+            <strong>{{ action.move }}</strong>
+            @if (action.target) { <span class="target">Objetivo: {{ action.target }}</span> }
+          </div>
+        </li>
+      }
+    </ul>
     @if (turn.note) { <p class="turn-note"><strong>Nota del turno:</strong> {{ turn.note }}</p> }
   </div>
 }

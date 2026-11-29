@@ -1,4 +1,5 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
+import { pokemonSprite } from './pokemon-icons';
 
 export interface RaidAction {
   readonly pokemon: string;
@@ -27,7 +28,11 @@ export class RaidTurns {
     const seat = this.seat();
     return (this.currentTurn()?.actions ?? [])
       .map((action, index) => ({ ...action, seat: index + 1 }))
-      .filter(action => seat === 0 || action.seat === seat);
+      .filter(action => seat === 0 || action.seat === seat)
+      .map(action => ({
+        ...action,
+        actors: action.pokemon ? action.pokemon.split(' o ').map(name => ({ name, sprite: pokemonSprite(name) })) : [],
+      }));
   });
 
   protected goTo(index: number): void {
