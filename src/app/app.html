@@ -2,7 +2,10 @@
 <a class="skip-link" [routerLink]="currentPath" fragment="contenido" (click)="focusMain()">Saltar al contenido</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" routerLink="/" aria-label="Black Talon, ir al inicio">Black Talon</a>
+    <a class="wordmark" routerLink="/" aria-label="Black Talon, ir al inicio">
+      <img ngSrc="clan-logo.jpeg" width="32" height="32" loading="eager" alt="" />
+      Black Talon
+    </a>
     <nav id="section-navigation" class="section-nav" [class.is-open]="navigationOpen()" aria-label="Secciones principales">
       <a routerLink="/actividades" (click)="closeNavigation()" [attr.aria-current]="currentPath.startsWith('/actividades') ? 'page' : null">Actividades</a>
       <a routerLink="/compendio" (click)="closeNavigation()" [attr.aria-current]="currentPath.startsWith('/compendio') ? 'page' : null">El Compendio</a>

@@ -70,7 +70,12 @@ describe('Navegación del encabezado', () => {
     await fixture.whenStable(); fixture.detectChanges();
     expect(router.url).toBe('/actividades');
     expect(navigation.querySelector('a')?.getAttribute('aria-current')).toBe('page');
-    (page.querySelector('.wordmark') as HTMLAnchorElement).click();
+    const wordmark = page.querySelector<HTMLAnchorElement>('.wordmark')!;
+    const emblem = wordmark.querySelector('img');
+    expect(emblem?.getAttribute('src')).toBe('clan-logo.jpeg');
+    expect(emblem?.getAttribute('alt')).toBe('');
+    expect(wordmark.textContent?.trim()).toBe('Black Talon');
+    wordmark.click();
     await fixture.whenStable(); fixture.detectChanges();
     expect(router.url).toBe('/');
     expect(page.querySelector('.section-nav a')?.hasAttribute('aria-current')).toBe(false);

@@ -1,6 +1,6 @@
 import { NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { PresentationState } from './presentation-state';
-import { DOCUMENT, ViewportScroller } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage, ViewportScroller } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 
@@ -10,7 +10,7 @@ const THEME_KEY = 'black-talon.theme';
 @Component({
   selector: 'app-root',
   host: { '(document:keydown.escape)': 'closeNavigation(true)' },
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, NgOptimizedImage],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

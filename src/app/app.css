@@ -1,5 +1,6 @@
 .header-inner { gap: 1rem; flex-wrap: wrap; }
-.wordmark { color: var(--text); text-decoration: none; flex-shrink: 0; }
+.wordmark { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--text); text-decoration: none; flex-shrink: 0; }
+.wordmark img { border-radius: 4px; }
 .section-nav { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 1.5rem); margin-left: auto; }
 .section-nav a, .section-nav span { display: inline-flex; align-items: center; min-height: 44px; }
 .section-nav a { color: var(--text); text-decoration: none; }
