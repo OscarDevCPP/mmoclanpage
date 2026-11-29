@@ -9,7 +9,7 @@ export const RAID_INTRO = {
   subtitle: 'Desbloquea las raids, reúne un Link de cuatro y prepara tu primer combate.',
   topicsId: 'raid-intro-topics', loadComponent,
   contents: [
-    { id: 'incursiones', title: 'Qué son y cuál elegir' },
+    { id: 'incursiones', title: 'Qué es una raid legendaria' },
     { id: 'requisitos', title: 'Cómo desbloquearlas' },
     { id: 'formar-un-link', title: 'Cómo encontrar a tu grupo' },
     { id: 'preparacion', title: 'Cómo preparar los cuatro equipos' },

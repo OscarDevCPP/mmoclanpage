@@ -37,7 +37,9 @@ function introduction(): GuideDefinition {
   const [overview, requirements, group, preparation] = RAID_INTRO.contents;
   return { ...RAID_INTRO, glossary: RAID_GLOSSARY, sections: [
     section(overview,
-      paragraph('que-son', '¿Quieres hacer tu primera ', raidTerm('raid', 'raid'), ' legendaria? Vas a jugar con otras tres personas contra un Pokémon legendario, el ', raidTerm('boss', 'boss'), ', y sus refuerzos, conocidos como ', raidTerm('adds', 'adds'), '. Aquí puedes elegir a cuál ir y ver qué necesitas antes de preparar el equipo. Las seis de la lista son permanentes: no tienes que esperar a un evento.'),
+      paragraph('que-son', 'Una ', raidTerm('raid', 'raid'), ' legendaria es un combate cooperativo de cuatro jugadores contra un Pokémon legendario. Los cuatro luchan del mismo lado: el rival principal, o ', raidTerm('boss', 'boss'), ', es el legendario, y los Pokémon que lo acompañan son sus refuerzos o ', raidTerm('adds', 'adds'), '.'),
+      paragraph('como-se-juega', 'Cada jugador lleva su propio equipo y coordina sus turnos con los demás. Por ejemplo, mientras uno pone Pantalla de Luz para proteger al grupo, los otros pueden atacar. El objetivo es derrotar al legendario: al ganar, cada jugador tiene la oportunidad de capturarlo.'),
+      paragraph('que-significa-permanente', 'Las raids de esta lista son permanentes: cuando cumplas los requisitos de acceso, puedes hacerlas sin esperar a un evento. Elige un Pokémon de la lista para ver dónde está su raid y cómo prepararla.'),
       list('seleccion-incursion', RAID_IDS.map(id => [link(RAID_NAMES[id], raidCatalogEntry(id).path), text(` — ${RAID_DETAILS[id].summary}`)]))),
     section(requirements,
       list('comprobar-acceso', [

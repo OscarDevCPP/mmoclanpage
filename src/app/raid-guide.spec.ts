@@ -21,11 +21,16 @@ async function openHarness() {
 }
 
 describe('Raids legendarias permanentes', () => {
-  it('introduce el EO y cómo formar un Link, y enlaza solamente las seis incursiones', async () => {
+  it('define las raids permanentes, introduce el EO y los Links, y enlaza solo las seis incursiones', async () => {
     const harness = await openHarness();
     await harness.navigateByUrl(RAID_INTRO.path, RaidGuide);
     const page = harness.routeNativeElement!;
     expect(page.querySelector('h1')?.textContent).toBe(RAID_INTRO.title);
+    expect(page.querySelector('#incursiones h2')?.textContent).toBe('Qué es una raid legendaria');
+    const introduction = [...page.querySelectorAll('#incursiones > p')].map(p => p.textContent);
+    expect(introduction[0]).toContain('combate cooperativo de cuatro jugadores contra un Pokémon legendario');
+    expect(introduction[1]).toContain('oportunidad de capturarlo');
+    expect(introduction[2]).toContain('sin esperar a un evento');
     expect(page.querySelector('#requisitos')?.textContent).toContain('al menos cuatro Pokémon con su propio EO');
     expect(page.querySelector('#formar-un-link')?.textContent).toContain('Black Talon [URSS]');
     expect(page.querySelector('#preparacion [data-tone="trick"]')?.textContent).toContain('Busquen el turno en que cambió el plan');
