@@ -72,7 +72,8 @@ img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 .pokemon-api-sprite { image-rendering: pixelated; }
 @media (prefers-reduced-motion: no-preference) {
-  .pokemon-api-sprite.pokemon-sprite-loaded { animation: pokemon-float 2.4s ease-in-out 2; }
+  .pokemon-api-sprite.pokemon-sprite-loaded { animation: pokemon-float 2.8s ease-in-out infinite; }
+  .pokemon-motion-paused .pokemon-api-sprite.pokemon-sprite-loaded { animation-play-state: paused; }
 }
 @keyframes pokemon-float {
   50% { translate: 0 -3px; }

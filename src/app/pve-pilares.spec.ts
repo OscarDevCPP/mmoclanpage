@@ -5,6 +5,25 @@ import { routes } from './app.routes';
 import { PvePilares } from './pve-pilares';
 
 describe('Los seis pilares', () => {
+  it('permite pausar y reanudar la animación solo en guías con Pokémon', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/compendio/pve/seis-pilares', PvePilares);
+    const page = harness.routeNativeElement as HTMLElement;
+    const button = page.querySelector<HTMLButtonElement>('.pokemon-motion-control')!;
+    const guide = page.querySelector('.guide')!;
+    expect(button.textContent).toContain('Pausar animación');
+    button.click();
+    harness.detectChanges();
+    expect(guide.classList.contains('pokemon-motion-paused')).toBe(true);
+    expect(button.textContent).toContain('Reanudar animación');
+    button.click();
+    harness.detectChanges();
+    expect(guide.classList.contains('pokemon-motion-paused')).toBe(false);
+    await harness.navigateByUrl('/compendio/pve/farmeo-para-principiantes');
+    expect(harness.routeNativeElement?.querySelector('.pokemon-motion-control')).toBeNull();
+  });
+
   it('abre la ruta directa con secciones, fuentes y límites de las variantes', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();

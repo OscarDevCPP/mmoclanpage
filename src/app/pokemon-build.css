@@ -1,6 +1,7 @@
 :host { display: block; min-width: 0; }
 
 .build {
+  --portrait-size: clamp(4.5rem, 25cqi, 6rem);
   container-type: inline-size;
   box-sizing: border-box;
   height: 100%;
@@ -24,7 +25,7 @@
 .build-disclosure { height: auto; }
 .build-disclosure > summary {
   min-height: 2.9rem;
-  grid-template-columns: clamp(3.5rem, 22cqi, 6rem) minmax(0, 1fr) auto;
+  grid-template-columns: var(--portrait-size) minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr;
   padding-block: .35rem;
   row-gap: 0;
@@ -35,9 +36,16 @@
 .build-disclosure[open] > summary, .build > header { border-bottom: 1px solid var(--border); }
 
 .build-name { margin: 0; font: 700 1.08rem/1.2 var(--font-title); overflow-wrap: anywhere; }
-.pokemon-sprite { width: 4rem; height: 4rem; object-fit: contain; }
-.build-portrait { grid-row: 1 / span 2; display: grid; justify-items: center; gap: .1rem; min-width: 0; }
-.build-disclosure .pokemon-sprite { width: 2.7rem; height: 2.7rem; }
+.pokemon-sprite { width: var(--portrait-size); height: var(--portrait-size); object-fit: contain; }
+.build-portrait {
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  inline-size: var(--portrait-size);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.build-portrait > :is(.pokemon-sprite, .preview-item) { grid-area: 1 / 1; }
 .item-sprite { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; image-rendering: pixelated; }
 .chevron {
   grid-column: 3;
@@ -63,7 +71,20 @@
   font-weight: 400;
 }
 .preview-field { min-width: 0; overflow-wrap: anywhere; }
-.preview-item { max-inline-size: 100%; text-align: center; font-size: .8rem; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.preview-item {
+  place-self: end;
+  z-index: 1;
+  max-inline-size: 100%;
+  padding: .12rem;
+  border: 1px solid var(--border);
+  border-radius: .25rem;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
 .preview-item .item-sprite { display: block; width: 1.75rem; height: 1.75rem; }
 .build-disclosure[open] > summary :is(.build-preview, .preview-item) { display: none; }
 summary { cursor: pointer; font-weight: 700; }
