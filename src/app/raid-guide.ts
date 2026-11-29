@@ -114,7 +114,7 @@ function bossGuide(id: RaidId): GuideDefinition {
     section(mechanics, list('mecanicas-raid', raid.mechanics)),
     section(parties,
       paragraph('variante', `${raid.strategy}. ${raid.credit}`),
-      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Las fichas distinguen valores exactos, rangos y recomendaciones. «Libre» indica que la fuente no fija ese valor; «Sin dato» indica que no está especificado en la ficha. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
+      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Las fichas distinguen valores exactos, rangos y recomendaciones. «Libre» indica que la fuente no fija ese valor; Un guion indica que la ficha no especifica ese valor. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
       paragraph('comparar-set', 'No mezcles variantes. Comprueba el ', raidTerm('set', 'set'), ' y las alternativas con ', link('la estrategia escrita', raid.written), '.'),
       ...lineup.parties.map((party, i): GuideBlock => {
         const paste = SET_PASTES[id]?.[i];

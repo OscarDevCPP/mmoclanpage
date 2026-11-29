@@ -65,7 +65,7 @@ export class PokemonBuildCard {
   }
   accessible(value: NumericRequirement | NatureRequirement | Requirement<string>): string { return describeRequirement(value).replaceAll('≥', 'mayor o igual que').replaceAll('≤', 'menor o igual que').replaceAll('>', 'mayor que').replaceAll('<', 'menor que'); }
   display(value: NumericRequirement | NatureRequirement | Requirement<string>, explicit = false): string {
-    if (value.kind === 'unknown') return explicit ? 'Sin dato' : '-';
+    if (value.kind === 'unknown') return '-';
     if (value.kind === 'any') return explicit ? 'Libre' : '-';
     return describeRequirement(value).replace(' (opcional)', ' *');
   }

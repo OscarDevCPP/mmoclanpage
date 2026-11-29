@@ -233,7 +233,7 @@ export const RAID_LINEUPS: Readonly<Record<RaidId, RaidLineup>> = {
       [
         {"name":"Pelipper","moves":["Despejar"]},
         {"name":"Jirachi","moves":["Conjuro","Deseo"]},
-        {"name":"Claydol","moves":["Cambia Fuerza","Velo Sagrado","Gravedad"]},
+        {"name":"Claydol","moves":["Cambiafuerza","Velo Sagrado","Gravedad"]},
         {"name":"Smeargle","moves":["Conjuro"]},
         {"name":"Gallade","moves":["Anticipo","Espacio Raro","A Bocajarro"]},
         {"name":"Conkeldurr","moves":["Patada Baja"]},
@@ -243,7 +243,7 @@ export const RAID_LINEUPS: Readonly<Record<RaidId, RaidLineup>> = {
       [["Stantler","Reflejo"],["Stantler","Truco"],["Murkrow","Viento Afín"],["Pelipper","Despejar"]],
       [["Samurott","Hidrobomba"],["Samurott","Hidrobomba"],["Samurott","Hidrobomba"],["Jirachi","Conjuro"]],
       [["Samurott","Hidrocañón"],["Samurott","Hidrocañón"],["Samurott","Hidrocañón"],["Jirachi","Deseo"]],
-      [["Poliwrath","Tambor"],["Claydol","Más Psique"],["Claydol","Espacio Raro"],["Claydol","Cambia Fuerza"]],
+      [["Poliwrath","Tambor"],["Claydol","Más Psique"],["Claydol","Espacio Raro"],["Claydol","Cambiafuerza"]],
       [["Claydol","Más Psique"],["Claydol","Cabezazo Zen"],["Claydol","Más Psique"],["Claydol","Velo Sagrado"]],
       [["Claydol","Reflejo"],["Claydol","Cabezazo Zen"],["Claydol","Cabezazo Zen"],["Claydol","Gravedad"]],
       [["Claydol","Taladradora"],["Claydol","Taladradora"],["Claydol","Taladradora"],["Smeargle","Conjuro"]],

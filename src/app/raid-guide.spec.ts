@@ -104,7 +104,8 @@ describe('Raids legendarias permanentes', () => {
 
     await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
     expect(ivs(2, 'Claydol').at(-1)).toBe('0 rec.');
-    expect(card(1, 'Poliwrath').textContent).toContain('Sin dato');
+    expect(ivs(1, 'Poliwrath')).toEqual(Array(6).fill('-'));
+    expect(card(1, 'Poliwrath').querySelector('td')?.getAttribute('aria-label')).toBe('Sin información');
     expect(card(1, 'Poliwrath').querySelector('.build-note')?.textContent).toContain('189+ Vel.');
   });
 
@@ -114,6 +115,7 @@ describe('Raids legendarias permanentes', () => {
     expect(harness.routeNativeElement?.querySelector('.turn-note')?.textContent).toMatch(/Reinicien.*Charizard.*Magmar/);
     await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
     const turn4 = harness.routeNativeElement?.querySelector('.turn:nth-child(4)');
+    expect(turn4?.textContent).toContain('Cambiafuerza');
     expect(turn4?.textContent).toContain('Objetivo: Stoutland');
     expect(turn4?.textContent).toContain('Objetivo: Poliwrath de P1');
     await harness.navigateByUrl(raidCatalogEntry('virizion').path, RaidGuide);

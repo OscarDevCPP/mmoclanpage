@@ -24,7 +24,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     strategy: 'Ashen Core — Dig 4.0', credit: 'Comunidad china; Le Council (Alde, Hydrophobia, Raph y Maindev).',
     written: 'https://docs.google.com/document/d/1Z7pI6NgbHrSIhyShxyJS1XIrTfZhwKQCkZz9pioZ4UA/edit', crosscheck: 'https://mmobreeder.com/es/raids/heatran',
     video: 'https://www.youtube.com/watch?v=kIajKkwFiZM', videoLabel: 'Dig 4.0 — Th3_Fastest (inglés)',
-    notes: { 1: 'Reinicien si el refuerzo inicial no es Charizard ni Magmar o si cae el Flygon de P2.', 4: 'Los Pokémon que usaron Excavar el turno anterior ya están bajo tierra: el golpe se resuelve sin pulsarlo de nuevo.', 5: 'Preparen el tramo de Agua. Los Rotom son de forma Lavado; respeten la velocidad relativa de ambos.', 8: 'Si Tormenta de Magma quitó la lluvia al final del turno anterior, Pelipper de P3 debe volver a establecerla.' },
+    notes: { 1: 'Reinicien si el refuerzo inicial no es Charizard ni Magmar o si cae el Flygon de P2.', 4: 'Los Pokémon que usaron Excavar el turno anterior ya están bajo tierra: el golpe se resuelve sin pulsarlo de nuevo.', 5: 'Preparen el tramo de Agua. Usen Rotom Lavado (la forma de la lavadora) y respeten la velocidad relativa de ambos Rotom.', 8: 'Si Tormenta de Magma quitó la lluvia al final del turno anterior, Pelipper de P3 debe volver a establecerla.' },
     targets: { 1: { 1: 'Heatran (robar sus Restos)' }, 8: { 1: 'Heatran' } },
   },
   cresselia: {
@@ -64,7 +64,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     strategy: 'Lucid Clay', credit: 'Jejgunz, Chaz, Veldmuus y Rainer (The Council).',
     written: 'https://www.crimsoncoremmo.co.uk/guides/terrakion-lucid-clay-strat', crosscheck: 'https://mmobreeder.com/es/raids/terrakion',
     video: 'https://www.youtube.com/watch?v=hyYp0M570E8', videoLabel: 'Lucid Clay — Th3_Fastest (inglés)',
-    notes: { 3: 'Jirachi deja preparado Deseo para el Claydol del mismo puesto en el turno siguiente.', 4: 'Poliwrath debe actuar primero. Cambia Fuerza de P4 va a Stoutland, no a Terrakion.', 5: 'Los Claydol copian mejoras entre compañeros. Respeta sus objetivos y velocidades.', 6: 'Claydol de P4 debe actuar primero bajo Espacio Raro para establecer Gravedad.', 9: 'Último Lugar deja que Gallade coloque Espacio Raro antes de que actúe Terrakion.', 12: 'Cierre habitual. Si Terrakion aguanta, sigue con la contingencia.', 13: 'Solo si Terrakion sigue en pie.', 14: 'Último remate previsto para P1.' },
+    notes: { 3: 'Jirachi deja preparado Deseo para el Claydol del mismo puesto en el turno siguiente.', 4: 'Poliwrath debe actuar primero. Cambiafuerza de P4 va a Stoutland, no a Terrakion.', 5: 'Los Claydol copian mejoras entre compañeros. Respeta sus objetivos y velocidades.', 6: 'Claydol de P4 debe actuar primero bajo Espacio Raro para establecer Gravedad.', 9: 'Último Lugar deja que Gallade coloque Espacio Raro antes de que actúe Terrakion.', 12: 'Cierre habitual. Si Terrakion aguanta, sigue con la contingencia.', 13: 'Solo si Terrakion sigue en pie.', 14: 'Último remate previsto para P1.' },
     targets: { 4: { 2: 'Poliwrath de P1', 4: 'Stoutland' }, 5: { 1: 'Claydol de P2', 3: 'Claydol de P2' }, 9: { 1: 'Terrakion' }, 11: { 3: 'Un compañero atacante' }, 12: { 3: 'Un compañero atacante' }, 13: { 3: 'Un compañero atacante' } },
   },
   virizion: {
