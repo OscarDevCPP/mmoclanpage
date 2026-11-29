@@ -3,8 +3,31 @@
     <summary>
       <ng-container *ngTemplateOutlet="portrait" />
       <span class="build-name">{{ build().name }}</span>
-      <ng-container *ngTemplateOutlet="itemSprite" />
       <span class="chevron" aria-hidden="true"></span>
+      <span class="build-preview">
+        <span class="preview-field">
+          <span class="visually-hidden">IV: {{ preview().iv.spoken }}.</span>
+          <span aria-hidden="true"><b>IV:</b> {{ preview().iv.text }}</span>
+        </span>
+        <span class="preview-field">
+          <span class="visually-hidden">EV: {{ preview().ev.spoken }}.</span>
+          <span aria-hidden="true"><b>EV:</b> {{ preview().ev.text }}</span>
+        </span>
+        @if (build().item.kind === 'exact' || build().item.kind === 'allowed') {
+          <span class="preview-field preview-item">
+            @if (heldIcon() && !itemFailed()) {
+              <ng-container *ngTemplateOutlet="itemSprite" />
+              <span class="visually-hidden">Objeto: {{ accessible(build().item) }}.</span>
+            } @else {
+              <span>{{ display(build().item) }}</span>
+            }
+          </span>
+        }
+        <span class="preview-field">
+          <span class="visually-hidden">Naturaleza: {{ accessible(build().nature) }}.</span>
+          <span aria-hidden="true"><b>Nat.:</b> {{ display(build().nature) }}</span>
+        </span>
+      </span>
     </summary>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </details>

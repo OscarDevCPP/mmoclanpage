@@ -120,7 +120,7 @@ function bossGuide(id: RaidId): GuideDefinition {
         const paste = SET_PASTES[id]?.[i];
         return { kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
           paragraph(`fuente-p${i + 1}`, link(`Fuente del set de P${i + 1}`, paste ? `https://pokepast.es/${paste}` : raid.written)),
-          { kind: 'builds', id: `equipo-j${i + 1}`, collapsible: true, builds: party.map(pokemon => build(id, i + 1, pokemon)) },
+          { kind: 'builds', id: `equipo-j${i + 1}`, builds: party.map(pokemon => build(id, i + 1, pokemon)) },
         ] };
       })),
     section(turns,

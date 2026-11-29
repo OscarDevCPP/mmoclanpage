@@ -52,7 +52,7 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 })
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
-  readonly collapsible = input(false);
+  readonly collapsible = input(true);
   private readonly portraits = computed(() => {
     const { name, image } = this.build();
     const src = pokemonSprite(name);
@@ -74,6 +74,27 @@ export class PokemonBuildCard {
   protected readonly itemFailed = linkedSignal({ source: this.heldIcon, computation: () => false });
   readonly stats = STATS;
   readonly statLabels: Record<Stat, string> = { PS: 'PS', Ataque: 'Atq', Defensa: 'Def', 'Ataque Especial': 'Atq. Esp', 'Defensa Especial': 'Def. Esp', Velocidad: 'Vel.' };
+  protected readonly preview = computed(() => ({
+    iv: this.statPreview(this.build().iv, true),
+    ev: this.statPreview(this.build().ev, false),
+  }));
+  private statPreview(values: PokemonBuild['iv'], iv: boolean): { text: string; spoken: string } {
+    const groups: { stats: Stat[]; value: string; exact: boolean }[] = [];
+    const spoken: string[] = [];
+    for (const stat of STATS) {
+      const req = values[stat];
+      const value = this.compact(req, iv, true).replace(' (recomendado)', ' rec.');
+      if (value === '-') continue;
+      const match = iv && req.kind === 'exact' ? groups.find(group => group.exact && group.value === value) : undefined;
+      if (match) match.stats.push(stat);
+      else groups.push({ stats: [stat], value, exact: req.kind === 'exact' });
+      spoken.push(`${stat}: ${this.accessible(req)}`);
+    }
+    return {
+      text: groups.map(group => `${group.stats.length > 1 ? `${group.stats.length}×` : ''}${group.value} ${group.stats.map(stat => this.statLabels[stat]).join('/')}`).join(' / ') || '-',
+      spoken: spoken.join('; ') || 'Sin valores concretos',
+    };
+  }
   compact(value: NumericRequirement, iv = false, explicit = false): string {
     if (value.kind === 'unknown' || value.kind === 'any') return this.display(value);
     if (explicit && value.kind === 'exact' && value.recommended) return `${value.value} rec.`;

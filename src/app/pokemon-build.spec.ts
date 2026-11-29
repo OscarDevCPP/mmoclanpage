@@ -36,12 +36,13 @@ describe('Ficha Pokémon reutilizable', () => {
       ability: unknown, item: { kind: 'exact', value: 'Tabla Linfa' }, moves: [] };
     const fixture = TestBed.createComponent(PokemonBuildCard);
     fixture.componentRef.setInput('build', example);
-    fixture.componentRef.setInput('collapsible', true);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('details')?.open).toBe(false);
     expect(element.querySelector('summary .pokemon-sprite')?.getAttribute('src')).toMatch(/black-white\/10009\.png$/);
     expect(element.querySelector('summary .item-sprite')?.getAttribute('src')).toMatch(/items\/splash-plate\.png$/);
+    expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
+      .toEqual(['IV: -', 'EV: -', 'Nat.: -']);
     element.querySelector('summary')!.click();
     expect(element.querySelector('details')?.open).toBe(true);
     const icon = element.querySelector<HTMLImageElement>('.held-item .item-sprite')!;
@@ -56,6 +57,27 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(element.querySelector('.held-item .item-sprite')?.getAttribute('src')).toMatch(/choice-specs\.png$/);
   });
 
+  it('agrupa IV exactos sin perder ceros, rangos, recomendaciones ni alternativas de naturaleza', () => {
+    const none = { kind: 'any' } as const;
+    const stats = Object.fromEntries(STATS.map(stat => [stat, none])) as PokemonBuild['iv'];
+    const n = (value: number) => ({ kind: 'exact', value } as const);
+    const build: PokemonBuild = {
+      name: 'Ejemplo', ability: none, item: { kind: 'exact', value: 'Manto Encubierto' }, moves: [],
+      iv: { ...stats, PS: n(31), Ataque: n(31), Defensa: { kind: 'range', min: { value: 20, inclusive: true } },
+        Velocidad: { ...n(0), recommended: true } },
+      ev: { ...stats, Ataque: n(252), Velocidad: n(252) },
+      nature: { kind: 'allowed', values: ['Firme', 'Alegre'] },
+    };
+    const fixture = TestBed.createComponent(PokemonBuildCard);
+    fixture.componentRef.setInput('build', build);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
+      .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme o Alegre']);
+    expect(element.querySelector('.build-preview .visually-hidden')?.textContent).toContain('Velocidad: 0 (recomendado)');
+    expect(element.querySelector('.preview-item')?.textContent?.trim()).toBe('Manto Encubierto');
+  });
+
   it('conserva las formas y no inventa iconos para objetos exclusivos o ausentes', () => {
     expect(pokemonSprite('Typhlosion ×2')).toBe(pokemonSprite('Typhlosion'));
     expect(pokemonSprite('Mr. Mime')).toMatch(/122\.png$/);
@@ -68,7 +90,9 @@ describe('Ficha Pokémon reutilizable', () => {
     const stats = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
     const example: PokemonBuild = {name:'Ejemplo',iv:{...stats,PS:{kind:'range',min:{value:5,inclusive:false}}},ev:stats,nature:{kind:'stat-rule',increases:'Ataque'},ability:unknown,item:{kind:'allowed',values:['Objeto A','Objeto B'],optional:true},moves:[{kind:'allowed',values:['Movimiento A','Movimiento B']},{kind:'any'},unknown]};
     const fixture = TestBed.createComponent(PokemonBuildCard);
-    fixture.componentRef.setInput('build', example); fixture.detectChanges();
+    fixture.componentRef.setInput('build', example);
+    fixture.componentRef.setInput('collapsible', false);
+    fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Objeto A o Objeto B *');
     expect(element.textContent).toContain('Movimiento A o Movimiento B');

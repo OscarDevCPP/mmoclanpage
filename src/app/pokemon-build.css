@@ -13,7 +13,7 @@
 .build > header,
 .build-disclosure > summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: .55rem;
   padding: .15rem .7rem;
@@ -22,7 +22,7 @@
 
 .build > header { min-height: 4rem; }
 .build-disclosure { height: auto; }
-.build-disclosure > summary { min-height: 2.9rem; list-style: none; }
+.build-disclosure > summary { min-height: 2.9rem; row-gap: 0; list-style: none; }
 .build-disclosure > summary::-webkit-details-marker { display: none; }
 .build-disclosure > summary:hover { background: var(--bg); }
 .build-disclosure[open] > summary, .build > header { border-bottom: 1px solid var(--border); }
@@ -33,7 +33,7 @@
 .item-sprite { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; }
 .pixel-sprite, .item-sprite { image-rendering: pixelated; }
 .chevron {
-  grid-column: 4;
+  grid-column: 3;
   justify-self: center;
   width: .55rem;
   height: .55rem;
@@ -43,6 +43,22 @@
   transform: rotate(45deg);
 }
 .build-disclosure[open] .chevron { transform: rotate(225deg); }
+.build-preview {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .65rem;
+  padding-bottom: .4rem;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.preview-field { min-width: 0; overflow-wrap: anywhere; }
+.preview-item { align-self: center; }
+.preview-item .item-sprite { display: block; width: 1.2rem; height: 1.2rem; }
+.build-disclosure[open] > summary .build-preview { display: none; }
 summary { cursor: pointer; font-weight: 700; }
 summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 

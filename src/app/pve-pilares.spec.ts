@@ -24,7 +24,11 @@ describe('Los seis pilares', () => {
     expect(page.querySelectorAll('#equipo app-pokemon-build')).toHaveLength(6);
     expect([...page.querySelectorAll('#equipo .pokemon-sprite')].map(img => img.getAttribute('src')?.split('/').at(-1)))
       .toEqual(['157.png', '9.png', '468.png', '445.png', '110.png', '584.png']);
-    expect(page.querySelectorAll('#equipo .item-sprite')).toHaveLength(6);
+    expect(page.querySelectorAll('#equipo .build-disclosure')).toHaveLength(6);
+    expect(page.querySelectorAll('#equipo .build-disclosure[open]')).toHaveLength(0);
+    expect(page.querySelectorAll('#equipo summary .item-sprite')).toHaveLength(6);
+    page.querySelector<HTMLElement>('#equipo .build-disclosure > summary')!.click();
+    expect(page.querySelectorAll('#equipo .build-disclosure[open]')).toHaveLength(1);
     const typhlosion = page.querySelector('#equipo app-pokemon-build');
     expect(typhlosion?.textContent).toContain('Typhlosion');
     expect(typhlosion?.textContent).toContain('Rapidez');
