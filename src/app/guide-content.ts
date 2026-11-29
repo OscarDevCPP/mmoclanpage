@@ -19,7 +19,7 @@ export type GuideBlock =
   | { readonly kind: 'breeding-simulator'; readonly id: string }
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }
   | { readonly kind: 'raid-turns'; readonly id: string; readonly turns: readonly RaidTurn[] }
-  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[] }
+  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean }
   | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }
   | { readonly kind: 'disclosure'; readonly id: string; readonly title: string; readonly blocks: readonly GuideBlock[] };

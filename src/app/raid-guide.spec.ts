@@ -9,6 +9,12 @@ import { PVP_GLOSSARY } from './pvp-glossary';
 import { RAID_LINEUPS } from './raid-lineups';
 import { RAID_SETS } from './raid-sets';
 
+function selectTurn(page: Element, number: number) {
+  const picker = page.querySelector<HTMLSelectElement>('app-raid-turns select')!;
+  picker.selectedIndex = number - 1;
+  picker.dispatchEvent(new Event('change'));
+}
+
 async function openHarness() {
   TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   return RouterTestingHarness.create();
@@ -67,8 +73,10 @@ describe('Raids legendarias permanentes', () => {
       expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
       expect(page.querySelectorAll('#equipos > details')).toHaveLength(4);
       for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);
-      expect(page.querySelectorAll('.turns > li')).toHaveLength(counts[index]);
-      for (const turn of page.querySelectorAll('.actions')) expect(turn.children).toHaveLength(4);
+      expect(page.querySelectorAll('app-raid-turns option')).toHaveLength(counts[index]);
+      expect(page.querySelectorAll('app-raid-turns .actions > li')).toHaveLength(4);
+      expect(page.querySelector('app-raid-turns [role=status]')?.textContent).toBe(`Turno 1 de ${counts[index]}`);
+      expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
       expect(page.querySelector('#turnos')?.textContent).toContain('no prueba en cliente');
     }
@@ -88,7 +96,7 @@ describe('Raids legendarias permanentes', () => {
     await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
     const page = () => harness.routeNativeElement!;
     const card = (seat: number, name: string) => [...page().querySelectorAll(`#equipos > details:nth-of-type(${seat}) app-pokemon-build`)]
-      .find(element => element.querySelector('h3')?.textContent === name)!;
+      .find(element => element.querySelector('.build-name')?.textContent === name)!;
     const ivs = (seat: number, name: string) => [...card(seat, name).querySelectorAll('tbody tr td:first-of-type')].map(cell => cell.textContent?.trim());
     expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '≥ 1', '31', '31', '31', '31']);
     expect(ivs(2, 'Suicune')).toEqual(Array(6).fill('31'));
@@ -109,17 +117,53 @@ describe('Raids legendarias permanentes', () => {
     expect(card(1, 'Poliwrath').querySelector('.build-note')?.textContent).toContain('189+ Vel.');
   });
 
+  it('navega turno a turno y conserva el filtro sin ocultar los avisos', async () => {
+    const harness = await openHarness();
+    await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
+    const panel = harness.routeNativeElement!.querySelector('app-raid-turns')!;
+    const previous = panel.querySelector<HTMLButtonElement>('[aria-label="Turno anterior"]')!;
+    const next = panel.querySelector<HTMLButtonElement>('[aria-label="Turno siguiente"]')!;
+    const rows = () => [...panel.querySelectorAll('.actions li')].map(row => row.getAttribute('data-seat'));
+    expect(previous.getAttribute('aria-disabled')).toBe('true');
+    previous.click();
+    harness.detectChanges();
+    expect(panel.querySelector('select')?.selectedIndex).toBe(0);
+    selectTurn(panel.closest('section')!, 3);
+    panel.querySelector<HTMLButtonElement>('button[data-seat="4"]')!.click();
+    harness.detectChanges();
+    expect(rows()).toEqual(['4']);
+    next.click();
+    harness.detectChanges();
+    expect(panel.querySelector('select')?.selectedIndex).toBe(3);
+    expect(rows()).toEqual(['4']);
+    expect(panel.querySelector('.actions')?.textContent).toContain('Objetivo: Stoutland');
+    expect(panel.querySelector('.turn-note')?.textContent).toContain('Poliwrath debe actuar primero');
+    panel.querySelector<HTMLButtonElement>('button[data-seat="0"]')!.click();
+    harness.detectChanges();
+    expect(rows()).toEqual(['1', '2', '3', '4']);
+    selectTurn(panel.closest('section')!, 14);
+    harness.detectChanges();
+    expect(next.getAttribute('aria-disabled')).toBe('true');
+    next.click();
+    harness.detectChanges();
+    expect(panel.querySelector('select')?.selectedIndex).toBe(13);
+  });
+
   it('distingue reinicios, objetivos aliados y movimientos automáticos', async () => {
     const harness = await openHarness();
     await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
     expect(harness.routeNativeElement?.querySelector('.turn-note')?.textContent).toMatch(/Reinicien.*Charizard.*Magmar/);
     await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
-    const turn4 = harness.routeNativeElement?.querySelector('.turn:nth-child(4)');
+    selectTurn(harness.routeNativeElement!, 4);
+    harness.detectChanges();
+    const turn4 = harness.routeNativeElement?.querySelector('.turn-panel');
     expect(turn4?.textContent).toContain('Cambiafuerza');
     expect(turn4?.textContent).toContain('Objetivo: Stoutland');
     expect(turn4?.textContent).toContain('Objetivo: Poliwrath de P1');
     await harness.navigateByUrl(raidCatalogEntry('virizion').path, RaidGuide);
-    const turn12 = harness.routeNativeElement?.querySelector('.turn:nth-child(12)');
+    selectTurn(harness.routeNativeElement!, 12);
+    harness.detectChanges();
+    const turn12 = harness.routeNativeElement?.querySelector('.turn-panel');
     expect(turn12?.textContent).toContain('Excavar (impacto automático)');
   });
 });

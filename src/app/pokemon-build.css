@@ -11,3 +11,21 @@ dt { font-weight:bold; } dd { margin:0; overflow-wrap:anywhere; } ul { margin:0;
 summary { cursor:pointer; font-weight:bold; } summary:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
 
 .build-note { margin: .7rem 0 0; }
+
+.build-disclosure { height: auto; padding: 0; border-color: var(--border); background: var(--bg); }
+.build-disclosure > summary {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+  gap: .65rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .25rem .65rem;
+  list-style: none;
+}
+.build-disclosure > summary::-webkit-details-marker { display: none; }
+.build-disclosure > summary:hover, .build-disclosure[open] > summary { background: var(--surface); }
+.build-disclosure > summary img { width: 2rem; height: 2rem; object-fit: contain; }
+.build-name { font: 700 1rem/1.35 var(--font-title); overflow-wrap: anywhere; }
+.chevron { width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); justify-self: center; }
+.build-disclosure[open] > summary .chevron { transform: rotate(225deg); }
+.build-body { padding: .15rem .7rem .7rem; }

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, signal } from '@angular/core';
 
 /** A missing source statement is not the same as permission to choose anything. */
@@ -44,11 +45,13 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 }
 @Component({
   selector: 'app-pokemon-build',
+  imports: [NgTemplateOutlet],
   templateUrl: './pokemon-build.html',
   styleUrl: './pokemon-build.css',
 })
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
+  readonly collapsible = input(false);
   readonly imageFailed = signal(false);
   readonly stats = STATS;
   readonly statLabels: Record<Stat, string> = { PS: 'PS', Ataque: 'Atq', Defensa: 'Def', 'Ataque Especial': 'Atq. Esp', 'Defensa Especial': 'Def. Esp', Velocidad: 'Vel.' };

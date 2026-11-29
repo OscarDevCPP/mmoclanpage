@@ -42,6 +42,8 @@
 .guide .guide-return { text-align: right; }
 .pillar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
 
+.pillar-cards-list { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+
 .guide-note {
   --note-accent: #8250df;
   --note-ink: color-mix(in srgb, var(--note-accent) 24%, var(--text));

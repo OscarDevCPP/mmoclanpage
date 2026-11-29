@@ -1,5 +1,20 @@
-<article class="build">
-  <header><img [src]="!imageFailed() && build().image?.src || 'pokemon-generic.svg'" [alt]="!imageFailed() && build().image?.alt || ''" (error)="imageFailed.set(true)" width="64" height="64"><h3>{{ build().name }}</h3></header>
+@if (collapsible()) {
+  <details class="build build-disclosure">
+    <summary><ng-container *ngTemplateOutlet="sprite" /><span class="build-name">{{ build().name }}</span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
+  </details>
+} @else {
+  <article class="build">
+    <header><ng-container *ngTemplateOutlet="sprite" /><h3>{{ build().name }}</h3></header>
+    <ng-container *ngTemplateOutlet="requirements" />
+  </article>
+}
+
+<ng-template #sprite>
+  <img [src]="!imageFailed() && build().image?.src || 'pokemon-generic.svg'" [alt]="!imageFailed() && build().image?.alt || ''" (error)="imageFailed.set(true)" width="64" height="64">
+</ng-template>
+
+<ng-template #requirements>
   <table><caption class="visually-hidden">Valores por estadística</caption><thead><tr><th scope="col">Estadística</th><th scope="col">IV</th><th scope="col">EV</th></tr></thead><tbody>
     @for (stat of stats; track stat) { <tr><th scope="row"><span [attr.aria-label]="stat">{{ statLabels[stat] }}</span></th><td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements) }}</td><td [attr.aria-label]="accessible(build().ev[stat])">{{ compact(build().ev[stat], false, build().explicitRequirements) }}</td></tr> }
   </tbody></table>
@@ -8,4 +23,4 @@
     @if (build().explicitRequirements) { <p class="build-note">{{ build().note }}</p> }
     @else { <details><summary>Descripción</summary><p>{{ build().note }}</p></details> }
   }
-</article>
+</ng-template>

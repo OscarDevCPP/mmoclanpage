@@ -1,12 +1,37 @@
-<ol class="turns" role="list" aria-label="Secuencia de la raid">
-  @for (turn of turns(); track turn.number) {
-    <li class="turn">
-      <h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h14v12H3zM7 4v12m6-12v12M3 10h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Turno {{ turn.number }}</h3>
-      @if (turn.note) { <p class="turn-note">{{ turn.note }}</p> }
-      <ol class="actions" role="list" aria-label="Acciones por jugador">
-        @for (action of turn.actions; track $index) {
-          <li>
-            <span class="seat">P{{ $index + 1 }}<span class="sr-only">: jugador {{ $index + 1 }}</span></span>
+@if (currentTurn(); as turn) {
+  <div class="turn-panel">
+    <nav class="turn-nav" aria-label="Navegar por los turnos de la raid">
+      <button type="button" class="turn-arrow" aria-label="Turno anterior" [attr.aria-disabled]="turnIndex() === 0" (click)="goTo(turnIndex() - 1)">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+      </button>
+      <select #turnPicker aria-label="Ir a un turno" (change)="goTo(turnPicker.selectedIndex)">
+        @for (entry of turns(); track entry.number) {
+          <option [selected]="$index === turnIndex()">Turno {{ entry.number }} de {{ turns().length }}</option>
+        }
+      </select>
+      <button type="button" class="turn-arrow" aria-label="Turno siguiente" [attr.aria-disabled]="turnIndex() === turns().length - 1" (click)="goTo(turnIndex() + 1)">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+      </button>
+    </nav>
+    <div class="sr-only" role="status">Turno {{ turn.number }} de {{ turns().length }}</div>
+    <div class="turn-progress" aria-hidden="true">
+      @for (entry of turns(); track entry.number) {
+        <span [class.is-past]="$index < turnIndex()" [class.is-current]="$index === turnIndex()"></span>
+      }
+    </div>
+    <details class="turn-details" open>
+      <summary>Acciones del turno</summary>
+      <div class="seat-filters" role="group" aria-label="Mostrar acciones por puesto">
+        @for (filter of filters; track filter) {
+          <button type="button" [attr.data-seat]="filter" [attr.aria-pressed]="seat() === filter" (click)="seat.set(filter)">
+            {{ filter === 0 ? 'Todos' : 'P' + filter }}
+          </button>
+        }
+      </div>
+      <ul class="actions" role="list" aria-label="Acciones por jugador">
+        @for (action of visibleActions(); track action.seat) {
+          <li [attr.data-seat]="action.seat">
+            <span class="seat">P{{ action.seat }}</span>
             <div>
               @if (action.pokemon) { <span class="pokemon">{{ action.pokemon }}</span> }
               <strong>{{ action.move }}</strong>
@@ -14,7 +39,8 @@
             </div>
           </li>
         }
-      </ol>
-    </li>
-  }
-</ol>
+      </ul>
+    </details>
+    @if (turn.note) { <p class="turn-note"><strong>Nota del turno:</strong> {{ turn.note }}</p> }
+  </div>
+}

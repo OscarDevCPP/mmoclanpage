@@ -1,14 +1,59 @@
 :host { display: block; }
-.turns, .actions { list-style: none; padding: 0; margin: 0; }
-.turn { padding-block: 1rem; border-block-start: 1px solid var(--border); }
-.turn h3 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .45rem; font-size: 1.15em; }
-.turn h3 svg { flex: none; }
-.turn-note { margin: .25rem 0 .75rem; max-width: 68ch; }
-.actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
-.actions li { display: flex; align-items: flex-start; gap: .5rem; padding: .55rem; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: .35rem; overflow-wrap: anywhere; }
-.seat { flex: none; font-size: .8em; font-weight: 750; padding: .12em .25em; border: 1px solid currentColor; border-radius: .2rem; }
-.pokemon, .target, strong { display: block; }
-.target { margin-block-start: .2rem; font-size: .9em; }
+.turn-panel {
+  padding: clamp(.7rem, 3vw, 1.25rem);
+  border-block: 2px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 50%, var(--bg));
+}
+.turn-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: .5rem; }
+.turn-nav button, select, .seat-filters button {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: .25rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 700 .9rem var(--font-body);
+}
+select { width: 100%; padding-inline: .5rem; text-align: center; font: 700 1rem var(--font-title); cursor: pointer; }
+.turn-arrow { display: grid; place-items: center; }
+.turn-arrow svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.turn-arrow[aria-disabled='true'] { opacity: .55; cursor: default; }
+.turn-arrow:not([aria-disabled='true']):hover, select:hover { background: var(--surface); }
+.turn-progress { display: flex; gap: .18rem; margin: .65rem 0 .45rem; }
+.turn-progress span { flex: 1; height: .25rem; background: var(--border); }
+.turn-progress .is-past { background: var(--muted); }
+.turn-progress .is-current { background: var(--accent-text); height: .35rem; }
+.turn-details summary { padding: .4rem 0; min-height: 44px; cursor: pointer; font: 700 .95rem/1.8 var(--font-title); }
+.seat-filters { display: grid; grid-template-columns: minmax(0, 1.45fr) repeat(4, minmax(0, 1fr)); gap: .3rem; }
+[data-seat='1'] { --seat-accent: #4088d7; }
+[data-seat='2'] { --seat-accent: #c78b24; }
+[data-seat='3'] { --seat-accent: #9163d2; }
+[data-seat='4'] { --seat-accent: #329365; }
+.seat-filters button { padding-inline: .12rem; border-block-end: 3px solid var(--seat-accent, var(--border)); }
+.seat-filters button:hover { background: color-mix(in srgb, var(--seat-accent, var(--muted)) 16%, var(--bg)); }
+.seat-filters button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--seat-accent, var(--muted)) 24%, var(--bg));
+  border-color: var(--text);
+  border-block-end-color: var(--seat-accent, var(--text));
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+.actions { list-style: none; padding: 0; margin: .75rem 0 0; }
+.actions li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .65rem;
+  align-items: start;
+  padding: .55rem .7rem;
+  border-inline-start: .25rem solid var(--seat-accent);
+  background: color-mix(in srgb, var(--seat-accent) 9%, var(--bg));
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.actions li + li { border-block-start: 1px solid var(--border); }
+.seat { background: color-mix(in srgb, var(--seat-accent) 22%, var(--bg)); font: 750 .875rem/1.4 var(--font-title); padding: .15rem .4rem; }
+.pokemon, .target, .actions strong { display: block; }
+.pokemon, .target { font-size: .86em; }
+.pokemon { color: var(--muted); }
+.target { margin-top: .15rem; }
+.turn-note { margin: .65rem 0 0; padding: .6rem .75rem; background: var(--surface); border-inline-start: .25rem solid var(--accent-text); font-size: .9em; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 900px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 540px) { .actions { grid-template-columns: minmax(0, 1fr); } }

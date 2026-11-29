@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 
 export interface RaidAction {
   readonly pokemon: string;
@@ -19,4 +19,18 @@ export interface RaidTurn {
 })
 export class RaidTurns {
   readonly turns = input.required<readonly RaidTurn[]>();
+  protected readonly filters = [0, 1, 2, 3, 4] as const;
+  protected readonly seat = signal<(typeof this.filters)[number]>(0);
+  protected readonly turnIndex = linkedSignal({ source: this.turns, computation: () => 0 });
+  protected readonly currentTurn = computed(() => this.turns()[this.turnIndex()]);
+  protected readonly visibleActions = computed(() => {
+    const seat = this.seat();
+    return (this.currentTurn()?.actions ?? [])
+      .map((action, index) => ({ ...action, seat: index + 1 }))
+      .filter(action => seat === 0 || action.seat === seat);
+  });
+
+  protected goTo(index: number): void {
+    if (index >= 0 && index < this.turns().length) this.turnIndex.set(index);
+  }
 }
