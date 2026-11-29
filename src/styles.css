@@ -129,6 +129,14 @@ section h2 { font-family: var(--font-title); text-transform: uppercase; font-siz
 .activity-list a:hover::after { background: linear-gradient(transparent 15%, rgb(0 0 0 / .95) 100%); }
 footer { color: var(--muted); }
 .footer-inner { padding-block: 1.5rem; font-size: .8rem; }
+.site-design-seal {
+  display: inline-block;
+  border-inline-start: 2px solid var(--accent-text);
+  padding-inline-start: .45rem;
+  color: var(--muted);
+  font: 600 .75rem/1.4 var(--font-body);
+}
+.cinematic .site-design-seal { margin-block-start: .25rem; border-color: #ffd18f; color: #fff8ed; }
 @media (max-width: 700px) {
   .page-wrap { padding-block: 1.25rem 2rem; }
   .identity { gap: 1rem; margin-bottom: 2rem; }

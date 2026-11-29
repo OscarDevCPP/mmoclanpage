@@ -2,6 +2,7 @@ import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scrol
 import { Meta } from '@angular/platform-browser';
 import { PresentationState } from './presentation-state';
 import { SiteSearch } from './site-search';
+import { OFFICIAL_SITE_URL } from './site-url';
 import { DOCUMENT, NgOptimizedImage, ViewportScroller } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
@@ -20,6 +21,7 @@ export class App {
   private readonly document = inject(DOCUMENT);
   readonly presentation = inject(PresentationState);
   readonly navigationOpen = signal(false);
+  readonly officialSiteUrl = OFFICIAL_SITE_URL;
 
   closeNavigation(restoreFocus = false): void {
     if (!this.navigationOpen()) return;
@@ -50,7 +52,7 @@ export class App {
         canonical.rel = 'canonical';
         this.document.head.appendChild(canonical);
       }
-      canonical.href = `https://blacktalon.socamaru.site/${path}`;
+      canonical.href = `${OFFICIAL_SITE_URL}${path}`;
     });
     const scroller = inject(ViewportScroller);
     scroller.setOffset(() => {

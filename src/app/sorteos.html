@@ -2,7 +2,7 @@
   <div class="cinematic">
     <div class="atmosphere" aria-hidden="true"></div>
     <div class="cinema-content">
-      <div class="cinema-top"><p>Sorteos semanales · Escena {{ index() + 1 }}/{{ scenes.length }}</p><button class="icon-button" type="button" aria-label="Saltar a la guía" title="Saltar a la guía" data-tooltip="Saltar a la guía" (click)="finish()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l10 7-10 7zM19 5v14"/></svg></button></div>
+      <div class="cinema-top"><div><p>Sorteos semanales · Escena {{ index() + 1 }}/{{ scenes.length }}</p><span class="site-design-seal">Diseño del sitio · Black Talon [URSS]</span></div><button class="icon-button" type="button" aria-label="Saltar a la guía" title="Saltar a la guía" data-tooltip="Saltar a la guía" (click)="finish()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l10 7-10 7zM19 5v14"/></svg></button></div>
       <h2 tabindex="-1">{{ scenes[index()].title }}</h2>
       <div class="scene-stage" [attr.data-scene]="index()"><div class="cinema-art"><ng-container *ngTemplateOutlet="art; context: { $implicit: scenes[index()], priority: true }" /></div></div>
       <div class="dialogue" [attr.data-scene]="index()"><img [ngSrc]="'admins/' + scenes[index()].speaker + '.png'" width="320" height="480" alt=""><div class="bubble"><strong>{{ scenes[index()].speaker }}</strong><p>{{ scenes[index()].text }}</p></div></div>
