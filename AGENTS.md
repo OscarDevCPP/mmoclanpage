@@ -17,6 +17,7 @@ Keep environment changes project-local. Do not install or trial OpenPencil. Gene
 | compendium-guide-authoring | Planning, researching, assembling, or verifying Compendio guides and extending shared guide components | [.agents/skills/compendium-guide-authoring/SKILL.md](.agents/skills/compendium-guide-authoring/SKILL.md) |
 | compendio-editorial | Writing, editing, or proofreading the Compendio’s educational content in Spanish | [.agents/skills/compendio-editorial/SKILL.md](.agents/skills/compendio-editorial/SKILL.md) |
 | web-design-guidelines | Reviewing existing UI for usability and accessibility issues | [.agents/skills/web-design-guidelines/SKILL.md](.agents/skills/web-design-guidelines/SKILL.md) |
+| seo-audit | Auditing site-wide crawlability, indexing, metadata, content, and search performance | [.agents/skills/seo-audit/SKILL.md](.agents/skills/seo-audit/SKILL.md) |
 | write-docs-github (global, if available) | Creating, updating, or reviewing project documentation | — |
 
 ## Documentation
