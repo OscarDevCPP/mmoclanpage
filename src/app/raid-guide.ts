@@ -8,6 +8,7 @@ import { RAID_BUILD_NOTES } from './raid-build-checks';
 import { RAID_SETS, type RaidBuildValue, type RaidSet, type RaidStatValue } from './raid-sets';
 import { RAID_GLOSSARY, raidTerm } from './raid-glossary';
 import { RAID_DETAILS } from './raid-details';
+import { RAID_ROUTES } from './raid-routes';
 import { RAID_LINEUPS, type RaidPokemon } from './raid-lineups';
 
 const DEX = 'https://forums.pokemmo.com/index.php?/topic/185042-perfect-your-pok%C3%A9dex-everything-you-can-register/&do=findComment&comment=2249770';
@@ -110,12 +111,19 @@ function bossGuide(id: RaidId): GuideDefinition {
   const [plan, location, mechanics, parties, turns, alternatives] = meta.contents;
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
+  const route = RAID_ROUTES[id];
+  const routeFigures = route.figures.map(({ file, alt, caption }): GuideBlock => ({
+    kind: 'image', id: `ruta-${file}`, src: `compendio/raids/rutas/${file}.svg`, alt, caption, width: 640, height: 412, layout: 'wide',
+  }));
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
     section(plan,
       paragraph('estrategia-elegida', 'En esta guía usamos la strat ', { text: raid.strategy, marks: [{ kind: 'strong' }] }, '.'),
       paragraph('resumen', raid.opening[0]),
       paragraph('plan-del-link', raid.opening[1])),
     section(location, paragraph('ruta', raid.location),
+      ...routeFigures,
+      list('ruta-pasos', route.steps, true),
+      paragraph('ruta-en-video', link(route.video.title, route.video.url)),
       paragraph('antes-de-entrar', 'Si es tu primera raid, consulta ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('cómo formar un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
     section(mechanics, list('mecanicas-raid', raid.mechanics),
       ...(raid.mechanicsNote ? [note('nota-mecanica', raid.mechanicsNote)] : [])),

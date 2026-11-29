@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412">
+  <title>Terrakion · entra desde la Liga</title>
+  <desc>Salida de la Liga: Entra en la cueva del lado derecho. Sala con dos escaleras: Toma la escalera de la izquierda. Sala siguiente: Usa la abertura de la izquierda.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#e6aa72"/></marker></defs>
+  <rect x="1" y="1" width="638" height="410" rx="12" fill="#1c2228" stroke="#52616d" stroke-width="2"/>
+  <path d="M20 56H620" stroke="#e6aa72" stroke-width="2"/>
+  <text x="21" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="27" fill="#f8f3eb">Terrakion · entra desde la Liga</text>
+  <g transform="translate(20 67)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e6aa72" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 76V42l33-22 32 22v34M30 75V49l21-14 21 14v26M12 84h80"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e6aa72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="36" r="2.5"/><polyline points="4,36 53,36 53,10" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e6aa72"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">1</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Salida de la Liga</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Entra en la cueva del lado derecho.</text>
+  </g>
+  <g transform="translate(20 170)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e6aa72" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 80h21V64h19V47h19V30h16"/><path d="M14 90h77"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e6aa72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="54" cy="36" r="2.5"/><polyline points="54,36 13,36 13,10" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e6aa72"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">2</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Sala con dos escaleras</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Toma la escalera de la izquierda.</text>
+  </g>
+  <g transform="translate(20 273)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e6aa72" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 81 17 49l24-24 18-5 26 28 5 33z"/><path d="M35 81V60l16-15 15 15v21"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e6aa72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="54" cy="33" r="2.5"/><polyline points="54,33 12,33" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e6aa72"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">3</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Sala siguiente</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Usa la abertura de la izquierda.</text>
+  </g>
+  <text x="21" y="392" font-family="system-ui, sans-serif" font-size="18" fill="#e5ddd4">Esquema de ruta · no a escala</text>
+</svg>

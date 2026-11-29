@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412">
+  <title>Meloetta · en tren a Pueblo Biscuit</title>
+  <desc>Ciudad Mayólica: Entra en la estación. Tren a Pueblo Biscuit: Toma la línea marrón. Pueblo Biscuit: Busca la plataforma con el altar.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#e7c779"/></marker></defs>
+  <rect x="1" y="1" width="638" height="410" rx="12" fill="#1c2228" stroke="#52616d" stroke-width="2"/>
+  <path d="M20 56H620" stroke="#e7c779" stroke-width="2"/>
+  <text x="21" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="27" fill="#f8f3eb">Meloetta · en tren a Pueblo Biscuit</text>
+  <g transform="translate(20 67)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e7c779" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 45 51 18l37 27zm8 2v33h60V47m-31 33V58h15v22M12 87h78"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e7c779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="39" r="2.5"/><polyline points="4,39 30,39 30,9" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e7c779"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">1</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Ciudad Mayólica</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Entra en la estación.</text>
+  </g>
+  <g transform="translate(20 170)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e7c779" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="20" width="59" height="51" rx="8"/><path d="M30 30h42v21H30zM42 71l-13 18m30-18 13 18M33 83h34"/><path d="M32 60h5m28 0h5"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e7c779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="29" r="2.5"/><polyline points="4,29 53,29" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e7c779"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">2</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Tren a Pueblo Biscuit</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Toma la línea marrón.</text>
+  </g>
+  <g transform="translate(20 273)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#e7c779" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 60 24 51l23-9 26 9-3 9m-45 0H75v25H25zM45 60h16v25M45 68h16m-16 8h16M43 40V25m17 15V25M51 37V18"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#e7c779" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="34" r="2.5"/><polyline points="4,34 28,34 28,12 56,12" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#e7c779"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">3</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Pueblo Biscuit</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Busca la plataforma con el altar.</text>
+  </g>
+  <text x="21" y="392" font-family="system-ui, sans-serif" font-size="18" fill="#e5ddd4">Esquema de ruta · no a escala</text>
+</svg>

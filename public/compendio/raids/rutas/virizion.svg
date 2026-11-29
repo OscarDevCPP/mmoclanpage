@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412">
+  <title>Virizion · desvío del Bosque Azulejo</title>
+  <desc>Bosque Azulejo: Ubica el camino principal. Desvío al este: Busca el paso hacia el lado derecho. Claro Reflexión: Sigue hacia el norte hasta el claro.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#82cc9e"/></marker></defs>
+  <rect x="1" y="1" width="638" height="410" rx="12" fill="#1c2228" stroke="#52616d" stroke-width="2"/>
+  <path d="M20 56H620" stroke="#82cc9e" stroke-width="2"/>
+  <text x="21" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="27" fill="#f8f3eb">Virizion · desvío del Bosque Azulejo</text>
+  <g transform="translate(20 67)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#82cc9e" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m16 66 18-29 18 29zm-4 11h44l-7-11m-16 11v14m17-39 16-28 20 28zm5 13h35l-7-13m-14 13v23"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#82cc9e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="31" cy="40" r="2.5"/><polyline points="31,40 31,11" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#82cc9e"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">1</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Bosque Azulejo</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Ubica el camino principal.</text>
+  </g>
+  <g transform="translate(20 170)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#82cc9e" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 32q10-9 20 0t20 0t20 0t20 0M13 51q10-9 20 0t20 0t20 0t20 0M13 70q10-9 20 0t20 0t20 0t20 0"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#82cc9e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="35" r="2.5"/><polyline points="4,35 53,35" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#82cc9e"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">2</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Desvío al este</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Busca el paso hacia el lado derecho.</text>
+  </g>
+  <g transform="translate(20 273)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#82cc9e" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 60 24 51l23-9 26 9-3 9m-45 0H75v25H25zM45 60h16v25M45 68h16m-16 8h16M43 40V25m17 15V25M51 37V18"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#82cc9e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="31" cy="40" r="2.5"/><polyline points="31,40 31,10" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#82cc9e"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">3</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Claro Reflexión</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Sigue hacia el norte hasta el claro.</text>
+  </g>
+  <text x="21" y="392" font-family="system-ui, sans-serif" font-size="18" fill="#e5ddd4">Esquema de ruta · no a escala</text>
+</svg>

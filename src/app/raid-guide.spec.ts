@@ -83,6 +83,12 @@ describe('Raids legendarias permanentes', () => {
         expect(page.querySelector(`.contents a[href="${meta.path}#${item.id}"]`)).toBeTruthy();
         expect(page.querySelector(`section[id="${item.id}"]`)).toBeTruthy();
       }
+      const location = page.querySelector('#ubicacion')!;
+      const routeImages = [...location.querySelectorAll('figure img')];
+      expect(routeImages).toHaveLength(id === 'heatran' ? 2 : 1);
+      expect(routeImages.every(img => img.hasAttribute('alt') && img.getAttribute('src')?.startsWith('compendio/raids/rutas/'))).toBe(true);
+      expect(location.querySelector('ol li')).toBeTruthy();
+      expect(location.querySelector('a[href*="youtube.com/watch"]')?.getAttribute('href')).toContain('&t=');
       expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
       expect(page.querySelectorAll('#equipos > details')).toHaveLength(4);
       for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);

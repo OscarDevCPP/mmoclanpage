@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="412" viewBox="0 0 640 412">
+  <title>Cresselia · del puerto a la isla</title>
+  <desc>Ciudad Canal: Toma el barco del puerto. Isla Plenilunio: Sube por las escaleras al este. Claro de la isla: Desde las escaleras, ve al norte.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#cab8ed"/></marker></defs>
+  <rect x="1" y="1" width="638" height="410" rx="12" fill="#1c2228" stroke="#52616d" stroke-width="2"/>
+  <path d="M20 56H620" stroke="#cab8ed" stroke-width="2"/>
+  <text x="21" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="27" fill="#f8f3eb">Cresselia · del puerto a la isla</text>
+  <g transform="translate(20 67)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#cab8ed" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 55H85L72 78H33Z"/><path d="M42 55V23H63L72 40H42"/><path d="M8 87q10-8 20 0t20 0t20 0t20 0"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#cab8ed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="34" r="2.5"/><polyline points="4,34 28,34 28,17 56,17" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#cab8ed"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">1</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Ciudad Canal</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Toma el barco del puerto.</text>
+  </g>
+  <g transform="translate(20 170)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#cab8ed" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 80h21V64h19V47h19V30h16"/><path d="M14 90h77"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#cab8ed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="39" r="2.5"/><polyline points="4,39 37,39 37,10 56,10" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#cab8ed"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">2</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Isla Plenilunio</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Sube por las escaleras al este.</text>
+  </g>
+  <g transform="translate(20 273)">
+    <rect width="600" height="94" rx="6" fill="#29323a"/>
+    <rect x="44" y="8" width="161" height="78" rx="3" fill="#202830" stroke="#44535e"/>
+    <g transform="translate(47 12) scale(.72)" fill="none" stroke="#cab8ed" opacity=".86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m16 66 18-29 18 29zm-4 11h44l-7-11m-16 11v14m17-39 16-28 20 28zm5 13h35l-7-13m-14 13v23"/></g>
+    <g transform="translate(119 13) scale(1.2)" fill="none" stroke="#cab8ed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="4" cy="39" r="2.5"/><polyline points="4,39 30,39 30,9" marker-end="url(#arrow)"/></g>
+    <circle cx="23" cy="47" r="14" fill="#cab8ed"/><text x="23" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="19" fill="#182027">3</text>
+    <text x="222" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="24" fill="#f8f3eb">Claro de la isla</text>
+    <text x="222" y="65" font-family="system-ui, sans-serif" font-size="19" fill="#e5ddd4">Desde las escaleras, ve al norte.</text>
+  </g>
+  <text x="21" y="392" font-family="system-ui, sans-serif" font-size="18" fill="#e5ddd4">Esquema de ruta · no a escala</text>
+</svg>
