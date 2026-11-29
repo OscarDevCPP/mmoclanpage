@@ -9,8 +9,7 @@ export const RAID_BUILD_NOTES: Readonly<Record<RaidId, Readonly<Partial<Record<s
     '4:Arcanine': 'Debe ser más lento que el Staraptor de P2.',
   },
   cresselia: {
-    '1:Darmanitan': 'Su Velocidad final debe quedar por debajo de 269.',
-    '4:Gengar': 'Debe actuar después de Sharpedo y antes de Cresselia.',
+    '3:Krookodile': 'Si cae por un crítico antes del turno 6, entra Blissey; sigue el orden bajo Espacio Raro.',
   },
   meloetta: {
     '1:Suicune': 'No redondees la Defensa Especial a 31 IV: el PDF exige exactamente 20.',

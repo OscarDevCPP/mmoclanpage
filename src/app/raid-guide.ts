@@ -66,7 +66,6 @@ function introduction(): GuideDefinition {
 
 const SET_PASTES: Partial<Record<RaidId, readonly (string | null)[]>> = {
   heatran: ['0f64fb12986f6d67', '1ea8e9cac231acb2', '36f2e46188f903cf', '9145e36c674749c3'],
-  cresselia: ['02d05b5fe3dcaf10', '56d8c266c54a9384', '4f8b5d5ad4943274', '8beb33286adae4c6'],
   virizion: ['af8a0388587ea3c5', null, 'a354a9f597c57c35', 'e47f22044139c662'],
 };
 function requirement(value?: RaidBuildValue): Requirement<string> {
@@ -117,6 +116,7 @@ function bossGuide(id: RaidId): GuideDefinition {
       paragraph('variante', `Los cuatro equipos de abajo corresponden a ${raid.strategy}. Estrategia de ${raid.credit}`),
       paragraph('sets-originales', 'Abre tu puesto y luego la ficha del Pokémon que quieras consultar. Los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' pueden ser valores exactos, rangos o recomendaciones. Un guion no equivale a 0: la ficha no da un valor concreto. Si la nota marca una Velocidad u otra estadística final, comprueba ese valor en tu Pokémon con el set preparado.'),
       paragraph('comparar-set', 'Antes de comprar o criar, contrasta el ', raidTerm('set', 'set'), ' de tu puesto con ', link('la estrategia original', raid.written), '.'),
+      ...(raid.preparation ? [paragraph('preparacion-especifica', raid.preparation)] : []),
       ...lineup.parties.map((party, i): GuideBlock => {
         const paste = SET_PASTES[id]?.[i];
         return { kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
@@ -139,7 +139,7 @@ function bossGuide(id: RaidId): GuideDefinition {
       paragraph('vigencia-alternativas', 'Estas referencias externas no están probadas por nosotros en el cliente actual. La decisión queda en manos de su Link: antes de criar o comprar, comprueben si la raid cambió desde la publicación y revisen los sets, el orden y los objetivos. No mezclen equipos y turnos de guías distintas.')),
   ], footer: sources(list('fuentes-de-estrategia', [
     [link(`${raid.strategy} — estrategia escrita y sets`, raid.written)], [link('Contraste escrito', raid.crosscheck)],
-    [link(raid.videoLabel, raid.video)], [link('Localización y disponibilidad', LEGENDS)],
+    [link(raid.videoLabel, raid.video)], ...(raid.references ?? []).map(ref => [link(ref.title, ref.url)]), [link('Localización y disponibilidad', LEGENDS)],
     [link('Nombres de movimientos de quinta generación', 'https://www.pkmnstats.com/dex/quinta/movimientos/'), text(' y '), link('referencia comunitaria de objetos de PokeMMO en español', 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json')],
   ]), paragraph('limite-video', 'Los vídeos se ofrecen como referencia visual; no se cotejaron fotograma a fotograma. Si el vídeo corresponde a otra revisión, sigue la fuente escrita de esta guía.')) };
 }

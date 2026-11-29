@@ -59,7 +59,7 @@ describe('Raids legendarias permanentes', () => {
   it('registra y renderiza seis guías con cuatro equipos, turnos, fuentes y enlaces de vuelta', async () => {
     const harness = await openHarness();
     const pve = GUIDE_CATEGORIES.find(group => group.id === 'pve')!;
-    const counts = [9, 11, 11, 9, 14, 15];
+    const counts = [9, 12, 11, 9, 14, 15];
     for (const [index, id] of RAID_IDS.entries()) {
       const meta = raidCatalogEntry(id);
       expect(pve.guides.some(guide => guide.path === meta.path)).toBe(true);
@@ -86,6 +86,28 @@ describe('Raids legendarias permanentes', () => {
       expect(page.textContent).not.toMatch(/(?:Gafas|Pañuelo|Cinta) Elección|Banda Aguante/);
       expect(page.querySelector('#otras-estrategias')?.textContent).toContain('No mezclen equipos y turnos');
     }
+  });
+
+  it('usa Combo Latino V2 en Cresselia sin mezclar equipos ni turnos con la estrategia anterior', async () => {
+    const harness = await openHarness();
+    await harness.navigateByUrl(raidCatalogEntry('cresselia').path, RaidGuide);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#plan')?.textContent).toContain('Combo Latino V2');
+    expect(page.querySelector('#equipos')?.textContent).not.toContain('Hippowdon');
+    expect([...page.querySelectorAll('.actions li strong')].map(node => node.textContent)).toEqual(Array(4).fill('Golpe Bajo'));
+    expect([...page.querySelectorAll('#equipos > details a')].map(a => a.getAttribute('href')))
+      .toEqual(Array(4).fill('https://adefz5ds.github.io/PokeMMO-Guides-Hub/guides/raid-cresselia.html'));
+    expect(page.querySelector('#otras-estrategias a')?.textContent).toContain('The Three Musketeers v2.1');
+    expect(RAID_SETS.cresselia['4:Gengar']?.ev?.Velocidad).toBeUndefined();
+    expect(RAID_SETS.cresselia['4:Gengar']?.note).toContain('por encima del máximo de 510');
+    selectTurn(page, 4);
+    harness.detectChanges();
+    expect([...page.querySelectorAll('.actions .target')].map(node => node.textContent))
+      .toEqual(['Objetivo: Cresselia', 'Objetivo: Lilligant']);
+    selectTurn(page, 6);
+    harness.detectChanges();
+    expect(page.querySelector('.actions [data-seat="3"]')?.textContent).toContain('Krookodile o Blissey');
+    expect(page.querySelector('.turn-note')?.textContent).toContain('cayó por un crítico');
   });
 
   it('mantiene fuente y requisitos por puesto para los 144 Pokémon', async () => {
