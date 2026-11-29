@@ -112,8 +112,8 @@ function bossGuide(id: RaidId): GuideDefinition {
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
   const route = RAID_ROUTES[id];
-  const routeFigures = route.figures.map(({ file, alt, caption }): GuideBlock => ({
-    kind: 'image', id: `ruta-${file}`, src: `compendio/raids/rutas/${file}.svg`, alt, caption, width: 640, height: 412, layout: 'wide',
+  const routeFigures = route.figures.map(({ file, alt, caption, width, height }): GuideBlock => ({
+    kind: 'image', id: `ruta-${file}`, src: `compendio/raids/rutas/${file}.webp`, alt, caption, width, height, layout: 'wide',
   }));
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
     section(plan,
@@ -121,8 +121,8 @@ function bossGuide(id: RaidId): GuideDefinition {
       paragraph('resumen', raid.opening[0]),
       paragraph('plan-del-link', raid.opening[1])),
     section(location, paragraph('ruta', raid.location),
-      ...routeFigures,
       list('ruta-pasos', route.steps, true),
+      ...routeFigures,
       paragraph('ruta-en-video', link(route.video.title, route.video.url)),
       paragraph('antes-de-entrar', 'Si es tu primera raid, consulta ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('cómo formar un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
     section(mechanics, list('mecanicas-raid', raid.mechanics),

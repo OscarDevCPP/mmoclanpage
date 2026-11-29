@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { GUIDE_CATEGORIES } from './guide-catalog';
 import { RAID_IDS, RAID_INTRO, raidCatalogEntry } from './raid-catalog';
 import { RaidGuide } from './raid-guide';
+import { RAID_ROUTES } from './raid-routes';
 import { RAID_DETAILS } from './raid-details';
 import { PVP_GLOSSARY } from './pvp-glossary';
 import { RAID_LINEUPS } from './raid-lineups';
@@ -85,8 +86,9 @@ describe('Raids legendarias permanentes', () => {
       }
       const location = page.querySelector('#ubicacion')!;
       const routeImages = [...location.querySelectorAll('figure img')];
-      expect(routeImages).toHaveLength(id === 'heatran' ? 2 : 1);
-      expect(routeImages.every(img => img.hasAttribute('alt') && img.getAttribute('src')?.startsWith('compendio/raids/rutas/'))).toBe(true);
+      expect(routeImages).toHaveLength(RAID_ROUTES[id].figures.length);
+      expect(routeImages.length).toBeGreaterThan(0);
+      expect(routeImages.every(img => img.hasAttribute('alt') && /^compendio\/raids\/rutas\/.+\.webp$/.test(img.getAttribute('src') ?? ''))).toBe(true);
       expect(location.querySelector('ol li')).toBeTruthy();
       expect(location.querySelector('a[href*="youtube.com/watch"]')?.getAttribute('href')).toContain('&t=');
       expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
