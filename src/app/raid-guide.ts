@@ -43,7 +43,7 @@ function introduction(): GuideDefinition {
       ])),
     section(group,
       paragraph('donde-buscar', 'Empieza por el chat de tu equipo. Si eres de Black Talon [URSS], pregunta quién quiere hacer el mismo jefe y acuerden horario. Si faltan personas, puedes consultar el chat del juego o una comunidad dedicada como Raid Den.'),
-      paragraph('ejemplo-link', 'Ejemplo: «Heatran · Dig 4.0. Busco tres para el sábado a las 8 p. m. (Perú). Puedo hacer J1; faltan J2–J4. Es mi primera vez. Revisamos equipos y turnos antes de entrar».'),
+      paragraph('ejemplo-link', 'Ejemplo de chat: «+3 HEATRAN - STRAT DIG 4.0 - SOY P1».'),
       paragraph('invitar', 'En PC, haz clic derecho en un amigo y elige «Invite to Link». Reúne a cuatro personas en total, incluyéndote, antes de abrir el combate: no cuentes con un emparejamiento automático.')),
     section(preparation,
       list('checklist', [
