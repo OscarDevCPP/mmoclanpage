@@ -1,19 +1,22 @@
-.guide { max-width: 72ch; font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem); line-height: 1.7; }
+.guide { max-width: 66ch; font-size: clamp(1.0625rem, 1rem + .15vw, 1.125rem); line-height: 1.7; }
 .guide a { color: var(--accent-text); text-underline-offset: .16em; }
 .guide header { margin: 2rem 0; }
 .guide h1 { font-family: var(--font-title); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
-.guide header p { color: var(--muted); margin-top: .5rem; }
-.guide h2, .guide h3 { font-family: var(--font-title); line-height: 1.2; margin: 1.5em 0 .5em; }
-.guide section h2 { font-size: 1.5em; text-transform: uppercase; border-bottom: 2px solid currentColor; padding-bottom: .3em; }
+.guide > header p { color: var(--muted); margin-top: .5rem; font-family: var(--font-title); font-weight: 600; }
+.guide h2, .guide h3 { font-weight: 600; line-height: 1.2; margin: 1.5em 0 .5em; }
+.guide section h2 { font-size: 1.5em; text-transform: none; border-bottom: 2px solid currentColor; padding-bottom: .3em; }
 .guide h3 { font-size: 1.15em; }
 .guide p, .guide ul { margin: 0 0 1em; }
+.guide section > :is(p, ul, ol),
+.guide footer > :is(p, ul, ol),
+.guide .guide-note-body { max-inline-size: var(--reading-measure); }
 .guide li { margin-bottom: .4em; }
 .guide section { scroll-margin-top: 6rem; }
 .contents { border-left: .25rem solid var(--accent-text); padding-left: 1.2rem; }
 .contents h2 { font-size: 1.4em; }
 .diagram { width: min(100%, 25rem); height: auto; margin: 1.5rem auto; fill: none; stroke: var(--accent-text); stroke-width: 2; }
 .diagram rect { fill: var(--surface); }
-.diagram text { fill: var(--text); stroke: none; font: 14px Verdana, sans-serif; text-anchor: middle; }
+.diagram text { fill: var(--text); stroke: none; font: 14px var(--font-body); text-anchor: middle; }
 
 /* Positioned after rendering against the viewport, without changing the sentence flow. */
 .glossary-trigger { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2em; }
@@ -30,7 +33,7 @@
 
 .guide .guide-advice { background: var(--surface); padding: clamp(1rem, 3vw, 1.5rem); }
 .guide .advice-label { display: block; margin-bottom: .5rem; color: var(--muted); font-size: .85em; font-weight: bold; }
-.guide .guide-advice h3 { font-family: inherit; font-size: 1.1em; font-weight: bold; line-height: 1.45; margin: 0 0 1rem; }
+.guide .guide-advice h3 { font-size: 1.1em; line-height: 1.45; margin: 0 0 1rem; }
 .guide .guide-advice p:last-child { margin-bottom: 0; }
 .guide .guide-return { text-align: right; }
 .pillar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }

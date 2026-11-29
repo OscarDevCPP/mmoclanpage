@@ -1,7 +1,20 @@
 @font-face {
-  font-family: 'Oxanium';
-  src: url('../public/fonts/Oxanium.ttf') format('truetype');
-  font-weight: 200 800;
+  font-family: 'Bricolage Grotesque';
+  src: url('../public/fonts/BricolageGrotesque.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../public/fonts/AtkinsonHyperlegibleNext.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../public/fonts/AtkinsonHyperlegibleNext-Italic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: italic;
   font-display: swap;
 }
 :root {
@@ -17,11 +30,13 @@
   --border: #a98c82;
   --focus: #781410;
   --shadow: #d1b6aa;
-  --font-title: 'Oxanium', sans-serif;
+  --font-title: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', sans-serif;
+  --reading-measure: 50ch;
   --space-small: 0.5rem;
   --space-medium: 1rem;
   --space-large: 2rem;
-  font-family: Verdana, Geneva, sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   scroll-behavior: smooth;
@@ -45,7 +60,9 @@
 /* Minimal reset adapted from https://www.joshwcomeau.com/css/custom-css-reset/ */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, ul { margin: 0; }
-body { line-height: 1.5; }
+body { line-height: 1.6; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); }
+h3, h4, h5, h6 { font-weight: 600; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; }
@@ -70,7 +87,7 @@ button { cursor: pointer; }
 .identity p { color: var(--muted); font-size: .85rem; }
 section + section { margin-top: 3rem; }
 section h2 { font-family: var(--font-title); text-transform: uppercase; font-size: 1.7rem; border-bottom: 2px solid var(--accent-text); padding-bottom: .4rem; margin-bottom: 1.2rem; }
-.prose { max-width: 78ch; }
+.prose { max-inline-size: var(--reading-measure); }
 .prose p { line-height: 1.7; margin-bottom: 1rem; }
 .roster { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
 .roster figure { flex: 1 1 140px; max-width: 180px; text-align: center; }

@@ -8,14 +8,14 @@
 .cinema-art > * { min-height: 300px; }
 .dialogue { display: flex; align-items: center; width: min(100%, 900px); margin: 1.25rem 0; gap: 1rem; }
 .dialogue img { width: clamp(80px, 12vw, 160px); image-rendering: pixelated; flex: none; transform: rotate(-4deg); }
-.bubble { min-width: 0; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; border-radius: 18px; padding: 1rem 1.3rem; font: clamp(1.05rem, 1.4vw, 1.2rem)/1.5 Verdana,sans-serif; box-shadow: 0 5px 18px #0008; }
+.bubble { min-width: 0; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; border-radius: 18px; padding: 1rem 1.3rem; font: clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--font-body); box-shadow: 0 5px 18px #0008; }
 .bubble strong { color: #722a25; } .bubble p { margin: .4rem 0 0; }
 .dialogue[data-scene="1"], .dialogue[data-scene="3"], .dialogue[data-scene="5"] { margin-left: auto; flex-direction: row-reverse; }
 .dialogue[data-scene="1"] img, .dialogue[data-scene="3"] img, .dialogue[data-scene="5"] img { transform: rotate(4deg); }
 .cinema-controls { margin-top: .75rem; }
 .icon-button { position: relative; display: inline-grid; place-items: center; width: 48px; min-width: 48px; height: 48px; padding: 9px; cursor: pointer; }
 .icon-button svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.icon-button::after { content: attr(data-tooltip); position: absolute; z-index: 5; bottom: calc(100% + 8px); right: 0; width: max-content; max-width: 220px; padding: .4rem .6rem; background: #24201e; color: #fff; border: 1px solid #fff; font: .85rem/1.3 Verdana,sans-serif; opacity: 0; pointer-events: none; }
+.icon-button::after { content: attr(data-tooltip); position: absolute; z-index: 5; bottom: calc(100% + 8px); right: 0; width: max-content; max-width: 220px; padding: .4rem .6rem; background: #24201e; color: #fff; border: 1px solid #fff; font: .85rem/1.3 var(--font-body); opacity: 0; pointer-events: none; }
 .icon-button:focus-visible::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .icon-button:hover::after { opacity: 1; }

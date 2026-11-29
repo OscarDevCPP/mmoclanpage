@@ -27,7 +27,7 @@ h1 { margin-block: .45rem; font: bold clamp(2.35rem, 7vw, 4rem)/1 var(--font-tit
 .back-to-search svg { width: 1rem; flex: none; }
 .entry { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem .5rem; padding: .85rem .25rem 1rem; border-bottom: 1px solid var(--border); }
 .entry h3 { margin: 0; font: bold 1.45rem/1.2 var(--font-title); }
-.entry p { grid-column: 1 / -1; max-width: 66ch; margin: 0; }
+.entry p { grid-column: 1 / -1; max-inline-size: var(--reading-measure); margin: 0; }
 .entry .aliases, .entry .example, .entry .related { font-size: .875rem; color: var(--muted); }
 .entry .example { padding-inline-start: .6em; border-inline-start: .15rem solid var(--border); margin-block: .2rem; }
 .entry:target { background: var(--surface); }

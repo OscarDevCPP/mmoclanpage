@@ -14,7 +14,7 @@
 .compendium li { margin: .35rem 0; }
 .compendium li ul { margin: .35rem 0 .8rem; }
 .compendium .chapter { margin-top: 2rem; }
-.compendium .state, .compendium .level { font: .8em Verdana, sans-serif; color: var(--muted); }
+.compendium .state, .compendium .level { font: .8em var(--font-body); color: var(--muted); }
 .replay { margin-top: 1.2rem; }
 .replay::after { left: 0; right: auto; }
 .compendium .category { border-bottom: 1px solid var(--muted); }
