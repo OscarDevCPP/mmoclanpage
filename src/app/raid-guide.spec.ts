@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { GUIDE_CATEGORIES } from './guide-catalog';
 import { RAID_IDS, RAID_INTRO, raidCatalogEntry } from './raid-catalog';
 import { RaidGuide } from './raid-guide';
+import { RAID_DETAILS } from './raid-details';
 import { PVP_GLOSSARY } from './pvp-glossary';
 import { RAID_LINEUPS } from './raid-lineups';
 import { RAID_SETS } from './raid-sets';
@@ -73,7 +74,10 @@ describe('Raids legendarias permanentes', () => {
       const page = harness.routeNativeElement!;
       expect(page.querySelector('h1')?.textContent).toBe(meta.title);
       expect(page.querySelector('.guide > section')?.id).toBe('plan');
-      expect(page.querySelectorAll('#plan > p')).toHaveLength(2);
+      const opening = [...page.querySelectorAll('#plan > p')];
+      expect(opening).toHaveLength(3);
+      expect(opening[0]?.querySelector('strong')?.textContent).toBe(RAID_DETAILS[id].strategy);
+      expect(opening[0]?.textContent).toBe(`En esta guía usamos la strat ${RAID_DETAILS[id].strategy}.`);
       expect(page.querySelector('#plan a')).toBeNull();
       for (const item of meta.contents) {
         expect(page.querySelector(`.contents a[href="${meta.path}#${item.id}"]`)).toBeTruthy();

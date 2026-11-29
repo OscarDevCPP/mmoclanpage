@@ -111,7 +111,10 @@ function bossGuide(id: RaidId): GuideDefinition {
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
-    section(plan, paragraph('resumen', raid.opening[0]), paragraph('plan-del-link', raid.opening[1])),
+    section(plan,
+      paragraph('estrategia-elegida', 'En esta guía usamos la strat ', { text: raid.strategy, marks: [{ kind: 'strong' }] }, '.'),
+      paragraph('resumen', raid.opening[0]),
+      paragraph('plan-del-link', raid.opening[1])),
     section(location, paragraph('ruta', raid.location),
       paragraph('antes-de-entrar', 'Si es tu primera raid, consulta ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('cómo formar un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
     section(mechanics, list('mecanicas-raid', raid.mechanics),
