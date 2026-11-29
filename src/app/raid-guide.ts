@@ -105,7 +105,7 @@ function build(id: RaidId, seat: number, pokemon: RaidPokemon): PokemonBuild {
 
 function bossGuide(id: RaidId): GuideDefinition {
   const meta = raidCatalogEntry(id);
-  const [location, mechanics, parties, turns] = meta.contents;
+  const [location, mechanics, parties, turns, alternatives] = meta.contents;
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
@@ -114,7 +114,7 @@ function bossGuide(id: RaidId): GuideDefinition {
     section(mechanics, list('mecanicas-raid', raid.mechanics)),
     section(parties,
       paragraph('variante', `${raid.strategy}. ${raid.credit}`),
-      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Abre solo las fichas que quieras consultar. Las fichas distinguen valores exactos, rangos y recomendaciones. «Libre» indica que la fuente no fija ese valor. Un guion indica que la ficha no especifica ese valor. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
+      paragraph('sets-originales', 'Comprueba los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' de tu puesto antes de criar o comprar. Abre solo las fichas que quieras consultar. Las fichas distinguen valores exactos, rangos y recomendaciones. Un guion indica que la ficha no da un valor concreto; no equivale a 0. Si hay un objetivo de Velocidad u otra estadística final, respétalo aunque puedas conseguirlo con distintos IV o EV.'),
       paragraph('comparar-set', 'No mezcles variantes. Comprueba el ', raidTerm('set', 'set'), ' y las alternativas con ', link('la estrategia escrita', raid.written), '.'),
       ...lineup.parties.map((party, i): GuideBlock => {
         const paste = SET_PASTES[id]?.[i];
@@ -132,6 +132,10 @@ function bossGuide(id: RaidId): GuideDefinition {
           target: raid.targets[i + 1]?.[j + 1],
         })),
       })) }),
+    section(alternatives,
+      paragraph('elegir-estrategia', `Esta guía desarrolla solo ${raid.strategy}. Si tu Link prefiere otra opción por los Pokémon que ya tiene o por cómo se reparten los puestos, acuerden una sola versión para los cuatro.`),
+      list('referencias-alternativas', raid.alternatives.map(option => [link(option.title, option.url), text(`. ${option.context}`)])),
+      paragraph('vigencia-alternativas', 'Estas referencias externas no están probadas por nosotros en el cliente actual. La decisión queda en manos de su Link: antes de criar o comprar, comprueben si la raid cambió desde la publicación y revisen los sets, el orden y los objetivos. No mezclen equipos y turnos de guías distintas.')),
   ], footer: sources(list('fuentes-de-estrategia', [
     [link(`${raid.strategy} — estrategia escrita y sets`, raid.written)], [link('Contraste escrito', raid.crosscheck)],
     [link(raid.videoLabel, raid.video)], [link('Localización y disponibilidad', LEGENDS)],

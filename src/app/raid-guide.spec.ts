@@ -79,6 +79,8 @@ describe('Raids legendarias permanentes', () => {
       expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
       expect(page.querySelector('#turnos')?.textContent).toContain('no prueba en cliente');
+      expect(page.querySelector('#otras-estrategias a[href^="https://"]')).toBeTruthy();
+      expect(page.querySelector('#otras-estrategias')?.textContent).toContain('No mezclen equipos y turnos');
     }
   });
 
@@ -98,17 +100,21 @@ describe('Raids legendarias permanentes', () => {
     const card = (seat: number, name: string) => [...page().querySelectorAll(`#equipos > details:nth-of-type(${seat}) app-pokemon-build`)]
       .find(element => element.querySelector('.build-name')?.textContent === name)!;
     const ivs = (seat: number, name: string) => [...card(seat, name).querySelectorAll('tbody tr td:first-of-type')].map(cell => cell.textContent?.trim());
-    expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '≥ 1', '31', '31', '31', '31']);
+    expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '-', '31', '31', '31', '31']);
     expect(ivs(2, 'Suicune')).toEqual(Array(6).fill('31'));
     expect(card(1, 'Krookodile').textContent).toContain('31 rec.');
     expect(page().querySelector('#equipos a[href="https://pokepast.es/0f64fb12986f6d67"]')).toBeTruthy();
 
     await harness.navigateByUrl(raidCatalogEntry('meloetta').path, RaidGuide);
-    expect(ivs(1, 'Suicune')).toEqual(['31', 'Libre', 'Libre', 'Libre', '20', '31']);
+    expect(ivs(1, 'Suicune')).toEqual(['31', '-', '-', '-', '20', '31']);
     expect(card(2, 'Mr. Mime').textContent).toContain('Pañuelo Elección');
     expect(card(2, 'Mr. Mime').textContent).toContain('Neutra');
     expect(ivs(1, 'Crawdaunt').at(-1)).toBe('0');
     expect(ivs(1, 'Slowbro')[4]).toBe('≥ 20 y ≤ 25');
+
+    await harness.navigateByUrl(raidCatalogEntry('cobalion').path, RaidGuide);
+    expect(ivs(1, 'Empoleon').slice(0, 3)).toEqual(['≥ 1', '-', '≥ 1']);
+    expect(ivs(2, 'Empoleon').slice(0, 3)).toEqual(['≥ 1', '-', '≥ 1']);
 
     await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
     expect(ivs(2, 'Claydol').at(-1)).toBe('0 rec.');

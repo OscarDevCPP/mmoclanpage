@@ -26,6 +26,7 @@ export function raidCatalogEntry(id: RaidId) {
       { id: 'mecanicas', title: `Qué hace ${RAID_NAMES[id]}` },
       { id: 'equipos', title: 'Qué lleva cada jugador' },
       { id: 'turnos', title: 'Turno a turno' },
+      { id: 'otras-estrategias', title: 'Otras estrategias' },
     ],
   } as const;
 }
