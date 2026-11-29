@@ -5,8 +5,8 @@ export const RAID_IDS = Object.keys(RAID_NAMES) as RaidId[];
 
 const loadComponent = () => import('./raid-guide').then(m => m.RaidGuide);
 export const RAID_INTRO = {
-  title: 'INCURSIONES LEGENDARIAS PERMANENTES', category: 'PvE', path: RAID_ROOT,
-  subtitle: 'Desbloquea las incursiones, reúne un Link de cuatro y prepara tu primer combate.',
+  title: 'RAIDS LEGENDARIAS PERMANENTES', category: 'PvE', path: RAID_ROOT,
+  subtitle: 'Desbloquea las raids, reúne un Link de cuatro y prepara tu primer combate.',
   topicsId: 'raid-intro-topics', loadComponent,
   contents: [
     { id: 'incursiones', title: 'Qué son y cuál elegir' },
@@ -18,12 +18,12 @@ export const RAID_INTRO = {
 
 export function raidCatalogEntry(id: RaidId) {
   return {
-    title: `INCURSIÓN DE ${RAID_NAMES[id].toUpperCase()}`, category: 'PvE', path: `${RAID_ROOT}/${id}`,
+    title: `RAID DE ${RAID_NAMES[id].toUpperCase()}`, category: 'PvE', path: `${RAID_ROOT}/${id}`,
     subtitle: `Ubicación, equipos y turnos para vencer a ${RAID_NAMES[id]} en PokeMMO.`,
     topicsId: `raid-${id}-topics`, loadComponent,
     contents: [
       { id: 'ubicacion', title: 'Dónde está y cómo llegar' },
-      { id: 'mecanicas', title: 'Qué hace el jefe' },
+      { id: 'mecanicas', title: `Qué hace ${RAID_NAMES[id]}` },
       { id: 'equipos', title: 'Qué lleva cada jugador' },
       { id: 'turnos', title: 'Turno a turno' },
     ],

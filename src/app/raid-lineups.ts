@@ -13,7 +13,7 @@ export interface RaidLineup {
   readonly turns: readonly (readonly (readonly [string, string])[])[];
 }
 
-// Battle selections by seat (J1–J4), not the order moves resolve.
+// Battle selections by seat (P1–P4), not the order moves resolve.
 export const RAID_LINEUPS: Readonly<Record<RaidId, RaidLineup>> = {
   heatran: {
     parties: [

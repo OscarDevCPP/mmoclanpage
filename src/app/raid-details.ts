@@ -1,9 +1,11 @@
+import type { InlineRun } from './guide-content';
+import { raidTerm } from './raid-glossary';
 import type { RaidId } from './raid-catalog';
 
 interface RaidDetails {
   readonly summary: string;
   readonly location: string;
-  readonly mechanics: readonly string[];
+  readonly mechanics: readonly (string | readonly InlineRun[])[];
   readonly strategy: string;
   readonly credit: string;
   readonly written: string;
@@ -22,7 +24,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     strategy: 'Ashen Core — Dig 4.0', credit: 'Comunidad china; Le Council (Alde, Hydrophobia, Raph y Maindev).',
     written: 'https://docs.google.com/document/d/1Z7pI6NgbHrSIhyShxyJS1XIrTfZhwKQCkZz9pioZ4UA/edit', crosscheck: 'https://mmobreeder.com/es/raids/heatran',
     video: 'https://www.youtube.com/watch?v=kIajKkwFiZM', videoLabel: 'Dig 4.0 — Th3_Fastest (inglés)',
-    notes: { 1: 'Reinicien si el refuerzo inicial no es Charizard ni Magmar o si cae el Flygon de J2.', 4: 'Los Pokémon que usaron Excavar el turno anterior ya están bajo tierra: el golpe se resuelve sin pulsarlo de nuevo.', 5: 'Preparen el tramo de Agua. Los Rotom son de forma Lavado; respeten la velocidad relativa de ambos.', 8: 'Si Tormenta de Magma quitó la lluvia al final del turno anterior, Pelipper de J3 debe volver a establecerla.' },
+    notes: { 1: 'Reinicien si el refuerzo inicial no es Charizard ni Magmar o si cae el Flygon de P2.', 4: 'Los Pokémon que usaron Excavar el turno anterior ya están bajo tierra: el golpe se resuelve sin pulsarlo de nuevo.', 5: 'Preparen el tramo de Agua. Los Rotom son de forma Lavado; respeten la velocidad relativa de ambos.', 8: 'Si Tormenta de Magma quitó la lluvia al final del turno anterior, Pelipper de P3 debe volver a establecerla.' },
     targets: { 1: { 1: 'Heatran (robar sus Restos)' }, 8: { 1: 'Heatran' } },
   },
   cresselia: {
@@ -32,38 +34,38 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     strategy: 'The Three Musketeers v2.1', credit: 'Cadoiz, RogueMaster (Phoebe), Th3Fastest y OhKaibaBoy.',
     written: 'https://forums.pokemmo.com/index.php?/topic/194414-updated-cresselia-raid-guide-the-three-musketeers/', crosscheck: 'https://mmobreeder.com/es/raids/cresselia',
     video: 'https://www.youtube.com/watch?v=t_CY_8829pU', videoLabel: 'The Three Musketeers — Th3_Fastest (revisión del vídeo no confirmada)',
-    notes: { 2: 'La caída de Hippowdon está prevista. Los tres Bisharp usan Golpe Bajo.', 4: 'No confundas el orden J1–J4 con el orden de ataque: usa las velocidades de la fuente v2.1 para respetar la alternancia.', 11: 'Solo si Cresselia sigue en pie.' },
+    notes: { 2: 'La caída de Hippowdon está prevista. Los tres Bisharp usan Golpe Bajo.', 4: 'No confundas el orden P1–P4 con el orden de ataque: usa las velocidades de la fuente v2.1 para respetar la alternancia.', 11: 'Solo si Cresselia sigue en pie.' },
     targets: { 1: { 1: 'Cresselia' }, 7: { 3: 'Cresselia' }, 9: { 3: 'Cresselia' } },
   },
   meloetta: {
     summary: 'El Concierto pide movimientos de sonido y el cambio a Forma Danza prepara el cierre con Slowbro.',
-    location: 'Anville Town, Teselia. Toma el tren a Anville desde la estación de Ciudad Mayólica (Nimbasa City) y busca allí el acceso a la incursión.',
+    location: 'Anville Town, Teselia. Toma el tren a Anville desde la estación de Ciudad Mayólica (Nimbasa City) y busca allí el acceso a la raid.',
     mechanics: ['En el Concierto deben intervenir cuatro especies diferentes con movimientos de sonido. Dos especies pueden usar el mismo movimiento: lo importante es que sean Pokémon distintos.', 'El Tempo y Espacio Raro cambian el orden de las acciones. Los Slowbro copian las mejoras con Más Psique; sus velocidades no son intercambiables.'],
     strategy: 'Starfall optimizada', credit: 'AYYA, MOVE, ASUS, iboki y gsboading; revisión de RogueMaster (Phoebe) y Nhien; guía de Pykerus y PAXPO.',
     written: 'https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view', crosscheck: 'https://tomato-lettuce-37en.squarespace.com/guides/meloetta-starfall-strat',
     video: 'https://www.youtube.com/watch?v=16BrZRQ4MRE', videoLabel: 'Starfall V3 — PerdoMMo (español; variante, no sustituye el guion escrito)',
-    notes: { 1: 'Mr. Mime pasa su Pañuelo Elección a Chimecho. Reinicien si Meloetta ataca a Jirachi en vez de a Raichu.', 2: 'Reinicien si Krookodile se golpea a sí mismo por la confusión de Chimecho.', 3: 'Es el turno del Concierto. Reinicien si Jirachi no cae en dos Rayos Carga de Meloetta.', 4: 'Último Lugar contrarresta el Tempo. Reinicien si Escavalier de J2 se debilita.', 5: 'Reinicien si Meloetta no cambia de forma con al menos +4 de Ataque Especial.', 6: 'Reinicien si cae Reuniclus. El objeto que lanza Dusclops es la Llamasfera.', 9: 'Meloetta debería atacar al Slowbro de J4.' },
-    targets: { 1: { 2: 'Chimecho' }, 4: { 1: 'Meloetta' }, 6: { 1: 'Meloetta', 2: 'Meloetta' }, 7: { 2: 'Meloetta' }, 9: { 3: 'Slowbro de J2', 4: 'Slowbro de J3' } },
+    notes: { 1: 'Mr. Mime pasa su Pañuelo Elección a Chimecho. Reinicien si Meloetta ataca a Jirachi en vez de a Raichu.', 2: 'Reinicien si Krookodile se golpea a sí mismo por la confusión de Chimecho.', 3: 'Es el turno del Concierto. Reinicien si Jirachi no cae en dos Rayos Carga de Meloetta.', 4: 'Último Lugar contrarresta el Tempo. Reinicien si Escavalier de P2 se debilita.', 5: 'Reinicien si Meloetta no cambia de forma con al menos +4 de Ataque Especial.', 6: 'Reinicien si cae Reuniclus. El objeto que lanza Dusclops es la Llamasfera.', 9: 'Meloetta debería atacar al Slowbro de P4.' },
+    targets: { 1: { 2: 'Chimecho' }, 4: { 1: 'Meloetta' }, 6: { 1: 'Meloetta', 2: 'Meloetta' }, 7: { 2: 'Meloetta' }, 9: { 3: 'Slowbro de P2', 4: 'Slowbro de P3' } },
   },
   cobalion: {
     summary: 'El equipo abre con sol y combina Espacio Raro y Gravedad para coordinar a los Ampharos.',
     location: 'Guidance Chamber (Estancia Orientación), Teselia. Se accede desde Cueva Loza (Mistralton Cave) por la Ruta 6; la cámara está al fondo.',
-    mechanics: ['Los refuerzos ganan mejoras durante el combate. El sol ayuda a la apertura, pero Cobalion puede invocar lluvia.', 'Levitón dificulta el daño de Tierra; Gravedad lo contrarresta y ayuda a que Onda Certera no falle. Cuida el orden de esos movimientos.'],
+    mechanics: [[{ text: 'Los ', marks: [] }, raidTerm('adds', 'adds'), { text: ' reciben ', marks: [] }, raidTerm('boost', 'boosts'), { text: ' durante la raid. El sol ayuda a la apertura, pero Cobalion puede invocar lluvia.', marks: [] }], 'Levitón dificulta el daño de Tierra; Gravedad lo contrarresta y ayuda a que Onda Certera no falle. Cuida el orden de esos movimientos.'],
     strategy: 'GOAT of All Time', credit: 'Jejgunz y The Council; mantenida por TFastest, Chaz, Jejgunz y Alde.',
     written: 'https://www.crimsoncoremmo.co.uk/guides/cobalion-goat-of-all-time-strat', crosscheck: 'https://mmobreeder.com/es/raids/cobalion',
     video: 'https://www.youtube.com/watch?v=QPwoUsN4Z_4', videoLabel: 'Cobalion — PaludaGameplays (español; variante no equiparada)',
-    notes: { 1: 'Sequía de Ninetales establece el sol para la apertura.', 3: 'Nidoking debe actuar después del Empoleon rival. Reuniclus pone Espacio Raro al final; Whimsicott pasa la Llamasfera al jefe.', 4: 'Reuniclus debe usar Gravedad antes que los Ampharos.', 8: 'Si Cobalion sobrevive, prepara el cierre con Ferrothorn de J4.', 9: 'Turno de contingencia: la quemadura remata al jefe si queda el margen previsto.' },
+    notes: { 1: 'Sequía de Ninetales establece el sol para la apertura.', 3: 'Nidoking debe actuar después del Empoleon rival. Reuniclus pone Espacio Raro al final; Whimsicott pasa la Llamasfera a Cobalion.', 4: 'Reuniclus debe usar Gravedad antes que los Ampharos.', 8: 'Si Cobalion sobrevive, prepara el cierre con Ferrothorn de P4.', 9: 'Turno de contingencia: la quemadura remata a Cobalion si queda el margen previsto.' },
     targets: { 3: { 3: 'Cobalion (entregar Llamasfera)' }, 8: { 4: 'Cobalion' } },
   },
   terrakion: {
     summary: 'La adaptación progresiva castiga repetir tipos. La ruta cambia de atacantes y encadena mejoras entre Claydol.',
     location: 'Cueva de la Prueba (Trial Chamber), en la Calle Victoria de Teselia. Busca la cámara de Terrakion en ese tramo de la Calle Victoria, no la de otra región.',
-    mechanics: ['Cuanto más insistas con un mismo tipo de ataque, menos daño harás con ese tipo. Respeta la variedad de golpes de la secuencia.', 'Terrakion usa tormenta de arena y una ráfaga de acciones prioritarias. Las pantallas y los turnos defensivos son parte del plan, no daño desaprovechado.'],
+    mechanics: ['Cuanto más insistas con un mismo tipo de ataque, menos daño harás con ese tipo. Respeta la variedad de golpes de la secuencia.', [{ text: 'Terrakion usa tormenta de arena y una ráfaga de acciones prioritarias. Si vas de ', marks: [] }, raidTerm('support', 'support'), { text: ', respeta el turno de las pantallas y los movimientos defensivos.', marks: [] }]],
     strategy: 'Lucid Clay', credit: 'Jejgunz, Chaz, Veldmuus y Rainer (The Council).',
     written: 'https://www.crimsoncoremmo.co.uk/guides/terrakion-lucid-clay-strat', crosscheck: 'https://mmobreeder.com/es/raids/terrakion',
     video: 'https://www.youtube.com/watch?v=hyYp0M570E8', videoLabel: 'Lucid Clay — Th3_Fastest (inglés)',
-    notes: { 3: 'Jirachi deja preparado Deseo para el Claydol del mismo puesto en el turno siguiente.', 4: 'Poliwrath debe actuar primero. Cambia Fuerza de J4 va a Stoutland, no a Terrakion.', 5: 'Los Claydol de apoyo copian mejoras entre compañeros. Respeta sus objetivos y velocidades.', 6: 'Claydol de J4 debe actuar primero bajo Espacio Raro para establecer Gravedad.', 9: 'Último Lugar deja que Gallade coloque Espacio Raro antes de que actúe Terrakion.', 12: 'Cierre habitual. Si Terrakion aguanta, sigue con la contingencia.', 13: 'Solo si Terrakion sigue en pie.', 14: 'Último remate previsto para J1.' },
-    targets: { 4: { 2: 'Poliwrath de J1', 4: 'Stoutland' }, 5: { 1: 'Claydol de J2', 3: 'Claydol de J2' }, 9: { 1: 'Terrakion' }, 11: { 3: 'Un compañero atacante' }, 12: { 3: 'Un compañero atacante' }, 13: { 3: 'Un compañero atacante' } },
+    notes: { 3: 'Jirachi deja preparado Deseo para el Claydol del mismo puesto en el turno siguiente.', 4: 'Poliwrath debe actuar primero. Cambia Fuerza de P4 va a Stoutland, no a Terrakion.', 5: 'Los Claydol copian mejoras entre compañeros. Respeta sus objetivos y velocidades.', 6: 'Claydol de P4 debe actuar primero bajo Espacio Raro para establecer Gravedad.', 9: 'Último Lugar deja que Gallade coloque Espacio Raro antes de que actúe Terrakion.', 12: 'Cierre habitual. Si Terrakion aguanta, sigue con la contingencia.', 13: 'Solo si Terrakion sigue en pie.', 14: 'Último remate previsto para P1.' },
+    targets: { 4: { 2: 'Poliwrath de P1', 4: 'Stoutland' }, 5: { 1: 'Claydol de P2', 3: 'Claydol de P2' }, 9: { 1: 'Terrakion' }, 11: { 3: 'Un compañero atacante' }, 12: { 3: 'Un compañero atacante' }, 13: { 3: 'Un compañero atacante' } },
   },
   virizion: {
     summary: 'La efectividad normal se alterna con la invertida. Las pantallas y el orden de acciones marcan cuándo atacar.',
@@ -72,7 +74,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     strategy: 'Bird Up 3.0', credit: 'Jejgunz y The Council.',
     written: 'https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y/edit', crosscheck: 'https://mmobreeder.com/es/raids/virizion',
     video: 'https://www.youtube.com/watch?v=_rZYqPWNNy0', videoLabel: 'Bird Up 3.0 — Jejgunz (demostración enlazada por el autor)',
-    notes: { 4: 'Los Skarmory se debilitan; no hay movimiento que pulsar.', 8: 'La caída de los Gliscor de J1 y J2 está prevista. Si Virizion se desvía hacia el de J3, revisen su reparto antes de volver a entrar.', 12: 'Excavar impacta sin volver a pulsar el movimiento.', 14: 'Los Garchomp completan el Excavar del turno anterior.' },
+    notes: { 4: 'Los Skarmory se debilitan; no hay movimiento que pulsar.', 8: 'La caída de los Gliscor de P1 y P2 está prevista. Si Virizion se desvía hacia el de P3, revisen su reparto antes de volver a entrar.', 12: 'Excavar impacta sin volver a pulsar el movimiento.', 14: 'Los Garchomp completan el Excavar del turno anterior.' },
     targets: { 1: { 3: 'Virizion (entregar Llamasfera)' }, 8: { 3: 'Virizion' }, 9: { 1: 'Virizion' } },
   },
 };
