@@ -60,7 +60,6 @@
 .preview-item .item-sprite { display: block; width: 1.2rem; height: 1.2rem; }
 .build-disclosure[open] > summary .build-preview { display: none; }
 summary { cursor: pointer; font-weight: 700; }
-summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 
 .build-body { padding: .7rem; }
 .loadout { display: flex; flex-wrap: wrap; align-items: stretch; gap: .35rem .6rem; margin: 0 0 .7rem; }

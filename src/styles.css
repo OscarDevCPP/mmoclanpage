@@ -29,6 +29,7 @@
   --on-accent: #fff8f2;
   --border: #a98c82;
   --focus: #781410;
+  --focus-on-dark: #ffd18f;
   --shadow: #d1b6aa;
   --font-title: 'Bricolage Grotesque', sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', sans-serif;
@@ -48,14 +49,14 @@
     color-scheme: dark;
     --bg: #171515; --surface: #262120; --text: #eaded4; --muted: #c8b6a8;
     --accent: #961e1b; --accent-hover: #5c1614; --accent-text: #eea6a0;
-    --on-accent: #fff8f2; --border: #79534d; --focus: #ffd18f; --shadow: #5c1614;
+    --on-accent: #fff8f2; --border: #79534d; --focus: var(--focus-on-dark); --shadow: #5c1614;
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #171515; --surface: #262120; --text: #eaded4; --muted: #c8b6a8;
   --accent: #961e1b; --accent-hover: #5c1614; --accent-text: #eea6a0;
-  --on-accent: #fff8f2; --border: #79534d; --focus: #ffd18f; --shadow: #5c1614;
+  --on-accent: #fff8f2; --border: #79534d; --focus: var(--focus-on-dark); --shadow: #5c1614;
 }
 :root[data-theme='light'] { color-scheme: light; }
 @media (min-width: 48rem) {
@@ -73,7 +74,20 @@ button, input, select, textarea { font: inherit; }
 p, h1, h2, h3 { overflow-wrap: break-word; }
 a { color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+/* Shared focus indicator. Controls with their own shadows can layer them with --focus-halo. */
+:focus-visible,
+:where(input:not([type]), input:is([type="text"], [type="search"], [type="number"], [type="email"], [type="url"], [type="tel"], [type="password"]), textarea):focus {
+  --focus-halo: 0 0 7px 2px color-mix(in srgb, var(--focus) 34%, transparent);
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+  box-shadow: var(--focus-halo);
+}
+@media (forced-colors: active) {
+  :focus-visible,
+  :where(input:not([type]), input:is([type="text"], [type="search"], [type="number"], [type="email"], [type="url"], [type="tel"], [type="password"]), textarea):focus {
+    outline: 2px solid Highlight;
+  }
+}
 .skip-link { position: absolute; z-index: 5; top: -5rem; left: 1rem; background: var(--text); color: var(--bg); padding: .8rem; }
 .skip-link:focus { top: 1rem; }
 .site-header { position: sticky; top: 0; z-index: 4; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -130,7 +144,7 @@ app-missions .stone { background:linear-gradient(135deg,#fff1b8,#b2ae91 45%,#696
 app-missions .coal { background:linear-gradient(135deg,#6a6870,#22202b 55%,#4a4040); clip-path:polygon(25% 5%,66% 0,95% 27%,100% 75%,65% 100%,10% 83%,0 42%); }
 app-missions .coin { border:5px double #8f6229; border-radius:50%; background:radial-gradient(circle,#fff0a6 20%,#d7a334 22% 54%,#ffe08a 56%); }
 app-missions .board { background:repeating-linear-gradient(2deg,#744642 0 42px,#50372d 43px 48px,#a27450 49px 51px); box-shadow:inset 0 0 0 8px #aa7950; }
-app-missions .papers button { position:relative; background:repeating-linear-gradient(#ead1a4 0 23px,#c9ae85 24px 25px); box-shadow:5px 6px #34251c88; transform:rotate(-2deg); }
+app-missions .papers button { position:relative; background:repeating-linear-gradient(#ead1a4 0 23px,#c9ae85 24px 25px); box-shadow:var(--focus-halo, 0 0 transparent), 5px 6px #34251c88; transform:rotate(-2deg); }
 app-missions .papers button:nth-child(2) { transform:rotate(2deg); } app-missions .papers button::before { content:'◆'; position:absolute; top:2px; left:45%; color:#a12724; }
 app-missions .calendar { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; color:#32231b; background:#ebd3a8; padding:.6rem; width:max-content; max-width:100%; border:3px solid #b3946a; }
 app-missions .calendar b, app-missions .calendar small { flex-basis:100%; } app-missions .calendar span { display:grid; place-items:center; width:2rem; height:2rem; background:#963d33; color:white; font-weight:bold; }
@@ -141,9 +155,10 @@ app-missions .stage { isolation:isolate; background:radial-gradient(ellipse at 5
 app-missions .ticket-active { animation:ticket-pop .45s ease-out; } @keyframes ticket-pop { 50% { transform:translateY(-20px) rotate(7deg) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto !important; } app-missions *, app-missions *::before, app-missions *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 @media (max-width:400px) { app-missions .calendar span { width:1.65rem; } }
-app-missions .clearing-supplies { position:relative; z-index:1; transform:scale(.8); transform-origin:bottom; } app-missions button { cursor:pointer; } app-missions button:hover, app-missions button:focus-visible { filter:brightness(1.12); } app-missions .papers button:hover, app-missions .papers button:focus-visible { translate:0 -6px; box-shadow:7px 12px #34251c88; } @media (prefers-reduced-motion: reduce) { app-missions .papers button:hover, app-missions .papers button:focus-visible { translate:none; } }
+app-missions .clearing-supplies { position:relative; z-index:1; transform:scale(.8); transform-origin:bottom; } app-missions button { cursor:pointer; } app-missions button:hover, app-missions button:focus-visible { filter:brightness(1.12); } app-missions .papers button:hover, app-missions .papers button:focus-visible { translate:0 -6px; box-shadow:var(--focus-halo, 0 0 transparent), 7px 12px #34251c88; } @media (prefers-reduced-motion: reduce) { app-missions .papers button:hover, app-missions .papers button:focus-visible { translate:none; } }
 
-app-missions .papers button[aria-pressed="true"] { outline: 4px solid #fff8ef; outline-offset: 3px; background: #f9e5b8; box-shadow: 7px 9px #34251c88; }
+app-missions .papers button[aria-pressed="true"] { background: #f9e5b8; box-shadow: var(--focus-halo, 0 0 transparent), 7px 9px #34251c88; }
+app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 4px solid #fff8ef; outline-offset: 3px; }
 /* Programmatic landmarks are not interactive controls. */
 #contenido:focus { outline: none; box-shadow: none; }
 .immersive-main { width: 100%; min-height: 100dvh; }
@@ -152,5 +167,3 @@ app-missions .papers button[aria-pressed="true"] { outline: 4px solid #fff8ef; o
 :root[data-compendio-seen] app-resources .cinematic { visibility: hidden; }
 :root:not([data-js]) app-resources .cinematic { display: none; }
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
-
-app-missions .papers button[aria-pressed="true"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
