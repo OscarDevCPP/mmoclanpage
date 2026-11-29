@@ -175,4 +175,3 @@ app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 
 :root[data-compendio-seen] app-resources .cinematic { visibility: hidden; }
 :root:not([data-js]) app-resources .cinematic { display: none; }
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
-
