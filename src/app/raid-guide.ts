@@ -65,7 +65,6 @@ function introduction(): GuideDefinition {
 }
 
 const SET_PASTES: Partial<Record<RaidId, readonly (string | null)[]>> = {
-  heatran: ['0f64fb12986f6d67', '1ea8e9cac231acb2', '36f2e46188f903cf', '9145e36c674749c3'],
   virizion: ['af8a0388587ea3c5', null, 'a354a9f597c57c35', 'e47f22044139c662'],
 };
 function requirement(value?: RaidBuildValue): Requirement<string> {

@@ -123,19 +123,10 @@ describe('Raids legendarias permanentes', () => {
       }
     }
 
-    await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
     const page = () => harness.routeNativeElement!;
     const card = (seat: number, name: string) => [...page().querySelectorAll(`#equipos > details:nth-of-type(${seat}) app-pokemon-build`)]
       .find(element => element.querySelector('.build-name')?.textContent === name)!;
     const ivs = (seat: number, name: string) => [...card(seat, name).querySelectorAll('tbody tr td:first-of-type')].map(cell => cell.textContent?.trim());
-    expect(ivs(1, 'Rotom Lavado')).toEqual(['31', '-', '31', '31', '31', '31']);
-    expect(ivs(2, 'Suicune')).toEqual(Array(6).fill('31'));
-    expect(card(1, 'Krookodile').textContent).toContain('31 rec.');
-    expect(card(1, 'Nidoking').textContent).toContain('Gafas Elegidas');
-    expect(card(1, 'Heracross').textContent).toContain('Cinta Elegida');
-    expect(card(4, 'Nidoking').textContent).toContain('Banda Focus');
-    expect(page().querySelector('#equipos a[href="https://pokepast.es/0f64fb12986f6d67"]')).toBeTruthy();
-
     await harness.navigateByUrl(raidCatalogEntry('meloetta').path, RaidGuide);
     expect(ivs(1, 'Suicune')).toEqual(['31', '-', '-', '-', '20', '31']);
     expect(card(2, 'Mr. Mime').textContent).toContain('Pañuelo Elegido');
@@ -152,6 +143,37 @@ describe('Raids legendarias permanentes', () => {
     expect(ivs(1, 'Poliwrath')).toEqual(Array(6).fill('-'));
     expect(card(1, 'Poliwrath').querySelector('td')?.getAttribute('aria-label')).toBe('Sin información');
     expect(card(1, 'Poliwrath').querySelector('.build-note')?.textContent).toContain('189+ Vel.');
+  });
+
+  it('mantiene los equipos, objetos y nueve turnos de iPhobos separados de Dig 4.0', async () => {
+    const harness = await openHarness();
+    await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#plan')?.textContent).toContain('iPhobos');
+    expect(page.querySelector('#otras-estrategias a')?.textContent).toContain('Dig 4.0');
+    expect([...page.querySelectorAll('#equipos > details a')].map(a => a.getAttribute('href')))
+      .toEqual(Array(4).fill('https://es.scribd.com/document/990522841/GUIA-DE-HEATRAN'));
+    expect([...page.querySelectorAll('.actions .pokemon')].map(p => p.textContent))
+      .toEqual(['Weavile', 'Nidoking', 'Nidoking', 'Nidoking']);
+    expect(RAID_SETS.heatran['1:Rotom']?.item).toBe('Tabla Linfa');
+    expect(RAID_SETS.heatran['1:Weavile']?.item).toBe('Sin objeto');
+    expect(RAID_SETS.heatran['3:Politoed']?.item).toBe('Agua Mística');
+    expect(RAID_SETS.heatran['4:Pelipper']?.item).toBe('Pañuelo Elegido');
+    const expected = [
+      ['Kingdra', 'Hidrobomba'], ['Kingdra', 'Hidrobomba'], ['Kingdra', 'Salmuera'],
+      ['Whimsicott', 'Llanto Falso'], ['Politoed', 'Meteorobola'],
+    ];
+    for (const [i, action] of expected.entries()) {
+      selectTurn(page, i + 4);
+      harness.detectChanges();
+      const row = page.querySelector('.actions [data-seat="2"]')!;
+      expect([row.querySelector('.pokemon')?.textContent, row.querySelector('strong')?.textContent]).toEqual(action);
+    }
+    selectTurn(page, 9);
+    harness.detectChanges();
+    expect([...page.querySelectorAll('.actions li strong')].map(move => move.textContent))
+      .toEqual(['Salmuera', '-', 'Salmuera', 'Salmuera']);
+    expect(page.querySelector('.turn-note')?.textContent).toContain('P2 ya no tiene Pokémon');
   });
 
   it('navega turno a turno y conserva el filtro sin ocultar los avisos', async () => {
@@ -186,10 +208,8 @@ describe('Raids legendarias permanentes', () => {
     expect(panel.querySelector('select')?.selectedIndex).toBe(13);
   });
 
-  it('distingue reinicios, objetivos aliados y movimientos automáticos', async () => {
+  it('distingue objetivos aliados y movimientos automáticos', async () => {
     const harness = await openHarness();
-    await harness.navigateByUrl(raidCatalogEntry('heatran').path, RaidGuide);
-    expect(harness.routeNativeElement?.querySelector('.turn-note')?.textContent).toMatch(/Reinicien.*Charizard.*Magmar/);
     await harness.navigateByUrl(raidCatalogEntry('terrakion').path, RaidGuide);
     selectTurn(harness.routeNativeElement!, 4);
     harness.detectChanges();
