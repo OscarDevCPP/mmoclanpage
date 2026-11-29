@@ -70,6 +70,9 @@
   line-height: 1.35;
   font-weight: 400;
 }
+@media (min-width: 48rem) {
+  .build-preview { font-size: 1rem; }
+}
 .preview-field { min-width: 0; overflow-wrap: anywhere; }
 .preview-item {
   place-self: end;
