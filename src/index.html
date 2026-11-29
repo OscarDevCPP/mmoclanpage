@@ -16,6 +16,21 @@
         if (localStorage.getItem('black-talon.compendio.presentation.v1') === 'seen') document.documentElement.dataset.compendioSeen = 'true';
       } catch { /* Storage can be unavailable. CSS follows the system preference. */ }
     </script>
+    <!-- Critical: presentation isolation must work before deferred styles or Angular load. -->
+    <style>
+      :root:not([data-js]) :is(app-missions, app-sorteos, app-academy, app-events, app-memories) :is(.cinematic, .replay) { display: none; }
+      :root[data-js] :is(app-missions, app-sorteos, app-academy, app-events, app-memories) .cinema-page.cinema-active { display: none; }
+      :root[data-presentation-seen="missions"] app-missions .cinematic,
+      :root[data-presentation-seen="sorteos"] app-sorteos .cinematic,
+      :root[data-presentation-seen="academy"] app-academy .cinematic,
+      :root[data-presentation-seen="events"] app-events .cinematic,
+      :root[data-presentation-seen="memories"] app-memories .cinematic { display: none; }
+      :root[data-presentation-seen="missions"] app-missions .cinema-page.cinema-active,
+      :root[data-presentation-seen="sorteos"] app-sorteos .cinema-page.cinema-active,
+      :root[data-presentation-seen="academy"] app-academy .cinema-page.cinema-active,
+      :root[data-presentation-seen="events"] app-events .cinema-page.cinema-active,
+      :root[data-presentation-seen="memories"] app-memories .cinema-page.cinema-active { display: block; }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"

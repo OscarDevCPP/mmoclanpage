@@ -17,6 +17,13 @@ for (const path of paths) {
   if (path === '/') assert.equal(title, 'Black Talon [URSS] | Clan de PokeMMO');
   titles.add(title); descriptions.add(description); canonicals.add(canonical);
   if (['/actividades/misiones','/actividades/sorteos','/actividades/red-wings-academy','/actividades/eventos-semanales','/recuerdos'].includes(path)) {
+    const critical = html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+    assert.ok(critical, `${path}: missing inline critical styles`);
+    assert.ok(html.indexOf('<style>') < html.indexOf('<body'), `${path}: critical styles must precede body`);
+    assert.match(critical, /:root\[data-js\][\s\S]*?\.cinema-page\.cinema-active\s*\{\s*display:\s*none/);
+    assert.match(critical, /:root:not\(\[data-js\]\)[\s\S]*?\.cinematic,\s*\.replay[\s\S]*?display:\s*none/);
+    const names = { '/actividades/misiones': 'missions', '/actividades/sorteos': 'sorteos', '/actividades/red-wings-academy': 'academy', '/actividades/eventos-semanales': 'events', '/recuerdos': 'memories' };
+    assert.ok(critical.includes(`[data-presentation-seen="${names[path]}"]`), `${path}: missing seen-state selector`);
     assert.match(html, /class="cinema-page cinema-active"/);
     assert.match(html, /<h1[^>]*>/);
   }
