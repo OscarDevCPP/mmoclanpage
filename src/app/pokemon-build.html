@@ -1,26 +1,71 @@
 @if (collapsible()) {
   <details class="build build-disclosure">
-    <summary><ng-container *ngTemplateOutlet="sprite" /><span class="build-name">{{ build().name }}</span><span class="chevron" aria-hidden="true"></span></summary>
+    <summary>
+      <ng-container *ngTemplateOutlet="portrait" />
+      <span class="build-name">{{ build().name }}</span>
+      <ng-container *ngTemplateOutlet="itemSprite" />
+      <span class="chevron" aria-hidden="true"></span>
+    </summary>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </details>
 } @else {
   <article class="build">
-    <header><ng-container *ngTemplateOutlet="sprite" /><h3>{{ build().name }}</h3></header>
-    <ng-container *ngTemplateOutlet="requirements" />
+    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name">{{ build().name }}</h3></header>
+    <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </article>
 }
 
-<ng-template #sprite>
-  <img [src]="!imageFailed() && build().image?.src || 'pokemon-generic.svg'" [alt]="!imageFailed() && build().image?.alt || ''" (error)="imageFailed.set(true)" width="64" height="64">
+<ng-template #portrait>
+  <img class="pokemon-sprite" [class.pixel-sprite]="sprite().pixel"
+    [src]="sprite().src" [alt]="sprite().alt" (error)="nextPortrait()"
+    width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</ng-template>
+
+<ng-template #itemSprite>
+  @if (heldIcon(); as icon) {
+    @if (!itemFailed()) {
+      <img class="item-sprite" [src]="icon" alt="" (error)="itemFailed.set(true)"
+        width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    }
+  }
 </ng-template>
 
 <ng-template #requirements>
-  <table><caption class="visually-hidden">Valores por estadística</caption><thead><tr><th scope="col">Estadística</th><th scope="col">IV</th><th scope="col">EV</th></tr></thead><tbody>
-    @for (stat of stats; track stat) { <tr><th scope="row"><span [attr.aria-label]="stat">{{ statLabels[stat] }}</span></th><td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements) }}</td><td [attr.aria-label]="accessible(build().ev[stat])">{{ compact(build().ev[stat], false, build().explicitRequirements) }}</td></tr> }
-  </tbody></table>
-  <dl><dt>Naturaleza</dt><dd [attr.aria-label]="accessible(build().nature)">{{ display(build().nature) }}</dd><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd><dt>Objeto</dt><dd [attr.aria-label]="accessible(build().item)">{{ display(build().item) }}</dd><dt>Movimientos</dt><dd><ul>@for (move of build().moves; track $index) { <li [attr.aria-label]="accessible(move)">{{ display(move) }}</li> } @empty { <li aria-label="Sin información">-</li> }</ul></dd></dl>
+  <dl class="loadout">
+    <div class="held-item">
+      <dt>Objeto</dt>
+      <dd [attr.aria-label]="accessible(build().item)">
+        <ng-container *ngTemplateOutlet="itemSprite" />
+        {{ display(build().item) }}
+      </dd>
+    </div>
+    <div><dt>Naturaleza</dt><dd [attr.aria-label]="accessible(build().nature)">{{ display(build().nature) }}</dd></div>
+    <div><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd></div>
+  </dl>
+  <div class="build-specs">
+    <dl class="moves">
+      <dt>Movimientos</dt>
+      <dd><ul>
+        @for (move of build().moves; track $index) { <li [attr.aria-label]="accessible(move)">{{ display(move) }}</li> }
+        @empty { <li aria-label="Sin información">-</li> }
+      </ul></dd>
+    </dl>
+    <table>
+      <caption class="visually-hidden">Valores por estadística</caption>
+      <thead><tr><th scope="col">Estadística</th><th scope="col">IV</th><th scope="col">EV</th></tr></thead>
+      <tbody>
+        @for (stat of stats; track stat) {
+          <tr>
+            <th scope="row"><span [attr.aria-label]="stat">{{ statLabels[stat] }}</span></th>
+            <td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements) }}</td>
+            <td [attr.aria-label]="accessible(build().ev[stat])">{{ compact(build().ev[stat], false, build().explicitRequirements) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
   @if (build().note?.trim()) {
     @if (build().explicitRequirements) { <p class="build-note">{{ build().note }}</p> }
-    @else { <details><summary>Descripción</summary><p>{{ build().note }}</p></details> }
+    @else { <details class="build-description"><summary>Descripción</summary><p>{{ build().note }}</p></details> }
   }
 </ng-template>

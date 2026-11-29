@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal } from '@angular/core';
+import { itemIcon, pokemonSprite } from './pokemon-icons';
 
 /** A missing source statement is not the same as permission to choose anything. */
 export type Requirement<T> =
@@ -52,7 +53,25 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
   readonly collapsible = input(false);
-  readonly imageFailed = signal(false);
+  private readonly portraits = computed(() => {
+    const { name, image } = this.build();
+    const src = pokemonSprite(name);
+    return [
+      ...(src ? [{ src, alt: '', pixel: true }] : []),
+      ...(image ? [{ ...image, pixel: false }] : []),
+    ];
+  });
+  private readonly portraitIndex = linkedSignal({ source: this.portraits, computation: () => 0 });
+  protected readonly sprite = computed(() => this.portraits()[this.portraitIndex()]
+    ?? { src: 'pokemon-generic.svg', alt: '', pixel: false });
+  protected nextPortrait(): void {
+    this.portraitIndex.update(index => Math.min(index + 1, this.portraits().length));
+  }
+  protected readonly heldIcon = computed(() => {
+    const item = this.build().item;
+    return item.kind === 'exact' ? itemIcon(item.value) : undefined;
+  });
+  protected readonly itemFailed = linkedSignal({ source: this.heldIcon, computation: () => false });
   readonly stats = STATS;
   readonly statLabels: Record<Stat, string> = { PS: 'PS', Ataque: 'Atq', Defensa: 'Def', 'Ataque Especial': 'Atq. Esp', 'Defensa Especial': 'Def. Esp', Velocidad: 'Vel.' };
   compact(value: NumericRequirement, iv = false, explicit = false): string {

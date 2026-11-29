@@ -22,10 +22,9 @@ describe('Los seis pilares', () => {
     expect(page.querySelector('#variantes a[href*="spreadsheets"]')?.textContent).toBe('Deadly Assault');
     expect(page.textContent).toContain('referencia histórica');
     expect(page.querySelectorAll('#equipo app-pokemon-build')).toHaveLength(6);
-    expect([...page.querySelectorAll('#equipo app-pokemon-build img')].map(img => img.getAttribute('src'))).toEqual([
-      'pokemon/typhlosion.png', 'pokemon/blastoise.png', 'pokemon/togekiss.png',
-      'pokemon/garchomp.png', 'pokemon/weezing.png', 'pokemon/vanilluxe.png',
-    ]);
+    expect([...page.querySelectorAll('#equipo .pokemon-sprite')].map(img => img.getAttribute('src')?.split('/').at(-1)))
+      .toEqual(['157.png', '9.png', '468.png', '445.png', '110.png', '584.png']);
+    expect(page.querySelectorAll('#equipo .item-sprite')).toHaveLength(6);
     const typhlosion = page.querySelector('#equipo app-pokemon-build');
     expect(typhlosion?.textContent).toContain('Typhlosion');
     expect(typhlosion?.textContent).toContain('Rapidez');

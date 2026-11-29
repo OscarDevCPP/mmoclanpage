@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describeRequirement, PokemonBuild, PokemonBuildCard, STATS } from './pokemon-build';
+import { itemIcon, pokemonSprite } from './pokemon-icons';
 
 describe('Ficha Pokémon reutilizable', () => {
   it('distingue valores, límites y reglas sin depender de la guía', () => {
@@ -28,6 +29,40 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(card.compact({kind:'range',min:{value:10,inclusive:true},max:{value:31,inclusive:true}}, true)).toBe('≥ 10');
     expect(card.compact({kind:'range',min:{value:0,inclusive:false},max:{value:31,inclusive:false}}, true)).toBe('> 0 y < 31');
   });
+  it('muestra el sprite de la forma correcta y conserva los requisitos si falla un icono', () => {
+    const unknown = { kind: 'unknown' } as const;
+    const stats = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
+    const example: PokemonBuild = { name: 'Rotom Lavado', iv: stats, ev: stats, nature: unknown,
+      ability: unknown, item: { kind: 'exact', value: 'Tabla Linfa' }, moves: [] };
+    const fixture = TestBed.createComponent(PokemonBuildCard);
+    fixture.componentRef.setInput('build', example);
+    fixture.componentRef.setInput('collapsible', true);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('details')?.open).toBe(false);
+    expect(element.querySelector('summary .pokemon-sprite')?.getAttribute('src')).toMatch(/black-white\/10009\.png$/);
+    expect(element.querySelector('summary .item-sprite')?.getAttribute('src')).toMatch(/items\/splash-plate\.png$/);
+    element.querySelector('summary')!.click();
+    expect(element.querySelector('details')?.open).toBe(true);
+    const icon = element.querySelector<HTMLImageElement>('.held-item .item-sprite')!;
+    expect(icon.alt).toBe('');
+    icon.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(element.querySelector('.item-sprite')).toBeNull();
+    expect(element.querySelector('.held-item dd')?.textContent?.trim()).toBe('Tabla Linfa');
+    expect(element.querySelectorAll('tbody tr')).toHaveLength(6);
+    fixture.componentRef.setInput('build', {...example, item: { kind: 'exact', value: 'Gafas Elegidas' }});
+    fixture.detectChanges();
+    expect(element.querySelector('.held-item .item-sprite')?.getAttribute('src')).toMatch(/choice-specs\.png$/);
+  });
+
+  it('conserva las formas y no inventa iconos para objetos exclusivos o ausentes', () => {
+    expect(pokemonSprite('Typhlosion ×2')).toBe(pokemonSprite('Typhlosion'));
+    expect(pokemonSprite('Mr. Mime')).toMatch(/122\.png$/);
+    expect(itemIcon('Amuleto')).toMatch(/cleanse-tag\.png$/);
+    for (const item of ['Manto Encubierto', 'Póliza de Tipo', 'Sin objeto']) expect(itemIcon(item)).toBeUndefined();
+  });
+
   it('renderiza un ejemplo ajeno a Los seis pilares y un recurso alternativo', () => {
     const unknown = {kind:'unknown'} as const;
     const stats = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
