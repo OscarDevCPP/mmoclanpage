@@ -7,15 +7,15 @@ import { Events } from './events';
 import { eventMemories, sortedEventMemories } from './events-data';
 
 describe('Eventos semanales', () => {
-  it('ordena seis recuerdos por fecha ISO y conserva resultados verificados', () => {
-    expect(eventMemories).toHaveLength(6);
+  it('ordena siete recuerdos por fecha ISO y conserva resultados verificados', () => {
+    expect(eventMemories).toHaveLength(7);
     expect(sortedEventMemories.map(event => event.date)).toEqual([...eventMemories.map(event => event.date)].sort().reverse());
-    expect(sortedEventMemories[0].results).toContainEqual({ position: '3.º', winner: 'CatervoxD', prize: '200k', medal: 'bronce' });
+    expect(sortedEventMemories[0]).toMatchObject({ title: 'Caos en Silph S.A.', date: '2026-11-22', organizer: 'Socamaru', results: [] });
     const magikarp = sortedEventMemories.find(event => event.title === 'Cacería Magikarp');
     expect(magikarp?.date).toBe('2026-10-24');
     expect(magikarp?.results).toEqual([{ category: 'Mayor IV', winner: 'GhostyFly', prize: 'Amoonguss Alfa 2x31 Osada', medal: 'oro' }, { category: 'Menor IV', winner: 'Socamaru', prize: '100k', medal: 'plata' }]);
     expect(eventMemories[0].results).toEqual([{ winner: 'Cintiacamila', prize: '500k', medal: 'oro' }]);
-    expect(new Set(eventMemories.map(event => event.image)).size).toBe(6);
+    expect(new Set(eventMemories.map(event => event.image)).size).toBe(7);
     expect(eventMemories.map(event => [event.date, event.results.map(result => `${result.winner}:${result.prize}`)])).toEqual([
       ['2026-09-17', ['Cintiacamila:500k']],
       ['2026-10-04', ['HuronVNLZ:500k', 'GhostyFly:alfa 2x31 con partícula']],
@@ -23,6 +23,7 @@ describe('Eventos semanales', () => {
       ['2026-10-18', ['ElPrimoPiter:300k', 'HuronVNLZ:200k', 'Socamaru:100k']],
       ['2026-10-24', ['GhostyFly:Amoonguss Alfa 2x31 Osada', 'Socamaru:100k']],
       ['2026-11-15', ['Akibachoco:500k', 'GhostyFly:350k', 'CatervoxD:200k']],
+      ['2026-11-22', []],
     ]);
   });
   it('navega, salta, recuerda y permite repetir con teclado', async () => {
@@ -36,7 +37,12 @@ describe('Eventos semanales', () => {
     component.finish(); harness.detectChanges();
     expect(localStorage.getItem('black-talon.events.presentation.v1')).toBe('seen');
     const articles = harness.routeNativeElement!.querySelectorAll('.memory');
-    expect(articles).toHaveLength(6);
+    expect(articles).toHaveLength(7);
+    const latest = articles[0];
+    expect(latest.textContent).toContain('Quienes se quedaron hasta el final recibieron un premio.');
+    expect(latest.querySelector('.results')).toBeNull();
+    expect(latest.querySelector('.photo img')?.getAttribute('src')).toBe('eventos/evento_7_caos_silph_recuerdo.png');
+    expect(latest.querySelector('.poster')?.getAttribute('src')).toBe('eventos/evento_7_caos_silph.png');
     expect(harness.routeNativeElement?.textContent).not.toContain('Organiza:');
     articles.forEach((article, index) => {
       const organizer = article.querySelector('.memory-copy strong');
@@ -44,9 +50,9 @@ describe('Eventos semanales', () => {
       expect(organizer?.parentElement?.textContent).toContain('Esta actividad fue organizada por');
       expect(Array.from(article.querySelectorAll('.results li strong'), item => item.textContent)).toEqual(sortedEventMemories[index].results.map(result => result.winner));
     });
-    expect(harness.routeNativeElement?.querySelectorAll('.photo img')).toHaveLength(6);
+    expect(harness.routeNativeElement?.querySelectorAll('.photo img')).toHaveLength(7);
     expect(harness.routeNativeElement?.textContent).not.toContain('Recuerdo del encuentro');
-    expect(harness.routeNativeElement?.querySelectorAll('.poster')).toHaveLength(6);
+    expect(harness.routeNativeElement?.querySelectorAll('.poster')).toHaveLength(7);
     component.replay(); expect(component.album()).toBe(false); expect(component.index()).toBe(0);
     await TestBed.inject(Router).navigateByUrl('/');
     const again = await harness.navigateByUrl('/actividades/eventos-semanales', Events);
