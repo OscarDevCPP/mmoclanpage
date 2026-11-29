@@ -9,11 +9,15 @@
 .theme-toggle { flex-shrink: 0; }
 .navigation-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 10px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
 .navigation-toggle svg { width: 24px; height: 24px; }
-@media (max-width: 600px) {
-  .header-inner { column-gap: .5rem; row-gap: 0; padding-block: .25rem; }
-  .theme-toggle { margin-left: auto; }
+@media (max-width: 640px) {
+  .header-inner { column-gap: .375rem; row-gap: 0; padding-block: .25rem; }
+  .site-search { margin-left: auto; }
   .navigation-toggle { display: inline-flex; }
   .section-nav { display: none; order: 1; flex-basis: 100%; align-items: stretch; flex-direction: column; gap: 0; margin-left: 0; padding-block: .5rem; border-top: 1px solid var(--border); }
   .section-nav.is-open { display: flex; }
   .section-nav a, .section-nav span { padding-inline: .5rem; }
+}
+@media (max-width: 360px) {
+  .header-inner { width: calc(100% - 1.5rem); column-gap: .25rem; }
+  .wordmark { gap: .375rem; }
 }

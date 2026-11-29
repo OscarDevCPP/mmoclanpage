@@ -47,7 +47,7 @@ describe('Preferencia de tema', () => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn((_type, fn) => listener = fn), removeEventListener: remove });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    const button = fixture.nativeElement.querySelector('.theme-toggle') as HTMLButtonElement;
     expect(fixture.componentInstance.theme()).toBe('system');
     expect(button.getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
     listener!({ matches: true } as MediaQueryListEvent); fixture.detectChanges();

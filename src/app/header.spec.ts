@@ -32,6 +32,26 @@ describe('Navegación del encabezado', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('busca páginas, actividades y guías sin distinguir tildes, mayúsculas ni el orden de palabras', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable(); fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const field = page.querySelector<HTMLInputElement>('#site-search-query')!;
+    const search = (query: string) => {
+      field.value = query;
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      return Array.from(page.querySelectorAll('.search-results a'), link => link.getAttribute('href'));
+    };
+    expect(search('construccion EQUIPOS')).toEqual(['/compendio/pvp/construccion-de-equipos']);
+    expect(search('SEMANÁLES eventos')).toEqual(['/actividades/eventos-semanales']);
+    expect(search('recuerdos')).toEqual(['/recuerdos']);
+    expect(search('   ')).toEqual([]);
+    expect(search('resultados-inexistentes')).toEqual([]);
+    expect(page.querySelector('dialog [role="status"]')?.textContent).toContain('No hay resultados');
+  });
+
   it('navega al Compendio inmersivo y restaura la estructura al salir', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
