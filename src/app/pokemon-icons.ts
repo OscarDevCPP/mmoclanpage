@@ -109,15 +109,17 @@ const itemIds: Readonly<Partial<Record<string, string>>> = {
   "Gema Tierra": "ground-gem",
   "Gema Voladora": "flying-gem",
   "Llamasfera": "flame-orb",
+  "Manto Encubierto": "covert-cloak",
   "Mineral Evolutivo": "eviolite",
   "Pañuelo Elegido": "choice-scarf",
+  "Póliza de Tipo": "weakness-policy",
   "Refleluz": "light-clay",
   "Semilla Milagro": "miracle-seed",
   "Tabla Linfa": "splash-plate",
   "Vidasfera": "life-orb",
 };
 
-// Los nombres propios de PokeMMO sin icono fiable conservan su texto sin sustitutos visuales.
+// Los alias de PokeMMO usan el sprite de su equivalente confirmado (no uno solo parecido).
 export function itemIcon(name: string): string | undefined {
   const id = Object.hasOwn(itemIds, name) ? itemIds[name] : undefined;
   return id ? `${SPRITES}/items/${id}.png` : undefined;

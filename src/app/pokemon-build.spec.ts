@@ -85,15 +85,18 @@ describe('Ficha Pokémon reutilizable', () => {
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
       .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme o Alegre']);
     expect(element.querySelector('.build-preview .visually-hidden')?.textContent).toContain('Velocidad: 0 (recomendado)');
-    expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')?.textContent).toBe('Manto Encubierto');
+    expect(element.querySelector('.build-portrait .preview-item .item-sprite')?.getAttribute('src')).toMatch(/covert-cloak\.png$/);
+    expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')).toBeNull();
     expect(element.querySelector('.preview-item .visually-hidden')?.textContent).toContain('Objeto: Manto Encubierto');
   });
 
-  it('conserva las formas y no inventa iconos para objetos exclusivos o ausentes', () => {
+  it('conserva las formas y usa iconos para equivalentes confirmados, no para objetos ausentes', () => {
     expect(pokemonSprite('Typhlosion ×2')).toBe(pokemonSprite('Typhlosion'));
     expect(pokemonSprite('Mr. Mime')).toMatch(/122\.png$/);
     expect(itemIcon('Amuleto')).toMatch(/cleanse-tag\.png$/);
-    for (const item of ['Manto Encubierto', 'Póliza de Tipo', 'Sin objeto']) expect(itemIcon(item)).toBeUndefined();
+    expect(itemIcon('Manto Encubierto')).toBe(itemIcon('Capa Furtiva'));
+    expect(itemIcon('Póliza de Tipo')).toMatch(/weakness-policy\.png$/);
+    expect(itemIcon('Sin objeto')).toBeUndefined();
   });
 
   it('renderiza un ejemplo ajeno a Los seis pilares y un recurso alternativo', () => {
