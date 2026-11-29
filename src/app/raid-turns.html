@@ -1,0 +1,20 @@
+<ol class="turns" role="list" aria-label="Secuencia de la incursión">
+  @for (turn of turns(); track turn.number) {
+    <li class="turn">
+      <h3><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h14v12H3zM7 4v12m6-12v12M3 10h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Turno {{ turn.number }}</h3>
+      @if (turn.note) { <p class="turn-note">{{ turn.note }}</p> }
+      <ol class="actions" role="list" aria-label="Acciones por jugador">
+        @for (action of turn.actions; track $index) {
+          <li>
+            <span class="seat">J{{ $index + 1 }}<span class="sr-only">: jugador {{ $index + 1 }}</span></span>
+            <div>
+              @if (action.pokemon) { <span class="pokemon">{{ action.pokemon }}</span> }
+              <strong>{{ action.move }}</strong>
+              @if (action.target) { <span class="target">Objetivo: {{ action.target }}</span> }
+            </div>
+          </li>
+        }
+      </ol>
+    </li>
+  }
+</ol>

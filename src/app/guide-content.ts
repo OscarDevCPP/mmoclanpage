@@ -1,3 +1,4 @@
+import type { RaidTurn } from './raid-turns';
 import type { PokemonBuild } from './pokemon-build';
 
 export type InlineMark =
@@ -17,6 +18,7 @@ export type GuideBlock =
   | { readonly kind: 'image'; readonly id: string; readonly src: string; readonly alt: string; readonly width: number; readonly height: number; readonly caption: string; readonly layout: 'wide' | 'aside' }
   | { readonly kind: 'breeding-simulator'; readonly id: string }
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }
+  | { readonly kind: 'raid-turns'; readonly id: string; readonly turns: readonly RaidTurn[] }
   | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[] }
   | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }

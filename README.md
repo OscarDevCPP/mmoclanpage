@@ -67,6 +67,8 @@ El diccionario y las ayudas de vocabulario de PvP toman sus definiciones de `src
 
 La guía de crianza usa el bloque `breeding-simulator` con un `id` único en su sección interactiva. El bloque renderiza `BreedingSimulator`; las reglas del ejercicio y sus pruebas están en `breeding-cross.ts` y `breeding-cross.spec.ts`. El lector configura los rasgos de dos padres ya compatibles: el bloque no valida especies ni sustituye la vista previa del criador.
 
+Las incursiones legendarias comparten `raid-catalog.ts` (rutas e índices), `raid-details.ts` (mecánicas, fuentes, objetivos y avisos), `raid-lineups.ts` (equipos y acciones por turno) y `raid-build-checks.ts` (valores críticos cotejados con la estrategia). El bloque `raid-turns` muestra una acción por puesto J1–J4; ese orden no describe la prioridad del combate. Indica cuándo una acción es automática, cuándo falta evidencia y si la variante fue cotejada con fuentes o probada en el cliente. Enlaza los sets completos antes de recomendar una compra o una crianza.
+
 ## Imágenes del equipo
 
 Los retratos provisionales son un personaje pixel art original y genérico, no oficial de PokeMMO. Para sustituirlos individualmente, reemplaza los PNG transparentes en `public/admins/` conservando los nombres `maykelsito.png`, `HuronVNLZ.png`, `Socamaru.png`, `GhostyFly.png` y `Weonaso.png`. La fuente del marcador original está en `public/admins/source/trainer-placeholder.svg`.

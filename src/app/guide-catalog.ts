@@ -1,3 +1,5 @@
+import { RAID_INTRO, raidCatalogEntry } from './raid-catalog';
+
 /** Public guide destinations and the table of contents shared by both indexes. */
 export const GUIDE_CATALOG = {
   pvp: {
@@ -96,6 +98,13 @@ export const GUIDE_CATALOG = {
       { id: 'basica', title: 'Ruta básica y avanzadas' },
     ],
   },
+  raidIntro: RAID_INTRO,
+  heatran: raidCatalogEntry('heatran'),
+  cresselia: raidCatalogEntry('cresselia'),
+  meloetta: raidCatalogEntry('meloetta'),
+  cobalion: raidCatalogEntry('cobalion'),
+  terrakion: raidCatalogEntry('terrakion'),
+  virizion: raidCatalogEntry('virizion'),
 } as const;
 
 export const GUIDES = Object.values(GUIDE_CATALOG);

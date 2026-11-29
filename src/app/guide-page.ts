@@ -3,6 +3,7 @@ import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, sign
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
+import { RaidTurns } from './raid-turns';
 import { PokemonBuildCard } from './pokemon-build';
 import type { GuideDefinition, GuideNoteTone } from './guide-content';
 import type { InlineRun } from './guide-content';
@@ -20,7 +21,7 @@ export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, he
 
 @Component({
   selector: 'app-guide-page',
-  imports: [NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator],
+  imports: [NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns],
   host: { '(document:click)': 'outside($event)', '(document:focusin)': 'focusChanged($event)', '(document:keydown.escape)': 'escape()', '(window:scroll)': 'reposition()', '(window:resize)': 'reposition()' },
   templateUrl: './guide-page.html',
   styleUrl: './guide-page.css',
