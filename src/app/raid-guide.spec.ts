@@ -98,6 +98,8 @@ describe('Raids legendarias permanentes', () => {
     expect([...page.querySelectorAll('#equipos > details a')].map(a => a.getAttribute('href')))
       .toEqual(Array(4).fill('https://adefz5ds.github.io/PokeMMO-Guides-Hub/guides/raid-cresselia.html'));
     expect(page.querySelector('#otras-estrategias a')?.textContent).toContain('The Three Musketeers v2.1');
+    expect(['1:Scyther', '3:Krookodile'].map(key => RAID_SETS.cresselia[key]?.item)).toEqual(Array(2).fill('Póliza de Tipo'));
+    expect([1, 2, 3, 4].map(seat => RAID_SETS.cresselia[`${seat}:Blissey`]?.item)).toEqual(Array(4).fill('Manto Encubierto'));
     expect(RAID_SETS.cresselia['4:Gengar']?.ev?.Velocidad).toBeUndefined();
     expect(RAID_SETS.cresselia['4:Gengar']?.note).toContain('por encima del máximo de 510');
     selectTurn(page, 4);
