@@ -94,13 +94,11 @@ function statRequirement(value?: RaidStatValue): NumericRequirement {
 function stats(values: RaidSet['iv']): PokemonBuild['iv'] {
   return Object.fromEntries(STATS.map(stat => [stat, statRequirement(values?.[stat])])) as PokemonBuild['iv'];
 }
-const localSprites: Readonly<Partial<Record<string, string>>> = { Garchomp: 'pokemon/garchomp.png', Weezing: 'pokemon/weezing.png', Blastoise: 'pokemon/blastoise.png', Togekiss: 'pokemon/togekiss.png', Typhlosion: 'pokemon/typhlosion.png', Vanilluxe: 'pokemon/vanilluxe.png' };
 function build(id: RaidId, seat: number, pokemon: RaidPokemon): PokemonBuild {
   const key = `${seat}:${pokemon.name}`;
   const set = RAID_SETS[id][key];
   const notes = [set?.note, RAID_BUILD_NOTES[id][key]].filter(Boolean).join(' ');
-  const src = localSprites[pokemon.name];
-  return { name: pokemon.name === 'Rotom' ? 'Rotom Lavado' : pokemon.name, image: src ? { src, alt: '' } : undefined,
+  return { name: pokemon.name === 'Rotom' ? 'Rotom Lavado' : pokemon.name,
     iv: stats(set?.iv), ev: stats(set?.ev), explicitRequirements: true,
     nature: requirement(set?.nature), ability: requirement(set?.ability), item: requirement(set?.item),
     moves: pokemon.moves.map(requirement), note: notes };

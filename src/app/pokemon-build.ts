@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, linkedSignal } from '@angular/core';
 import { itemIcon, pokemonSprite } from './pokemon-icons';
+import { PokemonSprite } from './pokemon-sprite';
 
 /** A missing source statement is not the same as permission to choose anything. */
 export type Requirement<T> =
@@ -16,7 +17,6 @@ export type Stat = 'PS' | 'Ataque' | 'Defensa' | 'Ataque Especial' | 'Defensa Es
 export type NatureRequirement = Requirement<string> | { kind: 'stat-rule'; increases: Stat; doesNotDecrease?: Stat; optional?: boolean; recommended?: boolean };
 export interface PokemonBuild {
   name: string;
-  image?: { src: string; alt: string };
   iv: Record<Stat, NumericRequirement>;
   ev: Record<Stat, NumericRequirement>;
   nature: NatureRequirement;
@@ -46,27 +46,16 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 }
 @Component({
   selector: 'app-pokemon-build',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, PokemonSprite],
   templateUrl: './pokemon-build.html',
   styleUrl: './pokemon-build.css',
 })
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
   readonly collapsible = input(true);
-  private readonly portraits = computed(() => {
-    const { name, image } = this.build();
-    const src = pokemonSprite(name);
-    return [
-      ...(src ? [{ src, alt: '', pixel: true }] : []),
-      ...(image ? [{ ...image, pixel: false }] : []),
-    ];
-  });
-  private readonly portraitIndex = linkedSignal({ source: this.portraits, computation: () => 0 });
-  protected readonly sprite = computed(() => this.portraits()[this.portraitIndex()]
-    ?? { src: 'pokemon-generic.svg', alt: '', pixel: false });
-  protected nextPortrait(): void {
-    this.portraitIndex.update(index => Math.min(index + 1, this.portraits().length));
-  }
+  private readonly portrait = computed(() => pokemonSprite(this.build().name));
+  protected readonly portraitFailed = linkedSignal({ source: this.portrait, computation: () => false });
+  protected readonly sprite = computed(() => this.portraitFailed() ? undefined : this.portrait());
   protected readonly heldIcon = computed(() => {
     const item = this.build().item;
     return item.kind === 'exact' ? itemIcon(item.value) : undefined;

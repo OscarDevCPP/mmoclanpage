@@ -37,7 +37,7 @@
                   @if (!first) { <span>{{ ' o ' }}</span> }
                   <span class="actor">
                     @if (actor.sprite; as url) {
-                      <img #sprite class="actor-sprite" [src]="url" alt="" width="32" height="32"
+                      <img #sprite appPokemonSprite class="actor-sprite" [src]="url" alt="" width="32" height="32"
                         decoding="async" referrerpolicy="no-referrer" (error)="sprite.hidden = true">
                     }
                     {{ actor.name }}

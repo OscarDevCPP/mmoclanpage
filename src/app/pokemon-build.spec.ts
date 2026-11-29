@@ -39,8 +39,18 @@ describe('Ficha Pokémon reutilizable', () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('details')?.open).toBe(false);
-    expect(element.querySelector('summary .pokemon-sprite')?.getAttribute('src')).toMatch(/black-white\/10009\.png$/);
-    expect(element.querySelector('summary .item-sprite')?.getAttribute('src')).toMatch(/items\/splash-plate\.png$/);
+    const portrait = element.querySelector<HTMLImageElement>('summary .build-portrait .pokemon-api-sprite')!;
+    expect(portrait.getAttribute('src')).toMatch(/black-white\/10009\.png$/);
+    const compactItem = portrait.nextElementSibling!;
+    expect(compactItem.querySelector('.item-sprite')?.getAttribute('src')).toMatch(/items\/splash-plate\.png$/);
+    expect(compactItem.querySelector('.item-sprite')?.classList.contains('pokemon-api-sprite')).toBe(false);
+    portrait.dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    expect(portrait.classList.contains('pokemon-sprite-loaded')).toBe(true);
+    portrait.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(element.querySelector('summary .pokemon-sprite')?.getAttribute('src')).toBe('pokemon-generic.svg');
+    expect(element.querySelector('summary .pokemon-api-sprite')).toBeNull();
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
       .toEqual(['IV: -', 'EV: -', 'Nat.: -']);
     element.querySelector('summary')!.click();
@@ -75,7 +85,8 @@ describe('Ficha Pokémon reutilizable', () => {
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
       .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme o Alegre']);
     expect(element.querySelector('.build-preview .visually-hidden')?.textContent).toContain('Velocidad: 0 (recomendado)');
-    expect(element.querySelector('.preview-item')?.textContent?.trim()).toBe('Manto Encubierto');
+    expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')?.textContent).toBe('Manto Encubierto');
+    expect(element.querySelector('.preview-item .visually-hidden')?.textContent).toContain('Objeto: Manto Encubierto');
   });
 
   it('conserva las formas y no inventa iconos para objetos exclusivos o ausentes', () => {
@@ -108,10 +119,7 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(element.querySelector('details')?.open).toBe(false);
     element.querySelector('summary')!.click();
     expect(element.querySelector('details')?.open).toBe(true);
-    fixture.componentRef.setInput('build', {...example, image: {src:'/imagen-inexistente.svg', alt:'Ejemplo ilustrado'}}); fixture.detectChanges();
-    expect(element.querySelector('img')?.getAttribute('alt')).toBe('Ejemplo ilustrado');
-    element.querySelector('img')!.dispatchEvent(new Event('error')); fixture.detectChanges();
-    expect(element.querySelector('img')?.getAttribute('src')).toBe('pokemon-generic.svg');
     expect(element.querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(element.querySelector('img')?.classList.contains('pokemon-api-sprite')).toBe(false);
   });
 });

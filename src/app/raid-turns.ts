@@ -1,5 +1,6 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { pokemonSprite } from './pokemon-icons';
+import { PokemonSprite } from './pokemon-sprite';
 
 export interface RaidAction {
   readonly pokemon: string;
@@ -15,6 +16,7 @@ export interface RaidTurn {
 
 @Component({
   selector: 'app-raid-turns',
+  imports: [PokemonSprite],
   templateUrl: './raid-turns.html',
   styleUrl: './raid-turns.css',
 })

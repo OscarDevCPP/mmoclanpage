@@ -1,7 +1,19 @@
 @if (collapsible()) {
   <details class="build build-disclosure">
     <summary>
-      <ng-container *ngTemplateOutlet="portrait" />
+      <span class="build-portrait">
+        <ng-container *ngTemplateOutlet="portrait" />
+        @if (build().item.kind === 'exact' || build().item.kind === 'allowed') {
+          <span class="preview-item">
+            @if (heldIcon() && !itemFailed()) {
+              <ng-container *ngTemplateOutlet="itemSprite" />
+            } @else {
+              <span aria-hidden="true">{{ display(build().item) }}</span>
+            }
+            <span class="visually-hidden">Objeto: {{ accessible(build().item) }}.</span>
+          </span>
+        }
+      </span>
       <span class="build-name">{{ build().name }}</span>
       <span class="chevron" aria-hidden="true"></span>
       <span class="build-preview">
@@ -13,16 +25,6 @@
           <span class="visually-hidden">EV: {{ preview().ev.spoken }}.</span>
           <span aria-hidden="true"><b>EV:</b> {{ preview().ev.text }}</span>
         </span>
-        @if (build().item.kind === 'exact' || build().item.kind === 'allowed') {
-          <span class="preview-field preview-item">
-            @if (heldIcon() && !itemFailed()) {
-              <ng-container *ngTemplateOutlet="itemSprite" />
-              <span class="visually-hidden">Objeto: {{ accessible(build().item) }}.</span>
-            } @else {
-              <span>{{ display(build().item) }}</span>
-            }
-          </span>
-        }
         <span class="preview-field">
           <span class="visually-hidden">Naturaleza: {{ accessible(build().nature) }}.</span>
           <span aria-hidden="true"><b>Nat.:</b> {{ display(build().nature) }}</span>
@@ -39,9 +41,12 @@
 }
 
 <ng-template #portrait>
-  <img class="pokemon-sprite" [class.pixel-sprite]="sprite().pixel"
-    [src]="sprite().src" [alt]="sprite().alt" (error)="nextPortrait()"
-    width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  @if (sprite(); as url) {
+    <img appPokemonSprite class="pokemon-sprite" [src]="url" alt="" (error)="portraitFailed.set(true)"
+      width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  } @else {
+    <img class="pokemon-sprite" src="pokemon-generic.svg" alt="" width="64" height="64" loading="lazy" decoding="async">
+  }
 </ng-template>
 
 <ng-template #itemSprite>

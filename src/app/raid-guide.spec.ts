@@ -185,6 +185,10 @@ describe('Raids legendarias permanentes', () => {
     const sprite = page.querySelector<HTMLImageElement>('.actions [data-seat="1"] .actor-sprite')!;
     expect(sprite.getAttribute('src')).toMatch(/461\.png$/);
     expect(sprite.alt).toBe('');
+    expect(sprite.classList.contains('pokemon-api-sprite')).toBe(true);
+    sprite.dispatchEvent(new Event('load'));
+    harness.detectChanges();
+    expect(sprite.classList.contains('pokemon-sprite-loaded')).toBe(true);
     sprite.dispatchEvent(new Event('error'));
     expect(sprite.hidden).toBe(true);
     expect(sprite.parentElement?.textContent?.trim()).toBe('Weavile');

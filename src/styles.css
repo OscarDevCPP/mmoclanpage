@@ -70,6 +70,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); }
 h3, h4, h5, h6 { font-weight: 600; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
+.pokemon-api-sprite { image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) {
+  .pokemon-api-sprite.pokemon-sprite-loaded { animation: pokemon-float 2.4s ease-in-out 2; }
+}
+@keyframes pokemon-float {
+  50% { translate: 0 -3px; }
+}
 button, input, select, textarea { font: inherit; }
 p, h1, h2, h3 { overflow-wrap: break-word; }
 a { color: inherit; }
