@@ -28,6 +28,7 @@ describe('Raids legendarias permanentes', () => {
     expect(page.querySelector('h1')?.textContent).toBe(RAID_INTRO.title);
     expect(page.querySelector('#requisitos')?.textContent).toContain('al menos cuatro Pokémon con su propio EO');
     expect(page.querySelector('#formar-un-link')?.textContent).toContain('Black Talon [URSS]');
+    expect(page.querySelector('#preparacion [data-tone="trick"]')?.textContent).toContain('Busquen el turno en que cambió el plan');
     expect([...page.querySelectorAll('#incursiones a')].map(a => a.getAttribute('href'))).toEqual(RAID_IDS.map(id => raidCatalogEntry(id).path));
   });
 
@@ -83,10 +84,13 @@ describe('Raids legendarias permanentes', () => {
       expect(page.querySelector('app-raid-turns [role=status]')?.textContent).toBe(`Turno 1 de ${counts[index]}`);
       expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
       expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
-      expect(page.querySelector('#turnos')?.textContent).toContain('no prueba en cliente');
+      expect(page.querySelector('#turnos > .guide-note')).toBeNull();
+      expect(page.querySelector('footer h2')?.textContent).toBe('Fuentes');
       expect(page.querySelector('#otras-estrategias a[href^="https://"]')).toBeTruthy();
+      expect(page.querySelector('#otras-estrategias')?.textContent).toContain('Elijan con su Link');
+      expect(page.querySelector('#otras-estrategias [data-tone="warning"]')?.textContent).toContain('No mezclen equipos y turnos');
+      expect(page.textContent).not.toMatch(/fotograma a fotograma|probadas por nosotros|contraste documental|variante no equiparada/i);
       expect(page.textContent).not.toMatch(/(?:Gafas|Pañuelo|Cinta) Elección|Banda Aguante/);
-      expect(page.querySelector('#otras-estrategias')?.textContent).toContain('No mezclen equipos y turnos');
     }
   });
 
@@ -95,6 +99,7 @@ describe('Raids legendarias permanentes', () => {
     await harness.navigateByUrl(raidCatalogEntry('cresselia').path, RaidGuide);
     const page = harness.routeNativeElement!;
     expect(page.querySelector('#plan')?.textContent).toContain('Combo Latino V2');
+    expect(page.querySelector('#equipos > .guide-note[data-tone="warning"]')?.textContent).toContain('512 EV');
     expect(page.querySelector('#equipos')?.textContent).not.toContain('Hippowdon');
     expect([...page.querySelectorAll('.actions li strong')].map(node => node.textContent)).toEqual(Array(4).fill('Golpe Bajo'));
     expect([...page.querySelectorAll('#equipos > details a')].map(a => a.getAttribute('href')))

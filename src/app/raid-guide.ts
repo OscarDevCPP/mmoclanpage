@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import type { GuideBlock, GuideDefinition, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideDefinition, GuideNoteTone, GuideSection, InlineRun } from './guide-content';
 import { GuidePage } from './guide-page';
 import { STATS, type NumericRequirement, type PokemonBuild, type Requirement } from './pokemon-build';
 import { RAID_IDS, RAID_INTRO, RAID_NAMES, raidCatalogEntry, type RaidId } from './raid-catalog';
@@ -20,7 +20,8 @@ const link = (value: string, href: string, fragment?: string): InlineRun => ({ t
 const paragraph = (id: string, ...runs: (string | InlineRun)[]): GuideBlock => ({
   kind: 'paragraph', id, runs: runs.map(run => typeof run === 'string' ? text(run) : run),
 });
-const note = (id: string, title: string, body: string): GuideBlock => ({ kind: 'tip', id, title, tone: 'warning', runs: [text(body)] });
+const note = (id: string, { title, body, tone }: { title: string; body: string; tone: GuideNoteTone }): GuideBlock =>
+  ({ kind: 'tip', id, title, tone, runs: [text(body)] });
 const list = (id: string, values: readonly (string | readonly InlineRun[])[], ordered = false): GuideBlock => ({
   kind: 'list', id, ordered, items: values.map((value, index) => ({ id: `${id}-${index}`, runs: typeof value === 'string' ? [text(value)] : value })),
 });
@@ -28,8 +29,8 @@ const section = (topic: GuideDefinition['contents'][number], ...blocks: GuideBlo
   id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, runs: [text(topic.title)] }, ...blocks],
 });
 const sources = (...blocks: GuideBlock[]): readonly GuideBlock[] => [
-  { kind: 'heading', id: 'referencias', level: 2, runs: [text('Fuentes y vigencia')] }, ...blocks,
-  paragraph('fecha-fuentes', 'Fuentes consultadas el ', { text: '29 de noviembre de 2026', marks: [{ kind: 'time', datetime: TEXT_DATE }] }, '. Consulta la versión enlazada antes de preparar el equipo. Una actualización del juego puede cambiar los sets, los objetivos de la IA o el orden del combate.'),
+  { kind: 'heading', id: 'referencias', level: 2, runs: [text('Fuentes')] }, ...blocks,
+  paragraph('fecha-fuentes', 'Fuentes consultadas el ', { text: '29 de noviembre de 2026', marks: [{ kind: 'time', datetime: TEXT_DATE }] }, '.'),
 ];
 
 function introduction(): GuideDefinition {
@@ -53,8 +54,9 @@ function introduction(): GuideDefinition {
         [text('Elijan una estrategia y repartan P1–P4 antes de comprar o criar. No mezclen los '), raidTerm('set', 'sets'), text(' de una variante con los turnos de otra.')],
         [text('Si te toca hacer de '), raidTerm('support', 'support'), text(', respeta tu turno aunque no hagas daño: una pantalla a tiempo puede ser lo que permita atacar al resto.')],
         'Cada jugador compara su equipo con el set de su puesto. Revisen EO, habilidad, objeto, movimientos y las estadísticas que exige cada puesto; no siempre se quiere el máximo de Velocidad o de resistencia.',
-        'Acuerden quién avisa del turno, qué objetivo debe marcar cada jugador y cuándo reiniciar. Si algo sale distinto, revisen en qué turno se desvió el combate antes de cambiar un Pokémon.',
+        'Acuerden quién avisa del turno, qué objetivo debe marcar cada jugador y cuándo reiniciar.',
       ], true),
+      note('revisar-intento', { tone: 'trick', title: 'Busquen el turno en que cambió el plan', body: 'Si el combate sale distinto, revisen dónde se desvió antes de cambiar un Pokémon del equipo.' }),
       paragraph('crianza-enlace', 'Si ya sabes qué puesto te toca y necesitas preparar un Pokémon con tu EO, consulta la ', link('guía de crianza', '/compendio/pve/crianza', 'antes-de-criar'), '.')),
   ], footer: sources(list('fuentes-generales', [
     [link('Catálogo comunitario de legendarios permanentes', LEGENDS)], [link('Pokédex y acceso a las raids', DEX)],
@@ -110,12 +112,14 @@ function bossGuide(id: RaidId): GuideDefinition {
     section(plan, paragraph('resumen', raid.opening[0]), paragraph('plan-del-link', raid.opening[1])),
     section(location, paragraph('ruta', raid.location),
       paragraph('antes-de-entrar', 'Si es tu primera raid, consulta ', link('los requisitos de la Pokédex y del EO', RAID_INTRO.path, 'requisitos'), ' y ', link('cómo formar un Link de cuatro', RAID_INTRO.path, 'formar-un-link'), '.')),
-    section(mechanics, list('mecanicas-raid', raid.mechanics)),
+    section(mechanics, list('mecanicas-raid', raid.mechanics),
+      ...(raid.mechanicsNote ? [note('nota-mecanica', raid.mechanicsNote)] : [])),
     section(parties,
       paragraph('variante', `Los cuatro equipos de abajo corresponden a ${raid.strategy}. Estrategia de ${raid.credit}`),
       paragraph('sets-originales', 'Abre tu puesto y luego la ficha del Pokémon que quieras consultar. Los ', raidTerm('iv', 'IV'), ' y ', raidTerm('ev', 'EV'), ' pueden ser valores exactos, rangos o recomendaciones. Un guion no equivale a 0: la ficha no da un valor concreto. Si la nota marca una Velocidad u otra estadística final, comprueba ese valor en tu Pokémon con el set preparado.'),
-      paragraph('comparar-set', 'Antes de comprar o criar, contrasta el ', raidTerm('set', 'set'), ' de tu puesto con ', link('la estrategia original', raid.written), '.'),
+      paragraph('comparar-set', 'Antes de comprar o criar, revisa el ', raidTerm('set', 'set'), ' de tu puesto en ', link('la guía original', raid.written), '.'),
       ...(raid.preparation ? [paragraph('preparacion-especifica', raid.preparation)] : []),
+      ...(raid.preparationNote ? [note('nota-preparacion', raid.preparationNote)] : []),
       ...lineup.parties.map((party, i): GuideBlock => {
         const paste = SET_PASTES[id]?.[i];
         return { kind: 'disclosure', id: `jugador-${i + 1}`, title: `P${i + 1} — ${party[0].name} abre`, blocks: [
@@ -125,7 +129,6 @@ function bossGuide(id: RaidId): GuideDefinition {
       })),
     section(turns,
       paragraph('leer-turnos', 'Usa las flechas para seguir el combate y elige tu puesto (', raidTerm('puesto', 'P1–P4'), ') si solo quieres ver tu acción. Los puestos no indican quién actúa primero. Lee la nota del turno y fíjate en el objetivo antes de confirmar el movimiento.'),
-      note('revision-estrategia', 'Contraste documental, no prueba en cliente', 'La secuencia es una referencia de la variante indicada. Si el parche, un refuerzo o el orden de acciones no coinciden, detén el intento y revisa la fuente; no improvises un cruce de variantes.'),
       { kind: 'raid-turns', id: 'secuencia-incursion', turns: lineup.turns.map((actions, i) => ({
         number: i + 1, note: raid.notes[i + 1], actions: actions.map(([pokemon, move], j) => ({
           pokemon: pokemon === 'Rotom' ? 'Rotom Lavado' : pokemon, move: move === '—' ? 'Sin acción' : move,
@@ -133,14 +136,14 @@ function bossGuide(id: RaidId): GuideDefinition {
         })),
       })) }),
     section(alternatives,
-      paragraph('elegir-estrategia', `Esta guía desarrolla solo ${raid.strategy}. Si tu Link prefiere otra opción por los Pokémon que ya tiene o por cómo se reparten los puestos, acuerden una sola versión para los cuatro.`),
+      paragraph('elegir-estrategia', `Aquí explicamos una sola strat: ${raid.strategy}. También pueden probar las de abajo. Elijan con su Link la que mejor les encaje según los Pokémon que tengan y los puestos que pueda cubrir cada quien.`),
       list('referencias-alternativas', raid.alternatives.map(option => [link(option.title, option.url), text(`. ${option.context}`)])),
-      paragraph('vigencia-alternativas', 'Estas referencias externas no están probadas por nosotros en el cliente actual. La decisión queda en manos de su Link: antes de criar o comprar, comprueben si la raid cambió desde la publicación y revisen los sets, el orden y los objetivos. No mezclen equipos y turnos de guías distintas.')),
+      note('una-version', { tone: 'warning', title: 'No mezclen equipos y turnos', body: 'Cuando el Link elija una versión, sigan sus sets, sus turnos y sus objetivos. Un cambio de equipo puede alterar el orden de las acciones.' })),
   ], footer: sources(list('fuentes-de-estrategia', [
-    [link(`${raid.strategy} — estrategia escrita y sets`, raid.written)], [link('Contraste escrito', raid.crosscheck)],
-    [link(raid.videoLabel, raid.video)], ...(raid.references ?? []).map(ref => [link(ref.title, ref.url)]), [link('Localización y disponibilidad', LEGENDS)],
-    [link('Nombres de movimientos de quinta generación', 'https://www.pkmnstats.com/dex/quinta/movimientos/'), text(' y '), link('referencia comunitaria de objetos de PokeMMO en español', 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json')],
-  ]), paragraph('limite-video', 'Los vídeos se ofrecen como referencia visual; no se cotejaron fotograma a fotograma. Si el vídeo corresponde a otra revisión, sigue la fuente escrita de esta guía.')) };
+    [link(`Guía escrita y sets de ${raid.strategy}`, raid.written)], [link(raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, raid.crosscheck)],
+    [link(raid.videoLabel, raid.video)], ...(raid.references ?? []).map(ref => [link(ref.title, ref.url)]), [link('Dónde encontrar las raids legendarias', LEGENDS)],
+    [link('Nombres de movimientos de quinta generación', 'https://www.pkmnstats.com/dex/quinta/movimientos/'), text(' y '), link('nombres de objetos de PokeMMO en español', 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json')],
+  ])) };
 }
 
 @Component({ selector: 'app-raid-guide', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
