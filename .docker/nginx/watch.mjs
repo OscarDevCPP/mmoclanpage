@@ -1,4 +1,4 @@
-import { lstat, readdir, chmod, rename, rm, symlink, mkdtemp } from 'node:fs/promises';
+import { lstat, readdir, chmod, mkdir, rename, rm, symlink, mkdtemp } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -22,6 +22,10 @@ async function build() {
   const output = await mkdtemp(`${site}/build-`);
   // mkdtemp creates a private directory; nginx needs to traverse it.
   await chmod(output, 0o755);
+  // postbuild reads dist/black-talon; point it at this unpublished snapshot.
+  await mkdir('dist', { recursive: true });
+  await rm('dist/black-talon', { force: true });
+  await symlink(output, 'dist/black-talon');
   const child = spawn('npm', ['run', 'build', '--', '--configuration=production', '--base-href=/', `--output-path=${output}`], { stdio: 'inherit' });
   const code = await new Promise((resolve, reject) => {
     child.once('error', reject);
