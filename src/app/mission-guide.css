@@ -6,7 +6,7 @@
 .cinematic h2 { margin: .5rem 0; font-size: clamp(1.6rem, 3vw, 2.5rem); }
 .scene-stage { min-height: 300px; }
 .cinema-art > * { min-height: 300px; }
-.scene-stage[data-scene="0"] { min-height: 0; }
+.scene-stage.mission-group-stage { min-height: 0; }
 .cinema-art > .mission-group-art { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
 .dialogue { display: flex; align-items: center; width: min(100%, 900px); margin: 1.25rem 0; gap: 1rem; }
 .dialogue img { width: clamp(80px, 12vw, 160px); image-rendering: pixelated; flex: none; transform: rotate(-4deg); }
