@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8cc5dc"/><stop offset="1" stop-color="#e0ead4"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9b19b"/><stop offset="1" stop-color="#747f76"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#a7aa96"/><stop offset="1" stop-color="#67766c"/></linearGradient>
+ <linearGradient id="plinth" x2="0" y2="1"><stop stop-color="#d0c1a1"/><stop offset="1" stop-color="#817d6b"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff1c1" stop-opacity=".75"/><stop offset="1" stop-color="#fff1c1" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- cielo, montes y claridad sobre el patio -->
+<rect width="1280" height="720" fill="url(#sky)"/><ellipse cx="640" cy="245" rx="370" ry="270" fill="url(#light)"/>
+<g fill="#f6f4df" opacity=".8"><path d="M118 120 q32 -31 65 -5 q23 -24 57 -7 q25 -2 38 19 H107Z"/><path d="M995 150 q24 -27 52 -6 q21 -22 48 -6 q23 -2 34 19 H982Z"/></g>
+<path d="M0 355 Q207 225 430 350 Q640 245 846 350 Q1060 241 1280 346 V477 H0Z" fill="#94ae90"/>
+<!-- muro bajo de piedra abierto al cielo -->
+<path d="M0 337 Q640 370 1280 337 V525 Q640 492 0 525Z" fill="url(#stone)" stroke="#66766c" stroke-width="8"/>
+<path d="M0 337 Q640 370 1280 337 L1280 363 Q640 396 0 363Z" fill="#c9bda2" stroke="#7c887a" stroke-width="7"/>
+<g fill="none" stroke="#6e7c72" stroke-width="4" opacity=".55"><path d="M0 417 Q640 448 1280 417 M0 480 Q640 509 1280 480 M127 371 l-5 50 M304 381 l4 49 M475 386 l-3 50 M810 386 l-3 50 M976 381 l4 49 M1144 371 l-4 49 M201 427 l-5 58 M389 436 l2 58 M899 436 l-3 58 M1084 427 l4 58"/></g>
+<!-- suelo de lajas y hierba entre piedras -->
+<path d="M0 500 Q640 468 1280 500 V720 H0Z" fill="url(#floor)"/>
+<g fill="none" stroke="#526960" stroke-width="4" opacity=".5"><path d="M0 563 Q640 526 1280 563 M0 640 Q640 601 1280 640 M0 710 Q640 672 1280 710 M212 492 l-35 65 M454 483 l-20 61 M832 483 l24 61 M1067 492 l38 65 M321 551 l-35 69 M627 538 l-4 68 M962 551 l36 69"/></g>
+<g fill="none" stroke="#71946f" stroke-width="7" stroke-linecap="round"><path d="M79 520 q-8 -23 -21 -28 M79 520 q2 -29 11 -34 M79 520 q13 -20 23 -21 M1194 520 q-9 -23 -21 -28 M1194 520 q3 -29 11 -34 M1194 520 q13 -20 24 -21 M1000 624 q-5 -16 -13 -20 M1000 624 q3 -19 9 -23"/></g>
+<g fill="#f0d9ae"><circle cx="103" cy="495" r="6"/><circle cx="1217" cy="496" r="6"/><circle cx="1010" cy="600" r="5"/></g>
+<!-- aventurera chaqueta verde y aventurera malva: diseños originales recurrentes -->
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M144 531 L137 602 Q137 619 156 621 L180 614 L193 557 L207 615 Q225 624 244 612 L231 527Z" fill="#3b4b50" stroke="#333c3b" stroke-width="7"/><path d="M143 605 Q129 611 132 621 Q151 629 175 620 M208 616 Q226 628 250 617" fill="#6b4938" stroke="#403b34" stroke-width="7"/>
+ <path d="M142 435 Q119 451 120 492 L130 550 Q184 568 242 547 L246 489 Q242 451 221 435Z" fill="#4a8b83" stroke="#34524d" stroke-width="7"/><path d="M132 466 Q116 491 127 524 M233 467 Q250 489 244 522" fill="none" stroke="#34524d" stroke-width="20"/><path d="M149 448 L225 537" stroke="#d4ab6c" stroke-width="12"/><path d="M196 508 Q221 501 241 512 L243 549 Q222 558 198 549Z" fill="#ba824a" stroke="#704d36" stroke-width="6"/>
+ <path d="M128 370 Q124 326 159 306 Q196 287 229 308 Q253 325 250 365 L246 399 Q241 434 196 442 Q154 443 134 415 Q124 400 128 370Z" fill="#65463a" stroke="#493a33" stroke-width="7"/><path d="M128 368 Q125 331 154 310 Q192 290 228 310 Q246 324 250 347 Q225 343 216 332 Q189 354 146 352 Q145 371 130 383Z" fill="#815443"/><path d="M148 328 Q161 314 181 314" fill="none" stroke="#ad7960" stroke-width="5"/>
+ <path d="M1038 530 L1031 602 Q1031 619 1051 621 L1074 614 L1088 557 L1102 615 Q1119 624 1138 612 L1125 527Z" fill="#53485b" stroke="#373a3c" stroke-width="7"/><path d="M1034 605 Q1019 611 1022 621 Q1041 629 1065 620 M1103 616 Q1121 628 1145 617" fill="#795b49" stroke="#453b35" stroke-width="7"/>
+ <path d="M1038 435 Q1015 451 1016 492 L1026 550 Q1080 568 1138 547 L1142 489 Q1138 451 1117 435Z" fill="#98718b" stroke="#624e60" stroke-width="7"/><path d="M1028 466 Q1012 491 1023 524 M1129 467 Q1146 489 1140 522" fill="none" stroke="#624e60" stroke-width="20"/><path d="M1048 453 Q1080 463 1114 453 L1118 536 Q1082 546 1045 536Z" fill="#755b75" stroke="#594654" stroke-width="6"/><path d="M1055 485 Q1080 494 1107 485" fill="none" stroke="#d1aeaa" stroke-width="5"/>
+ <path d="M1132 361 Q1165 374 1155 414 Q1150 435 1130 441 Q1135 414 1117 397Z" fill="#363b47" stroke="#303641" stroke-width="7"/><path d="M1024 370 Q1020 326 1055 306 Q1092 287 1125 308 Q1149 325 1146 365 L1142 399 Q1137 434 1092 442 Q1050 443 1030 415 Q1020 400 1024 370Z" fill="#41414d" stroke="#303641" stroke-width="7"/><path d="M1025 365 Q1032 330 1061 314 Q1093 298 1124 317 Q1138 328 1144 351 Q1110 337 1087 345 Q1059 357 1025 365Z" fill="#565363"/><path d="M1048 329 Q1061 315 1080 315" fill="none" stroke="#87808b" stroke-width="5"/>
+</g>
+<!-- silueta deliberadamente abstracta: sin forma de especie -->
+<ellipse cx="640" cy="392" rx="121" ry="118" fill="#f7e8b8" opacity=".32"/>
+<path d="M585 397 Q573 375 578 345 Q583 303 625 294 Q666 285 691 316 Q707 338 703 368 Q701 392 694 406 L584 406Z" fill="#3e4a49" stroke="#34413e" stroke-width="9"/>
+<path d="M625 328 Q627 313 644 313 Q662 313 662 330 Q662 341 650 349 Q640 355 640 365 M640 380 v2" fill="none" stroke="#f7eac6" stroke-width="11" stroke-linecap="round"/>
+<!-- pedestal bajo con placa sin texto: rótulo accesible en HTML -->
+<ellipse cx="640" cy="589" rx="219" ry="30" fill="#354d43" opacity=".25"/>
+<path d="M529 403 H751 L774 426 H506Z" fill="#d9cdb2" stroke="#68766d" stroke-width="8"/><path d="M526 426 H754 L774 557 H506Z" fill="url(#plinth)" stroke="#68766d" stroke-width="8"/><path d="M490 554 H790 L808 586 H472Z" fill="#b8ad94" stroke="#68766d" stroke-width="8"/><rect x="562" y="453" width="156" height="76" rx="8" fill="#f4e3b8" stroke="#8e8069" stroke-width="5"/>
+</svg>

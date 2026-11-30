@@ -204,6 +204,18 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.post-scene')).toBeNull();
     expect(page.querySelector('#correo .desk .mail')).not.toBeNull();
   });
+  it('muestra el premio variable en el sexto turno sin cambiar el pedestal de la guía', async () => {
+    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    for (let i = 0; i < 5; i++) fixture.componentInstance.step(1);
+    fixture.detectChanges();
+    expect(page.querySelector('.prize-background')?.getAttribute('src')).toBe('missions/premio-patio.svg');
+    expect(page.querySelector('.prize-caption')?.textContent).toContain('Premio variable: 2 × 31');
+    expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
+    fixture.componentInstance.finish(); fixture.detectChanges();
+    expect(page.querySelector('.prize-scene')).toBeNull();
+    expect(page.querySelector('#premio .stage .pedestal')?.textContent).toContain('2 × 31');
+  });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
