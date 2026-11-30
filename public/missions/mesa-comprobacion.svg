@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7ebed6"/><stop offset="1" stop-color="#d7ead5"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#bb8253"/><stop offset="1" stop-color="#704733"/></linearGradient>
+ <linearGradient id="planks" x2="0" y2="1"><stop stop-color="#a97650"/><stop offset="1" stop-color="#624737"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#92ad72"/><stop offset="1" stop-color="#547b61"/></linearGradient>
+</defs>
+<!-- Pradera y sendero, vistos desde el porche -->
+<rect width="1280" height="720" fill="url(#sky)"/>
+<path d="M0 260 Q160 165 332 270 Q550 154 745 262 Q966 150 1280 245 V470 H0Z" fill="#8fae8b"/>
+<path d="M0 330 Q170 263 354 335 Q586 273 770 327 Q1030 246 1280 329 V720 H0Z" fill="url(#grass)"/>
+<path d="M770 330 Q729 365 810 404 Q973 482 1060 720 H1280 Q1152 483 943 395 Q849 359 863 327Z" fill="#d1bf95" opacity=".88"/>
+<g fill="#f5f1d8" opacity=".85"><path d="M109 160 q25 -28 54 -5 q20 -25 55 -5 q21 0 32 20 H96Z"/><path d="M910 132 q24 -23 49 -4 q20 -25 44 -5 q25 -2 39 19 H897Z"/></g>
+<g fill="#567f62"><circle cx="70" cy="297" r="57"/><circle cx="1220" cy="290" r="75"/><circle cx="1160" cy="308" r="48"/></g>
+<!-- porche: techo, pilares, suelo de tablas -->
+<path d="M0 0 H1280 V89 Q636 62 0 93Z" fill="#563b30"/><path d="M0 75 Q640 45 1280 75 V103 Q640 75 0 105Z" fill="#a8734e" stroke="#604536" stroke-width="8"/>
+<path d="M45 84 H101 V522 H45Z M1179 84 H1235 V522 H1179Z" fill="url(#planks)" stroke="#5b4236" stroke-width="9"/><path d="M0 463 Q640 438 1280 463 V720 H0Z" fill="url(#planks)"/>
+<g stroke="#583e31" stroke-width="4" fill="none" opacity=".5"><path d="M0 519 Q640 493 1280 519 M0 584 Q640 561 1280 584 M0 665 Q640 646 1280 665"/><path d="M295 510 l-21 72 M973 515 l25 70 M612 581 l-8 73 M188 650 l-25 70 M1084 650 l29 70"/></g>
+<!-- Dos aventureros originales: chaqueta verde y cabello castaño, abrigo malva y coleta -->
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M205 443 Q181 454 180 493 L189 596 Q251 614 306 594 L314 495 Q310 457 291 444Z" fill="#4a8b83" stroke="#34524d" stroke-width="8"/>
+ <path d="M190 474 Q173 505 189 537 M296 477 Q329 495 359 468" fill="none" stroke="#34524d" stroke-width="24"/><path d="M296 477 Q327 494 356 469" fill="none" stroke="#4a8b83" stroke-width="16"/>
+ <path d="M206 466 L283 554" stroke="#d4ab6c" stroke-width="12"/><path d="M259 525 Q283 518 301 529 L303 568 Q284 577 260 567Z" fill="#ba824a" stroke="#704d36" stroke-width="6"/>
+ <path d="M193 364 Q187 319 222 298 Q257 279 292 301 Q316 319 313 358 L309 397 Q304 437 258 447 Q217 447 197 416 Q188 399 193 364Z" fill="#65463a" stroke="#493a33" stroke-width="8"/>
+ <path d="M193 365 Q189 325 218 305 Q255 282 292 303 Q309 315 313 341 Q289 336 280 326 Q254 348 211 347 Q211 365 195 380Z" fill="#815443"/><path d="M213 322 Q226 307 247 307" fill="none" stroke="#ad7960" stroke-width="5"/>
+ <path d="M975 442 Q953 456 951 496 L960 596 Q1018 613 1075 592 L1081 494 Q1077 457 1056 443Z" fill="#98718b" stroke="#624e60" stroke-width="8"/>
+ <path d="M969 477 Q941 494 914 469 M1069 476 Q1086 507 1071 538" fill="none" stroke="#624e60" stroke-width="24"/><path d="M969 477 Q941 492 914 469" fill="none" stroke="#98718b" stroke-width="16"/>
+ <path d="M979 464 Q1017 475 1056 464 L1060 555 Q1019 566 975 554Z" fill="#755b75" stroke="#594654" stroke-width="6"/>
+ <path d="M1069 351 Q1107 364 1094 414 Q1088 438 1067 442 Q1070 412 1052 395Z" fill="#363b47" stroke="#303641" stroke-width="7"/>
+ <path d="M964 364 Q959 320 992 299 Q1029 279 1064 301 Q1087 319 1084 358 L1080 398 Q1075 438 1027 447 Q986 447 968 416 Q959 399 964 364Z" fill="#41414d" stroke="#303641" stroke-width="8"/>
+ <path d="M965 359 Q973 322 1002 307 Q1041 291 1065 315 Q1077 327 1082 349 Q1048 333 1023 342 Q995 353 965 359Z" fill="#565363"/><path d="M987 328 Q1001 311 1022 311" fill="none" stroke="#87808b" stroke-width="5"/>
+</g>
+<!-- mesa, hoja de comprobación, bolas y bolsa -->
+<path d="M350 501 H945 L1005 603 H290Z" fill="#513a2d" opacity=".4" transform="translate(8 14)"/>
+<path d="M358 500 H925 L990 582 H295Z" fill="url(#wood)" stroke="#60402e" stroke-width="10" stroke-linejoin="round"/>
+<path d="M312 582 H974 L960 617 H326Z" fill="#76503a" stroke="#523b30" stroke-width="8"/><path d="M349 614 L339 720 H381 L400 614 M886 614 L902 720 H944 L933 614" fill="#624332" stroke="#503a2d" stroke-width="8"/>
+<path d="M389 507 L562 503 L548 559 L374 560Z" fill="#f3dfb7" stroke="#a3855f" stroke-width="5"/>
+<g stroke="#967c5d" stroke-width="5" fill="none" stroke-linecap="round"><path d="M404 520 h15 m10 0 h94 M400 534 h15 m10 0 h84 M396 548 h15 m10 0 h97"/><path d="M404 518 l5 5 10 -10 M400 532 l5 5 10 -10" stroke="#638164"/></g>
+<g stroke="#47372f" stroke-width="5"><circle cx="596" cy="520" r="22" fill="#f2e5cb"/><path d="M574 520 a22 22 0 0 1 44 0Z" fill="#bf5b51"/><path d="M574 520 h44"/><circle cx="596" cy="520" r="6" fill="#f2e5cb"/><circle cx="656" cy="520" r="22" fill="#f2e5cb"/><path d="M634 520 a22 22 0 0 1 44 0Z" fill="#bf5b51"/><path d="M634 520 h44"/><circle cx="656" cy="520" r="6" fill="#f2e5cb"/></g>
+<path d="M834 481 Q839 452 867 448 L916 453 Q938 463 937 490 L930 548 Q891 561 846 548Z" fill="#b58a5e" stroke="#674c39" stroke-width="7"/><path d="M846 477 Q884 488 927 477 M865 452 Q878 432 901 451" fill="none" stroke="#694e3c" stroke-width="7"/><path d="M862 510 Q886 518 912 510" fill="none" stroke="#eed1a0" stroke-width="5"/>
+</svg>

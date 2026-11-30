@@ -8,7 +8,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 const KEY = 'black-talon.missions.presentation.v1';
 @Component({
-  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css']
+  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css', './mission-scenes.css']
 })
 export class Missions {
   private readonly presentation = inject(PresentationState);
