@@ -154,7 +154,7 @@ describe('Presentación y guía', () => {
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBe('seen');
     expect(page.querySelectorAll('.scene')).toHaveLength(6); expect(page.querySelectorAll('.index a')).toHaveLength(6);
     expect(page.querySelector('.index')?.nextElementSibling?.classList.contains('replay')).toBe(true);
-    expect(page.querySelector('#bienvenida')?.textContent).toContain('encargos del clan');
+    expect(page.querySelector('#bienvenida')?.textContent).toContain('actividad organizada por el clan Black Talon, no una función propia de PokeMMO');
     expect(page.querySelector('.scene img[src*="maykelsito"]')).toBeNull(); expect(page.querySelector('.bubble')).toBeNull();
     expect(page.textContent).toContain('MISION SEMANAL'); expect(page.textContent).toContain('no envía nada');
     fixture.componentInstance.replay(); fixture.detectChanges(); expect(page.textContent).toContain('Escena 1/8');
