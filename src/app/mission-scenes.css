@@ -18,3 +18,10 @@
 .check-berry { left: 55%; top: 63%; width: 7%; height: 12%; }
 .check-sash { left: 63%; top: 63%; width: 7%; height: 12%; }
 .cinema-art > .check-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
+
+/* The same illustration is used for both cinematic mail turns. */
+.cinema-art > .post-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.post-background { display: block; width: 100%; height: 100%; }
+.post-grid { position: absolute; left: 40%; top: 57%; width: 19.1%; height: 20%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 5%; }
+.post-grid img { min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.cinema-art > .post-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }

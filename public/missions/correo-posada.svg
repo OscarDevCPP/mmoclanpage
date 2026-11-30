@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e2cca2"/><stop offset="1" stop-color="#b89370"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80bdd7"/><stop offset="1" stop-color="#dcead4"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b37d53"/><stop offset="1" stop-color="#704932"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff0c8"/><stop offset="1" stop-color="#d9bb8a"/></linearGradient>
+</defs>
+<!-- Cámara cálida de posada y vigas -->
+<rect width="1280" height="720" fill="url(#wall)"/><path d="M0 0 H1280 V70 Q640 49 0 70Z" fill="#614333"/><path d="M0 57 Q640 37 1280 57 V91 Q640 71 0 91Z" fill="#986947" stroke="#614333" stroke-width="8"/>
+<path d="M45 77 H93 V490 H45Z M1179 77 H1227 V490 H1179Z" fill="#8c6245" stroke="#604536" stroke-width="8"/><path d="M0 464 Q640 442 1280 464 V720 H0Z" fill="#7b624d"/>
+<g fill="none" stroke="#765843" stroke-width="4" opacity=".25"><path d="M100 171 Q293 176 429 169 M100 282 Q276 290 422 281 M864 169 Q1007 175 1173 166 M861 284 Q1021 292 1175 282"/></g>
+<!-- ventana de posada, cielo y tejados -->
+<path d="M443 333 V151 Q443 71 536 71 H746 Q837 71 837 151 V333Z" fill="#573f32" stroke="#533e31" stroke-width="12"/><path d="M463 313 V153 Q463 91 538 91 H742 Q817 91 817 153 V313Z" fill="url(#sky)"/>
+<path d="M466 264 L532 202 L603 264 V313 H466Z" fill="#d0ab7a"/><path d="M461 264 L532 195 L609 264 L599 275 L532 214 L472 275Z" fill="#a96555"/>
+<path d="M584 272 L694 187 L811 273 V313 H584Z" fill="#d0b590"/><path d="M578 271 L694 178 L817 269 L808 282 L694 199 L590 283Z" fill="#8c5a50"/>
+<path d="M717 190 V147 H740 V205" fill="#936457"/><path d="M730 143 q-12 -12 0 -25 q11 -9 3 -19" fill="none" stroke="#f4eee0" stroke-width="7" opacity=".7"/>
+<path d="M640 92 V314 M464 225 H816" fill="none" stroke="#76513c" stroke-width="10"/><path d="M431 326 H849 L863 345 H416Z" fill="#b58a60" stroke="#604535" stroke-width="7"/>
+<!-- luz de lámpara y estante -->
+<path d="M185 167 v33 m-25 5 q25 -28 50 0 l-5 72 q-23 14 -43 0Z" fill="#584536" stroke="#584536" stroke-width="8"/><path d="M171 215 q14 -10 28 0 l-2 46 q-12 8 -24 0Z" fill="#ffdb8d"/><path d="M185 255 q-10 -11 0 -27 q10 15 0 27" fill="#fff1c0"/>
+<path d="M971 205 h135 v16 H971Z" fill="#77543c"/><path d="M986 164 h22 v40 h-22Z M1014 153 h27 v51 h-27Z M1047 171 h24 v33 h-24Z" fill="#a76b55" stroke="#76543e" stroke-width="5"/><path d="M1081 173 h15 v31 h-15Z" fill="#6d8771"/>
+<!-- figura recurrente de espaldas, chaqueta verde y cabello castaño -->
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M106 417 Q80 432 80 473 L91 584 Q156 604 220 581 L226 474 Q223 433 201 417Z" fill="#4a8b83" stroke="#34524d" stroke-width="8"/>
+ <path d="M91 457 Q74 488 90 525 M210 454 Q242 471 285 452" fill="none" stroke="#34524d" stroke-width="24"/><path d="M210 454 Q242 470 282 452" fill="none" stroke="#4a8b83" stroke-width="16"/>
+ <path d="M105 441 L192 536" stroke="#d4ab6c" stroke-width="12"/><path d="M169 508 Q193 501 212 512 L214 552 Q193 563 170 552Z" fill="#ba824a" stroke="#704d36" stroke-width="6"/>
+ <path d="M92 333 Q88 287 122 267 Q160 246 197 269 Q222 286 219 327 L215 367 Q210 408 161 420 Q119 419 98 388 Q87 372 92 333Z" fill="#65463a" stroke="#493a33" stroke-width="8"/>
+ <path d="M92 331 Q88 291 117 270 Q157 248 196 271 Q214 284 219 309 Q193 304 182 294 Q155 317 111 314 Q109 334 93 346Z" fill="#815443"/><path d="M113 290 Q127 274 149 274" fill="none" stroke="#ad7960" stroke-width="5"/>
+</g>
+<!-- escritorio amplio y sobres distintos -->
+<path d="M260 452 H1056 L1164 591 H177Z" fill="#493328" opacity=".3" transform="translate(7 12)"/><path d="M260 451 H1056 L1159 581 H181Z" fill="url(#wood)" stroke="#60402e" stroke-width="11" stroke-linejoin="round"/><path d="M193 581 H1147 L1134 626 H209Z" fill="#76503a" stroke="#503a2d" stroke-width="9"/><path d="M245 625 L232 720 H284 L310 625 M1034 625 L1058 720 H1110 L1095 625" fill="#624332" stroke="#503a2d" stroke-width="8"/>
+<!-- sobre abierto: solapa levantada y carta -->
+<path d="M304 503 L386 429 L490 501Z" fill="#d0ae7d" stroke="#876b4c" stroke-width="6"/><path d="M330 464 L455 460 L473 527 L315 529Z" fill="#f6e5bd" stroke="#a98a60" stroke-width="5"/><path d="M302 504 L491 500 L515 559 L286 561Z" fill="url(#paper)" stroke="#947650" stroke-width="6"/><path d="M291 508 L402 546 L493 504" fill="none" stroke="#b09065" stroke-width="5"/>
+<!-- sobre preparado, todavía abierto para cerrar -->
+<path d="M800 483 L899 420 L1003 482Z" fill="#d9bb89" stroke="#8a6c4b" stroke-width="6"/><path d="M800 482 L1006 482 L1035 554 L785 554Z" fill="url(#paper)" stroke="#947650" stroke-width="6"/><path d="M790 489 L905 529 L1010 488" fill="none" stroke="#b09065" stroke-width="5"/><circle cx="905" cy="529" r="7" fill="#b57560"/>
+<!-- cuatro espacios: un inventario ilustrativo, no una interfaz -->
+<g fill="#efdcaf" stroke="#9a7851" stroke-width="5"><path d="M514 411 H631 V478 H512Z"/><path d="M638 411 H755 V478 H638Z"/><path d="M514 485 H631 V555 H512Z"/><path d="M638 485 H755 L759 555 H638Z"/></g>
+</svg>

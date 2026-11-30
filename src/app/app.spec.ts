@@ -188,6 +188,22 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.check-scene')).toBeNull();
     expect(page.querySelector('#revision .table')).not.toBeNull();
   });
+  it('comparte el correo ilustrativo entre ambos turnos sin cambiar la guía', async () => {
+    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    for (let i = 0; i < 3; i++) fixture.componentInstance.step(1);
+    fixture.detectChanges();
+    for (let i = 3; i <= 4; i++) {
+      expect(page.querySelector('.post-background')?.getAttribute('src')).toBe('missions/correo-posada.svg');
+      expect(page.querySelectorAll('.post-grid img')).toHaveLength(4);
+      expect(page.querySelector('.post-caption')?.textContent).toContain('Para: maykelsito');
+      expect(page.querySelector('.post-caption')?.textContent).toContain('Asunto: MISION SEMANAL');
+      if (i === 3) { fixture.componentInstance.step(1); fixture.detectChanges(); }
+    }
+    fixture.componentInstance.finish(); fixture.detectChanges();
+    expect(page.querySelector('.post-scene')).toBeNull();
+    expect(page.querySelector('#correo .desk .mail')).not.toBeNull();
+  });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
