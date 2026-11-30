@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ac3db"/><stop offset="1" stop-color="#e3ead0"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a2b980"/><stop offset="1" stop-color="#668d6d"/></linearGradient>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#8cc7cd"/><stop offset="1" stop-color="#4d9aab"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b47e53"/><stop offset="1" stop-color="#714a34"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff1c9"/><stop offset="1" stop-color="#dfc39a"/></linearGradient>
+</defs>
+<!-- sendero fluvial con luz de tarde, arbustos y pastos -->
+<rect width="1280" height="720" fill="url(#sky)"/><g fill="#f6f3de" opacity=".85"><path d="M105 141 q28 -28 58 -5 q24 -23 52 -7 q24 -1 37 19 H94Z"/><path d="M651 118 q25 -27 53 -6 q23 -21 50 -5 q22 -1 34 19 H640Z"/></g>
+<path d="M0 328 Q191 205 374 324 Q572 220 766 323 Q1009 199 1280 316 V720 H0Z" fill="#91af8d"/>
+<path d="M0 391 Q229 295 435 368 Q656 291 883 367 Q1092 294 1280 368 V720 H0Z" fill="url(#grass)"/>
+<path d="M0 422 Q215 370 356 415 Q509 467 500 551 Q493 633 340 720 H0Z" fill="url(#river)"/>
+<path d="M0 430 Q219 373 356 421 M0 522 Q188 481 345 506 M0 615 Q145 574 304 594" fill="none" stroke="#dcf1df" stroke-width="8" opacity=".65" stroke-linecap="round"/>
+<path d="M422 720 Q572 624 581 537 Q588 467 650 411 Q721 356 850 380 Q758 408 731 464 Q704 537 796 720Z" fill="#d2c19a"/>
+<path d="M437 704 Q557 620 571 548 M747 487 Q741 565 800 679" fill="none" stroke="#ede0ba" stroke-width="6" opacity=".6"/>
+<g fill="#577e63"><circle cx="96" cy="352" r="53"/><circle cx="144" cy="354" r="45"/><circle cx="1219" cy="345" r="76"/><circle cx="1161" cy="356" r="47"/></g>
+<!-- puesto de madera: espacio para lista y tarjeta de muestra -->
+<path d="M779 210 L1185 210 L1203 277 H763Z" fill="#674a36" stroke="#4c3d30" stroke-width="9"/>
+<path d="M759 209 Q975 181 1207 209 L1187 244 Q974 225 778 244Z" fill="#aa7352" stroke="#644838" stroke-width="9" stroke-linejoin="round"/>
+<path d="M782 243 H811 V485 H782Z M1151 243 H1181 V485 H1151Z" fill="#8d6242" stroke="#5d4434" stroke-width="7"/>
+<path d="M792 395 H1171 L1189 560 H777Z" fill="url(#wood)" stroke="#654632" stroke-width="9"/>
+<g fill="none" stroke="#573d2d" stroke-width="5" opacity=".35"><path d="M793 459 H1174 M789 516 H1182 M875 398 v58 M1045 460 v54"/></g>
+<path d="M768 378 H1195 L1209 409 H752Z" fill="#b98659" stroke="#634631" stroke-width="8"/>
+<!-- lista visiblemente marcada, sin texto ni cantidades -->
+<path d="M842 290 L967 286 L972 372 L836 373Z" fill="url(#paper)" stroke="#a1835e" stroke-width="6"/>
+<g fill="none" stroke-linecap="round" stroke-width="6"><path d="M853 309 l7 7 13 -16 M851 330 l7 7 13 -16 M850 351 l7 7 13 -16" stroke="#5e8766"/><path d="M882 308 h62 M880 330 h58 M879 351 h64" stroke="#ab9474"/></g>
+<!-- tarjeta fija al puesto, no encontrada ni transferida -->
+<path d="M998 277 Q1059 272 1122 277 L1128 374 Q1062 381 992 374Z" fill="#f7e4b8" stroke="#967853" stroke-width="8"/>
+<circle cx="1060" cy="284" r="7" fill="#a26952"/>
+<!-- entrenador recurrente, observa el puesto sin entregar ni recibir -->
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M594 536 L587 608 Q587 624 606 626 L630 619 L644 562 L658 620 Q675 628 694 617 L681 533Z" fill="#3b4b50" stroke="#333c3b" stroke-width="7"/><path d="M591 610 Q577 615 580 625 Q600 633 624 625 M659 621 Q676 633 700 622" fill="#6b4938" stroke="#403b34" stroke-width="7"/>
+ <path d="M592 440 Q569 456 570 497 L580 555 Q634 573 692 552 L696 494 Q692 456 671 440Z" fill="#4a8b83" stroke="#34524d" stroke-width="7"/><path d="M582 471 Q566 496 577 529 M683 472 Q700 494 694 527" fill="none" stroke="#34524d" stroke-width="20"/><path d="M599 453 L675 542" stroke="#d4ab6c" stroke-width="12"/><path d="M646 513 Q671 506 691 517 L693 554 Q672 563 648 554Z" fill="#ba824a" stroke="#704d36" stroke-width="6"/>
+ <path d="M578 375 Q574 331 609 311 Q646 292 679 313 Q703 330 700 370 L696 404 Q691 439 646 447 Q604 448 584 420 Q574 405 578 375Z" fill="#65463a" stroke="#493a33" stroke-width="7"/><path d="M578 373 Q575 336 604 315 Q642 295 678 315 Q696 329 700 352 Q675 348 666 337 Q639 359 596 357 Q595 376 580 388Z" fill="#815443"/><path d="M598 333 Q611 319 631 319" fill="none" stroke="#ad7960" stroke-width="5"/>
+</g>
+<!-- flores y briznas de primer plano -->
+<g stroke="#729769" stroke-width="7" fill="none" stroke-linecap="round"><path d="M58 667 q-9 -25 -22 -30 M58 667 q3 -31 11 -37 M58 667 q14 -20 23 -20 M1120 663 q-9 -25 -22 -30 M1120 663 q3 -31 11 -37 M1120 663 q14 -20 23 -20 M895 630 q-5 -18 -13 -22 M895 630 q3 -22 10 -26"/></g><g fill="#f2dbad"><circle cx="69" cy="627" r="7"/><circle cx="1131" cy="624" r="7"/><circle cx="905" cy="601" r="5"/></g><g fill="#d89489"><circle cx="81" cy="641" r="5"/><circle cx="1143" cy="637" r="5"/></g>
+</svg>

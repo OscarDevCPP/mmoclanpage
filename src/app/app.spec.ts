@@ -216,6 +216,21 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.prize-scene')).toBeNull();
     expect(page.querySelector('#premio .stage .pedestal')?.textContent).toContain('2 × 31');
   });
+  it('comparte el extra opcional en ambos turnos sin cambiar la guía', async () => {
+    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    for (let i = 0; i < 6; i++) fixture.componentInstance.step(1);
+    fixture.detectChanges();
+    for (let i = 6; i <= 7; i++) {
+      expect(page.querySelector('.extra-background')?.getAttribute('src')).toBe('missions/extra-camino.svg');
+      expect(page.querySelector('.extra-caption')?.textContent).toContain('N.º 7');
+      expect(page.querySelector('.extra-caption')?.textContent).toContain('no está garantizado');
+      if (i === 6) { fixture.componentInstance.step(1); fixture.detectChanges(); }
+    }
+    fixture.componentInstance.finish(); fixture.detectChanges();
+    expect(page.querySelector('.extra-scene')).toBeNull();
+    expect(page.querySelector('#despedida .farewell .ticket')).not.toBeNull();
+  });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
