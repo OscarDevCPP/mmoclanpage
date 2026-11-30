@@ -65,6 +65,8 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
   "Snorlax": 143,
   "Stantler": 234,
   "Staraptor": 398,
+  "Starly": 396,
+  "Shinx": 403,
   "Suicune": 245,
   "Terrakion": 639,
   "Togekiss": 468,

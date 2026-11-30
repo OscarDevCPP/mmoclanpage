@@ -1,3 +1,4 @@
+import { itemIcon, pokemonSprite } from './pokemon-icons';
 import { PresentationState } from './presentation-state';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -16,6 +17,8 @@ export class Missions {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  readonly pokemonSprite = pokemonSprite;
+  readonly itemIcon = itemIcon;
   readonly guideScenes = [
     { id: 'bienvenida', title: 'Cómo funcionan las misiones', text: '¡Bienvenido, causa! En las misiones semanales toca capturar Pokémon y reunir objetos. Mira bien las características y cantidades del anuncio, ¡que empezamos!' },
     { id: 'tablon', title: 'El tablón semanal', text: 'Cada semana publico la misión en WhatsApp y Discord. Ahí encontrarás las capturas, los objetos y la recompensa. Tienes de lunes a sábado para participar.' },

@@ -37,3 +37,13 @@
 /* Keep hints inside the cinematic at its top and left edges. */
 .cinema-top .icon-button::after { top: calc(100% + 8px); bottom: auto; }
 .cinema-controls .icon-button:first-child::after { left: 0; right: auto; }
+/* Cinematic scene 2 only; the guide keeps its original board. */
+.cinema-art > .weekly-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.weekly-background { display: block; width: 100%; height: 100%; }
+.weekly-board { position: absolute; inset: 18% 21% 26%; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr auto; gap: 4%; color: #31251c; }
+.weekly-paper { background: #f4dfb3; border: 2px solid #ae8a5d; box-shadow: 3px 4px #33251b88; text-align: center; font: bold clamp(.45rem, 1.8vw, 1.2rem)/1.1 var(--font-body); padding: 4% 2%; min-width: 0; }
+.weekly-paper > div { display: flex; align-items: center; justify-content: center; height: 75%; }
+.weekly-paper img { width: 48%; height: 100%; object-fit: contain; image-rendering: pixelated; transform: scale(1.5); }
+.weekly-prize { background: #e4c992; }
+.weekly-calendar { grid-column: 1 / -1; justify-self: center; background: #ead3a6; padding: .1em .7em; font: bold clamp(.6rem, 1.5vw, 1.1rem)/1.2 var(--font-body); }
+.cinema-art > .weekly-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }

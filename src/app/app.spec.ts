@@ -163,6 +163,19 @@ describe('Presentación y guía', () => {
     restored.detectChanges();
     expect(restored.componentInstance.guide()).toBe(true);
   });
+  it('muestra el tablón de ejemplo solo en la escena cinematográfica', async () => {
+    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
+    fixture.componentInstance.step(1); fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('.weekly-background')?.getAttribute('src')).toBe('missions/tablon-semanal.svg');
+    expect(page.querySelectorAll('.weekly-board img')).toHaveLength(5);
+    expect(page.querySelector('.weekly-caption')?.textContent).toContain('Starly y Shinx');
+    fixture.componentInstance.finish(); fixture.detectChanges();
+    expect(page.querySelector('.weekly-scene')).toBeNull();
+    expect(page.querySelector('#tablon .board')).not.toBeNull();
+    fixture.componentInstance.replay(); fixture.detectChanges();
+    expect(page.querySelector('.mission-group-art')?.getAttribute('src')).toBe('missions/misiones-grupo.svg');
+  });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
