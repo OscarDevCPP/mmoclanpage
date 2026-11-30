@@ -234,7 +234,7 @@ export const RAID_LINEUPS: Readonly<Record<RaidId, RaidLineup>> = {
       [
         {"name":"Pelipper","moves":["Despejar"]},
         {"name":"Jirachi","moves":["Conjuro","Deseo"]},
-        {"name":"Claydol","moves":["Cambia Fuerza","Velo Sagrado","Gravedad"]},
+        {"name":"Claydol","moves":["Cambia Fuerza","Velo Sagrado","Gravedad","Explosión"]},
         {"name":"Smeargle","moves":["Conjuro"]},
         {"name":"Gallade","moves":["Anticipo","Espacio Raro","A Bocajarro"]},
         {"name":"Conkeldurr","moves":["Patada Baja"]},

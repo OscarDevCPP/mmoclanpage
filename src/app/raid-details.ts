@@ -73,7 +73,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     video: 'https://www.youtube.com/watch?v=16BrZRQ4MRE', videoLabel: 'Starfall V3 en vídeo — PerdoMMo (español, otra variante)',
     preparationNote: { tone: 'warning', title: 'Cada Slowbro tiene su propia Velocidad', body: 'Revisa el Slowbro de tu puesto antes de criarlo o comprarlo. Usar el set de otro puesto puede cambiar quién actúa primero.' },
     notes: { 1: 'Mr. Mime pasa su Pañuelo Elegido a Chimecho. Reinicien si Meloetta ataca a Jirachi en vez de a Raichu.', 2: 'Reinicien si Krookodile se golpea a sí mismo por la confusión de Chimecho.', 3: 'Es el turno del Concierto. Reinicien si Jirachi no cae en dos Rayos Carga de Meloetta.', 4: 'Último Lugar contrarresta el Tempo. Reinicien si Escavalier de P2 se debilita.', 5: 'Reinicien si Meloetta no cambia de forma con al menos +4 de Ataque Especial.', 6: 'Reinicien si cae Reuniclus. El objeto que lanza Dusclops es la Llamasfera.', 9: 'Meloetta debería atacar al Slowbro de P4.' },
-    targets: { 1: { 2: 'Chimecho' }, 4: { 1: 'Meloetta' }, 6: { 1: 'Meloetta', 2: 'Meloetta' }, 7: { 2: 'Meloetta' }, 9: { 3: 'Slowbro de P2', 4: 'Slowbro de P3' } },
+    targets: { 1: { 2: 'Chimecho' }, 4: { 1: 'Meloetta' }, 6: { 1: 'Meloetta', 2: 'Meloetta' }, 7: { 2: 'Meloetta' }, 9: { 3: 'Slowbro de P2', 4: 'Slowbro de P3' }, 10: { 2: 'Cualquiera' } },
   },
   cobalion: {
     summary: 'Fuego bajo el sol, seguido de Espacio Raro y Gravedad.',
@@ -112,7 +112,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y/edit', crosscheck: 'https://mmobreeder.com/es/raids/virizion',
     references: [{ title: 'Bird Up 3.0 — traducción de HexTusk (publicación en su perfil del foro)', url: 'https://forums.pokemmo.com/index.php?%2Fprofile%2F475734-hextusk%2F=&%2Fprofile%2F475734-hextusk%2Fcontent%2Fpage%2F9%2F=&all_activity=1' }],
     video: 'https://www.youtube.com/watch?v=_rZYqPWNNy0', videoLabel: 'Bird Up 3.0 — Jejgunz (demostración enlazada por el autor)',
-    notes: { 4: 'Los Skarmory se debilitan; no hay movimiento que pulsar.', 8: 'La caída de los Gliscor de P1 y P2 está prevista. Si Virizion se desvía hacia el de P3, revisen su reparto antes de volver a entrar.', 12: 'Excavar golpea automáticamente: no vuelvas a seleccionarlo.', 14: 'Los Garchomp completan el Excavar del turno anterior.' },
+    notes: { 4: 'Los Skarmory se debilitan; no hay movimiento que pulsar.', 8: 'La caída de los Gliscor de P1 y P2 está prevista. Si Virizion se desvía hacia el de P3, revisen su reparto antes de volver a entrar.', 12: 'Excavar golpea automáticamente: no vuelvas a seleccionarlo.', 14: 'Los Garchomp completan el Excavar del turno anterior.', 15: 'Si llegan a este turno, Excavar no es obligatorio: el daño de Casco Dentado y Piel Tosca termina el combate.' },
     targets: { 1: { 3: 'Virizion (entregar Llamasfera)' }, 8: { 3: 'Virizion' }, 9: { 1: 'Virizion' } },
   },
 };
