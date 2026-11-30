@@ -154,25 +154,24 @@ describe('Presentación y guía', () => {
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBe('seen');
     expect(page.querySelectorAll('.scene')).toHaveLength(6); expect(page.querySelectorAll('.index a')).toHaveLength(6);
     expect(page.querySelector('.index')?.nextElementSibling?.classList.contains('replay')).toBe(true);
-    expect(page.querySelector('#bienvenida')?.textContent).toContain('Meowth, Geodude');
+    expect(page.querySelector('#bienvenida')?.textContent).toContain('encargos del clan');
     expect(page.querySelector('.scene img[src*="maykelsito"]')).toBeNull(); expect(page.querySelector('.bubble')).toBeNull();
-    expect(page.textContent).toContain('MISION SEMANAL'); expect(page.textContent).toContain('no envía correos');
+    expect(page.textContent).toContain('MISION SEMANAL'); expect(page.textContent).toContain('no envía nada');
     fixture.componentInstance.replay(); fixture.detectChanges(); expect(page.textContent).toContain('Escena 1/8');
     const restored = TestBed.createComponent(Missions);
     expect(restored.componentInstance.guide()).toBe(false);
     restored.detectChanges();
     expect(restored.componentInstance.guide()).toBe(true);
   });
-  it('muestra el tablón de ejemplo solo en la escena cinematográfica', async () => {
+  it('comparte el tablón de ejemplo con la guía', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
     fixture.componentInstance.step(1); fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('.weekly-background')?.getAttribute('src')).toBe('missions/tablon-semanal.svg');
-    expect(page.querySelectorAll('.weekly-board img')).toHaveLength(5);
+    expect(page.querySelectorAll('.cinematic .weekly-board img')).toHaveLength(5);
     expect(page.querySelector('.weekly-caption')?.textContent).toContain('Starly y Shinx');
     fixture.componentInstance.finish(); fixture.detectChanges();
-    expect(page.querySelector('.weekly-scene')).toBeNull();
-    expect(page.querySelector('#tablon .board')).not.toBeNull();
+    expect(page.querySelectorAll('#tablon .weekly-board img')).toHaveLength(5);
     fixture.componentInstance.replay(); fixture.detectChanges();
     expect(page.querySelector('.mission-group-art')?.getAttribute('src')).toBe('missions/misiones-grupo.svg');
   });
@@ -186,7 +185,7 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.check-scene')).toBeNull();
-    expect(page.querySelector('#revision .table')).not.toBeNull();
+    expect(page.querySelectorAll('#revision li')).toHaveLength(2);
   });
   it('comparte el correo ilustrativo entre ambos turnos sin cambiar la guía', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
@@ -195,14 +194,13 @@ describe('Presentación y guía', () => {
     fixture.detectChanges();
     for (let i = 3; i <= 4; i++) {
       expect(page.querySelector('.post-background')?.getAttribute('src')).toBe('missions/correo-posada.svg');
-      expect(page.querySelectorAll('.post-grid img')).toHaveLength(4);
+      expect(page.querySelectorAll('.cinematic .post-grid img')).toHaveLength(4);
       expect(page.querySelector('.post-caption')?.textContent).toContain('Para: maykelsito');
       expect(page.querySelector('.post-caption')?.textContent).toContain('Asunto: MISION SEMANAL');
       if (i === 3) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     }
     fixture.componentInstance.finish(); fixture.detectChanges();
-    expect(page.querySelector('.post-scene')).toBeNull();
-    expect(page.querySelector('#correo .desk .mail')).not.toBeNull();
+    expect(page.querySelectorAll('#correo .post-grid img')).toHaveLength(4);
   });
   it('muestra el premio variable en el sexto turno sin cambiar el pedestal de la guía', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
@@ -214,7 +212,7 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.prize-scene')).toBeNull();
-    expect(page.querySelector('#premio .stage .pedestal')?.textContent).toContain('2 × 31');
+    expect(page.querySelector('#premio')?.textContent).toContain('2×31');
   });
   it('comparte el extra opcional en ambos turnos sin cambiar la guía', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
@@ -229,7 +227,7 @@ describe('Presentación y guía', () => {
     }
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.extra-scene')).toBeNull();
-    expect(page.querySelector('#despedida .farewell .ticket')).not.toBeNull();
+    expect(page.querySelector('#despedida')?.textContent).toContain('No está garantizado');
   });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
@@ -279,7 +277,7 @@ describe('Regresión de navegación y presentación', () => {
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBe('seen');
     expect(page.querySelectorAll('.scene')).toHaveLength(6);
     expect(page.querySelector('.dialogue, .bubble, img[src*="maykelsito"]')).toBeNull();
-    expect(page.querySelector('.silhouette.revealed')).not.toBeNull();
+    expect(page.querySelector('#premio')?.textContent).toContain('2×31');
     const restored = TestBed.createComponent(Missions); await restored.whenStable();
     expect(restored.nativeElement.querySelectorAll('.scene')).toHaveLength(6);
     (page.querySelector('.replay') as HTMLButtonElement).click(); fixture.detectChanges();

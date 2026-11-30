@@ -27,6 +27,14 @@ export class Missions {
     { id: 'premio', title: 'El premio semanal', text: '¡Y ahora el premio! Cada semana cambia: es un Pokémon 2x31 con el nivel, entrenamiento, habilidad y movimientos del anuncio. Suele servir para eventos, incursiones o uso semicompetitivo. Lo envío desde la medianoche del sábado al domingo hasta, como máximo, el lunes siguiente.' },
     { id: 'despedida', title: 'Un extra en el camino', text: 'A veces también puede haber un ticket gratis para un sorteo u otra mecánica adicional. No está garantizado, así que revisa el anuncio y los canales del clan. ¡Nos vemos en la misión, bro!' }
   ];
+  readonly guideIndex = [
+    { id: 'bienvenida', title: 'Cómo funcionan las misiones' },
+    { id: 'tablon', title: 'Consultar el anuncio semanal' },
+    { id: 'revision', title: 'Reunir y comprobar lo solicitado' },
+    { id: 'correo', title: 'Enviar la entrega por correo en PokeMMO' },
+    { id: 'premio', title: 'Recompensa semanal' },
+    { id: 'despedida', title: 'Beneficios adicionales' },
+  ];
   readonly scenes = [
     { ...this.guideScenes[0], speaker: 'maykelsito', text: '¡Bienvenidos a las misiones semanales! Capturamos Pokémon y reunimos objetos según el anuncio. A ver quién termina primero. 😎' },
     { ...this.guideScenes[1], speaker: 'maykelsito', text: 'Cada semana publico la misión en WhatsApp y Discord con capturas, objetos y recompensa. Pueden participar de lunes a sábado.' },
