@@ -7,3 +7,19 @@
 .opening-art img { image-rendering: auto; }
 
 .example-caption { margin: .5rem 0 0; color: #fff8ed; font: 1rem/1.4 var(--font-body); }
+
+.sorteos-guide .introduction { margin-top: 0; }
+.sorteos-guide .scene p { max-inline-size: var(--reading-measure); font: max(1.0625rem, var(--body-size))/1.7 var(--font-body); }
+.sorteos-guide .step-number { display: block; font: bold clamp(3rem, 6vw, 5rem)/1 var(--font-title); color: var(--accent-text); }
+.sorteos-guide .guide-step h2 { margin-top: .5rem; }
+.sorteos-guide figure { min-width: 0; margin: 1.5rem 0 0; }
+.sorteos-guide figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.sorteos-guide .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (min-width: 900px) {
+  .sorteos-guide .illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
+  .sorteos-guide .illustrated figure { margin: 0; }
+  .sorteos-guide .reversed .step-copy { grid-column: 2; grid-row: 1; }
+  .sorteos-guide .reversed figure { grid-column: 1; grid-row: 1; }
+}
+
+.sorteos-guide .index ul { list-style: none; padding: 0; margin-block: 1rem; }

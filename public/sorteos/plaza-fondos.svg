@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80b5ce"/><stop offset="1" stop-color="#e9d5a6"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#d1bd91"/><stop offset="1" stop-color="#8d8170"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c2b08c"/><stop offset="1" stop-color="#807b6b"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#9aab70"/><stop offset="1" stop-color="#486a5a"/></linearGradient>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff1c8"/><stop offset="1" stop-color="#d9b984"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff5cd" stop-opacity=".8"/><stop offset="1" stop-color="#fff4cd" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/><circle cx="1040" cy="95" r="240" fill="url(#sun)"/>
+<path d="M0 342 Q140 266 260 312 Q371 254 489 315 Q610 266 736 314 Q883 250 1007 312 Q1150 257 1280 311 V487 H0Z" fill="#7d9879"/>
+<path d="M0 350 Q640 329 1280 350 V501 H0Z" fill="url(#stone)" stroke="#807767" stroke-width="8"/><path d="M0 407 Q640 377 1280 407 M0 458 Q640 421 1280 458" fill="none" stroke="#8f806e" stroke-width="4" opacity=".45"/>
+<path d="M0 484 Q640 433 1280 484 V720 H0Z" fill="url(#floor)"/><path d="M0 560 Q640 490 1280 560 M0 674 Q640 555 1280 674 M310 465 L137 720 M963 465 L1140 720" fill="none" stroke="#eee0bb" stroke-width="4" opacity=".28"/>
+<g fill="url(#leaf)" stroke="#526b55" stroke-width="5"><path d="M0 350 Q-10 290 40 275 Q25 234 70 219 Q88 182 131 198 Q170 170 200 204 Q241 207 246 251 Q276 276 252 315 L257 365 H0Z"/><path d="M1036 355 Q1017 315 1049 284 Q1038 243 1082 228 Q1092 188 1136 199 Q1170 169 1204 200 Q1253 193 1260 232 Q1283 242 1280 282 V358Z"/></g><ellipse cx="650" cy="618" rx="375" ry="35" fill="#434c43" opacity=".22"/><path d="M406 462 L388 646 M879 462 L897 646" stroke="#624632" stroke-width="27" stroke-linecap="round"/><path d="M344 412 Q630 391 948 410 L957 475 Q642 453 329 476Z" fill="#966d4d" stroke="#5d4433" stroke-width="9"/>
+<!-- gift for the prize and a communal box with a small shared-activity emblem -->
+<g stroke="#8d5546" stroke-width="7" stroke-linejoin="round"><rect x="467" y="300" width="166" height="113" rx="8" fill="#d9a071"/><path d="M459 299 H641 V328 H459Z" fill="#ecd2a0"/><path d="M550 299 V410 M550 299 C506 299 506 266 525 267 Q545 270 550 299 C556 270 576 265 587 273 Q599 291 550 299Z" fill="none"/></g>
+<path d="M704 321 L849 321 L862 410 L690 410Z" fill="#b78b5e" stroke="#694b36" stroke-width="8"/><path d="M690 341 H859" fill="none" stroke="#694b36" stroke-width="6"/><circle cx="776" cy="373" r="20" fill="#e8d4aa"/><path d="M766 374 L773 382 L788 365" fill="none" stroke="#67816b" stroke-width="5" stroke-linecap="round"/>
+<!-- small flags evoke shared clan activities without assigning a beneficiary -->
+<path d="M915 220 Q995 236 1064 216 M927 223 l9 27 20 -21 M971 230 l12 27 17 -29 M1018 228 l13 25 16 -27" fill="none" stroke="#9b7053" stroke-width="5" stroke-linejoin="round"/><g transform="translate(-155 20)"><g stroke="#454943" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M375 551 L372 619 Q366 637 345 645 Q337 658 374 661 L407 650 L419 565 M436 563 L451 644 Q453 659 485 661 Q509 661 500 647 L480 626 L487 550Z" fill="#495f66"/>
+ <path d="M357 448 Q372 420 411 419 L447 420 Q482 425 496 458 L485 562 Q426 580 367 559Z" fill="#b16b55"/>
+ <path d="M365 453 Q343 468 331 519 L351 527 L378 483 M483 451 Q506 460 515 506 L495 517 L474 484" fill="#b16b55"/>
+ <path d="M333 517 Q324 526 331 538 Q340 548 352 528 M495 514 Q497 534 509 533 Q519 530 516 510" fill="#d3a280"/>
+ <path d="M385 429 Q373 398 382 369 Q393 339 421 338 Q454 339 464 371 L459 423 Q427 444 385 429Z" fill="#493d36"/>
+ <path d="M380 373 Q375 344 399 334 Q433 320 458 340 Q469 351 467 370 Q425 356 380 373Z" fill="#a56d4d"/>
+ <path d="M379 371 Q424 354 467 370" fill="none" stroke="#e0b783"/>
+ <path d="M392 455 Q426 445 459 455 L464 520 Q427 532 389 519Z" fill="#795c4b"/><path d="M408 453 L406 505 M444 453 L446 505" stroke="#c29a70"/>
+</g></g><g transform="translate(135 20)"><g stroke="#454943" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M791 523 L784 603 Q780 616 761 625 Q756 636 787 638 L817 628 L828 546 M839 542 L850 625 Q856 638 884 636 Q902 636 895 624 L878 607 L880 520Z" fill="#74645b"/>
+ <path d="M776 420 Q791 397 823 396 L849 398 Q881 406 891 430 L881 532 Q828 548 782 529Z" fill="#658378"/>
+ <path d="M782 431 Q760 445 751 489 L768 500 L789 465 M886 434 Q907 450 912 487 L895 493 L875 465" fill="#658378"/>
+ <path d="M750 490 Q741 505 753 511 Q765 514 769 498 M895 491 Q896 506 906 508 Q918 505 912 488" fill="#d7a987"/>
+ <path d="M790 402 Q779 377 784 348 Q788 319 817 311 Q851 303 867 332 Q877 351 862 402 Q829 418 790 402Z" fill="#554537"/>
+ <path d="M781 350 Q781 319 810 309 Q850 297 870 329 L877 348 Q829 337 781 350Z" fill="#566c68"/><path d="M782 350 Q830 338 876 349" fill="none" stroke="#b8c1a0"/>
+ <path d="M800 434 Q828 425 856 435 L861 493 Q828 504 796 494Z" fill="#bba578"/><path d="M812 435 L810 482 M845 435 L847 482" stroke="#e2cca1"/>
+</g></g></svg>

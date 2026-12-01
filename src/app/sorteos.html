@@ -4,7 +4,7 @@
     <div class="cinema-content">
       <div class="cinema-top"><div><p>Sorteos semanales · Escena {{ index() + 1 }}/{{ scenes.length }}</p><span class="site-design-seal">Diseño del sitio · Black Talon [URSS]</span></div><button class="icon-button" type="button" aria-label="Saltar a la guía" title="Saltar a la guía" data-tooltip="Saltar a la guía" (click)="finish()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l10 7-10 7zM19 5v14"/></svg></button></div>
       <h2 tabindex="-1">{{ scenes[index()].title }}</h2>
-      <div class="scene-stage" [class.opening-stage]="index() <= 6" [attr.data-scene]="index()"><div class="cinema-art"><ng-container *ngTemplateOutlet="art; context: { $implicit: scenes[index()], priority: true }" /></div></div>
+      <div class="scene-stage" [class.opening-stage]="index() <= 7" [attr.data-scene]="index()"><div class="cinema-art"><ng-container *ngTemplateOutlet="art; context: { $implicit: scenes[index()], priority: true }" /></div></div>
       @if (index() === 1) { <p class="example-caption">Números ilustrativos; consulta el anuncio vigente.</p> }
       @if (index() === 2 || index() === 3) { <p class="example-caption">Ejemplo: un ticket gratuito que se puede obtener por Misiones cuenta dentro del máximo personal.</p> }
       <div class="dialogue" [attr.data-scene]="index()"><img [ngSrc]="'admins/' + scenes[index()].speaker + '.png'" width="320" height="480" alt=""><div class="bubble"><strong>{{ scenes[index()].speaker }}</strong><p>{{ scenes[index()].text }}</p></div></div>
@@ -12,16 +12,20 @@
     </div>
   </div>
 }
-<div class="cinema-page" [class.cinema-active]="!guide()">
+<div class="cinema-page sorteos-guide" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Sorteos</nav>
-  <header class="intro"><p>El sorteo · Guía de consulta</p><h1 tabindex="-1">Sorteos semanales</h1><p>Todo lo que necesitas para participar. Consulta siempre el anuncio de la semana.</p></header>
-  <nav class="index" aria-label="Índice de sorteos"><ol>@for (scene of guideScenes; track scene.id) { <li><a routerLink="." [fragment]="scene.id">{{ scene.title }}</a></li> }</ol></nav>
+  <header class="intro"><h1 tabindex="-1">Sorteos semanales</h1></header>
+  <section class="scene introduction"><h2>Cómo funcionan los sorteos</h2><p>Los sorteos semanales son una actividad organizada por Black Talon, no una función de PokeMMO. Socamaru anuncia un premio cosmético o un Pokémon; las condiciones pueden variar cada semana.</p><p>Para participar, se consulta el anuncio, se coordina un número disponible y se consulta el resultado.</p></section>
+  <nav class="index" aria-label="Índice de sorteos"><ul>@for (item of guideIndex; track item.id) { <li><a routerLink="." [fragment]="item.id">{{ item.title }}</a></li> }</ul></nav>
   <button class="icon-button replay" type="button" aria-label="Volver a ver la presentación" title="Volver a ver la presentación" data-tooltip="Volver a ver la presentación" (click)="replay()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="11" rx="1"/><path d="M16 11l5-3v11l-5-3z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="5" r="2"/></svg></button>
-  @for (scene of guideScenes; track scene.id; let first = $first) {
-    <section [id]="scene.id" tabindex="-1" class="scene"><h2>{{ scene.title }}</h2><ng-container *ngTemplateOutlet="art; context: { $implicit: scene, priority: first }" /><p>{{ guideText[scene.id] }}</p></section>
-  }
+  <section id="anuncio" tabindex="-1" class="scene guide-step illustrated"><div class="step-copy"><span class="step-number" aria-hidden="true">01</span><h2><span class="sr-only">Paso 1: </span>Consultar el anuncio del sorteo</h2><p>Socamaru anuncia cada semana un sorteo cuyo premio es un cosmético o un Pokémon. Cada participante debe consultar el anuncio correspondiente y sus condiciones.</p></div><figure><img ngSrc="sorteos/plaza-anuncio.svg" width="1280" height="720" alt="Dos entrenadores consultan el anuncio de un sorteo en una plaza del clan"></figure></section>
+  <section id="numeros" tabindex="-1" class="scene"><h2>Condiciones del sorteo</h2><p>El anuncio define el total de números, el precio y el máximo por persona según el premio y la participación. Como ejemplo ilustrativo, podrían ser 15 números, un máximo de 3 por persona y 20k por número; no son condiciones fijas.</p></section>
+  <section id="ticket" tabindex="-1" class="scene"><h2>Número gratuito de Misiones</h2><p>Un ticket gratuito que se puede obtener por Misiones cuenta dentro del máximo personal; no está garantizado. El N.º 7 es solo un ejemplo, no un número asignado. En el ejemplo de máximo 3, quien tenga 1 gratis puede comprar 2 más.</p></section>
+  <section id="participar" tabindex="-1" class="scene guide-step"><div class="step-copy"><span class="step-number" aria-hidden="true">02</span><h2><span class="sr-only">Paso 2: </span>Coordinar un número disponible</h2><p>Para comprar, cada participante indica los números que desea y confirma su disponibilidad directamente con Socamaru por WhatsApp o Discord, o por susurro dentro del juego si está conectado. El correo no es válido para comprar porque no permite confirmar la disponibilidad. Consulta los canales del clan para contactar.</p></div></section>
+  <section id="resultado" tabindex="-1" class="scene guide-step illustrated reversed"><div class="step-copy"><span class="step-number" aria-hidden="true">03</span><h2><span class="sr-only">Paso 3: </span>Consultar el resultado</h2><p>El anuncio semanal siempre incluye un enlace externo donde se puede seguir la cuenta regresiva durante la semana. El domingo a las 12 del mediodía, hora de Perú, esa página elige y revela al ganador al llegar la hora. Si el número ganador no fue comprado, se realiza un sorteo adicional entre los participantes. Esta web no realiza el sorteo.</p></div><figure><img ngSrc="sorteos/plaza-resultado.svg" width="1280" height="720" alt="Entrenadores atentos ante un tablero de resultado simbólico y un reloj en la plaza"></figure></section>
+  <section id="fondos" tabindex="-1" class="scene"><h2>Destino de la recaudación</h2><p>La recaudación se usa para conseguir el premio; lo restante se destina a fondos para eventos, premios y wars del clan.</p></section>
   <p><a routerLink="/actividades">Volver a Actividades</a></p>
 </div>
 <ng-template #art let-scene let-priority="priority">
-  <div class="sorteos-art" [class.opening-art]="scene.image === 'sorteos/plaza-anuncio.svg' || scene.image === 'sorteos/plaza-numeros.svg' || scene.image === 'sorteos/plaza-ticket.svg' || scene.image === 'sorteos/plaza-coordinacion.svg' || scene.image === 'sorteos/plaza-resultado.svg'"><img [ngSrc]="scene.image" [alt]="scene.alt" fill [priority]="priority"></div>
+  <div class="sorteos-art" [class.opening-art]="scene.image === 'sorteos/plaza-anuncio.svg' || scene.image === 'sorteos/plaza-numeros.svg' || scene.image === 'sorteos/plaza-ticket.svg' || scene.image === 'sorteos/plaza-coordinacion.svg' || scene.image === 'sorteos/plaza-resultado.svg' || scene.image === 'sorteos/plaza-fondos.svg'"><img [ngSrc]="scene.image" [alt]="scene.alt" fill [priority]="priority"></div>
 </ng-template>

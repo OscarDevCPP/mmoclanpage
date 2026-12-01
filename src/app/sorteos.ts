@@ -24,6 +24,14 @@ export class Sorteos {
     { id: 'resultado', image: 'sorteos/resultado.svg', alt: 'Reloj y sobre que representan la espera y la revelación del resultado', title: 'El momento del sorteo', text: 'En el anuncio siempre dejo un enlace externo para seguir la cuenta regresiva durante la semana. El domingo a las 12 del mediodía, hora de Perú, la página elige y revela al ganador. ¡Suerte a todos, jeje!' },
     { id: 'fondos', image: 'sorteos/fondos.svg', alt: 'Monedas destinadas a un cofre y a eventos del clan', title: 'Para seguir compartiendo', text: 'Si sale un número que nadie compró, hacemos otro sorteo entre participantes. La recaudación consigue el premio y lo que sobra ayuda a los eventos, premios y wars del clan. Poquito a poquito, seguimos compartiendo.' }
   ];
+  readonly guideIndex = [
+    { id: 'anuncio', title: 'Consultar el anuncio del sorteo' },
+    { id: 'numeros', title: 'Condiciones del sorteo' },
+    { id: 'ticket', title: 'Número gratuito de Misiones' },
+    { id: 'participar', title: 'Coordinar un número disponible' },
+    { id: 'resultado', title: 'Consultar el resultado' },
+    { id: 'fondos', title: 'Destino de la recaudación' }
+  ];
   readonly scenes = [
     { ...this.guideScenes[0], image: 'sorteos/plaza-anuncio.svg', alt: 'Dos entrenadores consultan el anuncio de un sorteo en una plaza del clan', speaker: 'Socamaru', text: '¡Bienvenidos al sorteo semanal! Anuncio un cosmético o un Pokémon; revisen el anuncio para conocer los detalles.' },
     { ...this.guideScenes[1], image: 'sorteos/plaza-numeros.svg', alt: 'Ejemplo de números en un panel de la plaza, consultado por dos entrenadores', speaker: 'Socamaru', text: 'El anuncio indica cuántos números hay, su precio y el máximo por persona. Pueden cambiar según el premio y la participación.' },
@@ -32,16 +40,8 @@ export class Sorteos {
     { ...this.guideScenes[3], image: 'sorteos/plaza-coordinacion.svg', alt: 'Dos entrenadores consultan una lista en la plaza, junto a un símbolo de conversación', speaker: 'GhostyFly', text: '¿Cómo sé si el número que quiero sigue disponible? 😁' },
     { ...this.guideScenes[3], image: 'sorteos/plaza-coordinacion.svg', alt: 'Dos entrenadores consultan una lista en la plaza, junto a un símbolo de conversación', speaker: 'Socamaru', text: 'Dime los números y te confirmo por WhatsApp, Discord o susurro si estoy conectado. No uses correo: no permite confirmar disponibilidad.' },
     { ...this.guideScenes[4], image: 'sorteos/plaza-resultado.svg', alt: 'Entrenadores atentos ante un tablero de resultado simbólico y un reloj en la plaza', speaker: 'Socamaru', text: 'El anuncio incluye un enlace externo para seguir la cuenta regresiva. El domingo a las 12 del mediodía, hora de Perú, la página elige y revela al ganador.' },
-    { ...this.guideScenes[5], speaker: 'Socamaru', text: 'Si sale un número no comprado, hacemos otro sorteo entre participantes. La recaudación consigue el premio y el excedente ayuda a eventos, premios y wars del clan.' },
+    { ...this.guideScenes[5], image: 'sorteos/plaza-fondos.svg', alt: 'Dos entrenadores junto a una mesa comunitaria con un regalo y una caja en la plaza', speaker: 'Socamaru', text: 'Si sale un número no comprado, hacemos otro sorteo entre participantes. La recaudación consigue el premio y el excedente ayuda a eventos, premios y wars del clan.' },
   ];
-  readonly guideText: Record<string, string> = {
-    anuncio: 'Socamaru anuncia un sorteo semanal cuyo premio es un cosmético o un Pokémon. Cada participante debe consultar el anuncio correspondiente.',
-    numeros: 'El anuncio define el total de números, el precio y el máximo por persona según el premio y la participación. Como ejemplo ilustrativo, podrían ser 15 números, un máximo de 3 por persona y 20k por número; no son condiciones fijas.',
-    ticket: 'Un ticket gratuito obtenido por misiones cuenta dentro del máximo personal. En el ejemplo de máximo 3, quien tenga 1 gratis puede comprar 2 más.',
-    participar: 'Para comprar, cada participante indica los números que desea y confirma su disponibilidad directamente con Socamaru por WhatsApp o Discord, o por susurro dentro del juego si está conectado. El correo no es válido para comprar porque no permite confirmar la disponibilidad. Consulta los canales del clan para contactar.',
-    resultado: 'El anuncio semanal siempre incluye un enlace externo donde se puede seguir la cuenta regresiva durante la semana. El domingo a las 12 del mediodía, hora de Perú, esa página elige y revela al ganador al llegar la hora. Si el número ganador no fue comprado, se realiza un sorteo adicional entre los participantes.',
-    fondos: 'La recaudación se usa para conseguir el premio; lo restante se destina a fondos para eventos, premios y wars del clan.'
-  };
   readonly index = signal(0);
   readonly guide = signal(false);
   private initialGuide(): boolean {

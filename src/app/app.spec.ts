@@ -426,11 +426,11 @@ describe('Ilustraciones de sorteos', () => {
     }
     fixture.componentInstance.finish();
     await fixture.whenStable();
-    for (const scene of fixture.componentInstance.guideScenes) {
-      const image = page.querySelector<HTMLImageElement>(`#${scene.id} img`)!;
-      expect(image.getAttribute('src')).toBe(scene.image);
-      expect(image.alt).toBe(scene.alt);
+    expect(page.querySelectorAll('.sorteos-guide .step-number')).toHaveLength(3);
+    for (const [id, src] of [['anuncio', 'sorteos/plaza-anuncio.svg'], ['resultado', 'sorteos/plaza-resultado.svg']]) {
+      expect(page.querySelector<HTMLImageElement>(`#${id} img`)?.getAttribute('src')).toBe(src);
     }
+    for (const scene of fixture.componentInstance.guideScenes) expect(page.querySelector(`#${scene.id}`)).not.toBeNull();
     fixture.destroy();
     localStorage.clear();
   });
