@@ -25,6 +25,7 @@ export class Sorteos {
     { id: 'fondos', image: 'sorteos/fondos.svg', alt: 'Monedas destinadas a un cofre y a eventos del clan', title: 'Para seguir compartiendo', text: 'Si sale un número que nadie compró, hacemos otro sorteo entre participantes. La recaudación consigue el premio y lo que sobra ayuda a los eventos, premios y wars del clan. Poquito a poquito, seguimos compartiendo.' }
   ];
   readonly guideIndex = [
+    { id: 'introduccion', title: 'Cómo funcionan los sorteos' },
     { id: 'anuncio', title: 'Consultar el anuncio del sorteo' },
     { id: 'numeros', title: 'Condiciones del sorteo' },
     { id: 'ticket', title: 'Número gratuito de Misiones' },
@@ -45,7 +46,7 @@ export class Sorteos {
   readonly index = signal(0);
   readonly guide = signal(false);
   private initialGuide(): boolean {
-    if (this.guideScenes.some(scene => scene.id === this.route.snapshot.fragment)) return true;
+    if (this.guideIndex.some(scene => scene.id === this.route.snapshot.fragment)) return true;
     try { return localStorage.getItem(KEY) === 'seen'; } catch { return false; }
   }
   constructor() {
@@ -66,7 +67,7 @@ export class Sorteos {
     });
     this.destroyRef.onDestroy(() => this.presentation.active.set(false));
     this.route.fragment.pipe(skip(1), takeUntilDestroyed()).subscribe(fragment => {
-      if (this.guideScenes.some(scene => scene.id === fragment)) { this.guide.set(true); this.presentation.active.set(false); }
+      if (this.guideIndex.some(scene => scene.id === fragment)) { this.guide.set(true); this.presentation.active.set(false); }
     });
   }
   private focus(selector: string) {

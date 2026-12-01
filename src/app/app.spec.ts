@@ -154,6 +154,9 @@ describe('Presentación y guía', () => {
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBe('seen');
     expect(page.querySelectorAll('.scene')).toHaveLength(6); expect(page.querySelectorAll('.index a')).toHaveLength(6);
     expect(page.querySelector('.index')?.nextElementSibling?.classList.contains('replay')).toBe(true);
+    expect([...page.querySelectorAll('.index ol a')].map(a => a.getAttribute('href')?.split('#').pop())).toEqual(['bienvenida', 'tablon', 'revision', 'correo', 'premio', 'despedida']);
+    expect(page.querySelector('.index')?.previousElementSibling?.classList.contains('intro')).toBe(true);
+    expect(page.querySelector('.replay')?.nextElementSibling?.id).toBe('bienvenida');
     expect(page.querySelector('#bienvenida')?.textContent).toContain('actividad organizada por el clan Black Talon, no una función propia de PokeMMO');
     expect(page.querySelector('.scene img[src*="maykelsito"]')).toBeNull(); expect(page.querySelector('.bubble')).toBeNull();
     expect(page.textContent).toContain('MISION SEMANAL'); expect(page.textContent).toContain('no envía nada');
@@ -353,10 +356,14 @@ describe('Sorteos', () => {
       expect(TestBed.inject(Router).url).toBe('/actividades/sorteos');
       expect(harness.routeNativeElement?.textContent).toContain('Escena 1/8');
     }
+    await harness.navigateByUrl('/actividades/sorteos#introduccion', Sorteos);
+    expect(harness.routeNativeElement?.querySelector('#introduccion')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.cinematic')).toBeNull();
+    expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBeNull();
     await harness.navigateByUrl('/actividades/sorteos#resultado', Sorteos);
     expect(harness.routeNativeElement?.querySelector('#resultado')).not.toBeNull();
     expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBeNull();
-    expect(harness.routeNativeElement?.querySelectorAll('.index a')).toHaveLength(6);
+    expect(harness.routeNativeElement?.querySelectorAll('.index a')).toHaveLength(7);
     (harness.routeNativeElement!.querySelector('.replay') as HTMLButtonElement).click();
     await harness.fixture.whenStable(); harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain('Escena 1/8');
@@ -426,6 +433,9 @@ describe('Ilustraciones de sorteos', () => {
     }
     fixture.componentInstance.finish();
     await fixture.whenStable();
+    expect([...page.querySelectorAll('.sorteos-guide .index ol a')].map(a => a.getAttribute('href')?.split('#').pop())).toEqual(['introduccion', 'anuncio', 'numeros', 'ticket', 'participar', 'resultado', 'fondos']);
+    expect(page.querySelector('.sorteos-guide .index')?.previousElementSibling?.classList.contains('intro')).toBe(true);
+    expect(page.querySelector('.sorteos-guide .replay')?.nextElementSibling?.id).toBe('introduccion');
     expect(page.querySelectorAll('.sorteos-guide .step-number')).toHaveLength(3);
     for (const [id, src] of [['anuncio', 'sorteos/plaza-anuncio.svg'], ['resultado', 'sorteos/plaza-resultado.svg']]) {
       expect(page.querySelector<HTMLImageElement>(`#${id} img`)?.getAttribute('src')).toBe(src);

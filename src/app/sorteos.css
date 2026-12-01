@@ -21,5 +21,3 @@
   .sorteos-guide .reversed .step-copy { grid-column: 2; grid-row: 1; }
   .sorteos-guide .reversed figure { grid-column: 1; grid-row: 1; }
 }
-
-.sorteos-guide .index ul { list-style: none; padding: 0; margin-block: 1rem; }
