@@ -32,6 +32,14 @@ describe('Eventos semanales', () => {
     const harness = await RouterTestingHarness.create();
     const component = await harness.navigateByUrl('/actividades/eventos-semanales', Events);
     expect(component.album()).toBe(false);
+    const player = component.player()!;
+    player.visible.set(''); harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('.controls')).toBeNull();
+    (harness.routeNativeElement!.querySelector('.dialogue') as HTMLElement).click();
+    harness.detectChanges();
+    expect(component.index()).toBe(0);
+    expect(player.complete()).toBe(true);
+    expect(harness.routeNativeElement?.querySelector('.controls')?.textContent).toContain('Continuar');
     component.onKey(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(component.index()).toBe(1);
     component.finish(); harness.detectChanges();
@@ -81,8 +89,9 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     harness.detectChanges();
     expect(Array.from(harness.routeNativeElement!.querySelectorAll('.scene-stage .dialogue .group-portraits img'), img => img.getAttribute('alt'))).toEqual(component.closingMembers);
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(component.scenes.at(-1)!.text);
-    expect(harness.routeNativeElement?.querySelector('.cinema-top')?.textContent).toContain(`${component.scenes.length}/${component.scenes.length}`);
-    expect(harness.routeNativeElement?.querySelector('button[aria-label="Ir al álbum"]')).toBeTruthy();
+    expect(harness.routeNativeElement?.querySelector('.cinema-top')).toBeNull();
+    component.player()?.reveal(); harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('.controls')?.textContent).toContain('Finalizar');
     component.step(1);
     expect(localStorage.getItem(key)).toBe('seen');
     expect(localStorage.getItem(missionsKey)).toBe('seen');
@@ -90,7 +99,7 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     localStorage.removeItem(key);
     component.replay(); harness.detectChanges();
     expect(localStorage.getItem(key)).toBeNull();
-    (harness.routeNativeElement!.querySelector('button[aria-label="Saltar al álbum"]') as HTMLButtonElement).click();
+    (Array.from(harness.routeNativeElement!.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Omitir') as HTMLButtonElement).click();
     expect(localStorage.getItem(key)).toBe('seen');
     expect(localStorage.getItem(missionsKey)).toBe('seen');
     expect(localStorage.getItem(sorteosKey)).toBe('seen');
