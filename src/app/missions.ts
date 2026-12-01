@@ -31,7 +31,7 @@ export class Missions {
     { id: 'bienvenida', title: 'Cómo funcionan las misiones' },
     { id: 'tablon', title: 'Consultar el anuncio semanal' },
     { id: 'revision', title: 'Reunir y comprobar lo solicitado' },
-    { id: 'correo', title: 'Enviar la entrega por correo en PokeMMO' },
+    { id: 'correo', title: 'Enviar la entrega por correo en el juego' },
     { id: 'premio', title: 'Recompensa semanal' },
     { id: 'despedida', title: 'Beneficios adicionales' },
   ];
