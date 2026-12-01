@@ -26,9 +26,9 @@ export class Sorteos {
   ];
   readonly scenes = [
     { ...this.guideScenes[0], image: 'sorteos/plaza-anuncio.svg', alt: 'Dos entrenadores consultan el anuncio de un sorteo en una plaza del clan', speaker: 'Socamaru', text: '¡Bienvenidos al sorteo semanal! Anuncio un cosmético o un Pokémon; revisen el anuncio para conocer los detalles.' },
-    { ...this.guideScenes[1], speaker: 'Socamaru', text: 'El anuncio indica cuántos números hay, su precio y el máximo por persona. Pueden cambiar según el premio y la participación.' },
-    { ...this.guideScenes[2], speaker: 'Weonaso', text: '¿El ticket gratuito cuenta dentro del máximo?' },
-    { ...this.guideScenes[2], speaker: 'Socamaru', text: 'Sí. Si el máximo es tres y tienes uno gratis, puedes comprar dos más. La cuenta no perdona. 😅' },
+    { ...this.guideScenes[1], image: 'sorteos/plaza-numeros.svg', alt: 'Ejemplo de números en un panel de la plaza, consultado por dos entrenadores', speaker: 'Socamaru', text: 'El anuncio indica cuántos números hay, su precio y el máximo por persona. Pueden cambiar según el premio y la participación.' },
+    { ...this.guideScenes[2], image: 'sorteos/plaza-ticket.svg', alt: 'Un entrenador consulta una tarjeta de ejemplo con el número 7 junto a una lista', speaker: 'Weonaso', text: '¿El ticket gratuito cuenta dentro del máximo?' },
+    { ...this.guideScenes[2], image: 'sorteos/plaza-ticket.svg', alt: 'Un entrenador consulta una tarjeta de ejemplo con el número 7 junto a una lista', speaker: 'Socamaru', text: 'Sí. Si el máximo es tres y tienes uno gratis, puedes comprar dos más. La cuenta no perdona. 😅' },
     { ...this.guideScenes[3], speaker: 'GhostyFly', text: '¿Cómo sé si el número que quiero sigue disponible? 😁' },
     { ...this.guideScenes[3], speaker: 'Socamaru', text: 'Dime los números y te confirmo por WhatsApp, Discord o susurro si estoy conectado. No uses correo: no permite confirmar disponibilidad.' },
     { ...this.guideScenes[4], speaker: 'Socamaru', text: 'El anuncio incluye un enlace externo para seguir la cuenta regresiva. El domingo a las 12 del mediodía, hora de Perú, la página elige y revela al ganador.' },

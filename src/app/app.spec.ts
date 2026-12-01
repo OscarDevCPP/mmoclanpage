@@ -414,6 +414,8 @@ describe('Ilustraciones de sorteos', () => {
     const page = fixture.nativeElement as HTMLElement;
     const scenes = fixture.componentInstance.scenes;
     expect(new Set(scenes.map(scene => scene.image)).size).toBe(6);
+    expect(scenes.slice(0, 4).map(scene => scene.image)).toEqual(['sorteos/plaza-anuncio.svg', 'sorteos/plaza-numeros.svg', 'sorteos/plaza-ticket.svg', 'sorteos/plaza-ticket.svg']);
+    expect(fixture.componentInstance.guideScenes.slice(0, 3).map(scene => scene.image)).toEqual(['sorteos/anuncio.svg', 'sorteos/numeros.svg', 'sorteos/ticket.svg']);
     for (const [index, scene] of scenes.entries()) {
       fixture.componentInstance.index.set(index);
       await fixture.whenStable();

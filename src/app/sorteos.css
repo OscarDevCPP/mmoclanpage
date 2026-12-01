@@ -5,3 +5,5 @@
 .opening-stage { min-height: 0; }
 .cinema-art > .opening-art { height: auto; min-height: 0; aspect-ratio: 16 / 9; border: 0; }
 .opening-art img { image-rendering: auto; }
+
+.example-caption { margin: .5rem 0 0; color: #fff8ed; font: 1rem/1.4 var(--font-body); }
