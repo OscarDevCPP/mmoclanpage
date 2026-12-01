@@ -15,12 +15,15 @@ describe('El Compendio', () => {
     let component = await harness.navigateByUrl('/compendio', Resources);
     const state = TestBed.inject(PresentationState);
     expect(state.active()).toBe(true);
-    expect(harness.routeNativeElement?.textContent).toContain('Escena 1/9');
+    expect(harness.routeNativeElement?.textContent).not.toContain('Escena 1/9');
+    expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.cinema-skip')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
+    component.player()!.reveal(); harness.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(component.index()).toBe(1);
-    (harness.routeNativeElement?.querySelector('[aria-label="Saltar al Compendio"]') as HTMLButtonElement).click();
+    component.finish();
     harness.detectChanges();
     expect(localStorage.getItem(key)).toBe('seen');
     expect(state.active()).toBe(false);
@@ -100,7 +103,8 @@ describe('El Compendio', () => {
     expect(replay?.textContent?.trim()).toBe('');
     replay!.click();
     harness.detectChanges(); expect(state.active()).toBe(true); expect(component.index()).toBe(0);
-    component.finish(); harness.detectChanges(); expect(state.active()).toBe(false);
+    expect(harness.routeNativeElement?.querySelector('.cinema-skip')?.textContent).toContain('Omitir');
+    (harness.routeNativeElement?.querySelector('.cinema-skip') as HTMLButtonElement).click(); harness.detectChanges(); expect(state.active()).toBe(false);
     await harness.navigateByUrl('/'); expect(state.active()).toBe(false);
   });
   it('conserva el comportamiento si el almacenamiento está bloqueado', async () => {

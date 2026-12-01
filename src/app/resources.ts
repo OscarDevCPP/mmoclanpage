@@ -1,4 +1,5 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { CinematicPlayer } from './cinematic-player';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { PresentationState } from './presentation-state';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ const KEY = 'black-talon.compendio.presentation.v1';
 @Component({
   selector: 'app-resources',
   host: { '(window:keydown)': 'onKey($event)' },
-  imports: [NgOptimizedImage, RouterLink],
+  imports: [NgOptimizedImage, RouterLink, CinematicPlayer],
   templateUrl: './resources.html',
   styleUrls: ['./missions.css', './mission-guide.css', './resources.css'],
 })
@@ -18,6 +19,8 @@ export class Resources {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   readonly guide = signal(false);
+  readonly replayMode = signal(false);
+  readonly player = viewChild(CinematicPlayer);
   readonly index = signal(0);
   readonly categories = GUIDE_CATEGORIES;
   readonly openChapters = signal<ReadonlySet<string>>(new Set());
@@ -70,11 +73,11 @@ export class Resources {
     this.presentation.active.set(false);
     this.focus('.compendium h1');
   }
-  replay() { this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
+  replay() { this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     const target = event.target instanceof HTMLElement ? event.target : null;
-    if (target?.isContentEditable || target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); this.step(event.key === 'ArrowRight' ? 1 : -1); }
+    if (target?.isContentEditable || target?.closest('button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const player = this.player(); if (player && !player.complete()) player.reveal(); else this.step(event.key === 'ArrowRight' ? 1 : -1); }
   }
 }
