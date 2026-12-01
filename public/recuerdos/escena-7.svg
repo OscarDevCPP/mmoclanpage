@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#dbc6a7"/><stop offset="1" stop-color="#ad8b73"/></linearGradient>
+    <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#997052"/><stop offset="1" stop-color="#5b4036"/></linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/><path fill="#805f4c" d="M0 650h1600v250H0z"/><path fill="#5c433b" d="M0 626h1600v28H0z"/>
+  <circle cx="800" cy="224" r="235" fill="#fff0c9" opacity=".16"/>
+  <path fill="#674a3c" d="M205 102h1190v461H205z"/><path fill="#aa8768" d="M224 121h1152v423H224z"/><path fill="#dfc8a5" d="M244 141h1112v383H244z"/>
+  <path fill="#c5a985" d="M244 433q270-49 556 0 284-49 556 0v91H244z"/>
+  <!-- Five symbolic silhouettes, not documentary portraits. -->
+  <g fill="#738072"><circle cx="430" cy="302" r="48"/><path d="M354 445q3-96 76-96t76 96z"/></g>
+  <g fill="#9c7460"><circle cx="610" cy="281" r="54"/><path d="M527 445q3-108 83-108t83 108z"/></g>
+  <g fill="#5f6f60"><circle cx="800" cy="270" r="60"/><path d="M709 445q4-115 91-115t91 115z"/></g>
+  <g fill="#a8866e"><circle cx="990" cy="281" r="54"/><path d="M907 445q3-108 83-108t83 108z"/></g>
+  <g fill="#74766a"><circle cx="1170" cy="302" r="48"/><path d="M1094 445q3-96 76-96t76 96z"/></g>
+  <path fill="#523b33" d="M274 748h1052l62 152H212z"/><path fill="url(#desk)" d="M254 698q15-31 54-31h984q39 0 54 31l28 62H226z"/>
+  <path fill="#536c5d" d="M515 703q138-40 285 0 147-40 285 0l-12 77q-139-32-273 7-134-39-273-7z"/>
+  <path fill="#ead5b1" d="M530 701q132-30 260 8v60q-130-32-252-5zm280 8q128-38 260-8l-8 63q-122-27-252 5z"/>
+  <path fill="none" stroke="#b99c7a" stroke-width="5" stroke-linecap="round" d="M800 711v57m-226-40h144m-144 15h102m187-15h145m-145 15h108"/>
+  <path fill="#c49a6d" d="M119 627h100l-14 26h-72z"/><path fill="#567363" d="M166 628q-47-53-38-105 42 19 46 69 4-77 49-99 5 73-37 136z"/>
+</svg>

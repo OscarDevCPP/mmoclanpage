@@ -14,10 +14,10 @@ export class Memories {
     { title: 'Dos primeras voces', speaker: 'maykelsito', image: 5, text: 'Huron y yo fundamos Black Talon. Fuimos los dos primeros. Y todavía tenemos cosas que discutir.' },
     { title: 'Entre rivales', speaker: 'HuronVNLZ', image: 5, text: 'Si te refieres a quién gana la próxima, eso se resuelve jugando.' },
     { title: 'Una comunidad que crece', speaker: 'Socamaru', image: 6, text: 'Después llegué yo y el clan siguió creciendo. La discusión también, por lo que veo. 😅' },
-    { title: 'Nuevos compañeros', speaker: 'maykelsito', image: 2, text: 'Más adelante se sumaron GhostyFly y Weonaso. Yo los nombré subcomandantes. Ghosty, ¿te animas a presentarte o necesitas que te reten?' },
-    { title: 'Un reto aceptado', speaker: 'GhostyFly', image: 3, text: 'Me animo a las dos cosas. Pero dime quién reta, que ya me dio curiosidad. 😁' },
-    { title: 'Lo importante', speaker: 'Weonaso', image: 3, text: 'Antes de otro reto, miren lo que hemos compartido. No todo lo importante fue ganar.' },
-    { title: 'Momentos compartidos', speaker: 'Socamaru', image: 4, text: 'También están quienes vinieron a acompañar, aprender o pasar el rato. Aquí guardamos un poco de todo eso.' },
+    { title: 'Nuevos compañeros', speaker: 'maykelsito', image: 7, text: 'Más adelante se sumaron GhostyFly y Weonaso. Yo los nombré subcomandantes. Ghosty, ¿te animas a presentarte o necesitas que te reten?' },
+    { title: 'Un reto aceptado', speaker: 'GhostyFly', image: 7, text: 'Me animo a las dos cosas. Pero dime quién reta, que ya me dio curiosidad. 😁' },
+    { title: 'Lo importante', speaker: 'Weonaso', image: 8, text: 'Antes de otro reto, miren lo que hemos compartido. No todo lo importante fue ganar.' },
+    { title: 'Momentos compartidos', speaker: 'Socamaru', image: 8, text: 'También están quienes vinieron a acompañar, aprender o pasar el rato. Aquí guardamos un poco de todo eso.' },
   ];
   readonly memories = signal<Memory[]>([
     { date: '2026-09-17', label: '17 de septiembre de 2026', title: 'Nuestro primer evento', file: '1_recuerdo_primer_evento.jpeg', type: 'image', story: 'Nos reunimos en Ciudad Verde, Kanto, canal 1 para nuestro primer evento de PvP aleatorios, organizado por maykelsito. Cintiacamila ganó 500k.' },
