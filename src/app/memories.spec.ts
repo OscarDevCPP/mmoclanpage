@@ -14,7 +14,7 @@ describe('Recuerdos', () => {
     const page = await harness.navigateByUrl('/recuerdos', Memories);
     expect(page.album()).toBe(false);
     expect(harness.routeNativeElement?.querySelector('.cinema-top')).toBeNull();
-    expect(harness.routeNativeElement?.querySelector('.cinema-skip')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.scenes.map(scene => scene.image)).toEqual([5, 5, 6, 7, 7, 8, 8]);
     expect(page.scenes.map(scene => scene.speaker)).toEqual(['maykelsito', 'HuronVNLZ', 'Socamaru', 'maykelsito', 'GhostyFly', 'Weonaso', 'Socamaru']);
     expect(page.scenes[0].text).toContain('fundamos Black Talon');

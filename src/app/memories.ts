@@ -28,7 +28,6 @@ export class Memories {
   ]);
   readonly sortedMemories = computed(() => [...this.memories()].sort((a, b) => b.date.localeCompare(a.date)));
   readonly player = viewChild(CinematicPlayer);
-  readonly replayMode = signal(false);
   readonly index = signal(0);
   readonly album = signal(false);
   private seen(): boolean { try { return localStorage.getItem(KEY) === 'seen'; } catch { return false; } }
@@ -37,6 +36,6 @@ export class Memories {
   private focus(selector: string) { setTimeout(() => { if (!this.destroyRef.destroyed) this.host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true }); }); }
   step(delta: number) { const next = this.index() + delta; if (next >= this.scenes.length) return this.finish(); if (next >= 0) { this.index.set(next); this.focus('.cinematic h2'); } }
   finish() { try { localStorage.setItem(KEY, 'seen'); } catch { /* storage can be unavailable */ } this.album.set(true); this.presentation.active.set(false); this.focus('.intro h1'); }
-  replay() { this.replayMode.set(true); this.index.set(0); this.album.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
+  replay() { this.index.set(0); this.album.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
   onKey(event: KeyboardEvent) { if (this.album() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return; const target = event.target instanceof HTMLElement ? event.target : null; if (target?.isContentEditable || target?.closest('button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return; if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const player = this.player(); if (player && !player.complete()) player.reveal(); else this.step(event.key === 'ArrowRight' ? 1 : -1); } }
 }

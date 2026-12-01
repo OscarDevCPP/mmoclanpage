@@ -148,7 +148,7 @@ describe('Presentación y guía', () => {
     expect(fixture.componentInstance.index()).toBe(0); expect(page.querySelector('.cinematic h2')?.classList.contains('mission-sr-only')).toBe(true); expect(page.querySelector('.cinematic')?.textContent).not.toContain('Escena 1/8'); expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     expect(page.querySelector('app-cinematic-player')).not.toBeNull();
-    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.querySelector('.cinema-top')).toBeNull();
     const player = fixture.componentInstance.player()!;
     player.visible.set(''); fixture.detectChanges();
@@ -272,7 +272,7 @@ describe('Regresión de navegación y presentación', () => {
     (harness.routeNativeElement!.querySelector('.activity-list a') as HTMLAnchorElement).click();
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/actividades/misiones');
-    expect(harness.routeNativeElement?.querySelector('.mission-group-art')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.mission-group-art')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
     await harness.navigateByUrl('/actividades/misiones#tablon', Missions);
     expect(harness.routeNativeElement?.querySelector('#tablon')).not.toBeNull();
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
@@ -290,16 +290,17 @@ describe('Regresión de navegación y presentación', () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
-    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-skip')).not.toBeNull();
     for (let i = 0; i < 8; i++) {
       expect(fixture.componentInstance.index()).toBe(i);
       expect(page.querySelector('.dialogue .controls')).toBeNull();
       (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
       expect(fixture.componentInstance.index()).toBe(i);
       const buttons = [...page.querySelectorAll<HTMLButtonElement>('.dialogue .controls button')];
-      expect(buttons.map(button => button.textContent?.trim())).toEqual(i === 0 ? ['Continuar'] : ['Volver', i === 7 ? 'Finalizar' : 'Continuar']);
+      expect(buttons.map(button => button.textContent?.trim())).toEqual([i === 7 ? 'Finalizar' : 'Continuar']);
+      expect(page.querySelector('.back')?.textContent?.trim()).toBe(i === 0 ? undefined : 'Atrás');
       if (i === 1) {
-        buttons[0].click(); fixture.detectChanges(); expect(fixture.componentInstance.index()).toBe(0);
+        (page.querySelector('.back') as HTMLButtonElement).click(); fixture.detectChanges(); expect(fixture.componentInstance.index()).toBe(0);
         (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
         (page.querySelector('.controls button') as HTMLButtonElement).click(); fixture.detectChanges();
         (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
@@ -349,7 +350,7 @@ describe('Aislamiento cinematográfico', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('.site-header, footer, .skip-link')).toBeNull();
     expect(page.querySelector('.cinema-page.cinema-active nav')).not.toBeNull();
-    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.querySelector('.cinematic h2')?.classList.contains('mission-sr-only')).toBe(true);
     for (let i = 0; i < 8; i++) {
       expect(page.querySelector('.cinematic h2')?.textContent).toBeTruthy();

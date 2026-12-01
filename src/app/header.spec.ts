@@ -63,7 +63,7 @@ describe('Navegación del encabezado', () => {
     expect(page.querySelector('.site-header')).toBeNull();
     expect(page.querySelector('footer')).toBeNull();
     expect(page.querySelector('main')?.classList.contains('immersive-main')).toBe(true);
-    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-skip')).not.toBeNull();
     for (let scene = 0; scene < 9; scene++) {
       page.querySelector<HTMLElement>('.dialogue')?.click();
       fixture.detectChanges();

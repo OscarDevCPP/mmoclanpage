@@ -33,7 +33,7 @@ describe('Red Wings Academy', () => {
     const component = fixture.componentInstance; const page = fixture.nativeElement as HTMLElement;
     expect(component.scenes).toHaveLength(13);
     expect(page.querySelector('app-cinematic-player')).not.toBeNull();
-    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.querySelector('.cinema-top')).toBeNull();
     const player = fixture.componentInstance.player()!;
     player.visible.set(''); fixture.detectChanges();

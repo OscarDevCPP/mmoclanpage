@@ -17,7 +17,7 @@ describe('El Compendio', () => {
     expect(state.active()).toBe(true);
     expect(harness.routeNativeElement?.textContent).not.toContain('Escena 1/9');
     expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
-    expect(harness.routeNativeElement?.querySelector('.cinema-skip')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('.scene-stage .portrait-layer img')?.parentElement?.classList.contains('portrait-layer')).toBe(true);
     component.player()!.reveal(); harness.detectChanges();

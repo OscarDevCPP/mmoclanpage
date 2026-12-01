@@ -19,7 +19,6 @@ export class Resources {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   readonly guide = signal(false);
-  readonly replayMode = signal(false);
   readonly player = viewChild(CinematicPlayer);
   readonly index = signal(0);
   readonly categories = GUIDE_CATEGORIES;
@@ -73,7 +72,7 @@ export class Resources {
     this.presentation.active.set(false);
     this.focus('.compendium h1');
   }
-  replay() { this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
+  replay() { this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2'); }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     const target = event.target instanceof HTMLElement ? event.target : null;

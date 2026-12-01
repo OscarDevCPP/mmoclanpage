@@ -52,7 +52,6 @@ export class Academy {
     { id: 'ensenar', title: 'Compartir lo aprendido', image: this.guideScenes[7], text: 'Cualquier miembro con ganas de ayudar y compartir puede enseñar: debe coordinar con Socamaru y anunciar su clase en el grupo de WhatsApp de la Academia.' }
   ];
   readonly player = viewChild(CinematicPlayer);
-  readonly replayMode = signal(false);
   readonly index = signal(0);
   private initialGuide(): boolean {
     if (['proposito', 'requisitos', 'grupos', 'coordinacion', 'referentes', 'ensenar'].includes(this.route.snapshot.fragment ?? '')) return true;
@@ -104,7 +103,7 @@ export class Academy {
   }
   replay() {
     if (this.route.snapshot.fragment) void this.router.navigate([], { relativeTo: this.route, fragment: undefined, replaceUrl: true });
-    this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
+    this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
   }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;

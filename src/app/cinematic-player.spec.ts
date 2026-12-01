@@ -76,7 +76,7 @@ describe('CinematicPlayer', () => {
     vi.advanceTimersByTime(40); expect(player.visible()).toBe('N');
     vi.advanceTimersByTime(160); fixture.detectChanges();
     expect(player.visible()).toBe('Nuevo');
-    expect(page.querySelector('.controls')?.textContent).toContain('Volver');
+    expect(page.querySelector('.back')?.textContent).toContain('Atrás');
     expect(page.querySelector('.controls')?.textContent).toContain('Finalizar');
     fixture.destroy();
   });
@@ -102,6 +102,24 @@ describe('CinematicPlayer', () => {
     button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     expect(next).not.toHaveBeenCalled();
     fixture.destroy();
+  });
+
+  it('handles Enter and Escape without hijacking controls or editable fields', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup('Texto');
+    const player = fixture.componentInstance;
+    const next = vi.fn(); const exit = vi.fn();
+    player.next.subscribe(next); player.exit.subscribe(exit);
+    const page = fixture.nativeElement as HTMLElement;
+    const key = (target: EventTarget, key: string, options: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...options }));
+    key(window, 'Enter'); expect(player.complete()).toBe(true); expect(next).not.toHaveBeenCalled();
+    key(window, 'Enter'); expect(next).toHaveBeenCalledTimes(1);
+    key(window, 'Enter', { repeat: true }); key(window, 'Enter', { ctrlKey: true });
+    const button = page.querySelector('.cinema-skip')!; key(button, 'Enter'); expect(next).toHaveBeenCalledTimes(1);
+    const input = document.createElement('input'); page.appendChild(input); key(input, 'Escape'); expect(exit).not.toHaveBeenCalled();
+    key(window, 'Escape'); key(window, 'Escape'); expect(exit).toHaveBeenCalledTimes(1);
+    fixture.componentRef.setInput('index', 1); fixture.detectChanges(); player.reveal(); key(window, 'Enter'); expect(next).toHaveBeenCalledTimes(1);
+    fixture.destroy(); key(window, 'Escape'); expect(exit).toHaveBeenCalledTimes(1);
   });
 
   it('cancels pending work on scene replacement and destruction', async () => {

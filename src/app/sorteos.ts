@@ -45,7 +45,6 @@ export class Sorteos {
     { ...this.guideScenes[5], image: 'sorteos/plaza-fondos.svg', alt: 'Dos entrenadores junto a una mesa comunitaria con un regalo y una caja en la plaza', speaker: 'Socamaru', text: 'Si sale un número no comprado, hacemos otro sorteo entre participantes. La recaudación consigue el premio y el excedente ayuda a eventos, premios y wars del clan.' },
   ];
   readonly player = viewChild(CinematicPlayer);
-  readonly replayMode = signal(false);
   readonly index = signal(0);
   readonly guide = signal(false);
   private initialGuide(): boolean {
@@ -98,7 +97,7 @@ export class Sorteos {
   }
   replay() {
     if (this.route.snapshot.fragment) void this.router.navigate([], { relativeTo: this.route, fragment: undefined, replaceUrl: true });
-    this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
+    this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
   }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;

@@ -3,15 +3,15 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
 /** Shared scene frame, dialogue and navigation; the host supplies the art and destination. */
 @Component({
   selector: 'app-cinematic-player',
-  host: { class: 'cinematic-player' },
+  host: { class: 'cinematic-player', '(window:keydown)': 'onKey($event)' },
   template: `
     <div class="scene-stage">
+    <div class="scene-header"><button class="cinema-skip" type="button" (click)="exitScene()">Omitir</button></div>
     <div class="scene-row">
       @if (members().length === 2 || (members().length < 2 && !portraitRight())) {
         <div class="portrait-layer" aria-hidden="true"><img [src]="'admins/' + (members()[0] || speaker()) + '.png'" alt=""></div>
       }
       <div class="art-frame"><ng-content />
-        @if (allowSkip()) { <button class="cinema-skip" type="button" (click)="exit.emit()">Omitir</button> }
       </div>
       @if (members().length === 2 || (members().length < 2 && portraitRight())) {
         <div class="portrait-layer portrait-right" aria-hidden="true"><img [src]="'admins/' + (members()[1] || members()[0] || speaker()) + '.png'" alt=""></div>
@@ -21,24 +21,28 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
       <div class="portrait-layer group-portraits" aria-hidden="true">@for (member of members(); track member) { <img [src]="'admins/' + member + '.png'" alt=""> }</div>
     }
     <div class="dialogue-frame">
-    <div class="dialogue" role="group" tabindex="0" aria-label="Diálogo. Pulsa Intro o Espacio para mostrar el texto completo." (click)="reveal()" (keydown.enter)="revealKey($event)" (keydown.space)="revealKey($event)">
+    <div class="dialogue" role="group" tabindex="0" aria-label="Diálogo. Pulsa Intro o Espacio para mostrar el texto completo." (click)="reveal()" (keydown.space)="revealKey($event)">
       <div class="bubble">
         <strong>{{ members().length ? members().slice(0, -1).join(', ') + ' y ' + members()[members().length - 1] : speaker() }}</strong>
         <p><span class="sr-only">{{ text() }}</span><span aria-hidden="true">{{ visible() }}</span></p>
         @if (complete()) {
           <div class="controls">
-            @if (index() > 0) { <button type="button" (click)="previous.emit(); $event.stopPropagation()">Volver</button> }
-            <button type="button" (click)="next.emit(); $event.stopPropagation()">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</button>
+            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</button>
           </div>
         }
       </div>
     </div>
     </div>
+    @if (complete() && index() > 0) { <button class="back" type="button" (click)="previous.emit()">Atrás</button> }
     </div>`,
   styles: `
     :host { display:block; }
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
-    .cinema-skip { position:absolute; z-index:4; top:.5rem; right:.5rem; color:white; text-shadow:0 1px 2px #000, 0 0 5px #000, 0 0 9px #000; }
+    .scene-header { display:flex; justify-content:flex-end; background:#251d1b; }
+    .cinema-skip { color:white; }
+    .back { align-self:flex-start; color:#251d1b; }
+    .advance { font-size:1.2em; }
+    button:focus-visible { outline:3px solid #a44827; outline-offset:-3px; }
     .scene-row { display:flex; align-items:stretch; min-width:0; }
     .art-frame { position:relative; flex:1 1 0; min-width:0; aspect-ratio:16 / 9; }
     :host ::ng-deep .art-frame > .cinema-art.event-art { max-height:none; }
@@ -62,13 +66,13 @@ export class CinematicPlayer implements OnDestroy {
   readonly index = input.required<number>();
   readonly total = input.required<number>();
   readonly interval = input(25);
-  readonly allowSkip = input(false);
   readonly portraitRight = input(false);
   readonly exit = output<void>();
   readonly previous = output<void>();
   readonly next = output<void>();
   readonly visible = signal('');
   readonly complete = computed(() => this.visible() === this.text());
+  private exiting = false;
   private timer: ReturnType<typeof setInterval> | undefined;
   private readonly ready = signal(false);
 
@@ -90,6 +94,16 @@ export class CinematicPlayer implements OnDestroy {
     });
     afterNextRender(() => { this.ready.set(true); });
   }
+  onKey(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (event.key === 'Escape') { event.preventDefault(); this.exitScene(); return; }
+    if (event.key !== 'Enter' || target?.closest?.('button, a, input, select, textarea, summary, audio, video, [role="button"], [role="link"], [role="checkbox"], [role="combobox"], [role="slider"], [role="switch"], [role="textbox"], [contenteditable]')) return;
+    if (!this.complete()) { event.preventDefault(); this.reveal(); }
+    else if (this.index() < this.total() - 1) { event.preventDefault(); this.next.emit(); }
+  }
+  exitScene() { if (!this.exiting) { this.exiting = true; this.exit.emit(); } }
   reveal() { this.stop(); this.visible.set(this.text()); }
   revealKey(event: Event) { if (event.target !== event.currentTarget) return; event.preventDefault(); this.reveal(); }
   private stop() { if (this.timer !== undefined) { clearInterval(this.timer); this.timer = undefined; } }
