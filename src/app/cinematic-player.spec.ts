@@ -19,6 +19,25 @@ describe('CinematicPlayer', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
+  it('places one portrait on its assigned side, two around art, and three before dialogue', async () => {
+    const fixture = await setup('Texto', true);
+    const page = fixture.nativeElement as HTMLElement;
+    const row = () => Array.from(page.querySelector('.scene-row')!.children);
+    expect(row().map(el => el.className)).toEqual(['portrait-layer', 'art-frame']);
+    fixture.componentRef.setInput('portraitRight', true); fixture.detectChanges();
+    expect(row().map(el => el.className)).toEqual(['art-frame', 'portrait-layer portrait-right']);
+    fixture.componentRef.setInput('members', ['Uno', 'Dos']); fixture.detectChanges();
+    expect(row().map(el => el.className)).toEqual(['portrait-layer', 'art-frame', 'portrait-layer portrait-right']);
+    expect(Array.from(page.querySelectorAll('.portrait-layer img'), img => img.getAttribute('src'))).toEqual(['admins/Uno.png', 'admins/Dos.png']);
+    fixture.componentRef.setInput('members', ['Uno', 'Dos', 'Tres']); fixture.detectChanges();
+    expect(row().map(el => el.className)).toEqual(['art-frame']);
+    const group = page.querySelector('.group-portraits')!;
+    expect(group.previousElementSibling?.className).toBe('scene-row');
+    expect(group.nextElementSibling?.className).toBe('dialogue-frame');
+    expect(Array.from(group.querySelectorAll('img'), img => img.getAttribute('src'))).toEqual(['admins/Uno.png', 'admins/Dos.png', 'admins/Tres.png']);
+    fixture.destroy();
+  });
+
   it('reveals whole graphemes at the configured interval and exposes full accessible text', async () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     const fixture = await setup();
