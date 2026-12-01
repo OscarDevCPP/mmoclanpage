@@ -27,20 +27,20 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
         <p><span class="sr-only">{{ text() }}</span><span aria-hidden="true">{{ visible() }}</span></p>
         @if (complete()) {
           <div class="controls">
-            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</button>
+            @if (index() > 0) { <button class="back" type="button" (click)="previous.emit(); $event.stopPropagation()">Atrás</button> }
+            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()">@if (index() === total() - 1) {<span>Finalizar</span>} @else {<span class="pulse">Continuar</span>}</button>
           </div>
         }
       </div>
     </div>
     </div>
-    @if (complete() && index() > 0) { <button class="back" type="button" (click)="previous.emit()">Atrás</button> }
     </div>`,
   styles: `
     :host { display:block; }
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
     .scene-header { display:flex; justify-content:flex-end; background:#251d1b; }
     .cinema-skip { color:white; }
-    .back { align-self:flex-start; color:#251d1b; }
+    .back { margin-right:auto; }
     .advance { font-size:1.2em; }
     button:focus-visible { outline:3px solid #a44827; outline-offset:-3px; }
     .scene-row { display:flex; align-items:stretch; min-width:0; }
@@ -53,7 +53,10 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     .group-portraits img { width:auto; height:100%; max-width:33.333%; }
     .dialogue { box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
     .bubble { min-width:0; } p { margin:.25rem 0; }
-    .controls { display:flex; justify-content:flex-end; gap:1rem; }
+    .controls { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; }
+    .pulse { display:inline-block; animation:cinema-pulse 2.8s ease-in-out infinite; }
+    @keyframes cinema-pulse { 0%, 45%, 100% { transform:scale(1); } 65% { transform:scale(1.1); } }
+    @media (prefers-reduced-motion:reduce) { .pulse { animation:none; } }
     button { appearance:none; border:0; background:transparent; font:inherit; font-weight:700; cursor:pointer; min-height:44px; padding:.5rem .65rem; }
     .controls button { color:#251d1b; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

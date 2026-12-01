@@ -77,6 +77,8 @@ describe('CinematicPlayer', () => {
     vi.advanceTimersByTime(160); fixture.detectChanges();
     expect(player.visible()).toBe('Nuevo');
     expect(page.querySelector('.back')?.textContent).toContain('Atrás');
+    expect(page.querySelector('.dialogue .controls .back')).not.toBeNull();
+    expect(page.querySelector('.pulse')).toBeNull();
     expect(page.querySelector('.controls')?.textContent).toContain('Finalizar');
     fixture.destroy();
   });

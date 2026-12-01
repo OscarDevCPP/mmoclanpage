@@ -297,7 +297,7 @@ describe('Regresión de navegación y presentación', () => {
       (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
       expect(fixture.componentInstance.index()).toBe(i);
       const buttons = [...page.querySelectorAll<HTMLButtonElement>('.dialogue .controls button')];
-      expect(buttons.map(button => button.textContent?.trim())).toEqual([i === 7 ? 'Finalizar' : 'Continuar']);
+      expect(buttons.map(button => button.textContent?.trim())).toEqual([...(i > 0 ? ['Atrás'] : []), i === 7 ? 'Finalizar' : 'Continuar']);
       expect(page.querySelector('.back')?.textContent?.trim()).toBe(i === 0 ? undefined : 'Atrás');
       if (i === 1) {
         (page.querySelector('.back') as HTMLButtonElement).click(); fixture.detectChanges(); expect(fixture.componentInstance.index()).toBe(0);
