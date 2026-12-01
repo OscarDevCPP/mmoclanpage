@@ -140,11 +140,21 @@ describe('Foco y restauración de fragmentos', () => {
 describe('Presentación y guía', () => {
   beforeEach(() => { localStorage.clear(); TestBed.configureTestingModule({ providers: [provideRouter([])] }); });
   afterEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
-  it('avanza ocho escenas, guarda solo al terminar y permite repetir', async () => {
+  it('avanza nueve escenas, guarda solo al terminar y permite repetir', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
-    expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['maykelsito', 'maykelsito', 'Weonaso', 'GhostyFly', 'maykelsito', 'maykelsito', 'GhostyFly', 'maykelsito']);
-    expect(fixture.componentInstance.scenes[4].text).toContain('Mi usuario es maykelsito');
+    expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['Maykelsito', 'GhostyFly', 'Maykelsito', 'GhostyFly', 'Maykelsito', 'GhostyFly', 'Weonaso', 'GhostyFly', 'Weonaso']);
+    expect(fixture.componentInstance.scenes.map(s => s.text)).toEqual([
+      'Hola, camarada. ¿Conque quieres trabajo? Pues estás de suerte. Échale un ojo al tablón de misiones.',
+      '¿Misiones? ¿Qué región vamos a invadir?',
+      'Esas son las misiones especiales, Ghosty. Y hoy no toca.',
+      'Ah. ¿Y qué toca hoy?',
+      'Buscamos Pokémon para nuestros estudios y recursos para financiar los proyectos del clan. ¿Te animas, camarada? Si nos traes lo que pide el tablón, te espera una jugosa recompensa.',
+      '¿Jugosa? ¡Qué bien! Hace rato que no reparten desayuno. ¿Esta vez sí hay para todos?',
+      'La última vez tampoco repartieron, Ghosty. Te comiste mi desayuno.',
+      'Vi tu nombre en la bolsa y pensé que era el nombre de la misión.',
+      '¿Y «NO TOCAR» qué era? ¿La parte opcional?',
+    ]);
     expect(fixture.componentInstance.index()).toBe(0); expect(page.querySelector('.cinematic h2')?.classList.contains('mission-sr-only')).toBe(true); expect(page.querySelector('.cinematic')?.textContent).not.toContain('Escena 1/8'); expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     expect(page.querySelector('app-cinematic-player')).not.toBeNull();
@@ -159,8 +169,8 @@ describe('Presentación y guía', () => {
 
     expect(page.querySelector('.portrait-layer img')?.parentElement?.classList.contains('portrait-layer')).toBe(true);
     expect(page.querySelector('.bubble')?.textContent).not.toContain('ejemplos');
-    for (let i = 0; i < 7; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
-    expect(fixture.componentInstance.index()).toBe(7); fixture.componentInstance.step(1); fixture.detectChanges();
+    for (let i = 0; i < 8; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
+    expect(fixture.componentInstance.index()).toBe(8); fixture.componentInstance.step(1); fixture.detectChanges();
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBe('seen');
     expect(page.querySelectorAll('.scene')).toHaveLength(6); expect(page.querySelectorAll('.index a')).toHaveLength(6);
     expect(page.querySelector('.index')?.nextElementSibling?.classList.contains('replay')).toBe(true);
@@ -178,71 +188,19 @@ describe('Presentación y guía', () => {
     restored.detectChanges();
     expect(restored.componentInstance.guide()).toBe(true);
   });
-  it('comparte el tablón de ejemplo con la guía', async () => {
+  it('muestra cuatro planos en los nueve turnos y conserva las ilustraciones de la guía', async () => {
     const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
-    fixture.componentInstance.step(1); fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('.weekly-background')?.getAttribute('src')).toBe('missions/tablon-semanal.svg');
-    expect(page.querySelectorAll('.cinematic .weekly-board img')).toHaveLength(5);
-    expect(page.querySelector('.weekly-caption')).toBeNull();
+    const shots = ['cine-tablon.svg', 'cine-tablon.svg', 'cine-referencias.svg', 'cine-referencias.svg', 'cine-referencias.svg', 'cine-mesa.svg', 'cine-mesa.svg', 'cine-recuerdo.svg', 'cine-recuerdo.svg'];
+    for (let i = 0; i < shots.length; i++) {
+      fixture.detectChanges();
+      expect(page.querySelector('.cinematic .mission-shot')?.getAttribute('src')).toBe('missions/' + shots[i]);
+      expect(page.querySelector('.cinematic .mission-shot')?.getAttribute('alt')).toBeTruthy();
+      if (i < shots.length - 1) fixture.componentInstance.step(1);
+    }
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelectorAll('#tablon .weekly-board img')).toHaveLength(5);
-    fixture.componentInstance.replay(); fixture.detectChanges();
-    expect(page.querySelector('.mission-group-art')?.getAttribute('src')).toBe('missions/misiones-grupo.svg');
-  });
-  it('muestra la mesa de ejemplo solo en el tercer turno del cine', async () => {
-    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
-    fixture.componentInstance.step(1); fixture.componentInstance.step(1); fixture.detectChanges();
-    const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('.check-background')?.getAttribute('src')).toBe('missions/mesa-comprobacion.svg');
-    expect(page.querySelectorAll('.check-sprite')).toHaveLength(4);
-    expect(page.querySelector('.check-caption')).toBeNull();
-    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-    fixture.componentInstance.finish(); fixture.detectChanges();
-    expect(page.querySelector('.check-scene')).toBeNull();
-    expect(page.querySelectorAll('#revision li')).toHaveLength(2);
-  });
-  it('comparte el correo ilustrativo entre ambos turnos sin cambiar la guía', async () => {
-    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
-    const page = fixture.nativeElement as HTMLElement;
-    for (let i = 0; i < 3; i++) fixture.componentInstance.step(1);
-    fixture.detectChanges();
-    for (let i = 3; i <= 4; i++) {
-      expect(page.querySelector('.post-background')?.getAttribute('src')).toBe('missions/correo-posada.svg');
-      expect(page.querySelectorAll('.cinematic .post-grid img')).toHaveLength(4);
-      expect(page.querySelector('.post-caption')).toBeNull();
-      expect(page.querySelector('.post-caption')).toBeNull();
-      if (i === 3) { fixture.componentInstance.step(1); fixture.detectChanges(); }
-    }
-    fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelectorAll('#correo .post-grid img')).toHaveLength(4);
-  });
-  it('muestra el premio variable en el sexto turno sin cambiar el pedestal de la guía', async () => {
-    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
-    const page = fixture.nativeElement as HTMLElement;
-    for (let i = 0; i < 5; i++) fixture.componentInstance.step(1);
-    fixture.detectChanges();
-    expect(page.querySelector('.prize-background')?.getAttribute('src')).toBe('missions/premio-patio.svg');
-    expect(page.querySelector('.prize-caption')).toBeNull();
-    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-    fixture.componentInstance.finish(); fixture.detectChanges();
-    expect(page.querySelector('.prize-scene')).toBeNull();
-    expect(page.querySelector('#premio')?.textContent).toContain('2×31');
-  });
-  it('comparte el extra opcional en ambos turnos sin cambiar la guía', async () => {
-    const fixture = TestBed.createComponent(Missions); await fixture.whenStable();
-    const page = fixture.nativeElement as HTMLElement;
-    for (let i = 0; i < 6; i++) fixture.componentInstance.step(1);
-    fixture.detectChanges();
-    for (let i = 6; i <= 7; i++) {
-      expect(page.querySelector('.extra-background')?.getAttribute('src')).toBe('missions/extra-camino.svg');
-      expect(page.querySelector('.extra-caption')).toBeNull();
-      expect(page.querySelector('.extra-caption')).toBeNull();
-      if (i === 6) { fixture.componentInstance.step(1); fixture.detectChanges(); }
-    }
-    fixture.componentInstance.finish(); fixture.detectChanges();
-    expect(page.querySelector('.extra-scene')).toBeNull();
-    expect(page.querySelector('#despedida')?.textContent).toContain('No está garantizado');
   });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
@@ -272,13 +230,13 @@ describe('Regresión de navegación y presentación', () => {
     (harness.routeNativeElement!.querySelector('.activity-list a') as HTMLAnchorElement).click();
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/actividades/misiones');
-    expect(harness.routeNativeElement?.querySelector('.mission-group-art')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.mission-shot')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
     await harness.navigateByUrl('/actividades/misiones#tablon', Missions);
     expect(harness.routeNativeElement?.querySelector('#tablon')).not.toBeNull();
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     (harness.routeNativeElement!.querySelector('.replay') as HTMLButtonElement).click();
     await harness.fixture.whenStable(); harness.detectChanges();
-    expect(harness.routeNativeElement?.querySelector('.mission-group-art')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')?.textContent).toBe('Omitir');
+    expect(harness.routeNativeElement?.querySelector('.mission-shot')).not.toBeNull(); expect(harness.routeNativeElement?.querySelector('.cinema-skip')?.textContent).toBe('Omitir');
     expect(TestBed.inject(Router).url).toBe('/actividades/misiones');
     await harness.navigateByUrl('/actividades/misiones#revision', Missions);
     expect(harness.routeNativeElement?.querySelector('#revision')).not.toBeNull();
@@ -291,13 +249,13 @@ describe('Regresión de navegación y presentación', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     expect(page.querySelector('.cinema-skip')).not.toBeNull();
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       expect(fixture.componentInstance.index()).toBe(i);
       expect(page.querySelector('.dialogue .controls')).toBeNull();
       (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
       expect(fixture.componentInstance.index()).toBe(i);
       const buttons = [...page.querySelectorAll<HTMLButtonElement>('.dialogue .controls button')];
-      expect(buttons.map(button => button.textContent?.trim())).toEqual([...(i > 0 ? ['Atrás'] : []), i === 7 ? 'Finalizar' : 'Continuar']);
+      expect(buttons.map(button => button.textContent?.trim())).toEqual([...(i > 0 ? ['Atrás'] : []), i === 8 ? 'Finalizar' : 'Continuar']);
       expect(page.querySelector('.back')?.textContent?.trim()).toBe(i === 0 ? undefined : 'Atrás');
       if (i === 1) {
         (page.querySelector('.back') as HTMLButtonElement).click(); fixture.detectChanges(); expect(fixture.componentInstance.index()).toBe(0);
@@ -352,10 +310,10 @@ describe('Aislamiento cinematográfico', () => {
     expect(page.querySelector('.cinema-page.cinema-active nav')).not.toBeNull();
     expect(page.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.querySelector('.cinematic h2')?.classList.contains('mission-sr-only')).toBe(true);
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       expect(page.querySelector('.cinematic h2')?.textContent).toBeTruthy();
       (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
-      expect(page.querySelector('.controls button:last-child')?.textContent).toBe(i === 7 ? 'Finalizar' : 'Continuar');
+      expect(page.querySelector('.controls button:last-child')?.textContent).toBe(i === 8 ? 'Finalizar' : 'Continuar');
       (page.querySelector('.controls button:last-child') as HTMLButtonElement).click(); fixture.detectChanges();
     }
     expect(page.querySelector('.site-header')).not.toBeNull(); expect(page.querySelector('footer')).not.toBeNull();

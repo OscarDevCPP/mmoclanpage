@@ -37,14 +37,15 @@ export class Missions {
     { id: 'despedida', title: 'Beneficios adicionales' },
   ];
   readonly scenes = [
-    { ...this.guideScenes[0], speaker: 'maykelsito', text: '¡Bienvenidos a las misiones semanales! Capturamos Pokémon y reunimos objetos según el anuncio. A ver quién termina primero. 😎' },
-    { ...this.guideScenes[1], speaker: 'maykelsito', text: 'Cada semana publico la misión en WhatsApp y Discord con capturas, objetos y recompensa. Pueden participar de lunes a sábado.' },
-    { ...this.guideScenes[2], speaker: 'Weonaso', text: 'Antes de entregar, conviene revisar las características y las cantidades.' },
-    { ...this.guideScenes[3], speaker: 'GhostyFly', text: '¿Y si no cabe todo en un solo correo? 😁' },
-    { ...this.guideScenes[3], speaker: 'maykelsito', text: 'Mándamelo en varios correos dentro de PokeMMO. Mi usuario es maykelsito y el asunto es MISION SEMANAL.' },
-    { ...this.guideScenes[4], speaker: 'maykelsito', text: 'La recompensa cambia cada semana: un Pokémon 2x31 con el nivel, entrenamiento, habilidad y movimientos anunciados. Suele servir para eventos, incursiones o uso semicompetitivo. Lo envío desde la medianoche del sábado al domingo hasta el lunes como máximo.' },
-    { ...this.guideScenes[5], speaker: 'GhostyFly', text: '¿También hay un ticket para el sorteo?' },
-    { ...this.guideScenes[5], speaker: 'maykelsito', text: 'A veces hay un ticket gratis u otra mecánica adicional, pero no está garantizado. Revisen el anuncio y los canales del clan. ¡Nos vemos en la misión!' },
+    { ...this.guideScenes[0], speaker: 'Maykelsito', text: 'Hola, camarada. ¿Conque quieres trabajo? Pues estás de suerte. Échale un ojo al tablón de misiones.' },
+    { ...this.guideScenes[0], speaker: 'GhostyFly', text: '¿Misiones? ¿Qué región vamos a invadir?' },
+    { ...this.guideScenes[0], speaker: 'Maykelsito', text: 'Esas son las misiones especiales, Ghosty. Y hoy no toca.' },
+    { ...this.guideScenes[0], speaker: 'GhostyFly', text: 'Ah. ¿Y qué toca hoy?' },
+    { ...this.guideScenes[0], speaker: 'Maykelsito', text: 'Buscamos Pokémon para nuestros estudios y recursos para financiar los proyectos del clan. ¿Te animas, camarada? Si nos traes lo que pide el tablón, te espera una jugosa recompensa.' },
+    { ...this.guideScenes[0], speaker: 'GhostyFly', text: '¿Jugosa? ¡Qué bien! Hace rato que no reparten desayuno. ¿Esta vez sí hay para todos?' },
+    { ...this.guideScenes[0], speaker: 'Weonaso', text: 'La última vez tampoco repartieron, Ghosty. Te comiste mi desayuno.' },
+    { ...this.guideScenes[0], speaker: 'GhostyFly', text: 'Vi tu nombre en la bolsa y pensé que era el nombre de la misión.' },
+    { ...this.guideScenes[0], speaker: 'Weonaso', text: '¿Y «NO TOCAR» qué era? ¿La parte opcional?' },
   ];
   readonly guideText: Record<string, string> = {
     bienvenida: 'Las misiones semanales consisten en capturar Pokémon y reunir objetos con las características y cantidades indicadas en el anuncio. Meowth, Geodude, Piedra Eterna, Carbón y Moneda Amuleto son ejemplos ilustrativos, no la misión vigente.',

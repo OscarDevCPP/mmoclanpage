@@ -46,3 +46,5 @@
 
 /* The projected artwork remains the direct flex item of the shared frame. */
 .cinema-art { display: contents; }
+
+.cinema-art > .mission-shot { display: block; width: 100%; height: 100%; object-fit: cover; }
