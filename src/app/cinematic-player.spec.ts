@@ -49,14 +49,14 @@ describe('CinematicPlayer', () => {
     expect(player.visible()).toBe('');
     expect(page.querySelector('.sr-only')?.textContent).toBe('A👩‍👩‍👧‍👦e\u0301!');
     expect(page.querySelector('[aria-hidden="true"]')?.textContent).toBe('');
-    expect(page.querySelector('.controls')).toBeNull();
+    expect(page.querySelector('.controls:not(.sizer)')).toBeNull();
     vi.advanceTimersByTime(39); expect(player.visible()).toBe('');
     vi.advanceTimersByTime(1); expect(player.visible()).toBe('A');
     vi.advanceTimersByTime(40); expect(player.visible()).toBe('A👩‍👩‍👧‍👦');
     vi.advanceTimersByTime(40); expect(player.visible()).toBe('A👩‍👩‍👧‍👦e\u0301');
     vi.advanceTimersByTime(40); fixture.detectChanges();
     expect(player.complete()).toBe(true);
-    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
+    expect(page.querySelector('.controls:not(.sizer)')?.textContent).toContain('Continuar');
     expect(vi.getTimerCount()).toBe(0);
     fixture.destroy();
   });
@@ -70,19 +70,19 @@ describe('CinematicPlayer', () => {
     vi.advanceTimersByTime(40);
     (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
     expect(player.visible()).toBe('Anterior'); expect(next).not.toHaveBeenCalled();
-    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
-    (page.querySelector('.controls button') as HTMLButtonElement).click();
+    expect(page.querySelector('.controls:not(.sizer)')?.textContent).toContain('Continuar');
+    (page.querySelector('.controls:not(.sizer) button') as HTMLButtonElement).click();
     expect(next).toHaveBeenCalledTimes(1);
     fixture.componentRef.setInput('text', 'Nuevo'); fixture.componentRef.setInput('index', 1);
     fixture.detectChanges();
-    expect(player.visible()).toBe(''); expect(page.querySelector('.controls')).toBeNull();
+    expect(player.visible()).toBe(''); expect(page.querySelector('.controls:not(.sizer)')).toBeNull();
     vi.advanceTimersByTime(40); expect(player.visible()).toBe('N');
     vi.advanceTimersByTime(160); fixture.detectChanges();
     expect(player.visible()).toBe('Nuevo');
     expect(page.querySelector('.back')?.textContent).toContain('Atrás');
     expect(page.querySelector('.dialogue .controls .back')).not.toBeNull();
     expect(page.querySelector('.pulse')?.textContent).toContain('Finalizar');
-    expect(page.querySelector('.controls')?.textContent).toContain('Finalizar');
+    expect(page.querySelector('.controls:not(.sizer)')?.textContent).toContain('Finalizar');
     fixture.destroy();
   });
 
@@ -103,7 +103,7 @@ describe('CinematicPlayer', () => {
     dialogue.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
     fixture.detectChanges();
     expect(player.complete()).toBe(true); expect(next).not.toHaveBeenCalled();
-    const button = page.querySelector('.controls button') as HTMLButtonElement;
+    const button = page.querySelector('.controls:not(.sizer) button') as HTMLButtonElement;
     button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     expect(next).not.toHaveBeenCalled();
     fixture.destroy();
@@ -144,11 +144,25 @@ describe('CinematicPlayer', () => {
     vi.advanceTimersByTime(1000); expect(fixture.componentInstance.visible()).toBe('X');
   });
 
+  it('reserves exact sequence text, speaker and controls without exposing or focusing them', async () => {
+    const fixture = await setup('Corto', true);
+    fixture.componentRef.setInput('scenes', [{ speaker: 'Nombre largo', text: 'Diálogo completo más largo' }, { speaker: 'Otro', text: 'Corto' }]);
+    fixture.componentRef.setInput('reservedSpeaker', 'Uno, Dos y Tres');
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const sizers = Array.from(page.querySelectorAll('.sizer'));
+    expect(sizers.map(el => el.textContent)).toContain('Diálogo completo más largo');
+    expect(sizers.map(el => el.textContent)).toContain('Uno, Dos y Tres');
+    expect(sizers.every(el => el.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(sizers.every(el => !el.querySelector('button, a, [tabindex]'))).toBe(true);
+    fixture.destroy();
+  });
+
   it('reveals immediately with reduced motion and schedules no interval', async () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     const fixture = await setup('Sin movimiento', true);
     expect(fixture.componentInstance.visible()).toBe('Sin movimiento');
-    expect((fixture.nativeElement as HTMLElement).querySelector('.controls')).not.toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.controls:not(.sizer)')).not.toBeNull();
     expect(vi.getTimerCount()).toBe(0);
     fixture.destroy();
   });

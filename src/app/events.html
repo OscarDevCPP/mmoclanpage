@@ -1,7 +1,7 @@
 @if (!album()) {
   <div class="cinematic"><div class="atmosphere" aria-hidden="true"></div><div class="cinema-content">
   <h2 class="cinema-sr-only" tabindex="-1">{{ scenes[index()].title }}</h2>
-  <app-cinematic-player [speaker]="scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [members]="index() === scenes.length - 1 ? closingMembers : []" (exit)="finish()" (previous)="step(-1)" (next)="step(1)"><div class="cinema-art event-art"><img [ngSrc]="'eventos/' + scenes[index()].image + '.svg'" fill priority alt=""></div></app-cinematic-player>
+  <app-cinematic-player [scenes]="scenes" [reservedSpeaker]="closingMembers.slice(0, -1).join(', ') + ' y ' + closingMembers[closingMembers.length - 1]" [speaker]="scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [members]="index() === scenes.length - 1 ? closingMembers : []" (exit)="finish()" (previous)="step(-1)" (next)="step(1)"><div class="cinema-art event-art"><img [ngSrc]="'eventos/' + scenes[index()].image + '.svg'" fill priority alt=""></div></app-cinematic-player>
   </div></div>
 }
 <div class="cinema-page" [class.cinema-active]="!album()">

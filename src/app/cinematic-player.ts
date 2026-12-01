@@ -23,14 +23,25 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     <div class="dialogue-frame">
     <div class="dialogue" role="group" tabindex="0" aria-label="Diálogo. Pulsa Intro o Espacio para mostrar el texto completo." (click)="reveal()" (keydown.space)="revealKey($event)">
       <div class="bubble">
-        <strong>{{ members().length ? members().slice(0, -1).join(', ') + ' y ' + members()[members().length - 1] : speaker() }}</strong>
-        <p><span class="sr-only">{{ text() }}</span><span aria-hidden="true">{{ visible() }}</span></p>
-        @if (complete()) {
-          <div class="controls">
-            @if (index() > 0) { <button class="back" type="button" (click)="previous.emit(); $event.stopPropagation()">Atrás</button> }
-            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()"><span class="pulse">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</span></button>
-          </div>
-        }
+        <div class="speaker-space">
+          @for (scene of scenes(); track $index) { <strong class="sizer" aria-hidden="true">{{ scene.speaker }}</strong> }
+          @if (reservedSpeaker()) { <strong class="sizer" aria-hidden="true">{{ reservedSpeaker() }}</strong> }
+          <strong>{{ members().length ? members().slice(0, -1).join(', ') + ' y ' + members()[members().length - 1] : speaker() }}</strong>
+        </div>
+        <div class="text-space">
+          @for (scene of scenes(); track $index) { <p class="sizer" aria-hidden="true">{{ scene.text }}</p> }
+          <p class="sizer" aria-hidden="true">{{ text() }}</p>
+          <p><span class="sr-only">{{ text() }}</span><span aria-hidden="true">{{ visible() }}</span></p>
+        </div>
+        <div class="controls-space">
+          <div class="controls-reserve sizer" aria-hidden="true"><span class="button-size reserve-back">Atrás</span><span class="button-size reserve-advance">Continuar</span></div>
+          @if (complete()) {
+            <div class="controls">
+              @if (index() > 0) { <button class="back" type="button" (click)="previous.emit(); $event.stopPropagation()">Atrás</button> }
+              <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()"><span class="pulse">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</span></button>
+            </div>
+          }
+        </div>
       </div>
     </div>
     </div>
@@ -53,7 +64,12 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     .group-portraits img { width:auto; height:100%; max-width:33.333%; }
     .dialogue { box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
     .bubble { min-width:0; } p { margin:.25rem 0; }
-    .controls { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; }
+    .speaker-space, .text-space, .controls-space { display:grid; min-width:0; }
+    .speaker-space > *, .text-space > *, .controls-space > * { grid-area:1 / 1; min-width:0; }
+    .sizer { visibility:hidden; pointer-events:none; }
+    .controls, .controls-reserve { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; }
+    .button-size { box-sizing:border-box; font-weight:700; min-height:44px; padding:.5rem .65rem; }
+    .reserve-back { margin-right:auto; } .reserve-advance { font-size:1.2em; }
     .pulse { display:inline-block; animation:cinema-pulse 2.8s ease-in-out infinite; }
     @keyframes cinema-pulse { 0%, 45%, 100% { transform:scale(1); } 65% { transform:scale(1.1); } }
     @media (prefers-reduced-motion:reduce) { .pulse, .portrait-layer img { animation:none; } }
@@ -63,6 +79,8 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
   `,
 })
 export class CinematicPlayer implements OnDestroy {
+  readonly scenes = input<readonly { speaker: string; text: string }[]>([]);
+  readonly reservedSpeaker = input('');
   readonly speaker = input.required<string>();
   readonly members = input<string[]>([]);
   readonly text = input.required<string>();
