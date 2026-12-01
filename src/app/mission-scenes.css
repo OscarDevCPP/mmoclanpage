@@ -7,7 +7,6 @@
 .weekly-paper img { width: 48%; height: 100%; object-fit: contain; image-rendering: pixelated; transform: scale(1.5); }
 .weekly-prize { background: #e4c992; }
 .weekly-calendar { grid-column: 1 / -1; justify-self: center; background: #ead3a6; padding: .1em .7em; font: bold clamp(.6rem, 1.5vw, 1.1rem)/1.2 var(--font-body); }
-.cinema-art > .weekly-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
 
 /* Scene 3 is isolated from the static guide's existing revision art. */
 .cinema-art > .check-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
@@ -17,32 +16,27 @@
 .check-shinx { left: 37%; top: 59%; }
 .check-berry { left: 55%; top: 63%; width: 7%; height: 12%; }
 .check-sash { left: 63%; top: 63%; width: 7%; height: 12%; }
-.cinema-art > .check-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
 
 /* The same illustration is used for both cinematic mail turns. */
 .cinema-art > .post-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
 .post-background { display: block; width: 100%; height: 100%; }
 .post-grid { position: absolute; left: 40%; top: 57%; width: 19.1%; height: 20%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 5%; }
 .post-grid img { min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-.cinema-art > .post-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
 
 /* Scene 6 of 8: prize art is independent from the guide pedestal. */
 .cinema-art > .prize-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
 .prize-background { display: block; width: 100%; height: 100%; }
 .prize-mark { position: absolute; left: 43.9%; top: 63%; width: 12.2%; height: 10.5%; display: grid; place-items: center; color: #302820; font: bold clamp(.7rem, 2.4vw, 1.8rem)/1 var(--font-body); white-space: nowrap; }
-.cinema-art > .prize-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
 
 /* Both farewell turns share the illustration; the guide keeps its own art. */
 .cinema-art > .extra-scene { position: relative; min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
 .extra-background { display: block; width: 100%; height: 100%; }
 .extra-number { position: absolute; left: 78%; top: 40%; width: 9.5%; height: 11%; display: grid; place-items: center; color: #302820; font: bold clamp(.65rem, 2.5vw, 2rem)/1 var(--font-body); white-space: nowrap; }
-.cinema-art > .extra-caption { min-height: 0; margin: .6rem 0 0; font: 1rem/1.4 var(--font-body); color: #fff8ed; }
 
 /* Misiones: the dialogue overlaps only the lower edge of the illustration,
-   then grows in normal flow; captions remain after the complete dialogue. */
+   then grows in normal flow. */
 .scene-stage.mission-group-stage { display: flex; flex-direction: column; background: #fff8e9; }
 .mission-group-stage .cinema-art { display: contents; }
-.mission-group-stage .cinema-art > p { order: 3; background: #171d1d; }
-.mission-group-stage .dialogue { position: relative; z-index: 1; order: 2; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: 1rem 1.3rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
+.mission-group-stage .dialogue { position: relative; z-index: 1; order: 2; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: .5rem .65rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
 .mission-group-stage .bubble { flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-@media (max-width: 600px) { .mission-group-stage .dialogue { padding: .75rem; } }
+@media (max-width: 600px) { .mission-group-stage .dialogue { padding: .5rem .65rem; } }

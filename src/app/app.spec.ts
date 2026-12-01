@@ -174,7 +174,7 @@ describe('Presentación y guía', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('.weekly-background')?.getAttribute('src')).toBe('missions/tablon-semanal.svg');
     expect(page.querySelectorAll('.cinematic .weekly-board img')).toHaveLength(5);
-    expect(page.querySelector('.weekly-caption')?.textContent).toContain('Starly y Shinx');
+    expect(page.querySelector('.weekly-caption')).toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelectorAll('#tablon .weekly-board img')).toHaveLength(5);
     fixture.componentInstance.replay(); fixture.detectChanges();
@@ -186,7 +186,7 @@ describe('Presentación y guía', () => {
     const page = fixture.nativeElement as HTMLElement;
     expect(page.querySelector('.check-background')?.getAttribute('src')).toBe('missions/mesa-comprobacion.svg');
     expect(page.querySelectorAll('.check-sprite')).toHaveLength(4);
-    expect(page.querySelector('.check-caption')?.textContent).toContain('Starly y Shinx');
+    expect(page.querySelector('.check-caption')).toBeNull();
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.check-scene')).toBeNull();
@@ -200,8 +200,8 @@ describe('Presentación y guía', () => {
     for (let i = 3; i <= 4; i++) {
       expect(page.querySelector('.post-background')?.getAttribute('src')).toBe('missions/correo-posada.svg');
       expect(page.querySelectorAll('.cinematic .post-grid img')).toHaveLength(4);
-      expect(page.querySelector('.post-caption')?.textContent).toContain('Para: maykelsito');
-      expect(page.querySelector('.post-caption')?.textContent).toContain('Asunto: MISION SEMANAL');
+      expect(page.querySelector('.post-caption')).toBeNull();
+      expect(page.querySelector('.post-caption')).toBeNull();
       if (i === 3) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     }
     fixture.componentInstance.finish(); fixture.detectChanges();
@@ -213,7 +213,7 @@ describe('Presentación y guía', () => {
     for (let i = 0; i < 5; i++) fixture.componentInstance.step(1);
     fixture.detectChanges();
     expect(page.querySelector('.prize-background')?.getAttribute('src')).toBe('missions/premio-patio.svg');
-    expect(page.querySelector('.prize-caption')?.textContent).toContain('Premio variable: 2 × 31');
+    expect(page.querySelector('.prize-caption')).toBeNull();
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.prize-scene')).toBeNull();
@@ -226,8 +226,8 @@ describe('Presentación y guía', () => {
     fixture.detectChanges();
     for (let i = 6; i <= 7; i++) {
       expect(page.querySelector('.extra-background')?.getAttribute('src')).toBe('missions/extra-camino.svg');
-      expect(page.querySelector('.extra-caption')?.textContent).toContain('N.º 7');
-      expect(page.querySelector('.extra-caption')?.textContent).toContain('no está garantizado');
+      expect(page.querySelector('.extra-caption')).toBeNull();
+      expect(page.querySelector('.extra-caption')).toBeNull();
       if (i === 6) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     }
     fixture.componentInstance.finish(); fixture.detectChanges();
@@ -379,7 +379,10 @@ describe('Sorteos', () => {
     expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['Socamaru', 'Socamaru', 'Weonaso', 'Socamaru', 'GhostyFly', 'Socamaru', 'Socamaru', 'Socamaru']);
     expect(fixture.componentInstance.scenes[3].text).toContain('dos más');
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-    for (let i = 0; i < 8; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
+    for (let i = 0; i < 8; i++) {
+      expect(page.querySelector('.cinematic .example-caption')).toBeNull();
+      fixture.componentInstance.step(1); fixture.detectChanges();
+    }
     expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBe('seen');
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     for (const term of ['cosmético', 'Pokémon', '15 números', '20k', '1 gratis', 'comprar 2', 'WhatsApp', 'Discord', 'susurro', 'domingo', 'Perú', 'enlace externo', 'no fue comprado', 'eventos, premios y wars']) expect(page.textContent).toContain(term);

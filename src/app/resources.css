@@ -3,9 +3,9 @@
 .cinematic .academy-art img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
 .cinematic .scene-stage, .cinematic .cinema-art > .academy-art { min-height: 0; }
 .cinematic .scene-stage { display: flex; flex-direction: column; background: #fff8e9; }
-.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: 1rem 1.3rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
+.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: .5rem .65rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
 .cinematic .scene-stage .bubble { flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .75rem; } }
+@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .5rem .65rem; } }
 .atmosphere { background: linear-gradient(#281719c9,#171013ec), url('../../public/compendio/cine/bienvenida.svg') center / cover; }
 .compendium { max-width: 72ch; font-size: clamp(var(--body-size), .9rem + .35vw, 1.25rem); line-height: 1.65; }
 .compendium h1, .compendium h2, .compendium h3, .compendium h4 { font-family: var(--font-title); line-height: 1.2; }

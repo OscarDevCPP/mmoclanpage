@@ -6,7 +6,6 @@
 .cinema-art > .opening-art { height: auto; min-height: 0; aspect-ratio: 16 / 9; border: 0; }
 .opening-art img { image-rendering: auto; }
 
-.example-caption { margin: .5rem 0 0; color: #fff8ed; font: 1rem/1.4 var(--font-body); }
 
 .sorteos-guide .introduction { margin-top: 0; }
 .sorteos-guide .scene p { max-inline-size: var(--reading-measure); font: max(1.0625rem, var(--body-size))/1.7 var(--font-body); }
@@ -24,6 +23,6 @@
 
 /* The band overlaps only the bottom edge; long dialogue stays in flow. */
 .cinematic .scene-stage { display: flex; flex-direction: column; background: #fff8e9; }
-.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: 1rem 1.3rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
+.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: .5rem .65rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
 .cinematic .scene-stage .bubble { flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .75rem; } }
+@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .5rem .65rem; } }

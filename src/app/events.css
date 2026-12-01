@@ -21,8 +21,8 @@ summary { cursor: pointer; font-weight: bold; color: var(--accent-text); padding
 .cinematic .scene-stage { display: flex; flex-direction: column; min-height: 0; background: #fff8e9; }
 .cinematic .scene-stage .event-art { min-height: 0; max-height: none; }
 .cinematic .scene-stage .event-art img { min-height: 0; }
-.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: 1rem 1.3rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
+.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: .5rem .65rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
 .cinematic .scene-stage .bubble { flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .cinematic .scene-stage .group-dialogue { flex-direction: column; }
-.cinematic .scene-stage .group-portraits img { width: clamp(64px, 10vw, 120px); }
-@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .75rem; } }
+.cinematic .scene-stage .group-portraits img { width: 64px; }
+@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .5rem .65rem; } }

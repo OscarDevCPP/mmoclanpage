@@ -37,3 +37,8 @@
 /* Keep hints inside the cinematic at its top and left edges. */
 .cinema-top .icon-button::after { top: calc(100% + 8px); bottom: auto; }
 .cinema-controls .icon-button:first-child::after { left: 0; right: auto; }
+
+/* Compact cinema portraits and text remain in flow beneath the artwork. */
+.cinematic .scene-stage .dialogue { gap: .5rem; }
+.cinematic .scene-stage .dialogue > img { width: clamp(64px, 7vw, 90px); height: auto; transform: none; }
+.cinematic .scene-stage .bubble p { margin-top: .2rem; }
