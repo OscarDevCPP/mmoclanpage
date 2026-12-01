@@ -63,8 +63,15 @@ describe('Navegación del encabezado', () => {
     expect(page.querySelector('.site-header')).toBeNull();
     expect(page.querySelector('footer')).toBeNull();
     expect(page.querySelector('main')?.classList.contains('immersive-main')).toBe(true);
-    (page.querySelector('[aria-label="Saltar al Compendio"]') as HTMLButtonElement).click();
-    fixture.detectChanges();
+    expect(page.querySelector('.cinema-skip')).toBeNull();
+    for (let scene = 0; scene < 9; scene++) {
+      page.querySelector<HTMLButtonElement>('.reveal')?.click();
+      fixture.detectChanges();
+      const next = page.querySelector<HTMLButtonElement>('.controls button:last-child')!;
+      expect(next.textContent?.trim()).toBe(scene === 8 ? 'Finalizar' : 'Continuar');
+      next.click();
+      fixture.detectChanges();
+    }
     expect(page.querySelector('.site-header')).toBeTruthy();
     expect(page.querySelector('footer')).toBeTruthy();
     await router.navigateByUrl('/compendio/pvp/fundamentos'); await fixture.whenStable(); fixture.detectChanges();
