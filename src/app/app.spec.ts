@@ -146,8 +146,8 @@ describe('Presentación y guía', () => {
     expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['maykelsito', 'maykelsito', 'Weonaso', 'GhostyFly', 'maykelsito', 'maykelsito', 'GhostyFly', 'maykelsito']);
     expect(fixture.componentInstance.scenes[4].text).toContain('Mi usuario es maykelsito');
     expect(page.textContent).toContain('Escena 1/8'); expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
-    expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
-    expect(page.querySelector('.scene-stage')?.nextElementSibling?.classList.contains('dialogue')).toBe(true);
+    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
+    expect(page.querySelector('.dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
     expect(page.querySelector('.bubble')?.textContent).not.toContain('ejemplos');
     for (let i = 0; i < 7; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     expect(page.textContent).toContain('Escena 8/8'); fixture.componentInstance.step(1); fixture.detectChanges();
@@ -187,7 +187,7 @@ describe('Presentación y guía', () => {
     expect(page.querySelector('.check-background')?.getAttribute('src')).toBe('missions/mesa-comprobacion.svg');
     expect(page.querySelectorAll('.check-sprite')).toHaveLength(4);
     expect(page.querySelector('.check-caption')?.textContent).toContain('Starly y Shinx');
-    expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
+    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.check-scene')).toBeNull();
     expect(page.querySelectorAll('#revision li')).toHaveLength(2);
@@ -214,7 +214,7 @@ describe('Presentación y guía', () => {
     fixture.detectChanges();
     expect(page.querySelector('.prize-background')?.getAttribute('src')).toBe('missions/premio-patio.svg');
     expect(page.querySelector('.prize-caption')?.textContent).toContain('Premio variable: 2 × 31');
-    expect(page.querySelector('.scene-stage .dialogue')).toBeNull();
+    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelector('.prize-scene')).toBeNull();
     expect(page.querySelector('#premio')?.textContent).toContain('2×31');
