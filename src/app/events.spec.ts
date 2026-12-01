@@ -75,7 +75,7 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     const component = await harness.navigateByUrl('/actividades/eventos-semanales', Events);
     expect(localStorage.getItem(key)).toBeNull();
     expect(component.scenes).toHaveLength(7);
-    expect(component.scenes[5].image).toBe('recuerdos');
+    expect(component.scenes[5].image).toBe('plaza-recuerdos');
     expect(new Set(component.scenes.map(scene => scene.image)).size).toBe(component.scenes.length);
     for (let i = 0; i < component.scenes.length - 1; i++) { component.step(1); expect(localStorage.getItem(key)).toBeNull(); }
     harness.detectChanges();
