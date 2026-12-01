@@ -405,7 +405,7 @@ describe('Sorteos', () => {
 });
 
 describe('Ilustraciones de sorteos', () => {
-  it('usa seis imágenes distintas y cada sección de la guía reutiliza su escena', async () => {
+  it('usa seis temas y conserva la ilustración original de la guía de anuncio', async () => {
     localStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const { Sorteos } = await import('./sorteos');
@@ -423,7 +423,7 @@ describe('Ilustraciones de sorteos', () => {
     }
     fixture.componentInstance.finish();
     await fixture.whenStable();
-    for (const scene of scenes) {
+    for (const scene of fixture.componentInstance.guideScenes) {
       const image = page.querySelector<HTMLImageElement>(`#${scene.id} img`)!;
       expect(image.getAttribute('src')).toBe(scene.image);
       expect(image.alt).toBe(scene.alt);

@@ -25,7 +25,7 @@ export class Sorteos {
     { id: 'fondos', image: 'sorteos/fondos.svg', alt: 'Monedas destinadas a un cofre y a eventos del clan', title: 'Para seguir compartiendo', text: 'Si sale un número que nadie compró, hacemos otro sorteo entre participantes. La recaudación consigue el premio y lo que sobra ayuda a los eventos, premios y wars del clan. Poquito a poquito, seguimos compartiendo.' }
   ];
   readonly scenes = [
-    { ...this.guideScenes[0], speaker: 'Socamaru', text: '¡Bienvenidos al sorteo semanal! Anuncio un cosmético o un Pokémon; revisen el anuncio para conocer los detalles.' },
+    { ...this.guideScenes[0], image: 'sorteos/plaza-anuncio.svg', alt: 'Dos entrenadores consultan el anuncio de un sorteo en una plaza del clan', speaker: 'Socamaru', text: '¡Bienvenidos al sorteo semanal! Anuncio un cosmético o un Pokémon; revisen el anuncio para conocer los detalles.' },
     { ...this.guideScenes[1], speaker: 'Socamaru', text: 'El anuncio indica cuántos números hay, su precio y el máximo por persona. Pueden cambiar según el premio y la participación.' },
     { ...this.guideScenes[2], speaker: 'Weonaso', text: '¿El ticket gratuito cuenta dentro del máximo?' },
     { ...this.guideScenes[2], speaker: 'Socamaru', text: 'Sí. Si el máximo es tres y tienes uno gratis, puedes comprar dos más. La cuenta no perdona. 😅' },

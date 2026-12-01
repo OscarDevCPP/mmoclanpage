@@ -1,3 +1,7 @@
 .sorteos-art { position: relative; overflow: hidden; background: #6c4540; border: 6px solid #50372d; height: clamp(300px, 36vw, 460px); }
 .sorteos-art img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .atmosphere { background: linear-gradient(#281719c9,#171013ec), url('../../public/activities/sorteos.png') center / cover; }
+
+.opening-stage { min-height: 0; }
+.cinema-art > .opening-art { height: auto; min-height: 0; aspect-ratio: 16 / 9; border: 0; }
+.opening-art img { image-rendering: auto; }
