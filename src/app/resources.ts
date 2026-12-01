@@ -29,10 +29,10 @@ export class Resources {
     });
   }
   readonly scenes = [
-    { title: 'Un lugar para compartir', image: 'academy/bienvenida.svg', speaker: 'Socamaru', text: '¡Bienvenidos al Compendio! Aquí reunimos lo que vamos aprendiendo para compartirlo con el clan, jeje.' },
-    { title: 'Una duda', image: 'academy/temas.svg', speaker: 'GhostyFly', text: '¿Y qué podemos encontrar aquí? 😁' },
-    { title: 'Entre combates y aventuras', image: 'academy/temas.svg', speaker: 'Socamaru', text: 'La idea es reunir guías de PvP y PvE, y recursos sobre eventos del juego. Así será más fácil encontrar lo que buscamos.' },
-    { title: 'Por dónde empezar', image: 'academy/socamaru.svg', speaker: 'Weonaso', text: '¿Y si tengo dudas para avanzar en PvE?' },
+    { title: 'Un lugar para compartir', image: 'compendio/cine/bienvenida.svg', speaker: 'Socamaru', text: '¡Bienvenidos al Compendio! Aquí reunimos lo que vamos aprendiendo para compartirlo con el clan, jeje.' },
+    { title: 'Una duda', image: 'compendio/cine/temas.svg', speaker: 'GhostyFly', text: '¿Y qué podemos encontrar aquí? 😁' },
+    { title: 'Entre combates y aventuras', image: 'compendio/cine/temas.svg', speaker: 'Socamaru', text: 'La idea es reunir guías de PvP y PvE, y recursos sobre eventos del juego. Así será más fácil encontrar lo que buscamos.' },
+    { title: 'Por dónde empezar', image: 'compendio/cine/explorar.svg', speaker: 'Weonaso', text: '¿Y si tengo dudas para avanzar en PvE?' },
     { title: 'Explorar juntos', image: 'academy/socamaru.svg', speaker: 'Socamaru', text: 'Puedo compartir lo que sé de PvE. Preguntar antes también ahorra unas cuantas vueltas, jeje.' },
     { title: 'Preparar la jugada', image: 'academy/huron.svg', speaker: 'HuronVNLZ', text: 'Yo puedo aportar tanto en PvP como en PvE. Si algo no sale, lo revisamos y probamos otra vez.' },
     { title: 'La revancha', image: 'academy/maykelsito.svg', speaker: 'maykelsito', text: 'Y para PvP, aquí estoy, causa. A ver si la chama se anima a otra partida.' },
