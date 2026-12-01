@@ -87,7 +87,7 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     expect(new Set(component.scenes.map(scene => scene.image)).size).toBe(component.scenes.length);
     for (let i = 0; i < component.scenes.length - 1; i++) { component.step(1); expect(localStorage.getItem(key)).toBeNull(); }
     harness.detectChanges();
-    expect(Array.from(harness.routeNativeElement!.querySelectorAll('.scene-stage .dialogue .group-portraits img'), img => img.getAttribute('alt'))).toEqual(component.closingMembers);
+    expect(Array.from(harness.routeNativeElement!.querySelectorAll('.scene-stage .group-portraits img'), img => img.getAttribute('src')?.replace('admins/', '').replace('.png', ''))).toEqual(component.closingMembers);
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(component.scenes.at(-1)!.text);
     expect(harness.routeNativeElement?.querySelector('.cinema-top')).toBeNull();
     component.player()?.reveal(); harness.detectChanges();

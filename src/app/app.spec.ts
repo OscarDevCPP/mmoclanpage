@@ -157,7 +157,7 @@ describe('Presentación y guía', () => {
     expect(fixture.componentInstance.index()).toBe(0);
     expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
 
-    expect(page.querySelector('.dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
+    expect(page.querySelector('.portrait-layer img')?.parentElement?.classList.contains('portrait-layer')).toBe(true);
     expect(page.querySelector('.bubble')?.textContent).not.toContain('ejemplos');
     for (let i = 0; i < 7; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     expect(fixture.componentInstance.index()).toBe(7); fixture.componentInstance.step(1); fixture.detectChanges();

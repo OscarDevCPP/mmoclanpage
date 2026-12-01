@@ -62,6 +62,29 @@ describe('CinematicPlayer', () => {
     fixture.destroy();
   });
 
+  it('completes only the current dialogue on Enter and Space without navigating', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup('Primero');
+    const page = fixture.nativeElement as HTMLElement;
+    const player = fixture.componentInstance;
+    const next = vi.fn(); player.next.subscribe(next);
+    const dialogue = page.querySelector('.dialogue') as HTMLElement;
+    expect(dialogue.getAttribute('tabindex')).toBe('0');
+    expect(page.querySelector('.reveal')).toBeNull();
+    dialogue.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    fixture.detectChanges();
+    expect(player.complete()).toBe(true); expect(next).not.toHaveBeenCalled();
+    fixture.componentRef.setInput('text', 'Segundo'); fixture.componentRef.setInput('index', 1);
+    fixture.detectChanges();
+    dialogue.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(player.complete()).toBe(true); expect(next).not.toHaveBeenCalled();
+    const button = page.querySelector('.controls button') as HTMLButtonElement;
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(next).not.toHaveBeenCalled();
+    fixture.destroy();
+  });
+
   it('cancels pending work on scene replacement and destruction', async () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     const fixture = await setup('Largo');

@@ -19,7 +19,7 @@ describe('El Compendio', () => {
     expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('.cinema-skip')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
+    expect(harness.routeNativeElement?.querySelector('.scene-stage .portrait-layer img')?.parentElement?.classList.contains('portrait-layer')).toBe(true);
     component.player()!.reveal(); harness.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(component.index()).toBe(1);

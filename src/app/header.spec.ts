@@ -65,7 +65,7 @@ describe('Navegación del encabezado', () => {
     expect(page.querySelector('main')?.classList.contains('immersive-main')).toBe(true);
     expect(page.querySelector('.cinema-skip')).toBeNull();
     for (let scene = 0; scene < 9; scene++) {
-      page.querySelector<HTMLButtonElement>('.reveal')?.click();
+      page.querySelector<HTMLElement>('.dialogue')?.click();
       fixture.detectChanges();
       const next = page.querySelector<HTMLButtonElement>('.controls button:last-child')!;
       expect(next.textContent?.trim()).toBe(scene === 8 ? 'Finalizar' : 'Continuar');

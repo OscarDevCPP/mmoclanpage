@@ -48,7 +48,7 @@ describe('Red Wings Academy', () => {
       component.index.set(index); fixture.detectChanges();
       expect(page.querySelector('.cinema-art img')?.getAttribute('src')).toBe(scene.image);
       expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-      expect(page.querySelector('.dialogue img')?.getAttribute('src')).toBe(`admins/${scene.speaker}.png`);
+      expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe(`admins/${scene.speaker}.png`);
     }
     component.step(1); fixture.detectChanges();
     expect(localStorage.getItem(key)).toBe('seen');

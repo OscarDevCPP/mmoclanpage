@@ -8,8 +8,11 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     <div class="scene-stage">
       <ng-content />
       @if (allowSkip()) { <button class="cinema-skip" type="button" (click)="exit.emit()">Omitir</button> }
-    <div class="dialogue" [class.portrait-right]="portraitRight()" [class.group-dialogue]="members().length > 0" (click)="reveal()">
-      @if (members().length) { <div class="group-portraits">@for (member of members(); track member) { <img [src]="'admins/' + member + '.png'" [alt]="member"> }</div> } @else { <img [src]="'admins/' + speaker() + '.png'" alt=""> }
+    <div class="dialogue-frame">
+    <div class="portrait-layer" [class.portrait-right]="portraitRight()" [class.group-portraits]="members().length > 0" aria-hidden="true">
+      @if (members().length) { @for (member of members(); track member) { <img [src]="'admins/' + member + '.png'" alt=""> } } @else { <img [src]="'admins/' + speaker() + '.png'" alt=""> }
+    </div>
+    <div class="dialogue" role="group" tabindex="0" aria-label="Diálogo. Pulsa Intro o Espacio para mostrar el texto completo." (click)="reveal()" (keydown.enter)="revealKey($event)" (keydown.space)="revealKey($event)">
       <div class="bubble">
         <strong>{{ members().length ? members().slice(0, -1).join(', ') + ' y ' + members()[members().length - 1] : speaker() }}</strong>
         <p><span class="sr-only">{{ text() }}</span><span aria-hidden="true">{{ visible() }}</span></p>
@@ -18,25 +21,26 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
             @if (index() > 0) { <button type="button" (click)="previous.emit(); $event.stopPropagation()">Volver</button> }
             <button type="button" (click)="next.emit(); $event.stopPropagation()">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</button>
           </div>
-        } @else {
-          <button type="button" class="reveal" (click)="reveal(); $event.stopPropagation()">Mostrar diálogo completo</button>
         }
       </div>
+    </div>
     </div>
     </div>`,
   styles: `
     :host { display:block; }
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
-    .cinema-skip { position:absolute; z-index:2; top:.5rem; right:.5rem; min-height:44px; padding:.6rem .8rem; border:2px solid var(--border); background:var(--surface); color:var(--text); font:inherit; }
-    .dialogue { position:relative; z-index:1; margin-top:-20px; display:flex; align-items:center; gap:.75rem; box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
-    .dialogue.group-dialogue { flex-direction:column; }
-    .group-portraits { display:flex; justify-content:center; gap:.5rem; }
-    .group-portraits img { width:64px; height:70px; }
-    .dialogue.portrait-right { flex-direction:row-reverse; }
-    img { width:70px; height:70px; object-fit:contain; image-rendering:pixelated; }
-    .bubble { flex:1; min-width:0; } p { margin:.25rem 0; }
+    .cinema-skip { position:absolute; z-index:4; top:.5rem; right:.5rem; color:white; text-shadow:0 1px 2px #000, 0 0 5px #000, 0 0 9px #000; }
+    .dialogue { position:relative; z-index:2; margin-top:-20px; box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
+    .dialogue-frame { position:relative; }
+    .portrait-layer { position:absolute; z-index:3; bottom:calc(100% + 20px); left:.5rem; display:flex; pointer-events:none; transform:translateY(0); }
+    .portrait-layer.portrait-right { left:auto; right:.5rem; }
+    .portrait-layer.group-portraits { left:50%; right:auto; transform:translateX(-50%); }
+    .portrait-layer img { width:clamp(110px, 15vw, 180px); height:clamp(110px, 15vw, 180px); object-fit:contain; image-rendering:pixelated; }
+    .portrait-layer.group-portraits img { width:clamp(86px, 12vw, 150px); height:clamp(86px, 12vw, 150px); }
+    .bubble { min-width:0; } p { margin:.25rem 0; }
     .controls { display:flex; justify-content:flex-end; gap:1rem; }
-    button { font:inherit; cursor:pointer; }
+    button { appearance:none; border:0; background:transparent; font:inherit; font-weight:700; cursor:pointer; min-height:44px; padding:.5rem .65rem; }
+    .controls button { color:#251d1b; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   `,
 })
@@ -76,6 +80,7 @@ export class CinematicPlayer implements OnDestroy {
     afterNextRender(() => { this.ready.set(true); });
   }
   reveal() { this.stop(); this.visible.set(this.text()); }
+  revealKey(event: Event) { if (event.target !== event.currentTarget) return; event.preventDefault(); this.reveal(); }
   private stop() { if (this.timer !== undefined) { clearInterval(this.timer); this.timer = undefined; } }
   ngOnDestroy() { this.stop(); }
 }
