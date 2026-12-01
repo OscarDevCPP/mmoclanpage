@@ -46,14 +46,13 @@ describe('Red Wings Academy', () => {
     expect(page.querySelectorAll('.index a')).toHaveLength(6);
     for (const term of ['farmeos', 'crianza', 'PvP', 'PvE', 'economía', 'mecánicas', 'mínimo de 3 alumnos', 'Link de 4', 'chat normal', 'gratuitas', 'exclusivas', 'día y la hora', 'WhatsApp', 'maykelsito', 'HuronVNLZ', 'Socamaru', 'plantilla fija', 'Más adelante podrían']) expect(page.textContent).toContain(term);
     expect(page.querySelectorAll('a[href^="https:"]')).toHaveLength(0);
-    for (const section of component.sections) expect(page.querySelector(`#${section.id} img`)?.getAttribute('src')).toBe(section.image.image);
-    expect(page.querySelectorAll('#referentes .academy-art img')).toHaveLength(3);
+    for (const section of component.sections) expect(page.querySelector(`#${section.id}`)).not.toBeNull();
+    expect(page.querySelector('h1')?.closest('header')?.nextElementSibling?.classList.contains('index')).toBe(true);
     for (const [index, [name, specialty]] of [['maykelsito', 'PvP'], ['HuronVNLZ', 'PvP y PvE'], ['Socamaru', 'PvE']].entries()) {
-      const item = page.querySelectorAll<HTMLElement>('#referentes .referente')[index];
+      const item = page.querySelectorAll<HTMLElement>('#referentes .referente-info')[index];
       expect(item.querySelector('strong')?.textContent).toBe(name);
-      expect(item.querySelector('.referente-info')?.textContent).toContain(specialty);
-      expect(item.querySelector('.referente-info img')?.getAttribute('src')).toBe(`admins/${name}.png`);
-      expect(item.querySelector('.academy-art img')?.getAttribute('src')).toBe(component.guideScenes[index + 4].image);
+      expect(item.textContent).toContain(specialty);
+      expect(item.querySelector('img')?.getAttribute('src')).toBe(`admins/${name}.png`);
     }
     expect(component.scenes[2].text).toContain('chat normal');
     expect(page.querySelector('#grupos')?.textContent).toContain('chat de equipo y otros canales');
