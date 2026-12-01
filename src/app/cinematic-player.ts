@@ -38,7 +38,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
   styles: `
     :host { display:block; }
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
-    .cinema-skip { position:absolute; z-index:2; top:0; right:0; color:white; background:#251d1b; border-radius:0 0 0 .4rem; }
+    .cinema-skip { position:absolute; z-index:2; top:0; right:0; color:white; text-shadow:0 1px 2px #251d1b, 0 0 3px #251d1b; }
     .back { margin-right:auto; }
     .advance { font-size:1.2em; }
     button:focus-visible { outline:3px solid #a44827; outline-offset:-3px; }
