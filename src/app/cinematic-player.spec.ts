@@ -1,0 +1,86 @@
+import { TestBed } from '@angular/core/testing';
+import { CinematicPlayer } from './cinematic-player';
+
+describe('CinematicPlayer', () => {
+  afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
+
+  async function setup(text = 'A👩‍👩‍👧‍👦e\u0301!', reduced = false) {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: reduced }));
+    const fixture = TestBed.createComponent(CinematicPlayer);
+    fixture.componentRef.setInput('speaker', 'Test');
+    fixture.componentRef.setInput('text', text);
+    fixture.componentRef.setInput('index', 0);
+    fixture.componentRef.setInput('total', 2);
+    fixture.componentRef.setInput('interval', 40);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reveals whole graphemes at the configured interval and exposes full accessible text', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup();
+    const player = fixture.componentInstance;
+    const page = fixture.nativeElement as HTMLElement;
+    expect(player.visible()).toBe('');
+    expect(page.querySelector('.sr-only')?.textContent).toBe('A👩‍👩‍👧‍👦e\u0301!');
+    expect(page.querySelector('[aria-hidden="true"]')?.textContent).toBe('');
+    expect(page.querySelector('.controls')).toBeNull();
+    vi.advanceTimersByTime(39); expect(player.visible()).toBe('');
+    vi.advanceTimersByTime(1); expect(player.visible()).toBe('A');
+    vi.advanceTimersByTime(40); expect(player.visible()).toBe('A👩‍👩‍👧‍👦');
+    vi.advanceTimersByTime(40); expect(player.visible()).toBe('A👩‍👩‍👧‍👦e\u0301');
+    vi.advanceTimersByTime(40); fixture.detectChanges();
+    expect(player.complete()).toBe(true);
+    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
+    expect(vi.getTimerCount()).toBe(0);
+    fixture.destroy();
+  });
+
+  it('reveals on dialogue click without advancing, then resets and cancels the old scene', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup('Anterior');
+    const player = fixture.componentInstance;
+    const page = fixture.nativeElement as HTMLElement;
+    const next = vi.fn(); player.next.subscribe(next);
+    vi.advanceTimersByTime(40);
+    (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
+    expect(player.visible()).toBe('Anterior'); expect(next).not.toHaveBeenCalled();
+    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
+    (page.querySelector('.controls button') as HTMLButtonElement).click();
+    expect(next).toHaveBeenCalledTimes(1);
+    fixture.componentRef.setInput('text', 'Nuevo'); fixture.componentRef.setInput('index', 1);
+    fixture.detectChanges();
+    expect(player.visible()).toBe(''); expect(page.querySelector('.controls')).toBeNull();
+    vi.advanceTimersByTime(40); expect(player.visible()).toBe('N');
+    vi.advanceTimersByTime(160); fixture.detectChanges();
+    expect(player.visible()).toBe('Nuevo');
+    expect(page.querySelector('.controls')?.textContent).toContain('Volver');
+    expect(page.querySelector('.controls')?.textContent).toContain('Finalizar');
+    fixture.destroy();
+  });
+
+  it('cancels pending work on scene replacement and destruction', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup('Largo');
+    const clear = vi.spyOn(globalThis, 'clearInterval');
+    vi.advanceTimersByTime(40);
+    fixture.componentRef.setInput('text', 'XY'); fixture.componentRef.setInput('index', 1);
+    fixture.detectChanges();
+    expect(vi.getTimerCount()).toBe(1);
+    vi.advanceTimersByTime(40); expect(fixture.componentInstance.visible()).toBe('X');
+    clear.mockClear(); fixture.destroy(); expect(clear).toHaveBeenCalled();
+    vi.advanceTimersByTime(1000); expect(fixture.componentInstance.visible()).toBe('X');
+  });
+
+  it('reveals immediately with reduced motion and schedules no interval', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const fixture = await setup('Sin movimiento', true);
+    expect(fixture.componentInstance.visible()).toBe('Sin movimiento');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.controls')).not.toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
+    fixture.destroy();
+  });
+});
