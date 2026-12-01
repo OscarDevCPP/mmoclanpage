@@ -16,6 +16,8 @@ describe('El Compendio', () => {
     const state = TestBed.inject(PresentationState);
     expect(state.active()).toBe(true);
     expect(harness.routeNativeElement?.textContent).toContain('Escena 1/9');
+    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(component.index()).toBe(1);
     (harness.routeNativeElement?.querySelector('[aria-label="Saltar al Compendio"]') as HTMLButtonElement).click();
