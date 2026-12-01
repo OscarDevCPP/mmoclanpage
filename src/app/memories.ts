@@ -11,9 +11,9 @@ export class Memories {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   readonly scenes = [
-    { title: 'Dos primeras voces', speaker: 'maykelsito', image: 1, text: 'Huron y yo fundamos Black Talon. Fuimos los dos primeros. Y todavía tenemos cosas que discutir.' },
-    { title: 'Entre rivales', speaker: 'HuronVNLZ', image: 1, text: 'Si te refieres a quién gana la próxima, eso se resuelve jugando.' },
-    { title: 'Una comunidad que crece', speaker: 'Socamaru', image: 2, text: 'Después llegué yo y el clan siguió creciendo. La discusión también, por lo que veo. 😅' },
+    { title: 'Dos primeras voces', speaker: 'maykelsito', image: 5, text: 'Huron y yo fundamos Black Talon. Fuimos los dos primeros. Y todavía tenemos cosas que discutir.' },
+    { title: 'Entre rivales', speaker: 'HuronVNLZ', image: 5, text: 'Si te refieres a quién gana la próxima, eso se resuelve jugando.' },
+    { title: 'Una comunidad que crece', speaker: 'Socamaru', image: 6, text: 'Después llegué yo y el clan siguió creciendo. La discusión también, por lo que veo. 😅' },
     { title: 'Nuevos compañeros', speaker: 'maykelsito', image: 2, text: 'Más adelante se sumaron GhostyFly y Weonaso. Yo los nombré subcomandantes. Ghosty, ¿te animas a presentarte o necesitas que te reten?' },
     { title: 'Un reto aceptado', speaker: 'GhostyFly', image: 3, text: 'Me animo a las dos cosas. Pero dime quién reta, que ya me dio curiosidad. 😁' },
     { title: 'Lo importante', speaker: 'Weonaso', image: 3, text: 'Antes de otro reto, miren lo que hemos compartido. No todo lo importante fue ganar.' },
