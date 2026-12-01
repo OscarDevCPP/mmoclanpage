@@ -79,7 +79,8 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     expect(new Set(component.scenes.map(scene => scene.image)).size).toBe(component.scenes.length);
     for (let i = 0; i < component.scenes.length - 1; i++) { component.step(1); expect(localStorage.getItem(key)).toBeNull(); }
     harness.detectChanges();
-    expect(harness.routeNativeElement?.querySelectorAll('.group-portraits img')).toHaveLength(3);
+    expect(Array.from(harness.routeNativeElement!.querySelectorAll('.scene-stage .dialogue .group-portraits img'), img => img.getAttribute('alt'))).toEqual(component.closingMembers);
+    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(component.scenes.at(-1)!.text);
     expect(harness.routeNativeElement?.querySelector('.cinema-top')?.textContent).toContain(`${component.scenes.length}/${component.scenes.length}`);
     expect(harness.routeNativeElement?.querySelector('button[aria-label="Ir al álbum"]')).toBeTruthy();
     component.step(1);

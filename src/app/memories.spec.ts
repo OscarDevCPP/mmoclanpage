@@ -18,6 +18,7 @@ describe('Recuerdos', () => {
     expect(page.scenes.map(scene => scene.image)).toEqual([5, 5, 6, 7, 7, 8, 8]);
     expect(page.scenes.map(scene => scene.speaker)).toEqual(['maykelsito', 'HuronVNLZ', 'Socamaru', 'maykelsito', 'GhostyFly', 'Weonaso', 'Socamaru']);
     expect(page.scenes[0].text).toContain('fundamos Black Talon');
+    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(page.scenes[0].text);
     expect(page.scenes[3].text).toContain('Yo los nombré subcomandantes');
     page.onKey(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(page.index()).toBe(1);
