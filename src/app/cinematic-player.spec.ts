@@ -23,6 +23,9 @@ describe('CinematicPlayer', () => {
     const fixture = await setup('Texto', true);
     const page = fixture.nativeElement as HTMLElement;
     const row = () => Array.from(page.querySelector('.scene-row')!.children);
+    const stage = page.querySelector('.scene-stage')!;
+    expect(stage.firstElementChild?.className).toBe('cinema-skip');
+    expect(stage.querySelector('.scene-header')).toBeNull();
     expect(row().map(el => el.className)).toEqual(['portrait-layer', 'art-frame']);
     fixture.componentRef.setInput('portraitRight', true); fixture.detectChanges();
     expect(row().map(el => el.className)).toEqual(['art-frame', 'portrait-layer portrait-right']);
@@ -78,7 +81,7 @@ describe('CinematicPlayer', () => {
     expect(player.visible()).toBe('Nuevo');
     expect(page.querySelector('.back')?.textContent).toContain('Atrás');
     expect(page.querySelector('.dialogue .controls .back')).not.toBeNull();
-    expect(page.querySelector('.pulse')).toBeNull();
+    expect(page.querySelector('.pulse')?.textContent).toContain('Finalizar');
     expect(page.querySelector('.controls')?.textContent).toContain('Finalizar');
     fixture.destroy();
   });
@@ -120,7 +123,11 @@ describe('CinematicPlayer', () => {
     const button = page.querySelector('.cinema-skip')!; key(button, 'Enter'); expect(next).toHaveBeenCalledTimes(1);
     const input = document.createElement('input'); page.appendChild(input); key(input, 'Escape'); expect(exit).not.toHaveBeenCalled();
     key(window, 'Escape'); key(window, 'Escape'); expect(exit).toHaveBeenCalledTimes(1);
-    fixture.componentRef.setInput('index', 1); fixture.detectChanges(); player.reveal(); key(window, 'Enter'); expect(next).toHaveBeenCalledTimes(1);
+    fixture.componentRef.setInput('index', 1); fixture.detectChanges();
+    key(window, 'Enter'); expect(player.complete()).toBe(true); expect(next).toHaveBeenCalledTimes(1);
+    fixture.detectChanges();
+    expect(page.querySelector('.advance .pulse')?.textContent).toContain('Finalizar');
+    key(window, 'Enter'); expect(next).toHaveBeenCalledTimes(2);
     fixture.destroy(); key(window, 'Escape'); expect(exit).toHaveBeenCalledTimes(1);
   });
 

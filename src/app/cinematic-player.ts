@@ -6,7 +6,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
   host: { class: 'cinematic-player', '(window:keydown)': 'onKey($event)' },
   template: `
     <div class="scene-stage">
-    <div class="scene-header"><button class="cinema-skip" type="button" (click)="exitScene()">Omitir</button></div>
+    <button class="cinema-skip" type="button" (click)="exitScene()">Omitir</button>
     <div class="scene-row">
       @if (members().length === 2 || (members().length < 2 && !portraitRight())) {
         <div class="portrait-layer" aria-hidden="true"><img [src]="'admins/' + (members()[0] || speaker()) + '.png'" alt=""></div>
@@ -28,7 +28,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
         @if (complete()) {
           <div class="controls">
             @if (index() > 0) { <button class="back" type="button" (click)="previous.emit(); $event.stopPropagation()">Atrás</button> }
-            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()">@if (index() === total() - 1) {<span>Finalizar</span>} @else {<span class="pulse">Continuar</span>}</button>
+            <button class="advance" type="button" (click)="next.emit(); $event.stopPropagation()"><span class="pulse">{{ index() === total() - 1 ? 'Finalizar' : 'Continuar' }}</span></button>
           </div>
         }
       </div>
@@ -38,8 +38,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
   styles: `
     :host { display:block; }
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
-    .scene-header { display:flex; justify-content:flex-end; background:#251d1b; }
-    .cinema-skip { color:white; }
+    .cinema-skip { position:absolute; z-index:2; top:0; right:0; color:white; background:#251d1b; border-radius:0 0 0 .4rem; }
     .back { margin-right:auto; }
     .advance { font-size:1.2em; }
     button:focus-visible { outline:3px solid #a44827; outline-offset:-3px; }
@@ -48,7 +47,8 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     :host ::ng-deep .art-frame > .cinema-art.event-art { max-height:none; }
     .portrait-layer { flex:0 0 20%; min-width:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:repeating-conic-gradient(from 15deg at 50% 60%, #f7c75c 0deg 12deg, #e66f52 12deg 23deg, #be405c 23deg 35deg); }
     .portrait-right { background:repeating-conic-gradient(from 15deg at 50% 60%, #79d3d2 0deg 12deg, #628dc8 12deg 23deg, #995cb2 23deg 35deg); }
-    .portrait-layer img { display:block; width:100%; max-height:100%; object-fit:contain; image-rendering:pixelated; }
+    .portrait-layer img { display:block; width:100%; max-height:100%; object-fit:contain; image-rendering:pixelated; animation:cinema-float 3s ease-in-out infinite; }
+    @keyframes cinema-float { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
     .group-portraits { flex:none; height:clamp(80px, 13vw, 150px); }
     .group-portraits img { width:auto; height:100%; max-width:33.333%; }
     .dialogue { box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
@@ -56,7 +56,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     .controls { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; }
     .pulse { display:inline-block; animation:cinema-pulse 2.8s ease-in-out infinite; }
     @keyframes cinema-pulse { 0%, 45%, 100% { transform:scale(1); } 65% { transform:scale(1.1); } }
-    @media (prefers-reduced-motion:reduce) { .pulse { animation:none; } }
+    @media (prefers-reduced-motion:reduce) { .pulse, .portrait-layer img { animation:none; } }
     button { appearance:none; border:0; background:transparent; font:inherit; font-weight:700; cursor:pointer; min-height:44px; padding:.5rem .65rem; }
     .controls button { color:#251d1b; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
@@ -104,7 +104,7 @@ export class CinematicPlayer implements OnDestroy {
     if (event.key === 'Escape') { event.preventDefault(); this.exitScene(); return; }
     if (event.key !== 'Enter' || target?.closest?.('button, a, input, select, textarea, summary, audio, video, [role="button"], [role="link"], [role="checkbox"], [role="combobox"], [role="slider"], [role="switch"], [role="textbox"], [contenteditable]')) return;
     if (!this.complete()) { event.preventDefault(); this.reveal(); }
-    else if (this.index() < this.total() - 1) { event.preventDefault(); this.next.emit(); }
+    else { event.preventDefault(); this.next.emit(); }
   }
   exitScene() { if (!this.exiting) { this.exiting = true; this.exit.emit(); } }
   reveal() { this.stop(); this.visible.set(this.text()); }
