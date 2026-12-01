@@ -27,8 +27,15 @@ describe('CinematicPlayer', () => {
     expect(stage.firstElementChild?.className).toBe('cinema-skip');
     expect(stage.querySelector('.scene-header')).toBeNull();
     expect(row().map(el => el.className)).toEqual(['portrait-layer', 'art-frame']);
+    expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/Test.png');
+    fixture.componentRef.setInput('portraitAsset', 'alternate'); fixture.detectChanges();
+    expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/alternate.png');
+    expect(page.querySelector('.speaker-space strong:last-child')?.textContent).toBe('Test');
     fixture.componentRef.setInput('portraitRight', true); fixture.detectChanges();
     expect(row().map(el => el.className)).toEqual(['art-frame', 'portrait-layer portrait-right']);
+    expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/alternate.png');
+    fixture.componentRef.setInput('members', ['Uno']); fixture.detectChanges();
+    expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/Uno.png');
     fixture.componentRef.setInput('members', ['Uno', 'Dos']); fixture.detectChanges();
     expect(row().map(el => el.className)).toEqual(['portrait-layer', 'art-frame', 'portrait-layer portrait-right']);
     expect(Array.from(page.querySelectorAll('.portrait-layer img'), img => img.getAttribute('src'))).toEqual(['admins/Uno.png', 'admins/Dos.png']);

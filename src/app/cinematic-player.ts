@@ -9,12 +9,12 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     <button class="cinema-skip" type="button" (click)="exitScene()">Omitir</button>
     <div class="scene-row">
       @if (members().length === 2 || (members().length < 2 && !portraitRight())) {
-        <div class="portrait-layer" aria-hidden="true"><img [src]="'admins/' + (members()[0] || speaker()) + '.png'" alt=""></div>
+        <div class="portrait-layer" aria-hidden="true"><img [src]="'admins/' + (members()[0] || (members().length === 0 && portraitAsset()) || speaker()) + '.png'" alt=""></div>
       }
       <div class="art-frame"><ng-content />
       </div>
       @if (members().length === 2 || (members().length < 2 && portraitRight())) {
-        <div class="portrait-layer portrait-right" aria-hidden="true"><img [src]="'admins/' + (members()[1] || members()[0] || speaker()) + '.png'" alt=""></div>
+        <div class="portrait-layer portrait-right" aria-hidden="true"><img [src]="'admins/' + (members()[1] || members()[0] || (members().length === 0 && portraitAsset()) || speaker()) + '.png'" alt=""></div>
       }
     </div>
     @if (members().length > 2) {
@@ -82,6 +82,7 @@ export class CinematicPlayer implements OnDestroy {
   readonly scenes = input<readonly { speaker: string; text: string }[]>([]);
   readonly reservedSpeaker = input('');
   readonly speaker = input.required<string>();
+  readonly portraitAsset = input('');
   readonly members = input<string[]>([]);
   readonly text = input.required<string>();
   readonly index = input.required<number>();

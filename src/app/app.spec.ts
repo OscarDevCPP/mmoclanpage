@@ -196,11 +196,17 @@ describe('Presentación y guía', () => {
       fixture.detectChanges();
       expect(page.querySelector('.cinematic .mission-shot')?.getAttribute('src')).toBe('missions/' + shots[i]);
       expect(page.querySelector('.cinematic .mission-shot')?.getAttribute('alt')).toBeTruthy();
+      const speaker = fixture.componentInstance.scenes[i].speaker;
+      expect(page.querySelector('.speaker-space strong:last-child')?.textContent).toBe(speaker);
+      expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/' + (speaker === 'Maykelsito' ? 'maykelsito' : speaker) + '.png');
       if (i < shots.length - 1) fixture.componentInstance.step(1);
     }
     fixture.componentInstance.finish(); fixture.detectChanges();
     expect(page.querySelectorAll('#tablon .weekly-board img')).toHaveLength(5);
     expect(page.querySelectorAll('#correo .post-grid img')).toHaveLength(4);
+    expect(page.querySelectorAll('#revision li')).toHaveLength(2);
+    expect(page.querySelector('#premio')?.textContent).toContain('2×31');
+    expect(page.querySelector('#despedida')?.textContent).toContain('No está garantizado');
   });
   it('salta con almacenamiento bloqueado y respeta edición al usar flechas', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
