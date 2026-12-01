@@ -12,9 +12,9 @@ export class Events {
   private readonly destroyRef = inject(DestroyRef);
   readonly memories = sortedEventMemories;
   readonly scenes = [
-    { title: 'Un encuentro cada semana', speaker: 'Socamaru', text: 'Cada semana nos reunimos para compartir un evento. Algunos dicen que vienen a divertirse, pero tampoco quieren perder. 😅', image: 'encuentro' },
-    { title: 'Revisa el anuncio', speaker: 'HuronVNLZ', text: 'También venimos a competir, claro. Normalmente jugamos el domingo por la tarde, hora de Perú; revisen el anuncio para confirmar la hora y el lugar.', image: 'calendario' },
-    { title: 'Participar es gratuito', speaker: 'maykelsito', text: 'Participar es gratis. Nos vemos en el lugar indicado en el anuncio. ¡Vengan con ganas!', image: 'entrada' },
+    { title: 'Un encuentro cada semana', speaker: 'Socamaru', text: 'Cada semana nos reunimos para compartir un evento. Algunos dicen que vienen a divertirse, pero tampoco quieren perder. 😅', image: 'plaza-encuentro' },
+    { title: 'Revisa el anuncio', speaker: 'HuronVNLZ', text: 'También venimos a competir, claro. Normalmente jugamos el domingo por la tarde, hora de Perú; revisen el anuncio para confirmar la hora y el lugar.', image: 'plaza-calendario' },
+    { title: 'Participar es gratuito', speaker: 'maykelsito', text: 'Participar es gratis. Nos vemos en el lugar indicado en el anuncio. ¡Vengan con ganas!', image: 'plaza-entrada' },
     { title: 'Cada evento es diferente', speaker: 'Socamaru', text: 'Los administradores organizamos cada encuentro y explicamos las reglas antes de empezar. Cada evento es distinto, así que escúchenlas antes de retarse.', image: 'reglas' },
     { title: 'Premios y resultados', speaker: 'HuronVNLZ', text: 'Las recompensas y los puestos premiados varían según el evento; revisen el anuncio. La peruana seguro ya está preparando su próxima jugada.', image: 'premios' },
     { title: 'Nuestros recuerdos', speaker: 'maykelsito', text: 'La chama me conoce bien. 😎 Me gusta competir, pero también guardar los buenos momentos que compartimos.', image: 'recuerdos' },
