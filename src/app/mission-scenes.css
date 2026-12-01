@@ -43,3 +43,6 @@
 
 .mission-group-stage { position: relative; }
 .cinema-skip { position: absolute; z-index: 2; top: .5rem; right: .5rem; font: inherit; }
+
+/* The projected artwork remains the direct flex item of the shared frame. */
+.cinema-art { display: contents; }
