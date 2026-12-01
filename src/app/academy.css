@@ -7,3 +7,5 @@
 .referente-info { display: flex; align-items: center; gap: 1rem; }
 .referente-info img { width: 64px; height: 96px; object-fit: contain; image-rendering: pixelated; }
 .referente-info p { margin: 0; }
+
+.scene-stage, .cinema-art > .academy-art { min-height: 0; }
