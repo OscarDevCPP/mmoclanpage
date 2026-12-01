@@ -1,6 +1,7 @@
+import { CinematicPlayer } from './cinematic-player';
 import { itemIcon, pokemonSprite } from './pokemon-icons';
 import { PresentationState } from './presentation-state';
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { skip } from 'rxjs';
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
@@ -8,7 +9,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 const KEY = 'black-talon.missions.presentation.v1';
 @Component({
-  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css', './mission-scenes.css', './missions-static-guide.css']
+  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet, CinematicPlayer], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css', './mission-scenes.css', './missions-static-guide.css']
 })
 export class Missions {
   private readonly presentation = inject(PresentationState);
@@ -53,6 +54,8 @@ export class Missions {
     premio: 'La recompensa varía cada semana: un Pokémon 2x31 preparado con el nivel, entrenamiento, habilidad y movimientos anunciados, normalmente orientado a incursiones, eventos o uso semicompetitivo. Se envía desde la medianoche del sábado al domingo y, como máximo, hasta el lunes siguiente.',
     despedida: 'Algunas semanas puede incluirse un ticket gratuito para un sorteo u otra mecánica adicional. Este beneficio no está garantizado y debe confirmarse en el anuncio.'
   };
+  readonly player = viewChild(CinematicPlayer);
+  readonly replayMode = signal(false);
   readonly index = signal(0);
   readonly guide = signal(false);
   private initialGuide(): boolean {
@@ -105,12 +108,12 @@ export class Missions {
   }
   replay() {
     if (this.route.snapshot.fragment) void this.router.navigate([], { relativeTo: this.route, fragment: undefined, replaceUrl: true });
-    this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
+    this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
   }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     const target = event.target instanceof HTMLElement ? event.target : null;
-    if (target?.isContentEditable || target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); this.step(event.key === 'ArrowRight' ? 1 : -1); }
+    if (target?.isContentEditable || target?.closest('button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const player = this.player(); if (player && !player.complete()) player.reveal(); else this.step(event.key === 'ArrowRight' ? 1 : -1); }
   }
 }
