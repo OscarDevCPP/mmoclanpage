@@ -33,11 +33,11 @@ export class Resources {
     { title: 'Una duda', image: 'compendio/cine/temas.svg', speaker: 'GhostyFly', text: '¿Y qué podemos encontrar aquí? 😁' },
     { title: 'Entre combates y aventuras', image: 'compendio/cine/temas.svg', speaker: 'Socamaru', text: 'La idea es reunir guías de PvP y PvE, y recursos sobre eventos del juego. Así será más fácil encontrar lo que buscamos.' },
     { title: 'Por dónde empezar', image: 'compendio/cine/explorar.svg', speaker: 'Weonaso', text: '¿Y si tengo dudas para avanzar en PvE?' },
-    { title: 'Explorar juntos', image: 'academy/socamaru.svg', speaker: 'Socamaru', text: 'Puedo compartir lo que sé de PvE. Preguntar antes también ahorra unas cuantas vueltas, jeje.' },
-    { title: 'Preparar la jugada', image: 'academy/huron.svg', speaker: 'HuronVNLZ', text: 'Yo puedo aportar tanto en PvP como en PvE. Si algo no sale, lo revisamos y probamos otra vez.' },
-    { title: 'La revancha', image: 'academy/maykelsito.svg', speaker: 'maykelsito', text: 'Y para PvP, aquí estoy, causa. A ver si la chama se anima a otra partida.' },
-    { title: 'Seguimos aprendiendo', image: 'academy/huron.svg', speaker: 'HuronVNLZ', text: 'Me animo. Después vemos quién pide la revancha. 👊' },
-    { title: 'Un espacio abierto', image: 'academy/ensenar.svg', speaker: 'Socamaru', text: 'Hay muchas experiencias que compartir, no solo las nuestras. Puedes empezar con la introducción al competitivo o consultar una palabra en el diccionario de PvP.' },
+    { title: 'Explorar juntos', image: 'compendio/cine/explorar.svg', speaker: 'Socamaru', text: 'Puedo compartir lo que sé de PvE. Preguntar antes también ahorra unas cuantas vueltas, jeje.' },
+    { title: 'Preparar la jugada', image: 'compendio/cine/estrategia.svg', speaker: 'HuronVNLZ', text: 'Yo puedo aportar tanto en PvP como en PvE. Si algo no sale, lo revisamos y probamos otra vez.' },
+    { title: 'La revancha', image: 'compendio/cine/revancha.svg', speaker: 'maykelsito', text: 'Y para PvP, aquí estoy, causa. A ver si la chama se anima a otra partida.' },
+    { title: 'Seguimos aprendiendo', image: 'compendio/cine/revancha.svg', speaker: 'HuronVNLZ', text: 'Me animo. Después vemos quién pide la revancha. 👊' },
+    { title: 'Un espacio abierto', image: 'compendio/cine/compartir.svg', speaker: 'Socamaru', text: 'Hay muchas experiencias que compartir, no solo las nuestras. Puedes empezar con la introducción al competitivo o consultar una palabra en el diccionario de PvP.' },
   ];
   constructor() {
     this.presentation.active.set(true);
