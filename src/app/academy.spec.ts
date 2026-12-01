@@ -18,20 +18,30 @@ describe('Red Wings Academy', () => {
       (harness.routeNativeElement!.querySelector('a[href="/actividades/red-wings-academy"]') as HTMLAnchorElement).click();
       await harness.fixture.whenStable();
       expect(TestBed.inject(Router).url).toBe('/actividades/red-wings-academy');
-      expect(harness.routeNativeElement?.textContent).toContain('Escena 1/13');
+      expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
     }
     await harness.navigateByUrl('/actividades/red-wings-academy#grupos', Academy);
     expect(harness.routeNativeElement?.querySelector('#grupos')).not.toBeNull();
     expect(localStorage.getItem(key)).toBeNull();
     (harness.routeNativeElement!.querySelector('.replay') as HTMLButtonElement).click();
     await harness.fixture.whenStable(); harness.detectChanges();
-    expect(harness.routeNativeElement?.textContent).toContain('Escena 1/13');
+    expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
   });
   it('presenta trece escenas, referentes, guía y reglas', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Academy); await fixture.whenStable();
     const component = fixture.componentInstance; const page = fixture.nativeElement as HTMLElement;
     expect(component.scenes).toHaveLength(13);
+    expect(page.querySelector('app-cinematic-player')).not.toBeNull();
+    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-top')).toBeNull();
+    const player = fixture.componentInstance.player()!;
+    player.visible.set(''); fixture.detectChanges();
+    (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
+    expect(player.complete()).toBe(true);
+    expect(fixture.componentInstance.index()).toBe(0);
+    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
+
     expect(new Set(component.scenes.map(s => s.image)).size).toBe(8);
     expect(component.scenes.map(s => s.speaker)).toEqual(['Socamaru', 'Socamaru', 'Socamaru', 'Socamaru', 'maykelsito', 'HuronVNLZ', 'maykelsito', 'Socamaru', 'HuronVNLZ', 'HuronVNLZ', 'Socamaru', 'maykelsito', 'Socamaru']);
     for (const [index, scene] of component.scenes.entries()) {
@@ -39,7 +49,6 @@ describe('Red Wings Academy', () => {
       expect(page.querySelector('.cinema-art img')?.getAttribute('src')).toBe(scene.image);
       expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
       expect(page.querySelector('.dialogue img')?.getAttribute('src')).toBe(`admins/${scene.speaker}.png`);
-      expect(page.querySelector('.dialogue img')?.getAttribute('fetchpriority')).toBe('high');
     }
     component.step(1); fixture.detectChanges();
     expect(localStorage.getItem(key)).toBe('seen');
@@ -66,8 +75,10 @@ describe('Red Wings Academy', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Academy); await fixture.whenStable();
+    fixture.componentInstance.player()?.reveal(); fixture.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(fixture.componentInstance.index()).toBe(1);
+    fixture.detectChanges(); fixture.componentInstance.player()?.reveal(); fixture.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
     expect(fixture.componentInstance.index()).toBe(0);
     expect(() => fixture.componentInstance.finish()).not.toThrow();

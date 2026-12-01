@@ -8,7 +8,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     <div class="scene-stage">
       <ng-content />
       @if (allowSkip()) { <button class="cinema-skip" type="button" (click)="exit.emit()">Omitir</button> }
-    <div class="dialogue" (click)="reveal()">
+    <div class="dialogue" [class.portrait-right]="portraitRight()" (click)="reveal()">
       <img [src]="'admins/' + speaker() + '.png'" alt="">
       <div class="bubble">
         <strong>{{ speaker() }}</strong>
@@ -29,6 +29,7 @@ import { afterNextRender, Component, computed, effect, input, OnDestroy, output,
     .scene-stage { position:relative; display:flex; flex-direction:column; background:#fff8e9; }
     .cinema-skip { position:absolute; z-index:2; top:.5rem; right:.5rem; min-height:44px; padding:.6rem .8rem; border:2px solid var(--border); background:var(--surface); color:var(--text); font:inherit; }
     .dialogue { position:relative; z-index:1; margin-top:-20px; display:flex; align-items:center; gap:.75rem; box-sizing:border-box; width:100%; padding:.5rem .65rem; background:#fff8e9; color:#251d1b; border:4px solid #af8e6a; }
+    .dialogue.portrait-right { flex-direction:row-reverse; }
     img { width:70px; height:70px; object-fit:contain; image-rendering:pixelated; }
     .bubble { flex:1; min-width:0; } p { margin:.25rem 0; }
     .controls { display:flex; justify-content:flex-end; gap:1rem; }
@@ -43,6 +44,7 @@ export class CinematicPlayer implements OnDestroy {
   readonly total = input.required<number>();
   readonly interval = input(25);
   readonly allowSkip = input(false);
+  readonly portraitRight = input(false);
   readonly exit = output<void>();
   readonly previous = output<void>();
   readonly next = output<void>();

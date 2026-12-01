@@ -147,6 +147,16 @@ describe('Presentación y guía', () => {
     expect(fixture.componentInstance.scenes[4].text).toContain('Mi usuario es maykelsito');
     expect(fixture.componentInstance.index()).toBe(0); expect(page.querySelector('.cinematic h2')?.classList.contains('mission-sr-only')).toBe(true); expect(page.querySelector('.cinematic')?.textContent).not.toContain('Escena 1/8'); expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
+    expect(page.querySelector('app-cinematic-player')).not.toBeNull();
+    expect(page.querySelector('.cinema-skip')).toBeNull();
+    expect(page.querySelector('.cinema-top')).toBeNull();
+    const player = fixture.componentInstance.player()!;
+    player.visible.set(''); fixture.detectChanges();
+    (page.querySelector('.dialogue') as HTMLElement).click(); fixture.detectChanges();
+    expect(player.complete()).toBe(true);
+    expect(fixture.componentInstance.index()).toBe(0);
+    expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
+
     expect(page.querySelector('.dialogue img')?.parentElement?.classList.contains('dialogue')).toBe(true);
     expect(page.querySelector('.bubble')?.textContent).not.toContain('ejemplos');
     for (let i = 0; i < 7; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
@@ -317,6 +327,7 @@ describe('Regresión de navegación y presentación', () => {
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', repeat: true }));
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', ctrlKey: true }));
+    fixture.detectChanges(); fixture.componentInstance.player()?.reveal(); fixture.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })); fixture.detectChanges();
     expect(fixture.componentInstance.index()).toBe(0);
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); fixture.detectChanges();
@@ -375,7 +386,7 @@ describe('Sorteos', () => {
       (harness.routeNativeElement!.querySelector('a[href="/actividades/sorteos"]') as HTMLAnchorElement).click();
       await harness.fixture.whenStable();
       expect(TestBed.inject(Router).url).toBe('/actividades/sorteos');
-      expect(harness.routeNativeElement?.textContent).toContain('Escena 1/8');
+      expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
     }
     await harness.navigateByUrl('/actividades/sorteos#introduccion', Sorteos);
     expect(harness.routeNativeElement?.querySelector('#introduccion')).not.toBeNull();
@@ -387,7 +398,7 @@ describe('Sorteos', () => {
     expect(harness.routeNativeElement?.querySelectorAll('.index a')).toHaveLength(7);
     (harness.routeNativeElement!.querySelector('.replay') as HTMLButtonElement).click();
     await harness.fixture.whenStable(); harness.detectChanges();
-    expect(harness.routeNativeElement?.textContent).toContain('Escena 1/8');
+    expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
   });
   it('avanza, persiste independientemente al terminar, muestra las reglas y permite repetir', async () => {
     const { Sorteos } = await import('./sorteos');
@@ -423,7 +434,7 @@ describe('Sorteos', () => {
     restored.detectChanges();
     expect(restored.componentInstance.guide()).toBe(true);
     fixture.componentInstance.replay(); fixture.detectChanges();
-    expect(page.textContent).toContain('Escena 1/8');
+    expect(page.querySelector('.cinema-skip')?.textContent).toContain('Omitir');
     fixture.componentInstance.finish(); expect(fixture.componentInstance.guide()).toBe(true);
   });
   it('tolera almacenamiento bloqueado y controla flechas', async () => {
@@ -432,6 +443,7 @@ describe('Sorteos', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Sorteos); await fixture.whenStable();
+    fixture.componentInstance.player()?.reveal(); fixture.detectChanges();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(fixture.componentInstance.index()).toBe(1);
     expect(() => fixture.componentInstance.finish()).not.toThrow();

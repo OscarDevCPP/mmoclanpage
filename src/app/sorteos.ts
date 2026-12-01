@@ -1,5 +1,6 @@
+import { CinematicPlayer } from './cinematic-player';
 import { PresentationState } from './presentation-state';
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { skip } from 'rxjs';
 import { NgOptimizedImage, NgTemplateOutlet, ViewportScroller } from '@angular/common';
@@ -7,7 +8,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 const KEY = 'black-talon.sorteos.presentation.v1';
 @Component({
-  selector: 'app-sorteos', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgOptimizedImage, NgTemplateOutlet], templateUrl: './sorteos.html', styleUrls: ['./missions.css', './mission-guide.css', './sorteos.css']
+  selector: 'app-sorteos', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgOptimizedImage, NgTemplateOutlet, CinematicPlayer], templateUrl: './sorteos.html', styleUrls: ['./missions.css', './mission-guide.css', './sorteos.css']
 })
 export class Sorteos {
   private readonly presentation = inject(PresentationState);
@@ -43,6 +44,8 @@ export class Sorteos {
     { ...this.guideScenes[4], image: 'sorteos/plaza-resultado.svg', alt: 'Entrenadores atentos ante un tablero de resultado simbólico y un reloj en la plaza', speaker: 'Socamaru', text: 'El anuncio incluye un enlace externo para seguir la cuenta regresiva. El domingo a las 12 del mediodía, hora de Perú, la página elige y revela al ganador.' },
     { ...this.guideScenes[5], image: 'sorteos/plaza-fondos.svg', alt: 'Dos entrenadores junto a una mesa comunitaria con un regalo y una caja en la plaza', speaker: 'Socamaru', text: 'Si sale un número no comprado, hacemos otro sorteo entre participantes. La recaudación consigue el premio y el excedente ayuda a eventos, premios y wars del clan.' },
   ];
+  readonly player = viewChild(CinematicPlayer);
+  readonly replayMode = signal(false);
   readonly index = signal(0);
   readonly guide = signal(false);
   private initialGuide(): boolean {
@@ -95,12 +98,12 @@ export class Sorteos {
   }
   replay() {
     if (this.route.snapshot.fragment) void this.router.navigate([], { relativeTo: this.route, fragment: undefined, replaceUrl: true });
-    this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
+    this.replayMode.set(true); this.index.set(0); this.guide.set(false); this.presentation.active.set(true); this.focus('.cinematic h2');
   }
   onKey(event: KeyboardEvent) {
     if (this.guide() || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     const target = event.target instanceof HTMLElement ? event.target : null;
-    if (target?.isContentEditable || target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); this.step(event.key === 'ArrowRight' ? 1 : -1); }
+    if (target?.isContentEditable || target?.closest('button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const player = this.player(); if (player && !player.complete()) player.reveal(); else this.step(event.key === 'ArrowRight' ? 1 : -1); }
   }
 }
