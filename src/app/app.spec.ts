@@ -378,7 +378,7 @@ describe('Sorteos', () => {
     expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBeNull();
     expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['Socamaru', 'Socamaru', 'Weonaso', 'Socamaru', 'GhostyFly', 'Socamaru', 'Socamaru', 'Socamaru']);
     expect(fixture.componentInstance.scenes[3].text).toContain('dos más');
-    expect(page.querySelector('.scene-stage')?.nextElementSibling?.classList.contains('dialogue')).toBe(true);
+    expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     for (let i = 0; i < 8; i++) { fixture.componentInstance.step(1); fixture.detectChanges(); }
     expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBe('seen');
     expect(localStorage.getItem('black-talon.missions.presentation.v1')).toBeNull();

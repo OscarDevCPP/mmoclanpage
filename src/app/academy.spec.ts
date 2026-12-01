@@ -37,6 +37,7 @@ describe('Red Wings Academy', () => {
     for (const [index, scene] of component.scenes.entries()) {
       component.index.set(index); fixture.detectChanges();
       expect(page.querySelector('.cinema-art img')?.getAttribute('src')).toBe(scene.image);
+      expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
       expect(page.querySelector('.dialogue img')?.getAttribute('src')).toBe(`admins/${scene.speaker}.png`);
       expect(page.querySelector('.dialogue img')?.getAttribute('fetchpriority')).toBe('high');
     }

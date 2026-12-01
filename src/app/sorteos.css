@@ -21,3 +21,9 @@
   .sorteos-guide .reversed .step-copy { grid-column: 2; grid-row: 1; }
   .sorteos-guide .reversed figure { grid-column: 1; grid-row: 1; }
 }
+
+/* The band overlaps only the bottom edge; long dialogue stays in flow. */
+.cinematic .scene-stage { display: flex; flex-direction: column; background: #fff8e9; }
+.cinematic .scene-stage .dialogue { position: relative; z-index: 1; box-sizing: border-box; width: 100%; margin: -20px 0 0; padding: 1rem 1.3rem; background: #fff8e9; color: #251d1b; border: 4px solid #af8e6a; }
+.cinematic .scene-stage .bubble { flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+@media (max-width: 600px) { .cinematic .scene-stage .dialogue { padding: .75rem; } }
