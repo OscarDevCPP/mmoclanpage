@@ -12,13 +12,15 @@ export class Memories {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   readonly scenes = [
-    { title: 'Dos primeras voces', speaker: 'maykelsito', image: 5, text: 'Huron y yo fundamos Black Talon. Fuimos los dos primeros. Y todavía tenemos cosas que discutir.' },
-    { title: 'Entre rivales', speaker: 'HuronVNLZ', image: 5, text: 'Si te refieres a quién gana la próxima, eso se resuelve jugando.' },
-    { title: 'Una comunidad que crece', speaker: 'Socamaru', image: 6, text: 'Después llegué yo y el clan siguió creciendo. La discusión también, por lo que veo. 😅' },
-    { title: 'Nuevos compañeros', speaker: 'maykelsito', image: 7, text: 'Más adelante se sumaron GhostyFly y Weonaso. Yo los nombré subcomandantes. Ghosty, ¿te animas a presentarte o necesitas que te reten?' },
-    { title: 'Un reto aceptado', speaker: 'GhostyFly', image: 7, text: 'Me animo a las dos cosas. Pero dime quién reta, que ya me dio curiosidad. 😁' },
-    { title: 'Lo importante', speaker: 'Weonaso', image: 8, text: 'Antes de otro reto, miren lo que hemos compartido. No todo lo importante fue ganar.' },
-    { title: 'Momentos compartidos', speaker: 'Socamaru', image: 8, text: 'También están quienes vinieron a acompañar, aprender o pasar el rato. Aquí guardamos un poco de todo eso.' },
+    { title: 'Fotos sobre la mesa', speaker: 'Maykelsito', image: 'fotos-mesa', text: 'Camarada, pásame la foto del primer evento. Ya tengo el pie: «Aquí empezó todo».' },
+    { title: 'Fotos sobre la mesa', speaker: 'GhostyFly', image: 'fotos-mesa', text: 'Listo. ¿Y qué le ponemos a la de la primera clase?' },
+    { title: 'Fotos sobre la mesa', speaker: 'Maykelsito', image: 'fotos-mesa', text: '«Aquí empezó todo».' },
+    { title: 'Fotos sobre la mesa', speaker: 'HuronVNLZ', image: 'fotos-mesa', text: 'Entonces, ¿cuál de las dos va primero?' },
+    { title: 'Fotos sobre la mesa', speaker: 'Maykelsito', image: 'fotos-mesa', text: 'La del evento. Lo de la Academia empezó después.' },
+    { title: 'Fotos sobre la mesa', speaker: 'Socamaru', image: 'fotos-mesa', text: 'Menos mal que todavía no llegamos a Halloween.' },
+    { title: 'Fotos sobre la mesa', speaker: 'Weonaso', image: 'fotos-mesa', text: 'A esa ponle «Primer Halloween». Así sabemos cuál es.' },
+    { title: 'Fotos sobre la mesa', speaker: 'Maykelsito', image: 'fotos-mesa', text: 'Está bien. Camarada, tú ponles nombre a las fotos y yo me encargo de la portada.' },
+    { title: 'La portada del álbum', speaker: 'HuronVNLZ', image: 'portada-album', text: '«Aquí empezó todo». Al fin encontraste dónde ponerlo.' },
   ];
   readonly memories = signal<Memory[]>([
     { date: '2026-09-17', label: '17 de septiembre de 2026', title: 'Nuestro primer evento', file: '1_recuerdo_primer_evento.jpeg', type: 'image', story: 'Nos reunimos en Ciudad Verde, Kanto, canal 1 para nuestro primer evento de PvP aleatorios, organizado por maykelsito. Cintiacamila ganó 500k.' },

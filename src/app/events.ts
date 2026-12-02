@@ -13,15 +13,16 @@ export class Events {
   private readonly destroyRef = inject(DestroyRef);
   readonly memories = sortedEventMemories;
   readonly scenes = [
-    { title: 'Un encuentro cada semana', speaker: 'Socamaru', text: 'Cada semana nos reunimos para compartir un evento. Algunos dicen que vienen a divertirse, pero tampoco quieren perder. 😅', image: 'plaza-encuentro' },
-    { title: 'Revisa el anuncio', speaker: 'HuronVNLZ', text: 'También venimos a competir, claro. Normalmente jugamos el domingo por la tarde, hora de Perú; revisen el anuncio para confirmar la hora y el lugar.', image: 'plaza-calendario' },
-    { title: 'Participar es gratuito', speaker: 'maykelsito', text: 'Participar es gratis. Nos vemos en el lugar indicado en el anuncio. ¡Vengan con ganas!', image: 'plaza-entrada' },
-    { title: 'Cada evento es diferente', speaker: 'Socamaru', text: 'Los administradores organizamos cada encuentro y explicamos las reglas antes de empezar. Cada evento es distinto, así que escúchenlas antes de retarse.', image: 'plaza-reglas' },
-    { title: 'Premios y resultados', speaker: 'HuronVNLZ', text: 'Las recompensas y los puestos premiados varían según el evento; revisen el anuncio. La peruana seguro ya está preparando su próxima jugada.', image: 'plaza-premios' },
-    { title: 'Nuestros recuerdos', speaker: 'maykelsito', text: 'La chama me conoce bien. 😎 Me gusta competir, pero también guardar los buenos momentos que compartimos.', image: 'plaza-recuerdos' },
-    { title: 'Juntos en cada encuentro', speaker: 'Socamaru', text: 'Al final, lo mejor es encontrarnos y compartir. Nos vemos en la próxima reunión.', image: 'plaza-union' },
+    { title: 'La foto de grupo', speaker: 'HuronVNLZ', text: 'Camarada, ponte aquí. Falta la foto de grupo y arrancamos.', image: 'foto-preparacion' },
+    { title: 'La foto de grupo', speaker: 'Maykelsito', text: 'Yo pongo el temporizador. Tres segundos y me meto.', image: 'foto-preparacion' },
+    { title: 'La foto de grupo', speaker: 'Socamaru', text: 'Pon diez. Te guardamos el sitio.', image: 'foto-preparacion' },
+    { title: 'La foto de grupo', speaker: 'Maykelsito', text: 'En diez llega cualquiera.', image: 'foto-preparacion' },
+    { title: 'La foto revelada', speaker: 'Maykelsito', text: '¿Salí?', image: 'foto-revelada' },
+    { title: 'La foto revelada', speaker: 'Socamaru', text: 'Salió tu codo. Justo en el centro.', image: 'foto-revelada' },
+    { title: 'La foto revelada', speaker: 'HuronVNLZ', text: 'La primera carrera del día la ganó tu codo.', image: 'foto-revelada' },
+    { title: 'La foto revelada', speaker: 'Maykelsito', text: 'Ya, otra. Pon diez.', image: 'foto-revelada' },
+    { title: 'La foto revelada', speaker: 'Socamaru', text: 'Camarada, pon doce. Que esta vez salga entero.', image: 'foto-revelada' },
   ];
-  readonly closingMembers = ['Socamaru', 'HuronVNLZ', 'maykelsito'];
   readonly player = viewChild(CinematicPlayer);
   readonly index = signal(0);
   readonly album = signal(false);

@@ -1,7 +1,7 @@
 @if (!album()) {
 <div class="cinematic"><div class="atmosphere" aria-hidden="true"></div><div class="cinema-content">
   <h2 class="cinema-sr-only" tabindex="-1">{{ scenes[index()].title }}</h2>
-  <app-cinematic-player [scenes]="scenes" [speaker]="scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [portraitRight]="index() === 1 || index() === 3 || index() === 5" (exit)="finish()" (previous)="step(-1)" (next)="step(1)"><div class="cinema-art event-art"><img [src]="'recuerdos/escena-' + scenes[index()].image + '.svg'" alt=""></div></app-cinematic-player>
+  <app-cinematic-player [scenes]="scenes" [speaker]="scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [portraitRight]="index() === 1 || index() === 3 || index() === 5" [portraitAsset]="scenes[index()].speaker === 'Maykelsito' ? 'maykelsito' : scenes[index()].speaker" (exit)="finish()" (previous)="step(-1)" (next)="step(1)"><div class="cinema-art event-art"><img [src]="'recuerdos/' + scenes[index()].image + '.svg'" [alt]="index() < 8 ? 'Fotos sueltas sobre una mesa de trabajo.' : 'Una portada de álbum con el título Aquí empezó todo.'"></div></app-cinematic-player>
 </div></div>
 }
 <div class="cinema-page" [class.cinema-active]="!album()">

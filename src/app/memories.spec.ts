@@ -15,11 +15,20 @@ describe('Recuerdos', () => {
     expect(page.album()).toBe(false);
     expect(harness.routeNativeElement?.querySelector('.cinema-top')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('.cinema-skip')).not.toBeNull();
-    expect(page.scenes.map(scene => scene.image)).toEqual([5, 5, 6, 7, 7, 8, 8]);
-    expect(page.scenes.map(scene => scene.speaker)).toEqual(['maykelsito', 'HuronVNLZ', 'Socamaru', 'maykelsito', 'GhostyFly', 'Weonaso', 'Socamaru']);
-    expect(page.scenes[0].text).toContain('fundamos Black Talon');
-    expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(page.scenes[0].text);
-    expect(page.scenes[3].text).toContain('Yo los nombré subcomandantes');
+    expect(page.scenes.map(({speaker, text}) => [speaker, text])).toEqual([
+      ['Maykelsito', 'Camarada, pásame la foto del primer evento. Ya tengo el pie: «Aquí empezó todo».'],
+      ['GhostyFly', 'Listo. ¿Y qué le ponemos a la de la primera clase?'],
+      ['Maykelsito', '«Aquí empezó todo».'],
+      ['HuronVNLZ', 'Entonces, ¿cuál de las dos va primero?'],
+      ['Maykelsito', 'La del evento. Lo de la Academia empezó después.'],
+      ['Socamaru', 'Menos mal que todavía no llegamos a Halloween.'],
+      ['Weonaso', 'A esa ponle «Primer Halloween». Así sabemos cuál es.'],
+      ['Maykelsito', 'Está bien. Camarada, tú ponles nombre a las fotos y yo me encargo de la portada.'],
+      ['HuronVNLZ', '«Aquí empezó todo». Al fin encontraste dónde ponerlo.'],
+    ]);
+    expect(page.scenes.map(scene => scene.image)).toEqual([...Array(8).fill('fotos-mesa'), 'portada-album']);
+    expect(harness.routeNativeElement?.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/maykelsito.png');
+    expect(harness.routeNativeElement?.querySelector('.event-art img')?.getAttribute('alt')).toContain('Fotos sueltas');
     const player = page.player()!;
     player.visible.set(''); harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('.controls')).toBeNull();
@@ -33,6 +42,8 @@ describe('Recuerdos', () => {
     expect(localStorage.getItem(key)).toBeNull();
     while (page.index() < page.scenes.length - 1) page.step(1);
     harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('.event-art img')?.getAttribute('src')).toBe('recuerdos/portada-album.svg');
+    expect(harness.routeNativeElement?.querySelector('.event-art img')?.getAttribute('alt')).toContain('Aquí empezó todo');
     page.player()?.reveal(); harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('.controls')?.textContent).toContain('Finalizar');
     expect(localStorage.getItem(key)).toBeNull();

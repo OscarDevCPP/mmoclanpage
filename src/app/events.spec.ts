@@ -82,12 +82,25 @@ describe('Presentación de eventos: persistencia y escenas', () => {
     const harness = await RouterTestingHarness.create();
     const component = await harness.navigateByUrl('/actividades/eventos-semanales', Events);
     expect(localStorage.getItem(key)).toBeNull();
-    expect(component.scenes).toHaveLength(7);
-    expect(component.scenes[5].image).toBe('plaza-recuerdos');
-    expect(new Set(component.scenes.map(scene => scene.image)).size).toBe(component.scenes.length);
+    expect(component.scenes.map(({speaker, text}) => [speaker, text])).toEqual([
+      ['HuronVNLZ', 'Camarada, ponte aquí. Falta la foto de grupo y arrancamos.'],
+      ['Maykelsito', 'Yo pongo el temporizador. Tres segundos y me meto.'],
+      ['Socamaru', 'Pon diez. Te guardamos el sitio.'],
+      ['Maykelsito', 'En diez llega cualquiera.'],
+      ['Maykelsito', '¿Salí?'],
+      ['Socamaru', 'Salió tu codo. Justo en el centro.'],
+      ['HuronVNLZ', 'La primera carrera del día la ganó tu codo.'],
+      ['Maykelsito', 'Ya, otra. Pon diez.'],
+      ['Socamaru', 'Camarada, pon doce. Que esta vez salga entero.'],
+    ]);
+    expect(component.scenes.map(scene => scene.image)).toEqual([...Array(4).fill('foto-preparacion'), ...Array(5).fill('foto-revelada')]);
+    component.step(1); harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('.portrait-layer img')?.getAttribute('src')).toBe('admins/maykelsito.png');
+    component.step(-1);
     for (let i = 0; i < component.scenes.length - 1; i++) { component.step(1); expect(localStorage.getItem(key)).toBeNull(); }
     harness.detectChanges();
-    expect(Array.from(harness.routeNativeElement!.querySelectorAll('.scene-stage .group-portraits img'), img => img.getAttribute('src')?.replace('admins/', '').replace('.png', ''))).toEqual(component.closingMembers);
+    expect(harness.routeNativeElement?.querySelector('.speaker-space strong:not(.sizer)')?.textContent).toBe('Socamaru');
+    expect(harness.routeNativeElement?.querySelector('.event-art img')?.getAttribute('alt')).toContain('codo');
     expect(harness.routeNativeElement?.querySelector('.scene-stage .dialogue .bubble')?.textContent).toContain(component.scenes.at(-1)!.text);
     expect(harness.routeNativeElement?.querySelector('.cinema-top')).toBeNull();
     component.player()?.reveal(); harness.detectChanges();
