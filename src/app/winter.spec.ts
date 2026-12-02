@@ -11,7 +11,7 @@ describe('Ambientación de invierno', () => {
     router.url = '/compendio/pvp/fundamentos';
     TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: router }] });
   });
-  it('limita los copos a cinco segundos por entrada, no reinicia en fragmentos ni consultas', async () => {
+  it('limita los copos a siete segundos por entrada, no reinicia en fragmentos ni consultas', async () => {
     const fixture = TestBed.createComponent(Winter);
     await fixture.whenStable();
     fixture.detectChanges();
@@ -24,10 +24,13 @@ describe('Ambientación de invierno', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.winter')).not.toBe(original);
     expect(fixture.componentInstance.snow()).toBe(true);
-    vi.advanceTimersByTime(4999);
-    expect(fixture.componentInstance.snow()).toBe(true);
+    expect(fixture.nativeElement.style.getPropertyValue('--snow-duration')).toBe('7000ms');
+    vi.advanceTimersByTime(6999);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(24);
     vi.advanceTimersByTime(1);
-    expect(fixture.componentInstance.snow()).toBe(false);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
     events.next(new NavigationEnd(2, '/#contenido', '/#contenido'));
     fixture.detectChanges();
     expect(fixture.componentInstance.snow()).toBe(false);

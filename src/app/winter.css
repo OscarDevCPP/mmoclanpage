@@ -6,7 +6,9 @@
   overflow: hidden;
   pointer-events: none;
   color: color-mix(in srgb, #70b5ce 68%, var(--text));
-  animation: snow-fade 5s linear both;
+  --snow-fade-duration: 1500ms;
+  animation: snow-fade var(--snow-fade-duration) linear
+    calc(var(--snow-duration) - var(--snow-fade-duration)) both;
 }
 .winter.in-cinema { visibility: hidden; }
 .flake {
@@ -14,14 +16,14 @@
   inset-inline-start: clamp(0px, calc(var(--x) - 18px), calc(100% - 36px));
   inset-block-start: var(--start);
   block-size: auto;
-  animation: snow-fall 5s linear both;
+  animation: snow-fall var(--snow-duration) linear both;
 }
 @keyframes snow-fall {
   to { transform: translate(var(--drift), var(--distance)); }
 }
 @keyframes snow-fade {
-  0%, 70% { opacity: .36; }
-  100% { opacity: 0; }
+  from { opacity: .36; }
+  to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .winter { display: none; animation: none; }

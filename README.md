@@ -98,7 +98,8 @@ La campaña es manual y está activada actualmente. Para activarla, cambia
 apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
 crea la capa decorativa ni muestra los adornos de las imágenes. No hace falta
 quitar sus configuraciones ni sus imports. Las banderolas de Black Talon son
-permanentes y no dependen de la campaña.
+permanentes y no dependen de la campaña. La nieve dura 7 segundos por entrada:
+los copos siguen cayendo mientras se desvanecen entre los 5,5 y los 7 segundos.
 
 Para adornar una imagen, importa `WinterImage` una vez en el componente y aplica
 `[appWinterImage]` a un contenedor que enmarque solo la imagen, no su leyenda.

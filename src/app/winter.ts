@@ -3,10 +3,15 @@ import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PresentationState } from './presentation-state';
 
+const SNOW_DURATION_MS = 7000;
+
 /** A manually enabled, purely decorative layer. No page needs to opt in. */
 @Component({
   selector: 'app-winter',
-  host: { '(window:pageshow)': 'resume($event)' },
+  host: {
+    '(window:pageshow)': 'resume($event)',
+    '[style.--snow-duration]': 'snowDuration',
+  },
   templateUrl: './winter.html',
   styleUrl: './winter.css',
 })
@@ -20,6 +25,7 @@ export class Winter {
   protected readonly cycle = signal(0);
   private timer: ReturnType<typeof setTimeout> | undefined;
   readonly snow = signal(false);
+  protected readonly snowDuration = `${SNOW_DURATION_MS}ms`;
   // Permute evenly spaced lanes, with varied starting heights and sizes.
   protected readonly flakes = Array.from({ length: 24 }, (_, index) => ({
     x: ((index * 7) % 24 + .5) * 100 / 24,
@@ -39,7 +45,7 @@ export class Winter {
       if (!this.ready() || this.presentation.active() || this.started) return;
       this.started = true;
       this.snow.set(true);
-      this.timer = setTimeout(() => this.snow.set(false), 5000);
+      this.timer = setTimeout(() => this.snow.set(false), SNOW_DURATION_MS);
     });
     afterNextRender(() => { this.updatePath(this.router.url); this.ready.set(true); });
     this.destroyRef.onDestroy(() => clearTimeout(this.timer));
