@@ -469,9 +469,10 @@ describe('Guion aprobado: sorteos', () => {
 });
 
 describe('Campaña de invierno desactivada', () => {
-  it('no monta decoración en el shell por defecto', async () => {
+  it('no monta decoración en el shell cuando está desactivada', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(App);
+    Object.defineProperty(fixture.componentInstance, 'winterEnabled', { value: false });
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('app-winter')).toBeNull();
     expect(fixture.nativeElement.querySelector('.winter')).toBeNull();

@@ -93,7 +93,7 @@ Para comprobar localmente la base temporal, ejecuta `npm run build -- --base-hre
 
 ### Ambientación de invierno
 
-La campaña es manual y está apagada por defecto. Para activarla, cambia
+La campaña es manual y está activada actualmente. Para activarla, cambia
 `WINTER_ENABLED` a `true` en `src/app/app.ts` y vuelve a compilar; para
 apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
 crea la capa decorativa. Para retirarla por completo en un solo cambio, elimina

@@ -12,7 +12,7 @@ import { afterNextRender, Component, computed, DestroyRef, inject, signal } from
 type Theme = 'system' | 'light' | 'dark';
 const THEME_KEY = 'black-talon.theme';
 // Interruptor manual de la campaña; sin calendario automático.
-const WINTER_ENABLED = false;
+const WINTER_ENABLED = true;
 
 @Component({
   selector: 'app-root',
