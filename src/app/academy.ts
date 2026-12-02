@@ -28,19 +28,14 @@ export class Academy {
     { id: 'ensenar', image: 'academy/cinema/ensenar.svg', alt: 'Personas compartiendo conocimiento alrededor de una mesa', title: 'Una invitación abierta', speaker: 'Socamaru', text: 'Si tienes ganas de ayudar y compartir, tú también puedes enseñar. Coordina conmigo y anuncia tu clase en el grupo de WhatsApp de la Academia. ¡Será bonito aprender juntos!' }
   ];
   readonly scenes = [
-    { ...this.guideScenes[0], speaker: 'Socamaru', text: '¡Bienvenidos a Red Wings Academy! Aquí aprendemos y compartimos entre miembros del clan.' },
-    { ...this.guideScenes[1], speaker: 'Socamaru', text: 'Podemos aprender sobre farmeos, crianza, PvP, economía y mecánicas del juego.' },
-    { ...this.guideScenes[2], speaker: 'Socamaru', text: 'Necesitamos al menos 3 alumnos. Con 3, formamos un Link de 4 con el instructor; si hay más, acordamos un lugar y usamos el chat normal.' },
-    { ...this.guideScenes[3], speaker: 'Socamaru', text: 'Las clases son gratuitas para miembros del clan. Instructor y alumnos acuerdan tema, día y hora; en WhatsApp anunciamos, coordinamos y proponemos clases.' },
-    { ...this.guideScenes[4], speaker: 'maykelsito', text: 'Si quieren aprender PvP, podemos practicar y revisar las jugadas. A ver si la chama se anima también.' },
-    { ...this.guideScenes[5], speaker: 'HuronVNLZ', text: 'Me animo. Y si me ganas, repetimos. 👊' },
-    { ...this.guideScenes[4], speaker: 'maykelsito', text: 'Entonces vamos a estar un buen rato. 😎' },
-    { ...this.guideScenes[6], speaker: 'Socamaru', text: 'Bien, ya tenemos quién cierre la Academia.' },
-    { ...this.guideScenes[5], speaker: 'HuronVNLZ', text: 'Que hable ahora. Después vemos.' },
-    { ...this.guideScenes[5], speaker: 'HuronVNLZ', text: 'También puedo compartir lo que sé de PvP y PvE. Si algo no sale, lo intentamos otra vez.' },
-    { ...this.guideScenes[6], speaker: 'Socamaru', text: 'Yo les puedo ayudar con PvE: farmeos, mecánicas y esas cosas que uno aprende después de perder tiempo por no preguntar.' },
-    { ...this.guideScenes[4], speaker: 'maykelsito', text: '¿Por experiencia?' },
-    { ...this.guideScenes[7], speaker: 'Socamaru', text: 'Por eso doy la clase. Si quieres ayudar y compartir, tú también puedes enseñar: coordina conmigo y anuncia tu clase en el grupo de WhatsApp de la Academia.' },
+    { id: 'pvp-1', title: 'Una clase de PvP', image: 'academy/cinema/practica.svg', alt: 'En el campo de práctica, el Garchomp de Maykelsito se prepara para usar Terremoto; Skarmory espera como opción de cambio.', speaker: 'HuronVNLZ', text: 'Tu turno, camarada. El Garchomp de Maykel va a usar Terremoto. ¿Te quedas o cambias?' },
+    { id: 'pvp-2', title: 'Una clase de PvP', image: 'academy/cinema/practica.svg', alt: 'En el campo de práctica, el Garchomp de Maykelsito se prepara para usar Terremoto; Skarmory espera como opción de cambio.', speaker: 'Maykelsito', text: 'Quédate. Así acabamos rápido.' },
+    { id: 'pvp-3', title: 'Una clase de PvP', image: 'academy/cinema/practica.svg', alt: 'En el campo de práctica, el Garchomp de Maykelsito se prepara para usar Terremoto; Skarmory espera como opción de cambio.', speaker: 'HuronVNLZ', text: 'Mira a quién tienes en el equipo. ¿Y si pruebas con Skarmory?' },
+    { id: 'pvp-4', title: 'Una clase de PvP', image: 'academy/cinema/terremoto.svg', alt: 'Skarmory ha entrado al campo: el Terremoto de Garchomp agrieta el suelo, pero su salud permanece intacta.', speaker: 'Maykelsito', text: '¿Ni un puntito?' },
+    { id: 'pvp-5', title: 'Una clase de PvP', image: 'academy/cinema/terremoto.svg', alt: 'Skarmory ha entrado al campo: el Terremoto de Garchomp agrieta el suelo, pero su salud permanece intacta.', speaker: 'HuronVNLZ', text: 'Ni uno. Skarmory es de tipo Volador. Terremoto no le pega.' },
+    { id: 'pvp-6', title: 'Una clase de PvP', image: 'academy/cinema/terremoto.svg', alt: 'Skarmory ha entrado al campo: el Terremoto de Garchomp agrieta el suelo, pero su salud permanece intacta.', speaker: 'Maykelsito', text: 'Bueno, pero el piso me quedó impecable.' },
+    { id: 'pvp-7', title: 'Una clase de PvP', image: 'academy/cinema/terremoto.svg', alt: 'Skarmory ha entrado al campo: el Terremoto de Garchomp agrieta el suelo, pero su salud permanece intacta.', speaker: 'Socamaru', text: 'Sí. Lástima que la clase era de PvP.' },
+    { id: 'pvp-8', title: 'Una clase de PvP', image: 'academy/cinema/terremoto.svg', alt: 'Skarmory ha entrado al campo: el Terremoto de Garchomp agrieta el suelo, pero su salud permanece intacta.', speaker: 'HuronVNLZ', text: 'Bien visto, camarada. Ahora te toca atacar a ti.' },
   ];
   readonly guide = signal(false);
   readonly sections = [

@@ -27,11 +27,11 @@ describe('Red Wings Academy', () => {
     await harness.fixture.whenStable(); harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('app-cinematic-player')).not.toBeNull();
   });
-  it('presenta trece escenas, referentes, guía y reglas', async () => {
+  it('presenta la práctica PvP, referentes, guía y reglas', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Academy); await fixture.whenStable();
     const component = fixture.componentInstance; const page = fixture.nativeElement as HTMLElement;
-    expect(component.scenes).toHaveLength(13);
+    expect(component.scenes).toHaveLength(8);
     expect(page.querySelector('app-cinematic-player')).not.toBeNull();
     expect(page.querySelector('.cinema-skip')).not.toBeNull();
     expect(page.querySelector('.cinema-top')).toBeNull();
@@ -42,13 +42,26 @@ describe('Red Wings Academy', () => {
     expect(fixture.componentInstance.index()).toBe(0);
     expect(page.querySelector('.controls')?.textContent).toContain('Continuar');
 
-    expect(new Set(component.scenes.map(s => s.image)).size).toBe(8);
-    expect(component.scenes.map(s => s.speaker)).toEqual(['Socamaru', 'Socamaru', 'Socamaru', 'Socamaru', 'maykelsito', 'HuronVNLZ', 'maykelsito', 'Socamaru', 'HuronVNLZ', 'HuronVNLZ', 'Socamaru', 'maykelsito', 'Socamaru']);
+    expect(component.scenes.map(({ speaker, text }) => [speaker, text])).toEqual([
+      ['HuronVNLZ', 'Tu turno, camarada. El Garchomp de Maykel va a usar Terremoto. ¿Te quedas o cambias?'],
+      ['Maykelsito', 'Quédate. Así acabamos rápido.'],
+      ['HuronVNLZ', 'Mira a quién tienes en el equipo. ¿Y si pruebas con Skarmory?'],
+      ['Maykelsito', '¿Ni un puntito?'],
+      ['HuronVNLZ', 'Ni uno. Skarmory es de tipo Volador. Terremoto no le pega.'],
+      ['Maykelsito', 'Bueno, pero el piso me quedó impecable.'],
+      ['Socamaru', 'Sí. Lástima que la clase era de PvP.'],
+      ['HuronVNLZ', 'Bien visto, camarada. Ahora te toca atacar a ti.'],
+    ]);
+    expect(component.scenes.map(scene => scene.image)).toEqual([
+      ...Array(3).fill('academy/cinema/practica.svg'), ...Array(5).fill('academy/cinema/terremoto.svg'),
+    ]);
+    expect(component.scenes[2].alt).toContain('opción de cambio');
+    expect(component.scenes[3].alt).toContain('salud permanece intacta');
     for (const [index, scene] of component.scenes.entries()) {
       component.index.set(index); fixture.detectChanges();
       expect(page.querySelector('.cinema-art img')?.getAttribute('src')).toBe(scene.image);
       expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
-      expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe(`admins/${scene.speaker}.png`);
+      expect(page.querySelector('.portrait-layer img')?.getAttribute('src')).toBe(`admins/${scene.speaker === 'Maykelsito' ? 'maykelsito' : scene.speaker}.png`);
     }
     component.step(1); fixture.detectChanges();
     expect(localStorage.getItem(key)).toBe('seen');
@@ -64,7 +77,6 @@ describe('Red Wings Academy', () => {
       expect(item.textContent).toContain(specialty);
       expect(item.querySelector('img')?.getAttribute('src')).toBe(`admins/${name}.png`);
     }
-    expect(component.scenes[2].text).toContain('chat normal');
     expect(page.querySelector('#grupos')?.textContent).toContain('chat de equipo y otros canales');
     expect(page.querySelector('.index')?.getAttribute('aria-label')).toBe('Índice de Red Wings Academy');
     component.replay(); fixture.detectChanges(); expect(component.index()).toBe(0);
