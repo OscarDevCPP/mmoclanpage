@@ -119,3 +119,25 @@ describe('El Compendio', () => {
     fixture.destroy(); expect(TestBed.inject(PresentationState).active()).toBe(false);
   });
 });
+
+
+describe('Guion aprobado: resources', () => {
+  it('conserva cada voz y parlamento en orden', async () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const { Resources } = await import('./resources');
+    const fixture = TestBed.createComponent(Resources);
+    await fixture.whenStable();
+    expect(fixture.componentInstance.scenes.map(scene => [scene.speaker, scene.text])).toEqual([
+      ["Socamaru", "Pasa, camarada. Abre el diccionario de PvP, que Ghosty y yo estamos usando la misma palabra para dos cosas distintas."],
+      ["GhostyFly", "Mi lead es mi Pokémon estrella. Por eso lo guardo para el final."],
+      ["Socamaru", "Busca lead… Ahí está. Es el que mandas primero."],
+      ["Weonaso", "El tuyo lleva dos combates esperando que empiecen."],
+      ["GhostyFly", "Bueno, ya sé con cuál voy a abrir la próxima vez."],
+      ["HuronVNLZ", "No nos digas cuál."],
+      ["Maykelsito", "Déjalo, Hurón. Por una vez nos puede ahorrar leer la guía."],
+      ["Socamaru", "Camarada, deja marcada esa página. Ahora hay que explicarles que leer al rival no es esperar a que te cuente el equipo."]
+    ]);
+    fixture.destroy();
+  });
+});

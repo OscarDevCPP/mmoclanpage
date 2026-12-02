@@ -371,8 +371,6 @@ describe('Sorteos', () => {
     const fixture = TestBed.createComponent(Sorteos); await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     expect(localStorage.getItem('black-talon.sorteos.presentation.v1')).toBeNull();
-    expect(fixture.componentInstance.scenes.map(s => s.speaker)).toEqual(['Socamaru', 'Socamaru', 'Weonaso', 'Socamaru', 'GhostyFly', 'Socamaru', 'Socamaru', 'Socamaru']);
-    expect(fixture.componentInstance.scenes[3].text).toContain('dos más');
     expect(page.querySelector('.scene-stage .dialogue .bubble')).not.toBeNull();
     for (let i = 0; i < 8; i++) {
       expect(page.querySelector('.cinematic .example-caption')).toBeNull();
@@ -391,9 +389,6 @@ describe('Sorteos', () => {
     expect(page.querySelector('#resultado')?.textContent).toContain('enlace externo para seguir la cuenta regresiva');
     expect(page.querySelector('#resultado')?.textContent).toContain('domingo a las 12 del mediodía, hora de Perú');
     expect(page.querySelector('#resultado')?.textContent).toContain('elige y revela al ganador');
-    expect(fixture.componentInstance.scenes[5].text).toContain('No uses correo');
-    expect(fixture.componentInstance.scenes[5].text).toContain('números');
-    expect(fixture.componentInstance.scenes[6].text).toContain('cuenta regresiva');
     const restored = TestBed.createComponent(Sorteos);
     expect(restored.componentInstance.guide()).toBe(false);
     restored.detectChanges();
@@ -417,7 +412,7 @@ describe('Sorteos', () => {
 });
 
 describe('Ilustraciones de sorteos', () => {
-  it('usa seis temas y conserva la ilustración original de la guía de anuncio', async () => {
+  it('presenta el ticket tras el giro y conserva la ilustración original de la guía de anuncio', async () => {
     localStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const { Sorteos } = await import('./sorteos');
@@ -425,9 +420,7 @@ describe('Ilustraciones de sorteos', () => {
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     const scenes = fixture.componentInstance.scenes;
-    expect(new Set(scenes.map(scene => scene.image)).size).toBe(6);
-    expect(scenes.slice(0, 4).map(scene => scene.image)).toEqual(['sorteos/plaza-anuncio.svg', 'sorteos/plaza-numeros.svg', 'sorteos/plaza-ticket.svg', 'sorteos/plaza-ticket.svg']);
-    expect(scenes.slice(4, 7).map(scene => scene.image)).toEqual(['sorteos/plaza-coordinacion.svg', 'sorteos/plaza-coordinacion.svg', 'sorteos/plaza-resultado.svg']);
+    expect(scenes.map(scene => scene.image)).toEqual([...Array(6).fill('sorteos/plaza-numeros.svg'), ...Array(2).fill('sorteos/cine/ticket-seis.svg')]);
     expect(fixture.componentInstance.guideScenes.slice(0, 3).map(scene => scene.image)).toEqual(['sorteos/anuncio.svg', 'sorteos/numeros.svg', 'sorteos/ticket.svg']);
     for (const [index, scene] of scenes.entries()) {
       fixture.componentInstance.index.set(index);
@@ -448,5 +441,27 @@ describe('Ilustraciones de sorteos', () => {
     for (const scene of fixture.componentInstance.guideScenes) expect(page.querySelector(`#${scene.id}`)).not.toBeNull();
     fixture.destroy();
     localStorage.clear();
+  });
+});
+
+
+describe('Guion aprobado: sorteos', () => {
+  it('conserva cada voz y parlamento en orden', async () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const { Sorteos } = await import('./sorteos');
+    const fixture = TestBed.createComponent(Sorteos);
+    await fixture.whenStable();
+    expect(fixture.componentInstance.scenes.map(scene => [scene.speaker, scene.text])).toEqual([
+      ["Socamaru", "Justo a tiempo, camarada. Acércate al tablero. ¿Ya le echaste el ojo a algún número?"],
+      ["GhostyFly", "Yo sí. El nueve. Lo soñé anoche."],
+      ["Socamaru", "¿Y en el sueño te avisaron que ya estaba ocupado?"],
+      ["GhostyFly", "No. Pero traigo el ticket de la misión. ¿Eso no me da prioridad?"],
+      ["Socamaru", "Te da un ticket, Ghosty. El nueve sigue ocupado."],
+      ["Weonaso", "Dale vuelta al papel."],
+      ["GhostyFly", "¡Un seis! ¿Ese está libre?"],
+      ["Socamaru", "Ese sí. Camarada, escoge el tuyo antes de que a este le dé por probar con el tablero entero."]
+    ]);
+    fixture.destroy();
   });
 });

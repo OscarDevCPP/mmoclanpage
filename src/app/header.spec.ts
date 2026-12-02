@@ -64,11 +64,11 @@ describe('Navegación del encabezado', () => {
     expect(page.querySelector('footer')).toBeNull();
     expect(page.querySelector('main')?.classList.contains('immersive-main')).toBe(true);
     expect(page.querySelector('.cinema-skip')).not.toBeNull();
-    for (let scene = 0; scene < 9; scene++) {
+    for (let scene = 0; scene < 8; scene++) {
       page.querySelector<HTMLElement>('.dialogue')?.click();
       fixture.detectChanges();
       const next = page.querySelector<HTMLButtonElement>('.controls button:last-child')!;
-      expect(next.textContent?.trim()).toBe(scene === 8 ? 'Finalizar' : 'Continuar');
+      expect(next.textContent?.trim()).toBe(scene === 7 ? 'Finalizar' : 'Continuar');
       next.click();
       fixture.detectChanges();
     }

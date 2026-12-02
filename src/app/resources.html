@@ -3,7 +3,7 @@
     <div class="atmosphere" aria-hidden="true"></div>
     <div class="cinema-content">
       <h2 class="cinema-sr-only" tabindex="-1">{{ scenes[index()].title }}</h2>
-      <app-cinematic-player [scenes]="scenes" [speaker]="scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [portraitRight]="index() === 1 || index() === 3 || index() === 5" (exit)="finish()" (previous)="step(-1)" (next)="step(1)">
+      <app-cinematic-player [scenes]="scenes" [speaker]="scenes[index()].speaker" [portraitAsset]="scenes[index()].speaker === 'Maykelsito' ? 'maykelsito' : scenes[index()].speaker" [text]="scenes[index()].text" [index]="index()" [total]="scenes.length" [portraitRight]="index() === 1 || index() === 3 || index() === 5" (exit)="finish()" (previous)="step(-1)" (next)="step(1)">
         <div class="cinema-art"><div class="academy-art"><img [ngSrc]="scenes[index()].image" alt="" fill priority></div></div>
       </app-cinematic-player>
     </div>

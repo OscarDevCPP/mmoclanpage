@@ -31,15 +31,14 @@ export class Resources {
     });
   }
   readonly scenes = [
-    { title: 'Un lugar para compartir', image: 'compendio/cine/bienvenida.svg', speaker: 'Socamaru', text: '¡Bienvenidos al Compendio! Aquí reunimos lo que vamos aprendiendo para compartirlo con el clan, jeje.' },
-    { title: 'Una duda', image: 'compendio/cine/temas.svg', speaker: 'GhostyFly', text: '¿Y qué podemos encontrar aquí? 😁' },
-    { title: 'Entre combates y aventuras', image: 'compendio/cine/temas.svg', speaker: 'Socamaru', text: 'La idea es reunir guías de PvP y PvE, y recursos sobre eventos del juego. Así será más fácil encontrar lo que buscamos.' },
-    { title: 'Por dónde empezar', image: 'compendio/cine/explorar.svg', speaker: 'Weonaso', text: '¿Y si tengo dudas para avanzar en PvE?' },
-    { title: 'Explorar juntos', image: 'compendio/cine/explorar.svg', speaker: 'Socamaru', text: 'Puedo compartir lo que sé de PvE. Preguntar antes también ahorra unas cuantas vueltas, jeje.' },
-    { title: 'Preparar la jugada', image: 'compendio/cine/estrategia.svg', speaker: 'HuronVNLZ', text: 'Yo puedo aportar tanto en PvP como en PvE. Si algo no sale, lo revisamos y probamos otra vez.' },
-    { title: 'La revancha', image: 'compendio/cine/revancha.svg', speaker: 'maykelsito', text: 'Y para PvP, aquí estoy, causa. A ver si la chama se anima a otra partida.' },
-    { title: 'Seguimos aprendiendo', image: 'compendio/cine/revancha.svg', speaker: 'HuronVNLZ', text: 'Me animo. Después vemos quién pide la revancha. 👊' },
-    { title: 'Un espacio abierto', image: 'compendio/cine/compartir.svg', speaker: 'Socamaru', text: 'Hay muchas experiencias que compartir, no solo las nuestras. Puedes empezar con la introducción al competitivo o consultar una palabra en el diccionario de PvP.' },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "Socamaru", text: "Pasa, camarada. Abre el diccionario de PvP, que Ghosty y yo estamos usando la misma palabra para dos cosas distintas." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "GhostyFly", text: "Mi lead es mi Pokémon estrella. Por eso lo guardo para el final." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "Socamaru", text: "Busca lead… Ahí está. Es el que mandas primero." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "Weonaso", text: "El tuyo lleva dos combates esperando que empiecen." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "GhostyFly", text: "Bueno, ya sé con cuál voy a abrir la próxima vez." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "HuronVNLZ", text: "No nos digas cuál." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "Maykelsito", text: "Déjalo, Hurón. Por una vez nos puede ahorrar leer la guía." },
+    { title: "Consultar el diccionario", image: "compendio/cine/explorar.svg", speaker: "Socamaru", text: "Camarada, deja marcada esa página. Ahora hay que explicarles que leer al rival no es esperar a que te cuente el equipo." },
   ];
   constructor() {
     this.presentation.active.set(true);

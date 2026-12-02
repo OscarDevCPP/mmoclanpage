@@ -35,14 +35,14 @@ export class Sorteos {
     { id: 'fondos', title: 'Destino de la recaudación' }
   ];
   readonly scenes = [
-    { ...this.guideScenes[0], image: 'sorteos/plaza-anuncio.svg', alt: 'Dos entrenadores consultan el anuncio de un sorteo en una plaza del clan', speaker: 'Socamaru', text: '¡Bienvenidos al sorteo semanal! Anuncio un cosmético o un Pokémon; revisen el anuncio para conocer los detalles.' },
-    { ...this.guideScenes[1], image: 'sorteos/plaza-numeros.svg', alt: 'Ejemplo de números en un panel de la plaza, consultado por dos entrenadores', speaker: 'Socamaru', text: 'El anuncio indica cuántos números hay, su precio y el máximo por persona. Pueden cambiar según el premio y la participación.' },
-    { ...this.guideScenes[2], image: 'sorteos/plaza-ticket.svg', alt: 'Un entrenador consulta una tarjeta de ejemplo con el número 7 junto a una lista', speaker: 'Weonaso', text: '¿El ticket gratuito cuenta dentro del máximo?' },
-    { ...this.guideScenes[2], image: 'sorteos/plaza-ticket.svg', alt: 'Un entrenador consulta una tarjeta de ejemplo con el número 7 junto a una lista', speaker: 'Socamaru', text: 'Sí. Si el máximo es tres y tienes uno gratis, puedes comprar dos más. La cuenta no perdona. 😅' },
-    { ...this.guideScenes[3], image: 'sorteos/plaza-coordinacion.svg', alt: 'Dos entrenadores consultan una lista en la plaza, junto a un símbolo de conversación', speaker: 'GhostyFly', text: '¿Cómo sé si el número que quiero sigue disponible? 😁' },
-    { ...this.guideScenes[3], image: 'sorteos/plaza-coordinacion.svg', alt: 'Dos entrenadores consultan una lista en la plaza, junto a un símbolo de conversación', speaker: 'Socamaru', text: 'Dime los números y te confirmo por WhatsApp, Discord o susurro si estoy conectado. No uses correo: no permite confirmar disponibilidad.' },
-    { ...this.guideScenes[4], image: 'sorteos/plaza-resultado.svg', alt: 'Entrenadores atentos ante un tablero de resultado simbólico y un reloj en la plaza', speaker: 'Socamaru', text: 'El anuncio incluye un enlace externo para seguir la cuenta regresiva. El domingo a las 12 del mediodía, hora de Perú, la página elige y revela al ganador.' },
-    { ...this.guideScenes[5], image: 'sorteos/plaza-fondos.svg', alt: 'Dos entrenadores junto a una mesa comunitaria con un regalo y una caja en la plaza', speaker: 'Socamaru', text: 'Si sale un número no comprado, hacemos otro sorteo entre participantes. La recaudación consigue el premio y el excedente ayuda a eventos, premios y wars del clan.' },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "Socamaru", text: "Justo a tiempo, camarada. Acércate al tablero. ¿Ya le echaste el ojo a algún número?" },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "GhostyFly", text: "Yo sí. El nueve. Lo soñé anoche." },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "Socamaru", text: "¿Y en el sueño te avisaron que ya estaba ocupado?" },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "GhostyFly", text: "No. Pero traigo el ticket de la misión. ¿Eso no me da prioridad?" },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "Socamaru", text: "Te da un ticket, Ghosty. El nueve sigue ocupado." },
+    { ...this.guideScenes[1], title: "El tablero", image: "sorteos/plaza-numeros.svg", alt: "Un tablero ilustrativo con números en la plaza", speaker: "Weonaso", text: "Dale vuelta al papel." },
+    { ...this.guideScenes[1], title: "El ticket", image: "sorteos/cine/ticket-seis.svg", alt: "Un ticket ilustrativo con el número seis junto a una lista", speaker: "GhostyFly", text: "¡Un seis! ¿Ese está libre?" },
+    { ...this.guideScenes[1], title: "El ticket", image: "sorteos/cine/ticket-seis.svg", alt: "Un ticket ilustrativo con el número seis junto a una lista", speaker: "Socamaru", text: "Ese sí. Camarada, escoge el tuyo antes de que a este le dé por probar con el tablero entero." },
   ];
   readonly player = viewChild(CinematicPlayer);
   readonly index = signal(0);
