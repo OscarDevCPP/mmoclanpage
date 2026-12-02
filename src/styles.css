@@ -188,6 +188,12 @@ app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
 
 /* Permanent Black Talon art. Fixed-size repeats preserve the original pixel motif. */
+@media (forced-colors: none) {
+  app-home > section > h2:has(+ .talon-strip) {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+}
 .talon-strip {
   block-size: 20px;
   margin-block: .35rem .85rem;
