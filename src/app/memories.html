@@ -7,6 +7,7 @@
 <div class="cinema-page" [class.cinema-active]="!album()">
 <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / Recuerdos</nav>
 <header class="intro"><p>Álbum del clan</p><h1 tabindex="-1">Recuerdos</h1><p>Algunos momentos que compartimos juntos.</p><span class="site-design-seal">Diseño del sitio · Black Talon [URSS]</span></header>
+<div class="talon-strip" aria-hidden="true"></div>
 <button class="icon-button replay" type="button" aria-label="Volver a ver la presentación" title="Volver a ver la presentación" data-tooltip="Volver a ver la presentación" (click)="replay()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="11" rx="1"/><path d="M16 11l5-3v11l-5-3z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="5" r="2"/></svg></button>
 <div class="album">@for (memory of sortedMemories(); track memory.file) {
   <article class="memory"><figure class="photo">@if (memory.type === 'video') { <video controls preload="metadata" [src]="'recuerdos/' + memory.file" [attr.aria-label]="'Video: ' + memory.title" [attr.aria-describedby]="'video-contexto-' + memory.file"></video> } @else { <img [src]="'recuerdos/' + memory.file" [alt]="'Recuerdo: ' + memory.title" loading="lazy"> }</figure><div class="memory-copy"><time [attr.datetime]="memory.date">{{ memory.label }}</time><h2>{{ memory.title }}</h2><p [attr.id]="memory.type === 'video' ? 'video-contexto-' + memory.file : null">{{ memory.story }}</p></div></article>

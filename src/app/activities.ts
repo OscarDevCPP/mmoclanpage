@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <p><a routerLink="/">Inicio</a></p>
     <h1>Actividades</h1>
+    <div class="talon-strip" aria-hidden="true"></div>
     <p>Compartimos retos, encuentros y espacios para aprender juntos en el clan.</p>
     <ul class="activities">
       @for (activity of activities; track activity.path; let first = $first) {

@@ -21,3 +21,14 @@
   .header-inner { width: calc(100% - 1.5rem); column-gap: .25rem; }
   .wordmark { gap: .375rem; }
 }
+
+/* The sticky header remains the containing block; the strand adds no layout height. */
+.winter-garland {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -15px;
+  block-size: 24px;
+  background: url('./winter-garland.svg') repeat-x center;
+  pointer-events: none;
+}
+@media (forced-colors: active) { .winter-garland { display: none; } }

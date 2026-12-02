@@ -1,17 +1,29 @@
-:host { pointer-events: none; }
-.winter { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.edge { position: absolute; top: 0; bottom: 0; width: max(1rem, calc((100% - 1000px) / 2)); overflow: hidden; }
-.left { left: 0; } .right { right: 0; }
-.ornament { position: absolute; top: 25%; width: min(32px, 100%); height: auto; left: 50%; transform: translateX(-50%); }
-/* Small bulbs follow existing section dividers, without adding boxes or touching text. */
-::ng-deep body:has(app-winter .winter:not(.guide)) main :is(section:is(.about, .activities) > h2, app-activities > h1, app-resources .category:first-of-type, app-memories .intro) {
-  background-image: repeating-linear-gradient(90deg, #d4a438 0 3px, transparent 3px 20px, #a62935 20px 23px, transparent 23px 40px);
-  background-position: left bottom;
-  background-repeat: no-repeat;
-  animation: winter-lights 1s ease-out both;
+/* Paint behind the page, not across its text, controls, or focus rings. */
+.winter {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: color-mix(in srgb, #70b5ce 68%, var(--text));
+  animation: snow-fade 5s linear both;
 }
-@keyframes winter-lights { from { background-size: 0 3px; } to { background-size: 100% 3px; } }
-.flake { position: absolute; top: -1rem; left: calc(10% + mod(var(--n) * 17%, 75%)); font: 8px sans-serif; color: #698ca1; animation: fall 5s linear both; animation-delay: calc(var(--n) * -0.7s); }
-@keyframes fall { from { transform: translateY(0); } to { transform: translateY(calc(100vh + 1rem)); } }
-@media (prefers-reduced-motion: reduce) { .flake { display: none; } ::ng-deep body:has(app-winter .winter:not(.guide)) main :is(section:is(.about, .activities) > h2, app-activities > h1, app-resources .category:first-of-type, app-memories .intro) { animation: none; background-size: 100% 3px; } }
-@media (forced-colors: active) { .winter { display: none; } ::ng-deep body:has(app-winter .winter:not(.guide)) main :is(section:is(.about, .activities) > h2, app-activities > h1, app-resources .category:first-of-type, app-memories .intro) { background-image: none; animation: none; } }
+.winter.in-cinema { visibility: hidden; }
+.flake {
+  position: absolute;
+  inset-inline-start: clamp(0px, calc(var(--x) - 18px), calc(100% - 36px));
+  inset-block-start: var(--start);
+  block-size: auto;
+  animation: snow-fall 5s linear both;
+}
+@keyframes snow-fall {
+  to { transform: translate(var(--drift), var(--distance)); }
+}
+@keyframes snow-fade {
+  0%, 70% { opacity: .36; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .winter { display: none; animation: none; }
+  .flake { animation: none; }
+}

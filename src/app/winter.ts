@@ -1,12 +1,12 @@
 import { afterNextRender, Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { GUIDES } from './guide-catalog';
 import { PresentationState } from './presentation-state';
 
 /** A manually enabled, purely decorative layer. No page needs to opt in. */
 @Component({
   selector: 'app-winter',
+  host: { '(window:pageshow)': 'resume($event)' },
   templateUrl: './winter.html',
   styleUrl: './winter.css',
 })
@@ -15,12 +15,19 @@ export class Winter {
   readonly presentation = inject(PresentationState);
   private readonly destroyRef = inject(DestroyRef);
   readonly ready = signal(false);
-  private readonly path = signal('');
+  private entryPath = '';
   private started = false;
+  protected readonly cycle = signal(0);
   private timer: ReturnType<typeof setTimeout> | undefined;
   readonly snow = signal(false);
-  readonly guide = signal(false);
-  readonly flakes = [0, 1, 2, 3, 4, 5];
+  // Permute evenly spaced lanes, with varied starting heights and sizes.
+  protected readonly flakes = Array.from({ length: 24 }, (_, index) => ({
+    x: ((index * 7) % 24 + .5) * 100 / 24,
+    size: [20, 28, 36][index % 3],
+    start: -16 + (index * 17) % 96,
+    distance: 30 + (index * 11) % 31,
+    drift: index % 2 ? 12 : -12,
+  }));
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed()).subscribe(event => {
@@ -28,7 +35,7 @@ export class Winter {
       this.updatePath(event.urlAfterRedirects);
     });
     effect(() => {
-      this.path();
+      this.cycle();
       if (!this.ready() || this.presentation.active() || this.started) return;
       this.started = true;
       this.snow.set(true);
@@ -38,13 +45,21 @@ export class Winter {
     this.destroyRef.onDestroy(() => clearTimeout(this.timer));
   }
 
+  protected resume(event: PageTransitionEvent): void {
+    if (event.persisted) this.resetSnow();
+  }
+
   private updatePath(url: string): void {
     const path = url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
-    if (path === this.path()) return;
-    this.path.set(path);
-    this.guide.set(GUIDES.some(guide => guide.path === path));
+    if (path === this.entryPath) return;
+    this.entryPath = path;
+    this.resetSnow();
+  }
+
+  private resetSnow(): void {
     this.started = false;
     clearTimeout(this.timer);
     this.snow.set(false);
+    this.cycle.update(value => value + 1);
   }
 }

@@ -1,5 +1,5 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
@@ -32,6 +32,8 @@ export class GuidePage {
   };
   protected noteLabel(tone: GuideNoteTone): string { return this.noteLabels[tone]; }
   readonly guide = input.required<GuideDefinition>();
+  protected readonly openingHeadingSection = computed(() => this.guide().sections.find(section =>
+    section.blocks.some(block => block.kind === 'heading' && block.level <= 3))?.id);
   private readonly meta = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
   ngOnInit() {

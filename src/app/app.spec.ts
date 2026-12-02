@@ -476,5 +476,7 @@ describe('Campaña de invierno desactivada', () => {
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('app-winter')).toBeNull();
     expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.winter-garland')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.site-header')).not.toBeNull();
   });
 });

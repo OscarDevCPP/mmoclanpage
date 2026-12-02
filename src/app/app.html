@@ -23,6 +23,7 @@
       </svg>
     </button>
   </div>
+  @if (winterEnabled) { <span class="winter-garland" aria-hidden="true"></span> }
 </header>
 }
 <main id="contenido" tabindex="-1" [class.page-wrap]="!presentation.active()" [class.immersive-main]="presentation.active()">

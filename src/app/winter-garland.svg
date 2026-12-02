@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="24" viewBox="0 0 144 24">
+  <defs>
+    <filter id="halo" filterUnits="userSpaceOnUse" x="-10" y="-8" width="20" height="22" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <path id="globe" d="M-2 0h4l1.4 3.8a3.5 3.5 0 1 1-6.8 0z"/>
+    <g id="bulb">
+      <use href="#globe" fill="currentColor" stroke="currentColor" stroke-width="2" filter="url(#halo)" opacity=".75"/>
+      <use href="#globe" fill="currentColor" stroke="#342923" stroke-width=".8"/>
+      <path d="M-2.5-3h5v3.5h-5z" fill="#323e36" stroke="#b4a582" stroke-width=".6"/>
+      <path d="M-1 2l-.6 2" stroke="#fff8de" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path d="M0 8q12 6 24 0t24 0t24 0t24 0t24 0t24 0M0 8q12-6 24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#9b9c76" stroke-width="3"/>
+  <path d="M0 8q12 6 24 0t24 0t24 0t24 0t24 0t24 0M0 8q12-6 24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#314337" stroke-width="1.5"/>
+  <use href="#bulb" transform="translate(13 14) rotate(12)" color="#ff6d76"/>
+  <use href="#bulb" transform="translate(37 14) rotate(-13)" color="#ffc761"/>
+  <use href="#bulb" transform="translate(61 14) rotate(12)" color="#91e5b9"/>
+  <use href="#bulb" transform="translate(85 14) rotate(-13)" color="#86d8ff"/>
+  <use href="#bulb" transform="translate(109 14) rotate(12)" color="#ffc761"/>
+  <use href="#bulb" transform="translate(133 14) rotate(-13)" color="#91e5b9"/>
+</svg>

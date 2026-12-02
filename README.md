@@ -98,5 +98,7 @@ La campaña es manual y está activada actualmente. Para activarla, cambia
 apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
 crea la capa decorativa. Para retirarla por completo en un solo cambio, elimina
 el import, el elemento `app-winter`, la constante y su propiedad en el shell,
-los archivos `src/app/winter.*` y la prueba de apagado en `src/app/app.spec.ts`.
-No hay que editar las páginas individuales.
+el elemento y las reglas `.winter-garland`, los archivos `src/app/winter.*` y
+`src/app/winter-garland.svg`, y la prueba de apagado en `src/app/app.spec.ts`.
+No hay que editar las páginas individuales: las banderolas de Black Talon son
+permanentes y no dependen de la campaña.

@@ -11,20 +11,22 @@ describe('Ambientación de invierno', () => {
     router.url = '/compendio/pvp/fundamentos';
     TestBed.configureTestingModule({ providers: [{ provide: Router, useValue: router }] });
   });
-  it('distingue guías y limita la nieve a cada entrada, no a fragmentos', async () => {
+  it('limita los copos a cinco segundos por entrada, no reinicia en fragmentos ni consultas', async () => {
     const fixture = TestBed.createComponent(Winter);
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(fixture.componentInstance.guide()).toBe(true);
-    expect(fixture.nativeElement.querySelectorAll('.winter.guide .ornament')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(24);
+    const original = fixture.nativeElement.querySelector('.winter');
     expect(fixture.componentInstance.snow()).toBe(true);
     vi.useFakeTimers();
     // The initial real timer is replaced by a new route's timer below.
     events.next(new NavigationEnd(1, '/', '/'));
     fixture.detectChanges();
-    expect(fixture.componentInstance.guide()).toBe(false);
+    expect(fixture.nativeElement.querySelector('.winter')).not.toBe(original);
     expect(fixture.componentInstance.snow()).toBe(true);
-    vi.advanceTimersByTime(5000);
+    vi.advanceTimersByTime(4999);
+    expect(fixture.componentInstance.snow()).toBe(true);
+    vi.advanceTimersByTime(1);
     expect(fixture.componentInstance.snow()).toBe(false);
     events.next(new NavigationEnd(2, '/#contenido', '/#contenido'));
     fixture.detectChanges();
@@ -35,7 +37,7 @@ describe('Ambientación de invierno', () => {
     events.next(new NavigationEnd(4, router.url, router.url));
     fixture.detectChanges();
     expect(fixture.componentInstance.snow()).toBe(true);
-    expect(fixture.componentInstance.guide()).toBe(true);
+
     fixture.destroy();
     vi.useRealTimers();
   });
@@ -49,10 +51,12 @@ describe('Ambientación de invierno', () => {
     expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
     presentation.active.set(false); fixture.detectChanges();
     expect(fixture.componentInstance.snow()).toBe(true);
+    const snow = fixture.nativeElement.querySelector('.winter');
     presentation.active.set(true); fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
+    expect(snow.classList.contains('in-cinema')).toBe(true);
     presentation.active.set(false); fixture.detectChanges();
-    expect(fixture.componentInstance.snow()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.winter')).toBe(snow);
+    expect(snow.classList.contains('in-cinema')).toBe(false);
     fixture.destroy();
   });
 });

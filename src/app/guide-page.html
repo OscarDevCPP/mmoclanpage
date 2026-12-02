@@ -1,7 +1,7 @@
 <article class="guide">
   <nav aria-label="Ruta de navegación"><a routerLink="/compendio">El Compendio</a> / {{ guide().category }}</nav>
   <header>
-    <h1>{{ guide().title }}</h1>
+    <h1 class="talon-heading">{{ guide().title }}</h1>
     <p>{{ guide().subtitle }}</p>
   </header>
   <nav class="contents" aria-label="Contenido de esta guía">
@@ -9,7 +9,7 @@
     <ol>@for (item of guide().contents; track item.id) { <li><a [routerLink]="[guide().path]" [fragment]="item.id">{{ item.title }}</a></li> }</ol>
   </nav>
   @for (section of guide().sections; track section.id) {
-    <section [id]="section.id" [class.guide-advice]="section.id === guide().adviceSection">
+    <section [id]="section.id" [class.talon-section]="section.id === openingHeadingSection() || section.id === guide().adviceSection" [class.guide-advice]="section.id === guide().adviceSection">
       @if (section.id === guide().adviceSection) { <span class="advice-label">Recuerda</span> }
       @if (guide().aliases?.[section.id]; as alias) { <span [id]="alias" class="anchor-alias" aria-hidden="true"></span> }
       <ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: section.blocks }" />

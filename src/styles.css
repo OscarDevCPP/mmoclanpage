@@ -186,3 +186,28 @@ app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 
 :root[data-compendio-seen] app-resources .cinematic { visibility: hidden; }
 :root:not([data-js]) app-resources .cinematic { display: none; }
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
+
+/* Permanent Black Talon art. Fixed-size repeats preserve the original pixel motif. */
+.talon-strip {
+  block-size: 20px;
+  margin-block: .35rem .85rem;
+  background: url('./art/talon-banner.svg') space no-repeat left center / auto 20px;
+}
+.talon-heading {
+  padding-inline-start: clamp(3rem, 7vw, 4rem);
+  background: url('./art/talon-banner.svg') no-repeat left center / clamp(2.4rem, 6vw, 3.3rem) auto;
+}
+/* Mark the opening and, where present, the highlighted practical takeaway. */
+.talon-heading-small,
+.talon-section > :is(h2, h3):not(:is(h2, h3) ~ :is(h2, h3)) {
+  padding-inline-start: 2rem;
+  background: url('./art/talon-banner.svg') no-repeat left .12em / 1.55rem auto;
+}
+@media (forced-colors: active) {
+  .talon-strip { display: none; }
+  .talon-heading, .talon-heading-small,
+  .talon-section > :is(h2, h3):not(:is(h2, h3) ~ :is(h2, h3)) {
+    padding-inline-start: 0;
+    background: none;
+  }
+}
