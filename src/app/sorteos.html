@@ -9,7 +9,7 @@
     </div>
   </div>
 }
-<div class="cinema-page sorteos-guide" [class.cinema-active]="!guide()">
+<div class="cinema-page sorteos-guide reading-page" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Sorteos</nav>
   <header class="intro"><h1 tabindex="-1">Sorteos semanales</h1></header>
   <nav class="index" aria-label="Índice de sorteos"><ol>@for (item of guideIndex; track item.id) { <li><a routerLink="." [fragment]="item.id">{{ item.title }}</a></li> }</ol></nav>

@@ -8,7 +8,7 @@
     </div>
   </div>
 }
-<div class="cinema-page mission-static-guide" [class.cinema-active]="!guide()">
+<div class="cinema-page mission-static-guide reading-page" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Misiones</nav>
   <header class="intro"><h1 tabindex="-1">Misiones semanales</h1></header>
   <nav class="index" aria-label="Índice de misiones"><ol>@for (scene of guideIndex; track scene.id) { <li><a routerLink="." [fragment]="scene.id">{{ scene.title }}</a></li> }</ol></nav>
