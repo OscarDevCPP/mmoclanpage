@@ -107,10 +107,12 @@ button { cursor: pointer; }
 .theme-icon.visible { opacity: 1; transform: rotate(0) scale(1); }
 .page-wrap { padding-block: 2rem 3rem; }
 .identity { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; }
-.identity img { width: 120px; height: 120px; object-fit: cover; }
+.identity-portrait { flex: none; padding: 5px; background: var(--border); clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 8px 4px); }
+.identity img { display: block; width: 120px; height: 120px; object-fit: cover; }
 .identity h1 { font-family: var(--font-title); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .35rem 0; }
 .identity h1 span { color: var(--accent-text); }
 .identity p { color: var(--muted); font-size: .85rem; }
+.identity .identity-intro { max-width: 60ch; margin-block: .6rem; color: var(--text); font-size: 1rem; }
 section + section { margin-top: 3rem; }
 section h2 { font-family: var(--font-title); text-transform: uppercase; font-size: 1.7rem; border-bottom: 2px solid var(--accent-text); padding-bottom: .4rem; margin-bottom: 1.2rem; }
 .prose { max-inline-size: var(--reading-measure); }
@@ -128,6 +130,7 @@ section h2 { font-family: var(--font-title); text-transform: uppercase; font-siz
 .activity-list span { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: .85rem 1rem; font-family: var(--font-title); font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 700; line-height: 1.15; text-transform: uppercase; text-decoration: none; text-shadow: 1px 2px 0 #171515; overflow-wrap: anywhere; }
 .activity-list a:hover::after { background: linear-gradient(transparent 15%, rgb(0 0 0 / .95) 100%); }
 footer { color: var(--muted); }
+.site-footer { border-top: 1px solid var(--border); }
 .footer-inner { padding-block: 1.5rem; font-size: .8rem; }
 .site-design-seal {
   display: inline-block;

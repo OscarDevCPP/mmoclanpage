@@ -14,7 +14,9 @@ describe('Página de Black Talon', () => {
     expect(Array.from(page.querySelectorAll('h2')).map(h => h.textContent)).toEqual(['Sobre nosotros', 'Actividades']);
     expect(page.querySelectorAll('section[tabindex]')).toHaveLength(0);
     expect(page.textContent?.match(/\[URSS\]/g)).toHaveLength(1);
-    for (const term of ['PvP', 'PvE', 'consejos', 'guías', 'clases', 'eventos', 'misiones', 'sorteos']) expect(page.textContent).toContain(term);
+    expect(page.querySelector('.identity-intro')?.textContent).toBe('Somos un clan latinoamericano de PokeMMO. Jugamos juntos y compartimos lo que aprendemos en PvP y PvE.');
+    expect(page.querySelectorAll('.about .prose p')).toHaveLength(1);
+    expect(page.querySelector('.about .prose')?.textContent).toContain('atasca');
     const figures = page.querySelectorAll('figure');
     const names = ['maykelsito', 'HuronVNLZ', 'Socamaru', 'GhostyFly', 'Weonaso'];
     const roles = ['Líder', 'Comandante', 'Comandante', 'Subcomandante', 'Subcomandante'];
