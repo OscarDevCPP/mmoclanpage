@@ -96,9 +96,28 @@ Para comprobar localmente la base temporal, ejecuta `npm run build -- --base-hre
 La campaña es manual y está activada actualmente. Para activarla, cambia
 `WINTER_ENABLED` a `true` en `src/app/app.ts` y vuelve a compilar; para
 apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
-crea la capa decorativa. Para retirarla por completo en un solo cambio, elimina
-el import, el elemento `app-winter`, la constante y su propiedad en el shell,
-el elemento y las reglas `.winter-garland`, los archivos `src/app/winter.*` y
-`src/app/winter-garland.svg`, y la prueba de apagado en `src/app/app.spec.ts`.
-No hay que editar las páginas individuales: las banderolas de Black Talon son
+crea la capa decorativa ni muestra los adornos de las imágenes. No hace falta
+quitar sus configuraciones ni sus imports. Las banderolas de Black Talon son
 permanentes y no dependen de la campaña.
+
+Para adornar una imagen, importa `WinterImage` una vez en el componente y aplica
+`[appWinterImage]` a un contenedor que enmarque solo la imagen, no su leyenda.
+Por ejemplo: `{ kind: 'pine', placement: 'bottom-right', scale: 1 }`.
+`pine` admite las cuatro esquinas, `horizontal-log` admite `top` y `bottom`,
+y `vertical-log` admite `left` y `right`. `scale` es un multiplicador (`1`
+para el tamaño normal), limitado por el espacio del marco. Comprueba que el
+arte no tape el motivo ni el texto. No lo apliques a vídeos, controles, carteles
+con texto ni cinemáticas. En pantallas de hasta 700 px o con colores forzados no
+se dibuja.
+
+Para retirar definitivamente **solo los adornos de las imágenes**, elimina los
+usos de `appWinterImage` y sus configuraciones en Recuerdos y Misiones, los
+imports de `WinterImage`, la clase condicional `winter-images` del shell y el
+import de `winter-image.css` en `src/styles.css`. Borra `src/app/winter-image.*`,
+`src/app/winter-pine.svg` y `src/app/winter-log.svg`. Esto deja intactas la nieve,
+la guirnalda y las banderolas.
+
+Para retirar también el resto de la campaña, elimina el import y el elemento
+`app-winter`, la constante `WINTER_ENABLED` y su propiedad en el shell, el
+elemento y las reglas `.winter-garland`, los archivos `src/app/winter.*` y
+`src/app/winter-garland.svg`, y la prueba de apagado en `src/app/app.spec.ts`.

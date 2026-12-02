@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 12" shape-rendering="crispEdges">
+  <!-- Both views reuse the same original sprite, including the two cut ends. -->
+  <view id="horizontal" viewBox="0 0 112 12"/>
+  <view id="vertical" viewBox="114 0 12 112"/>
+  <defs>
+    <g id="log">
+      <path fill="#39241f" d="M2 3h2V1h15V0h22v1h31V0h19v1h16v2h3v2h2v4h-2v2h-5v1H74v-1H48v1H18v-1H4V9H1V7H0V4h2Z"/>
+      <path fill="#865236" d="M5 2h15V1h20v1h33V1h17v1h16v2h2v4h-3v2H75V9h-7v1H47v1H19v-1H6V8H3V4h2Z"/>
+      <path fill="#b77b50" d="M8 3h12V2h19v1h31V2h19v1h17v2H91V4H72v1H55V4H38v1H24V4H8Zm10 5h16V7h18v1H36v1H18Zm58 0h18V7h11v2H76Z"/>
+      <path fill="#593829" d="M11 6h17V5h9v1h-8v1H11Zm25 3h5V8h7v1h-6v1h-6Zm18-3h8v1h9v1H61V7h-7Zm21-1h9v1h14v1H83V6h-8Zm-27-2h9v1h-9Z"/>
+      <path fill="#d6aa76" d="M3 4h2V3h4v1h2v4H9v2H5V9H3V7H2V5h1Zm99 0h3V3h3v1h2v5h-2v1h-5V9h-2V6h1Z"/>
+      <path fill="#a36943" d="M5 5h4v3H5Zm99 0h4v3h-4Z"/>
+      <path fill="#eac48e" d="M6 6h2v1H6Zm99 0h2v1h-2Z"/>
+      <path fill="#9ac1b4" d="M13 2h7V1h11v1h-5v1H13Zm52 0h8V1h11v1h-3v1H65Z"/>
+      <path fill="#e5eee2" d="M15 2h6V1h7v1H15Zm54 0h5V1h7v1H69Z"/>
+    </g>
+  </defs>
+  <use href="#log"/>
+  <use href="#log" transform="translate(126 0) rotate(90)"/>
+</svg>

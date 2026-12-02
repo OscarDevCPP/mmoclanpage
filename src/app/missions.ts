@@ -7,9 +7,11 @@ import { skip } from 'rxjs';
 import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
+import { WinterImage } from './winter-image';
+
 const KEY = 'black-talon.missions.presentation.v1';
 @Component({
-  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet, CinematicPlayer], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css', './mission-scenes.css', './missions-static-guide.css']
+  selector: 'app-missions', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgTemplateOutlet, CinematicPlayer, WinterImage], templateUrl: './missions.html', styleUrls: ['./missions.css', './mission-guide.css', './mission-scenes.css', './missions-static-guide.css']
 })
 export class Missions {
   private readonly presentation = inject(PresentationState);

@@ -1,0 +1,42 @@
+/* The shell owns campaign and presentation state. The frame never changes the image box. */
+@media (min-width: 701px) and (forced-colors: none) {
+  .winter-images [data-winter-image] { position: relative; }
+  .winter-images [data-winter-image]::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+  .winter-images [data-winter-image='pine']::after {
+    inline-size: min(19%, calc(5rem * var(--winter-image-scale)));
+    aspect-ratio: 1;
+    background-image: url('./winter-pine.svg');
+  }
+  .winter-images [data-winter-placement^='top-']::after { top: -.65rem; }
+  .winter-images [data-winter-placement^='bottom-']::after { bottom: -.65rem; }
+  .winter-images [data-winter-placement$='-left']::after { left: -.65rem; }
+  .winter-images [data-winter-placement$='-right']::after { right: -.65rem; }
+  .winter-images [data-winter-placement='top-left']::after { transform: rotate(90deg); }
+  .winter-images [data-winter-placement='top-right']::after { transform: rotate(180deg); }
+  .winter-images [data-winter-placement='bottom-right']::after { transform: rotate(-90deg); }
+  .winter-images [data-winter-image='horizontal-log']::after {
+    left: 50%;
+    width: clamp(45%, calc(72% * var(--winter-image-scale)), 90%);
+    aspect-ratio: 112 / 12;
+    transform: translateX(-50%);
+    background-image: url('./winter-log.svg#horizontal');
+  }
+  .winter-images [data-winter-placement='top']::after { top: -.65rem; }
+  .winter-images [data-winter-placement='bottom']::after { bottom: -.65rem; }
+  .winter-images [data-winter-image='vertical-log']::after {
+    top: 50%;
+    height: clamp(45%, calc(85% * var(--winter-image-scale)), 95%);
+    aspect-ratio: 12 / 112;
+    transform: translateY(-50%);
+    background-image: url('./winter-log.svg#vertical');
+  }
+  .winter-images [data-winter-placement='left']::after { left: .2rem; }
+  .winter-images [data-winter-placement='right']::after { right: .2rem; }
+}
