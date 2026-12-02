@@ -1,6 +1,8 @@
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { PresentationState } from './presentation-state';
+import { Winter } from './winter';
+
 import { SiteSearch } from './site-search';
 import { OFFICIAL_SITE_URL } from './site-url';
 import { DOCUMENT, NgOptimizedImage, ViewportScroller } from '@angular/common';
@@ -9,17 +11,20 @@ import { afterNextRender, Component, computed, DestroyRef, inject, signal } from
 
 type Theme = 'system' | 'light' | 'dark';
 const THEME_KEY = 'black-talon.theme';
+// Interruptor manual de la campaña; sin calendario automático.
+const WINTER_ENABLED = false;
 
 @Component({
   selector: 'app-root',
   host: { '(document:keydown.escape)': 'closeNavigation(true)' },
-  imports: [RouterOutlet, RouterLink, NgOptimizedImage, SiteSearch],
+  imports: [RouterOutlet, RouterLink, NgOptimizedImage, SiteSearch, Winter],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   private readonly document = inject(DOCUMENT);
   readonly presentation = inject(PresentationState);
+  readonly winterEnabled = WINTER_ENABLED;
   readonly navigationOpen = signal(false);
   readonly officialSiteUrl = OFFICIAL_SITE_URL;
 

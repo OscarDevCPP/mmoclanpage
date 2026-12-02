@@ -90,3 +90,13 @@ El workflow de `.github/workflows/pages.yml` comprueba pruebas y compilación en
 La ejecución manual obtiene `base_path` de la configuración de Pages: actualmente corresponde a `/mmoclanpage` y el build añade la barra final. Si en el futuro se configura un dominio propio, Pages puede devolver una base vacía, que produce `/`. Esto no configura ni conecta ningún dominio ni DNS. Un cambio de dominio requiere una nueva compilación y publicación y su propia verificación.
 
 Para comprobar localmente la base temporal, ejecuta `npm run build -- --base-href /mmoclanpage/` y sirve el contenido de `dist/black-talon/browser/` montado en `/mmoclanpage/` con índices de directorio, sin fallback SPA. Para raíz, `npm run build` utiliza `/`.
+
+### Ambientación de invierno
+
+La campaña es manual y está apagada por defecto. Para activarla, cambia
+`WINTER_ENABLED` a `true` en `src/app/app.ts` y vuelve a compilar; para
+apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
+crea la capa decorativa. Para retirarla por completo en un solo cambio, elimina
+el import, el elemento `app-winter`, la constante y su propiedad en el shell,
+los archivos `src/app/winter.*` y la prueba de apagado en `src/app/app.spec.ts`.
+No hay que editar las páginas individuales.

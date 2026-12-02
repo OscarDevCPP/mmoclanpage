@@ -1,3 +1,4 @@
+@if (winterEnabled) { <app-winter /> }
 @if (!presentation.active()) {
 <a class="skip-link" [routerLink]="currentPath" fragment="contenido" (click)="focusMain()">Saltar al contenido</a>
 <header class="site-header">

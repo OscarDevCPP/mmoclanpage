@@ -1,0 +1,20 @@
+@if (ready() && !presentation.active()) {
+  <div class="winter" [class.guide]="guide()" aria-hidden="true">
+    <div class="edge left">
+      <svg class="ornament" viewBox="0 0 32 48" shape-rendering="crispEdges">
+        <path fill="#d4a438" d="M14 0h4v4h4v4h-4v4h-4V8h-4V4h4z"/>
+        <path fill="#235a40" d="M14 10h4v4h4v5h4v5h-4v2h6v6h-4v2h6v6H2v-6h6v-2H4v-6h6v-2H6v-5h4v-5h4z"/>
+        <path fill="#a62935" d="M10 21h4v4h-4zm10 8h4v4h-4z"/><path fill="#d4a438" d="M16 29h4v4h-4z"/><path fill="#794b34" d="M12 40h8v6h-8z"/>
+      </svg>
+      @if (snow()) { @for (flake of flakes; track flake) { <b class="flake" [style.--n]="flake">✦</b> } }
+    </div>
+    <div class="edge right">
+      @if (!guide()) {
+        <svg class="ornament" viewBox="0 0 32 48" shape-rendering="crispEdges">
+          <path fill="#d4a438" d="M14 0h4v4h4v4h-4v4h-4V8h-4V4h4z"/><path fill="#235a40" d="M14 10h4v4h4v5h4v5h-4v2h6v6h-4v2h6v6H2v-6h6v-2H4v-6h6v-2H6v-5h4v-5h4z"/><path fill="#a62935" d="M10 21h4v4h-4zm10 8h4v4h-4z"/><path fill="#d4a438" d="M16 29h4v4h-4z"/><path fill="#794b34" d="M12 40h8v6h-8z"/>
+        </svg>
+      }
+      @if (snow()) { @for (flake of flakes; track flake) { <b class="flake" [style.--n]="flake">✦</b> } }
+    </div>
+  </div>
+}

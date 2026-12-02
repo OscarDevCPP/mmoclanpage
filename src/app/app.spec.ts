@@ -467,3 +467,13 @@ describe('Guion aprobado: sorteos', () => {
     fixture.destroy();
   });
 });
+
+describe('Campaña de invierno desactivada', () => {
+  it('no monta decoración en el shell por defecto', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('app-winter')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
+  });
+});
