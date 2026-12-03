@@ -9,14 +9,14 @@
     </div>
   </div>
 }
-<div class="cinema-page reading-page" [class.cinema-active]="!guide()">
+<div class="cinema-page" [class.cinema-active]="!guide()">
   <nav aria-label="Navegación"><a routerLink="/">Inicio</a> / <a routerLink="/actividades">Actividades</a> / Red Wings Academy</nav>
-  <header class="intro"><h1 tabindex="-1">Red Wings Academy</h1></header>
+  <header class="intro"><h1 class="heading heading--page pennant" tabindex="-1"><span>Red Wings Academy</span></h1></header>
   <nav class="index" aria-label="Índice de Red Wings Academy"><ol>@for (section of sections; track section.id) { <li><a routerLink="." [fragment]="section.id">{{ section.title }}</a></li> }</ol></nav>
   <p class="academy-introduction">Red Wings Academy es un espacio de Black Talon donde los miembros comparten lo que saben y aprenden juntos. Para sumarte, puedes proponer temas y coordinar clases en el grupo de WhatsApp de la Academia.</p>
   <button class="icon-button replay" type="button" aria-label="Volver a ver la presentación" title="Volver a ver la presentación" data-tooltip="Volver a ver la presentación" (click)="replay()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="11" rx="1"/><path d="M16 11l5-3v11l-5-3z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="5" r="2"/></svg></button>
   @for (section of sections; track section.id) {
-    <section [id]="section.id" tabindex="-1" class="scene"><h2>{{ section.title }}</h2>
+    <section [id]="section.id" tabindex="-1" class="scene"><h2 class="heading heading--section pennant"><span>{{ section.title }}</span></h2>
       <p>{{ section.text }}</p>
       @if (section.id === 'referentes') {
         @for (scene of guideScenes.slice(4, 7); track scene.id) {

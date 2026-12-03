@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
 import { RaidTurns } from './raid-turns';
 import { PokemonBuildCard } from './pokemon-build';
-import type { GuideDefinition, GuideNoteTone } from './guide-content';
+import type { GuideDefinition, GuideHeadingRole, GuideNoteTone, HeadingAdornment } from './guide-content';
 import type { InlineRun } from './guide-content';
 
 export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, height: number, headerBottom: number) {
@@ -31,6 +31,9 @@ export class GuidePage {
     info: 'Información', recommendation: 'Recomendación', trick: 'Truco', warning: 'Precaución',
   };
   protected noteLabel(tone: GuideNoteTone): string { return this.noteLabels[tone]; }
+  protected headingClasses(role: GuideHeadingRole, adornment?: HeadingAdornment): string {
+    return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
+  }
   readonly guide = input.required<GuideDefinition>();
   private readonly meta = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);

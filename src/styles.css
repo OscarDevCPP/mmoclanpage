@@ -111,12 +111,10 @@ button { cursor: pointer; }
 .identity { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; }
 .identity-portrait { flex: none; padding: 5px; background: var(--border); clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 8px 4px); }
 .identity img { display: block; width: 120px; height: 120px; object-fit: cover; }
-.identity h1 { font-family: var(--font-title); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: .35rem 0; }
-.identity h1 span { color: var(--accent-text); }
+.heading--identity span { color: var(--accent-text); }
 .identity p { color: var(--muted); font-size: .85rem; }
 .identity .identity-intro { max-width: 60ch; margin-block: .6rem; color: var(--text); font-size: 1rem; }
 section + section { margin-top: 3rem; }
-section h2 { font-family: var(--font-title); text-transform: uppercase; font-size: 1.7rem; border-bottom: 2px solid var(--accent-text); padding-bottom: .4rem; margin-bottom: 1.2rem; }
 .prose { max-inline-size: var(--reading-measure); }
 .prose p { line-height: 1.7; margin-bottom: 1rem; }
 .roster { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
@@ -146,7 +144,6 @@ footer { color: var(--muted); }
   .page-wrap { padding-block: 1.25rem 2rem; }
   .identity { gap: 1rem; margin-bottom: 2rem; }
   .identity img { width: 82px; height: 82px; }
-  .identity h1 { font-size: 1.7rem; }
   .roster { gap: 1.25rem .5rem; }
   .roster figure { flex: 1 1 120px; }
   .activity-list { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -189,39 +186,55 @@ app-missions .papers button[aria-pressed="true"]:not(:focus-visible) { outline: 
 :root:not([data-js]) app-resources .cinematic { display: none; }
 :root[data-js] app-resources .compendium.cinema-active { display: none; }
 
-/* Permanent Black Talon art. Fixed-size repeats preserve the original pixel motif. */
+/* Visual roles are independent of HTML heading level and ornament. */
+.heading {
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.heading--page {
+  --pennant-width: clamp(2.4rem, 6vw, 3.3rem);
+  margin-block: .35rem .75rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+.heading--identity { margin-block: .35rem; font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
+.heading--section { margin-block-end: .85rem; font-size: clamp(1.45rem, 1.3rem + .65vw, 1.9rem); }
+.heading--subsection { --pennant-width: 1.2rem; margin-block: 1.1em .45em; font-size: 1.2em; }
+.heading--card { margin-block: .65rem .55rem; font-size: clamp(1.35rem, 1.2rem + .8vw, 1.9rem); }
+.heading--build { font-size: 1.08rem; }
+.heading--note { font-size: 1.1em; line-height: 1.4; }
+.heading--toc, .heading--sources { margin-block-end: .55rem; font-size: 1.3rem; }
+.heading--step { margin-block: .5rem 1rem; font-size: clamp(1.3rem, 1.2rem + .55vw, 1.65rem); }
+.heading--category { font-size: 1.5em; }
+.heading--chapter { font-size: 1.2em; }
+.heading--letter { font-size: 2.15rem; color: var(--accent-text); }
+.heading--term { font-size: 1.45rem; }
+
+/* Permanent art is opt-in. Empty pseudo-elements add no accessible text. */
 @media (forced-colors: none) {
-  app-home > section > h2:has(+ .talon-strip) {
-    border-bottom: 0;
-    padding-block-end: 0;
-    margin-bottom: 0;
+  .pennant {
+    display: flex;
+    align-items: center;
+    gap: .45em;
   }
-  app-activities > h1:has(+ .talon-strip) {
-    margin-block-end: 0;
+  .pennant > span { min-inline-size: 0; }
+  .pennant::after {
+    content: '';
+    flex: none;
+    inline-size: var(--pennant-width, 1.55rem);
+    aspect-ratio: 46 / 27;
+    background: url('./art/talon-banner.svg') no-repeat center / contain;
   }
-  app-memories .cinema-page > header.intro:has(+ .talon-strip) {
-    padding-block-end: 0;
+  .pennant-strip::after {
+    content: '';
+    display: block;
+    block-size: 20px;
+    margin-block-start: 1px;
+    background: url('./art/talon-banner.svg') space no-repeat left center / auto 20px;
   }
-}
-.talon-strip {
-  block-size: 20px;
-  margin-block: 1px .85rem;
-  background: url('./art/talon-banner.svg') space no-repeat left center / auto 20px;
-}
-/* Reading roots opt in once. Only their title and first direct heading of each
-   main section qualify; procedural steps, nested sections and album cards do not. */
-@media (forced-colors: none) {
-  :is(.reading-page, .reading-album):not(:root[data-js] .cinema-active) > header:not(:has(+ .talon-strip)) > h1:not(:has(+ .talon-strip)) {
-    padding-inline-start: clamp(3rem, 7vw, 4rem);
-    background: url('./art/talon-banner.svg') no-repeat left center / clamp(2.4rem, 6vw, 3.3rem) auto;
-    overflow-wrap: anywhere;
-  }
-  .reading-page:not(:root[data-js] .cinema-active) > section:not(.guide-step) > :is(h2, h3):not(:is(h2, h3) ~ :is(h2, h3), :has(+ .talon-strip)) {
-    padding-inline-start: 2rem;
-    background: url('./art/talon-banner.svg') no-repeat left .12em / 1.55rem auto;
-    overflow-wrap: anywhere;
-  }
-}
-@media (forced-colors: active) {
-  .talon-strip { display: none; }
+  .intro.pennant-strip::after { margin-block-end: .85rem; }
 }

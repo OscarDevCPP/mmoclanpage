@@ -14,7 +14,7 @@
           </span>
         }
       </span>
-      <span class="build-name">{{ build().name }}</span>
+      <span class="build-name heading heading--build">{{ build().name }}</span>
       <span class="chevron" aria-hidden="true"></span>
       <span class="build-preview">
         <span class="preview-field">
@@ -35,7 +35,7 @@
   </details>
 } @else {
   <article class="build">
-    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name">{{ build().name }}</h3></header>
+    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name heading heading--build">{{ build().name }}</h3></header>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </article>
 }

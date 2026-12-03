@@ -1,5 +1,5 @@
 import { GUIDE_CATALOG } from './guide-catalog';
-import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideSection, InlineRun, GuideHeadingRole, HeadingAdornment } from './guide-content';
 
 const guide = GUIDE_CATALOG.showdown;
 const urls = {
@@ -25,7 +25,7 @@ const link = (text: string, href: string, fragment?: string): InlineRun => ({ te
 type Run = InlineRun | string;
 const runs = (items: readonly Run[]) => items.map(item => typeof item === 'string' ? text(item) : item);
 const p = (id: string, ...items: Run[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(items) });
-const h = (id: string, title: string, level: 2 | 3 = 3): GuideBlock => ({ kind: 'heading', id, level, runs: [text(title)] });
+const h = (id: string, title: string, level: 2 | 3 | 4, role: GuideHeadingRole, adornment?: HeadingAdornment): GuideBlock => ({ kind: 'heading', id, level, role, adornment, runs: [text(title)] });
 const list = (id: string, ordered: boolean, items: Run[][]): GuideBlock => ({
   kind: 'list', id, ordered, items: items.map((item, i) => ({ id: `${id}-${i + 1}`, runs: runs(item) })),
 });
@@ -45,17 +45,17 @@ const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> =
   ],
   'preparar-equipo': [
     p('builder-empezar', 'Abre el ', link('Teambuilder', urls.builder), ' y pulsa ', label('New Team'), '. En ', label('Format'), ', elige la tier que vas a jugar. Para el ejemplo de ', link('Construcción de equipos', GUIDE_CATALOG.teambuilding.path, 'equipo-de-ejemplo'), ', selecciona ', label('[Gen 5] PokeMMO OU'), ', no un OU del simulador original.'),
-    h('importar-un-equipo', 'Importar y exportar un equipo'),
+    h('importar-un-equipo', 'Importar y exportar un equipo', 3, 'subsection'),
     list('pasos-importacion', true, [
       ['Abre el ', link('PokéPaste del ejemplo', urls.paste), ' y copia el texto de los seis Pokémon. En el equipo nuevo, pulsa ', label('Import/Export'), ', pega el texto completo y pulsa ', label('Save'), '.'],
       ['Comprueba que estén los seis con sus objetos. Pulsa ', label('Validate'), ' para comprobar el borrador en el formato seleccionado. Si hay un aviso, lee qué Pokémon, objeto o regla señala antes de cambiar nada. Que el simulador lo acepte no confirma la disponibilidad ni la legalidad en el juego.'],
       ['Para exportar, vuelve a ', label('Import/Export'), ' y copia el texto. Puedes guardarlo como respaldo o enviarlo a un amigo. No hace falta subir el equipo para tener una copia. Si decides subirlo al servidor, consulta las ', link('opciones de privacidad', urls.privacy), ' antes de compartirlo.'],
     ]),
     image('captura-importar', 'import', 635, 274, 'Editor Import/Export con texto de sets pegado y el botón Save encima.', 'Pega el texto entero del equipo en Import/Export y usa Save para volver a la lista de los seis.'),
-    h('armar-desde-cero', 'Armar o modificar un set'),
+    h('armar-desde-cero', 'Armar o modificar un set', 3, 'subsection'),
     p('editar-set', 'Pulsa ', label('Add Pokémon'), ' y busca el integrante. En su ficha puedes elegir el objeto (', label('Item'), '), la habilidad (', label('Ability'), ') y hasta cuatro movimientos (', label('Moves'), '). En ', label('Stats'), ' ajusta naturaleza, IV y el ', term('spread', 'spread'), '. Si vas a experimentar, conserva una copia del ', term('set', 'set'), ' original para poder comparar.'),
     { kind: 'subsection', id: 'tabla-de-tipos', blocks: [
-      h('tabla-de-tipos-titulo', 'Revisar la defensa del equipo'),
+      h('tabla-de-tipos-titulo', 'Revisar la defensa del equipo', 4, 'subsection'),
       p('leer-tabla', 'Con el equipo listo, pulsa ', label('Type Chart'), ' para abrir ', label('Defensive Coverage'), '. Cada fila representa un tipo de ataque. ', label('Weak'), ' cuenta los miembros débiles y ', label('Resist'), ' agrupa resistencias e inmunidades. Mira las casillas individuales: en la fila Hielo, Garchomp y Dragonite reciben ×4 y Virizion ×2.'),
       image('captura-tipos', 'types', 642, 505, 'Matriz defensiva de seis Pokémon. En la fila Hielo hay dos casillas ×4 y una ×2; Weak muestra 3.', 'En la fila ICE, compara las casillas de cada Pokémon, no solo el total de Weak. La tabla no comprueba si un Pokémon puede entrar ante todos los movimientos de un rival.'),
     ] },
@@ -81,11 +81,11 @@ const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> =
 };
 
 export const SHOWDOWN_SECTIONS: readonly GuideSection[] = guide.contents.map(({ id, title }) => ({
-  id, blocks: [h(`${id}-titulo`, title, 2), ...body[id]],
+  id, blocks: [h(`${id}-titulo`, title, 2, 'section', 'pennant'), ...body[id]],
 }));
 
 export const SHOWDOWN_SOURCES: readonly GuideBlock[] = [
-  h('showdown-fuentes-titulo', 'Fuentes y capturas', 2),
+  h('showdown-fuentes-titulo', 'Fuentes y capturas', 2, 'sources'),
   list('showdown-fuentes', false, [
     [link('Anuncio original de suhleam en el foro de PokeMMO', urls.announcement), ': origen del simulador y adaptación del motor.'],
     [link('Pantalla de acceso', urls.play), ' y ', link('Teambuilder', urls.builder), ': capturas realizadas el 28 de noviembre de 2026.'],

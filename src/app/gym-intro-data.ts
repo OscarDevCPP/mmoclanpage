@@ -2,7 +2,7 @@ import { GUIDE_CATALOG } from './guide-catalog';
 import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
 import { STATS, type PokemonBuild, type Stat, type NumericRequirement, type Requirement } from './pokemon-build';
 const run = (text: string): InlineRun[] => [{ text, marks: [] }];
-const heading = (id: string, text: string): GuideBlock => ({ kind: 'heading', id, level: 2, runs: run(text) });
+const heading = (id: string, text: string): GuideBlock => ({ kind: 'heading', id, level: 2, role: 'section', adornment: 'pennant', runs: run(text) });
 const paragraph = (id: string, text: string): GuideBlock => ({ kind: 'paragraph', id, runs: run(text) });
 const exact = <T>(value: T): Requirement<T> => ({ kind: 'exact', value });
 const unknown = { kind: 'unknown' } as const;
@@ -46,7 +46,7 @@ export const GYM_SECTIONS: GuideSection[] = [
     route('teselia', 'Teselia · 5 líderes y dos entrenadores extra', ['Ciudad Gres, líder de Agua: apertura estándar. No cures.', 'Ciudad Gres, líder de Planta: usa los dos Typhlosion. No cures.', 'Ciudad Gres, líder de Fuego: usa Typhlosion y Blastoise.', 'Ciudad Teja: gimnasio Hielo.', 'Ciudad Fayenza: gimnasio Tierra.', 'Ruta 13: primer entrenador rico extra; usa Rapidez de Typhlosion.', 'Ruta 13: segundo entrenador rico extra; usa Rapidez de Typhlosion.']),
     paragraph('ruta-limites', 'Los gimnasios de Ciudad Canal y Ciudad Puntaneva tienen atajos por teletransporte, pero quedan fuera de esta ruta, al igual que Ciudad Corazón, por posibles rivales con Absorbe Fuego. Ciudad Porcelana y Ciudad Esmalte son alternativas opcionales. La composición rival puede exigir adaptarse.') ] },
 ];
-export const GYM_FOOTER: GuideBlock[] = [heading('fuentes-h', 'Fuentes'), { kind: 'list', id: 'fuentes-lista', ordered: false, items: [
+export const GYM_FOOTER: GuideBlock[] = [{ kind: 'heading', id: 'fuentes-h', level: 2, role: 'sources', runs: run('Fuentes') }, { kind: 'list', id: 'fuentes-lista', ordered: false, items: [
   ['ChihuahuanRaven — Easy Gym Rerun Guide', 'https://forums.pokemmo.com/index.php?/topic/172877-chihuahuanravens-easy-gym-rerun-guide/'],
   ['MMO Breeder — Ruta de Estallido de ChihuahuanRaven', 'https://mmobreeder.com/guides/money-making/chihuahuanraven-gym-rerun'],
   ['PokeMMO Support — Revanchas de entrenadores y líderes', 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches'],

@@ -11,7 +11,7 @@
 }
 <div class="compendium" [class.cinema-active]="!guide()">
   <header>
-    <h1 tabindex="-1">El Compendio</h1>
+    <h1 class="heading heading--page" tabindex="-1">El Compendio</h1>
     <p>Recopilación de conocimientos prácticos con mucho cariño para la comunidad</p>
     <p>Reunimos conocimientos y guías para aprender, consultar y repasar juntos.</p>
     <button class="icon-button replay" type="button" aria-label="Volver a ver la presentación del Compendio" title="Volver a ver la presentación del Compendio" data-tooltip="Volver a ver la presentación del Compendio" (click)="replay()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="11" rx="1"/><path d="M16 11l5-3v11l-5-3z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="5" r="2"/></svg></button>
@@ -19,11 +19,11 @@
   <nav aria-label="Contenido del Compendio">
     @for (category of categories; track category.id) {
       <details class="category" [id]="category.id" open>
-        <summary><h2>Guías de {{ category.name }}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <summary><h2 class="heading heading--category">Guías de {{ category.name }}</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         @for (entry of category.guides; track entry.path) {
           <div class="chapter">
             <div class="chapter-header">
-              <h3><button type="button" class="chapter-toggle" [attr.aria-expanded]="openChapters().has(entry.path)" [attr.aria-controls]="entry.topicsId" (click)="toggleChapter(entry.path)">{{ entry.title }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+              <h3 class="heading heading--chapter"><button type="button" class="chapter-toggle" [attr.aria-expanded]="openChapters().has(entry.path)" [attr.aria-controls]="entry.topicsId" (click)="toggleChapter(entry.path)">{{ entry.title }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
               <a class="icon-button chapter-view" [routerLink]="entry.path" [attr.aria-label]="'Ver ' + entry.title" [attr.title]="'Ver ' + entry.title" [attr.data-tooltip]="'Ver ' + entry.title"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
             </div>
             <ul [id]="entry.topicsId" [hidden]="!openChapters().has(entry.path)">@for (item of entry.contents; track item.id) { <li><a [routerLink]="entry.path" [fragment]="item.id">{{ item.title }}</a></li> }</ul>

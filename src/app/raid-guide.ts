@@ -27,10 +27,10 @@ const list = (id: string, values: readonly (string | readonly InlineRun[])[], or
   kind: 'list', id, ordered, items: values.map((value, index) => ({ id: `${id}-${index}`, runs: typeof value === 'string' ? [text(value)] : value })),
 });
 const section = (topic: GuideDefinition['contents'][number], ...blocks: GuideBlock[]): GuideSection => ({
-  id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, runs: [text(topic.title)] }, ...blocks],
+  id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, role: 'section', adornment: 'pennant', runs: [text(topic.title)] }, ...blocks],
 });
 const sources = (...blocks: GuideBlock[]): readonly GuideBlock[] => [
-  { kind: 'heading', id: 'referencias', level: 2, runs: [text('Fuentes')] }, ...blocks,
+  { kind: 'heading', id: 'referencias', level: 2, role: 'sources', runs: [text('Fuentes')] }, ...blocks,
   paragraph('fecha-fuentes', 'Fuentes consultadas el ', { text: '29 de noviembre de 2026', marks: [{ kind: 'time', datetime: TEXT_DATE }] }, '.'),
 ];
 

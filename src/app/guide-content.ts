@@ -11,8 +11,11 @@ export type InlineMark =
   | { readonly kind: 'link'; readonly href: string; readonly fragment?: string };
 export interface InlineRun { readonly text: string; readonly marks: readonly InlineMark[]; }
 export type GuideNoteTone = 'info' | 'recommendation' | 'trick' | 'warning';
+export type GuideHeadingRole = 'section' | 'subsection' | 'sources';
+export type HeadingAdornment = 'pennant' | 'pennant-strip';
 export type GuideBlock =
-  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly runs: readonly InlineRun[] }
+  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[] }
+  | { readonly kind: 'note-title'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'list'; readonly id: string; readonly ordered: boolean; readonly items: readonly { readonly id: string; readonly runs: readonly InlineRun[] }[] }
   | { readonly kind: 'image'; readonly id: string; readonly src: string; readonly alt: string; readonly width: number; readonly height: number; readonly caption: string; readonly layout: 'wide' | 'aside' }

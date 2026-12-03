@@ -2,7 +2,6 @@
 .mission-static-guide .introduction { margin-top: 0; }
 .mission-static-guide .introduction p, .mission-static-guide .step-copy p, .mission-static-guide .step-copy li { max-inline-size: var(--reading-measure); font: max(1.0625rem, var(--body-size))/1.7 var(--font-body); }
 .mission-static-guide .guide-step .step-number { display: block; font: bold clamp(3rem, 6vw, 5rem)/1 var(--font-title); color: var(--accent-text); }
-.mission-static-guide .guide-step h2 { margin-top: .5rem; }
 .mission-static-guide .guide-step figure { min-width: 0; margin: 1.5rem 0 0; }
 .mission-static-guide .guide-step figcaption { margin-top: .6rem; font: .95rem/1.5 var(--font-body); }
 .mission-static-guide .guide-step .weekly-scene, .mission-static-guide .guide-step .post-scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }

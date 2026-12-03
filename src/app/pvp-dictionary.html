@@ -1,12 +1,12 @@
-<article class="dictionary reading-page">
+<article class="dictionary">
   <header class="dictionary-header">
     <a routerLink="/compendio" fragment="pvp">Volver al Compendio</a>
-    <h1>{{ guide.title }}</h1>
+    <h1 class="heading heading--page pennant"><span>{{ guide.title }}</span></h1>
     <p>¿Qué significa lo que acabas de leer en el chat? Busca una palabra, una abreviatura o una expresión del competitivo de PokeMMO.</p>
   </header>
 
   <section class="lookup" id="buscar-terminos" tabindex="-1" aria-labelledby="buscar-titulo">
-    <h2 id="buscar-titulo"><label for="dictionary-query">Buscar términos</label></h2>
+    <h2 class="heading heading--section pennant" id="buscar-titulo"><span><label for="dictionary-query">Buscar términos</label></span></h2>
     <div class="search-row" role="search" aria-labelledby="buscar-titulo">
       <input #search id="dictionary-query" type="search" autocomplete="off" spellcheck="false"
         placeholder="Ej.: wincon, estalear o 2HKO" [value]="query()" (input)="query.set(search.value)">
@@ -19,7 +19,7 @@
 
   <div class="lookup-layout">
     <nav class="letter-index" aria-label="Índice alfabético">
-      <h2>Índice A–Z</h2>
+      <h2 class="heading heading--toc">Índice A–Z</h2>
       <ul>
         @for (group of groups(); track group.id) {
           <li>
@@ -41,7 +41,7 @@
         @if (group.entries.length) {
           <section class="letter-group" [id]="group.id" tabindex="-1" [attr.aria-label]="group.letter === '#' ? 'Números' : 'Letra ' + group.letter">
             <div class="letter-bar">
-              <h2>{{ group.letter === '#' ? '0–9' : group.letter }}</h2>
+              <h2 class="heading heading--letter">{{ group.letter === '#' ? '0–9' : group.letter }}</h2>
               <button class="back-to-search" type="button" (click)="returnToSearch(search)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                 Volver al buscador
@@ -49,7 +49,7 @@
             </div>
             @for (entry of group.entries; track entry.id) {
               <article class="entry" [id]="entry.id" tabindex="-1" [attr.aria-labelledby]="'term-' + entry.id">
-                <h3 [id]="'term-' + entry.id">{{ entry.term }}</h3>
+                <h3 class="heading heading--term" [id]="'term-' + entry.id">{{ entry.term }}</h3>
                 <a class="permalink" [routerLink]="[]" [fragment]="entry.id" (click)="followFragment($event, entry.id)" [attr.aria-label]="'Enlace directo a ' + entry.term">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.7-5.7L12 6m0 12-2.3 2.2A4 4 0 0 1 4 14.5l4-4a4 4 0 0 1 6 .5"/></svg>
                 </a>

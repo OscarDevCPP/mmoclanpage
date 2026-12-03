@@ -1,13 +1,13 @@
 import { GUIDE_CATALOG } from './guide-catalog';
 import type { FARMING_BASICS_GLOSSARY } from './farming-basics-glossary';
-import type { GuideBlock, GuideNoteTone, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideNoteTone, GuideSection, InlineRun, GuideHeadingRole, HeadingAdornment } from './guide-content';
 
 const plain = (text: string): InlineRun => ({ text, marks: [] });
 const strong = (text: string): InlineRun => ({ text, marks: [{ kind: 'strong' }] });
 const term = (key: keyof typeof FARMING_BASICS_GLOSSARY, label: string = key): InlineRun => ({ text: label, marks: [{ kind: 'glossary', term: key }] });
 const link = (text: string, href: string): InlineRun => ({ text, marks: [{ kind: 'link', href }] });
 const runs = (parts: readonly (string | InlineRun)[]) => parts.map(part => typeof part === 'string' ? plain(part) : part);
-const heading = (id: string, label: string, level: 2 | 3 = 3): GuideBlock => ({ kind: 'heading', id, level, runs: [plain(label)] });
+const heading = (id: string, label: string, level: 2 | 3 | 4, role: GuideHeadingRole, adornment?: HeadingAdornment): GuideBlock => ({ kind: 'heading', id, level, role, adornment, runs: [plain(label)] });
 const paragraph = (id: string, ...parts: (string | InlineRun)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(parts) });
 const note = (id: string, tone: GuideNoteTone, title: string, ...parts: (string | InlineRun)[]): GuideBlock => ({
   kind: 'tip', id, tone, title, runs: runs(parts),
@@ -18,7 +18,7 @@ const list = (id: string, items: readonly (readonly (string | InlineRun)[])[]): 
 
 type Topic = typeof GUIDE_CATALOG.farmingBasics.contents[number];
 const section = ({ id, title }: Topic, ...blocks: GuideBlock[]): GuideSection => ({
-  id, blocks: [{ kind: 'heading', id: `${id}-titulo`, level: 2, runs: [plain(title)] }, ...blocks],
+  id, blocks: [{ kind: 'heading', id: `${id}-titulo`, level: 2, role: 'section', adornment: 'pennant', runs: [plain(title)] }, ...blocks],
 });
 const [start, rematches, progress, next] = GUIDE_CATALOG.farmingBasics.contents;
 
@@ -34,7 +34,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
   ),
   section(rematches,
     paragraph('revanchas-inicio', 'Al terminar tu primera región, prueba una ', term('revancha'), ' con un entrenador que ya conozcas. Si puedes ganar con los Pokémon que llevas, ya puedes ahorrar. No hace falta comprar otro equipo ni usar una ', term('Moneda Amuleto'), '.'),
-    heading('entrenadores-tipos', 'Primero, los entrenadores normales'),
+    heading('entrenadores-tipos', 'Primero, los entrenadores normales', 3, 'subsection'),
     paragraph('entrenadores-elegir', 'Busca el icono de revancha sobre un entrenador al que ya hayas derrotado. Elige combates que puedas ganar con seguridad y cura gratis en un Centro Pokémon si lo necesitas.'),
     paragraph('entrenadores-espera', 'Para volver a retar al mismo entrenador, deben cumplirse dos condiciones:'),
     list('entrenadores-condiciones', [
@@ -42,21 +42,21 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
       ['Que hayas vencido a otros cinco ', term('entrenadores elegibles'), '.'],
     ]),
     note('entrenadores-tanda', 'trick', 'Haz una tanda de seis', 'Repite el mismo orden cuando termine la espera. Así, entre una victoria y la siguiente contra cada entrenador, habrás vencido a los otros cinco.'),
-    heading('entrenadores-mejora', 'Cuando quieras hacer las rondas más rápido'),
+    heading('entrenadores-mejora', 'Cuando quieras hacer las rondas más rápido', 3, 'subsection'),
     paragraph('entrenadores-cloyster', strong('Cloyster.'), ' Cuando hayas ahorrado algo, puedes criar un Shellder con Encadenado y entrenarlo en tus rondas. No hace falta esperar al nivel 100: empieza con los rivales que ya puedas vencer.'),
     list('entrenadores-cloyster-uso', [
       [strong('Ataque principal: Carámbano.'), ' Con Encadenado da cinco golpes sin Dados Trucados y puede rematar a un rival con ', term('Robustez'), '. Surf puede servir contra otros rivales.'],
       [strong('Una meta, no un requisito.'), ' Las configuraciones rápidas suelen usar a Cloyster al nivel 100, con Ataque y Velocidad entrenados y Cinta Elegida. No todos los rivales tienen el mismo nivel ni se derrotan con un solo Pokémon.'],
     ]),
     paragraph('entrenadores-cloyster-progreso', 'Puedes reutilizarlo en otra región cuando su límite de nivel te permita llevarlo.'),
-    heading('lideres-tipo', 'Después, los líderes de gimnasio'),
+    heading('lideres-tipo', 'Después, los líderes de gimnasio', 3, 'subsection'),
     paragraph('lideres-desbloqueo', 'Cuando venzas al ', term('Alto Mando'), ' de una región, podrás volver a retar a los líderes de sus gimnasios. Habla con el líder para saber si está disponible: aquí no hay icono. Después de ganarle, espera ', strong('18 horas'), ' y derrota a otros cinco entrenadores elegibles. Las revanchas de entrenadores normales también te ayudan a cumplir ese requisito.'),
     paragraph('lideres-equipo', 'Estas revanchas son en ', term('dobles'), '. Prueba con tu equipo de historia y no te preocupes si el combate tarda más. Si todavía no puedes ganar sin depender de ', term('consumibles'), ', sigue ahorrando con entrenadores normales y vuelve más adelante.'),
   ),
   section(progress,
     paragraph('equipo-criterio', 'Cuando termines una tanda, guarda parte del premio y sigue con la siguiente región. No hace falta volver a pelear con todo el mundo. Deja los cosméticos para después y gasta solo si una mejora te ayuda a superar varios combates.'),
     paragraph('equipo-limite', 'Si un rival te frena a menudo, busca un compañero que pueda enfrentarlo. Antes de comprar uno, mira el ', term('límite de nivel'), ' en la tarjeta de entrenador: el Pokémon que te ayudó a ganar una Liga quizá tenga un nivel demasiado alto para acompañarte al inicio de la siguiente región.'),
-    heading('equipo-asequibles', 'Por dónde empezar'),
+    heading('equipo-asequibles', 'Por dónde empezar', 3, 'subsection'),
     list('equipo-ejemplos', [
       [strong('Gyarados.'), ' Si ya tienes un Magikarp, puedes entrenarlo y aprovechar su evolución. Cascada le da un ataque de Agua y Colmillo Hielo le permite enfrentarse a rivales distintos.'],
       [strong('Krookodile.'), ' En Teselia puedes empezar con Sandile y entrenarlo conforme avanzas. Si tiene Autoestima, su Ataque sube cada vez que debilita a un rival; Triturar y Terremoto son opciones cuando los tenga disponibles.'],
@@ -70,22 +70,22 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
       paragraph('equipo-ajustes', 'Como punto de partida, Gyarados y Krookodile pueden ser Firmes para pegar más fuerte o Alegres para ganar Velocidad. Gyarados puede usar Danza Dragón con Intimidación sin tener que buscar Autoestima. Para Gallade, elige entre Firme y Alegre; para Starmie, entre Modesta y Miedosa, según priorices el daño o la Velocidad.'),
       paragraph('equipo-ev-sin-nivel', 'Para entrenar EV sin ganar experiencia, puedes usar vitaminas o el objeto Training Link. Si no te importa subir niveles, puedes ahorrar entrenando mientras avanzas.'),
       note('equipo-ev-soporte', 'warning', 'Si encargas el entrenamiento', 'Elige a alguien de confianza y deja por escrito los EV, el nivel que debe conservar, el precio y el plazo. Si no te devuelven el Pokémon, guarda el acuerdo y presenta un reporte siguiendo las ', link('instrucciones de soporte sobre intercambios', 'https://support.pokemmo.com/knowledgebase/article/assets-lost'), '. La devolución no está garantizada.'),
-      heading('equipo-alternativas', 'Otros Pokémon que puedes considerar'),
+      heading('equipo-alternativas', 'Otros Pokémon que puedes considerar', 4, 'subsection'),
       list('equipo-alternativas-pokemon', [
         [strong('Excadrill.'), ' Alternativa física de Teselia si te falta un atacante de Tierra y Acero. Terremoto y Avalancha son opciones para cuando los tengas disponibles. Si Krookodile ya cubre lo que necesitas, no hace falta invertir en ambos.'],
         [strong('Porygon-Z.'), ' Atacante especial que algunos jugadores preparan con Adaptable, Triataque y movimientos como Rayo o Bola Sombra. Puede servir para varias historias, pero compara el coste de evolucionarlo o comprarlo ya hecho; no lo necesitas para avanzar.'],
       ]),
     ] },
-    heading('eventos-motivo-titulo', 'Qué ganas al completar las cinco regiones'),
+    heading('eventos-motivo-titulo', 'Qué ganas al completar las cinco regiones', 3, 'subsection'),
     paragraph('eventos-motivo', 'Cada región que terminas te deja más lugares para hacer revanchas y participar en eventos. De camino, captura especies que aún no tengas en la Pokédex. Algunas actividades que se abren después de la historia piden capturas registradas con tu ', term('EO'), '; comprar el Pokémon no sustituye esa captura.'),
     paragraph('eventos-fechas', 'Halloween, Navidad y Año Nuevo Lunar suelen caer entre finales de octubre y los primeros meses del año. Guarda algo de lo que ganes para las Poké Balls, curas u otros recursos que te pidan.'),
     note('eventos-nota', 'info', 'Consulta el anuncio de cada edición', 'Las fechas y los requisitos cambian. No todos los eventos te piden completar las cinco regiones. Aun así, tener más zonas desbloqueadas te da más opciones.'),
   ),
   section(next,
     paragraph('metodos-cuando', 'Si las revanchas con tu equipo actual te permiten seguir avanzando, no tienes prisa por cambiar de método. Cuando tengas algo ahorrado, decide qué prefieres: combatir más rápido o probar otra forma de ganar dinero.'),
-    heading('metodos-basicos', 'Si quieres alternar con las revanchas'),
+    heading('metodos-basicos', 'Si quieres alternar con las revanchas', 3, 'subsection'),
     paragraph('metodos-basicos-intro', 'Prueba ', term('Día de Pago'), ' y ', term('Recogida'), ' si ya tienes un Meowth con ese movimiento y esa habilidad. Puedes ganar algo mientras esperas a tus entrenadores habituales. Para sacar más partido al método, tendrás que entrenarlo y elegir bien los encuentros.'),
-    heading('equipo-gimnasios-titulo', 'Si quieres hacer más gimnasios en menos tiempo'),
+    heading('equipo-gimnasios-titulo', 'Si quieres hacer más gimnasios en menos tiempo', 3, 'subsection'),
     paragraph('equipo-transicion', 'Si vas a criar o comprar tus primeras piezas, empieza por la ', link('introducción a las revanchas de gimnasio', GUIDE_CATALOG.gymIntro.path), '. Ahí encontrarás cómo se preparan y por qué se usan juntos. Puedes empezar con una sola pieza y seguir haciendo revanchas con el resto de tu equipo de historia.'),
     list('equipo-gimnasios-piezas', [
       [strong('Typhlosion con Estallido.'), ' Es el primer atacante que puedes preparar si te interesa ese equipo. Estallido hace más daño con los PS llenos; la estrategia básica usa dos Typhlosion. Cuando el tuyo llegue al nivel 100, te seguirá sirviendo si encaja con la configuración de la guía.'],
@@ -94,7 +94,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
     ]),
     paragraph('equipo-siguiente', 'Practica primero con ese equipo básico. Cuando tengas las cinco regiones completadas, conozcas el orden de los turnos en dobles y puedas resolver combates que no salen como esperabas, pasa a ', link('Los seis pilares', GUIDE_CATALOG.pve.path), ': es una estrategia avanzada, no un requisito para empezar a ahorrar.'),
     { kind: 'disclosure', id: 'metodos-detalles', title: 'Ver otros métodos intermedios y avanzados', blocks: [
-      heading('metodos-intermedios', 'Intermedios: equipo o insumos específicos'),
+      heading('metodos-intermedios', 'Intermedios: equipo o insumos específicos', 4, 'subsection'),
       list('metodos-intermedios-lista', [
         [strong('Día de Pago, Recogida y pesca en Teselia.'), ' La variante de Bahía Arenisca suma objetos de pesca, pero necesita Supercaña y un Pokémon entrenado. Completar Teselia abre esta variante; no necesitas hacerla para pasar la región. ', link('Referencia de Bahía Arenisca', 'https://mmobreeder.com/es/guides/money-making#pay-day'), '.'],
         [strong('Moneda Amuleto y Piedraeterna.'), ' Prepara un Pokémon con ', term('Cacheo'), ' y otro con ', term('Ladrón'), ', o uno que reúna ambos. Las monedas las pueden llevar Meowth salvajes y la Piedraeterna, por ejemplo, Geodude y Graveler. Comprueba los encuentros actuales de tu zona antes de preparar el equipo. ', link('Referencia para Moneda Amuleto', 'https://pikammo.fr/Pokemmo/en/money/farming'), '.'],
@@ -102,7 +102,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
         [strong('Ditto para crianza.'), ' Necesitas un Pokémon de captura, Poké Balls y compradores; no todos los Ditto se venden al mismo precio. ', link('Referencia para capturar Ditto', 'https://mmobreeder.com/es/guides/money-making#ditto'), '.'],
         [strong('Bayas y Gracídeas en Teselia.'), ' El cultivo requiere insumos y atención a los horarios de riego y cosecha. La Gracídea es una flor, no una baya. Completar Teselia te permite acceder a más parcelas; comprueba los costes y los precios antes de plantar. ', link('Referencia comunitaria de Gracídeas', 'https://crescentschaos.github.io/pokemmo-resources/tools/farming/gracidea/'), '.'],
       ]),
-      heading('metodos-avanzados', 'Avanzados: especialización o más capital'),
+      heading('metodos-avanzados', 'Avanzados: especialización o más capital', 4, 'subsection'),
       list('metodos-avanzados-lista', [
         [strong('Gimnasios optimizados y revanchas del Alto Mando.'), ' Los gimnasios rápidos requieren un equipo preparado para dobles. Las ligas usan estrategias distintas y pueden gastar más en curas. ', link('Estrategia comunitaria del Alto Mando', 'https://forums.pokemmo.com/index.php?/topic/196709-tsinna-e4-rerun-20-an-in-depth-guide-to-elite-4-reruns-post-nerf/'), '.'],
         [strong('Rojo (Red).'), ' Es una revancha de posjuego en el Monte Plateado. Déjala para cuando hayas superado las ligas y completado la Pokédex Nacional de capturas propias que exige el acceso.'],
@@ -115,7 +115,7 @@ export const FARMING_BASICS_SECTIONS: readonly GuideSection[] = [
 ];
 
 export const FARMING_BASICS_FOOTER: readonly GuideBlock[] = [
-  { kind: 'heading', id: 'fuentes-titulo', level: 2, runs: [plain('Fuentes')] },
+  { kind: 'heading', id: 'fuentes-titulo', level: 2, role: 'sources', runs: [plain('Fuentes')] },
   paragraph('fuentes-fecha', 'Consulta: ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '.'),
   list('fuentes-lista', [
     [link('PokeMMO Support: revanchas de entrenadores y líderes', 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches')],

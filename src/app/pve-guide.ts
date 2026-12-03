@@ -10,6 +10,8 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         "kind": "heading",
         "id": "pve-block-1",
         "level": 2,
+        "role": "section",
+        "adornment": "pennant",
         "runs": [
           {
             "text": "Introducción",
@@ -63,6 +65,8 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         "kind": "heading",
         "id": "pve-block-4",
         "level": 2,
+        "role": "section",
+        "adornment": "pennant",
         "runs": [
           {
             "text": "El equipo",
@@ -126,6 +130,8 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         "kind": "heading",
         "id": "pve-block-9",
         "level": 2,
+        "role": "section",
+        "adornment": "pennant",
         "runs": [
           {
             "text": "La idea principal",
@@ -152,6 +158,8 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         "kind": "heading",
         "id": "pve-block-11",
         "level": 2,
+        "role": "section",
+        "adornment": "pennant",
         "runs": [
           {
             "text": "Ruta básica y avanzadas",
@@ -287,6 +295,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
         "kind": "heading",
         "id": "pve-block-15",
         "level": 3,
+        "role": "subsection",
         "runs": [
           {
             "text": "Ruta básica",
@@ -359,6 +368,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
             "kind": "heading",
             "id": "pve-block-19",
             "level": 3,
+            "role": "subsection",
             "runs": [
               {
                 "text": "Rutas avanzadas",
@@ -380,6 +390,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
             "kind": "heading",
             "id": "pve-block-21",
             "level": 4,
+            "role": "subsection",
             "runs": [
               {
                 "text": "Default",
@@ -414,6 +425,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
             "kind": "heading",
             "id": "pve-block-23",
             "level": 4,
+            "role": "subsection",
             "runs": [
               {
                 "text": "Potential y Potential Plus",
@@ -463,6 +475,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
             "kind": "heading",
             "id": "pve-block-26",
             "level": 4,
+            "role": "subsection",
             "runs": [
               {
                 "text": "Quickswap",
@@ -493,6 +506,7 @@ export const PVE_GUIDE: readonly GuideSection[] = [
             "kind": "heading",
             "id": "pve-block-28",
             "level": 4,
+            "role": "subsection",
             "runs": [
               {
                 "text": "Deadly Assault y Fixed-item",

@@ -35,17 +35,22 @@ describe('Fundamentos del competitivo', () => {
     const sections = [...page.querySelectorAll('article > section')];
     expect(sections.map(section => section.id)).toEqual(PVP_GUIDE.map(section => section.id));
     expect([...page.querySelectorAll('article > section h2')].map(h => h.textContent?.trim())).toEqual(['Formas de jugar al PvP', 'Lo esencial antes de crear un equipo', 'Construcción de equipos', 'La idea detrás de cada combate']);
-    expect([...page.querySelectorAll('article > section h3')].map(h => h.textContent?.trim())).toEqual(['Modalidades', 'Tiers', 'Tipos', 'Genética', 'Entrenamiento', 'Crianza', 'Preparación', 'Sinergia y cores', 'Arquetipos', 'Decisiones', 'Lo importante al final es practicar, fallar, mejorar y superar tus límites']);
+    expect([...page.querySelectorAll('article > section h3')].map(h => h.textContent?.trim())).toEqual(['Modalidades', 'Tiers', 'Tipos', 'Genética', 'Entrenamiento', 'Crianza', 'Preparación', 'Sinergia y cores', 'Arquetipos', 'Decisiones']);
     sections.forEach((section, i) => {
       const actual = [...section.querySelectorAll('h2,h3,p')].map(node => node.textContent?.replace(/\s+/g, ' ').trim());
-      const expected = PVP_GUIDE[i].blocks.flatMap(block => block.kind === 'heading' || block.kind === 'paragraph' ? [block.runs.map(run => run.text).join('').replace(/\s+/g, ' ').trim()] : []);
+      const expected = PVP_GUIDE[i].blocks.flatMap(block => block.kind === 'heading' || block.kind === 'paragraph' || block.kind === 'note-title' ? [block.runs.map(run => run.text).join('').replace(/\s+/g, ' ').trim()] : []);
       expect(actual).toEqual(expected);
     });
     expect(sections.every(section => !section.hasAttribute('tabindex'))).toBe(true);
     const advice = page.querySelector('#introduccion-practica.guide-advice');
     expect(page.querySelectorAll('.guide-advice')).toHaveLength(1);
     expect(advice?.querySelector('.advice-label')?.textContent).toBe('Recuerda');
-    expect(advice?.querySelectorAll('p')).toHaveLength(3);
+    expect(advice?.getAttribute('role')).toBe('note');
+    expect(advice?.querySelector('.heading--note')?.textContent?.trim()).toBe('Lo importante al final es practicar, fallar, mejorar y superar tus límites');
+    expect(advice?.querySelector('.pennant, .pennant-strip')).toBeNull();
+    expect(advice?.querySelectorAll('p')).toHaveLength(4);
+    expect([...page.querySelectorAll('h3.pennant')].map(h => h.textContent?.trim())).toEqual(['Tiers', 'Genética', 'Entrenamiento', 'Arquetipos']);
+    expect(page.querySelector('.contents .heading--toc')?.classList.contains('pennant')).toBe(false);
     for (const id of ['introduccion-competitivo', 'introduccion-turno', 'introduccion-plan', 'introduccion-practica']) expect(page.querySelector(`[id="${id}"]`)).toBeTruthy();
     const back = page.querySelector<HTMLAnchorElement>('.guide-return a');
     expect(back?.textContent?.trim()).toBe('Volver');

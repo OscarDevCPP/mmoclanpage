@@ -1,5 +1,5 @@
 import { GUIDE_CATALOG } from './guide-catalog';
-import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideSection, InlineRun, GuideHeadingRole, HeadingAdornment } from './guide-content';
 
 const guide = GUIDE_CATALOG.teambuilding;
 const sources = {
@@ -24,13 +24,13 @@ const link = (value: string, href: string, fragment?: string): InlineRun => ({ t
 const term = (value: string, id: string): InlineRun => ({ text: value, marks: [{ kind: 'glossary', term: id }] });
 const runs = (values: (InlineRun | string)[]): InlineRun[] => values.map(value => typeof value === 'string' ? text(value) : value);
 const p = (id: string, ...values: (InlineRun | string)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(values) });
-const heading = (id: string, value: string, level: 2 | 3 | 4 = 2): GuideBlock => ({ kind: 'heading', id, level, runs: [text(value)] });
+const heading = (id: string, value: string, level: 2 | 3 | 4, role: GuideHeadingRole, adornment?: HeadingAdornment): GuideBlock => ({ kind: 'heading', id, level, role, adornment, runs: [text(value)] });
 const list = (id: string, ordered: boolean, items: (InlineRun | string)[][]): GuideBlock => ({
   kind: 'list', id, ordered, items: items.map((item, index) => ({ id: `${id}-${index + 1}`, runs: runs(item) })),
 });
 
 const subsection = (id: string, title: string, blocks: readonly GuideBlock[]): GuideBlock => ({
-  kind: 'subsection', id, blocks: [heading(`${id}-titulo`, title, 3), ...blocks],
+  kind: 'subsection', id, blocks: [heading(`${id}-titulo`, title, 3, 'subsection'), ...blocks],
 });
 
 const introduction: readonly GuideBlock[] = [
@@ -68,9 +68,9 @@ const team: readonly GuideBlock[] = [
 const importing: readonly GuideBlock[] = [
   p('importar-distincion', 'Importa el PokéPaste en un equipo de ', english('[Gen 5] PokeMMO OU'), ' y conserva esa copia sin cambios para tener con qué comparar tu borrador. Si es tu primera vez, sigue ', link('los pasos para importar, editar y validar en PokeMMO Showdown', GUIDE_CATALOG.showdown.path, 'preparar-equipo'), '. El simulador aceptó el equipo original en ese formato el 28 de noviembre de 2026.'),
   { kind: 'tip', tone: 'warning', id: 'importar-limite', title: 'Antes de criar, comprar o entrenar', runs: runs(['Que el simulador acepte el equipo no confirma las restricciones vigentes ni la disponibilidad de esos sets en el cliente de PokeMMO. Comprueba allí la tier, los movimientos, habilidades y objetos antes de invertir recursos.']) },
-  heading('borrador-en-showdown', 'Cómo montar tu propio borrador', 4),
+  heading('borrador-en-showdown', 'Cómo montar tu propio borrador', 4, 'subsection'),
   p('importar-manual', 'Si partes de cero, añade compañeros uno a uno y escribe qué tarea aporta cada uno. Antes de comparar con el equipo publicado, comprueba que los movimientos que sostienen tu plan estén en el borrador.'),
-  heading('cobertura-de-tipos', 'Cómo detectar debilidades con la tabla de tipos', 4),
+  heading('cobertura-de-tipos', 'Cómo detectar debilidades con la tabla de tipos', 4, 'subsection'),
   p('importar-tabla', 'Abre la ', link('tabla defensiva del Teambuilder', GUIDE_CATALOG.showdown.path, 'tabla-de-tipos'), ' y busca debilidades que se repitan. Lo importante no es eliminar todas las casillas rojas: es saber quién puede responder cuando un rival las aprovecha.'),
   p('importar-tabla-ejemplo', 'Mira la fila Hielo del ejemplo: Garchomp y Dragonite reciben ×4 y Virizion ×2. Heatran resiste Hielo, pero eso no lo convierte en una entrada segura ante ese mismo rival si también puede usar un ataque de Tierra. En la fila Tierra, el Teambuilder marca inmunidad para Rotom-Wash con Levitación y para Dragonite por su tipo Volador. Dos inmunidades son útiles; aún necesitas saber a cuál puedes permitirte cambiar con los PS y el campo de esa partida.'),
   p('importar-tabla-limite', 'Si quieres consultar un Pokémon o una combinación de tipos sin cargar un equipo, abre ', link('la tabla de tipos de PokeMMO Help', sources.typeChart), ' y mira ', english('Defending'), ' o ', english('Attacking'), ' según tu pregunta. Es una referencia de tipos, no de sets. En ambos casos, pasa de la casilla a una situación real: ¿qué rival usa ese ataque y qué otras opciones tiene? La calculadora del siguiente apartado sirve para comprobar cuánto daño harían.'),
@@ -102,23 +102,23 @@ const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> =
   introduccion: introduction,
   'equipo-de-ejemplo': [
     subsection('elegir-un-plan', 'Construye el borrador paso a paso', plan),
-    heading('los-seis-puestos', 'Qué hace cada Pokémon', 3),
+    heading('los-seis-puestos', 'Qué hace cada Pokémon', 3, 'subsection'),
     ...team,
     subsection('importar-y-validar', 'Monta y revisa el equipo en el Teambuilder', importing),
   ],
   'probar-y-ajustar': [
     subsection('calcular-el-cambio', 'Qué cambia al repartir los EV de otra manera', calculations),
-    heading('pruebas-de-combate', 'Qué observar en las partidas', 3),
+    heading('pruebas-de-combate', 'Qué observar en las partidas', 3, 'subsection'),
     ...practice,
   ],
 };
 
 export const TEAMBUILDING_SECTIONS: readonly GuideSection[] = guide.contents.map(({ id, title }) => ({
-  id, blocks: [heading(`${id}-titulo`, title), ...body[id]],
+  id, blocks: [heading(`${id}-titulo`, title, 2, 'section', 'pennant'), ...body[id]],
 }));
 
 export const TEAMBUILDING_SOURCES: readonly GuideBlock[] = [
-  heading('teambuilding-fuentes-titulo', 'Fuentes'),
+  heading('teambuilding-fuentes-titulo', 'Fuentes', 2, 'sources'),
   list('teambuilding-fuentes', false, [
     [link('Equipos de ejemplo', sources.samples), ' y ', link('PokéPaste del equipo', sources.paste), ': plantilla comunitaria y sets originales. Las funciones de cada puesto se explican en esta guía.'],
     [link('Guía de construcción de PokeMMO Showdown', sources.communityGuide), ', ', link('StratDex', sources.stratdex), ' y ', link('estadísticas de uso', sources.stats), ': roles, sets y referencia comunitaria sobre amenazas.'],

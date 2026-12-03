@@ -13,7 +13,7 @@ const item = (id: string, label: string, ...runs: (string | InlineRun)[]) => ({
   id, runs: [strong(label), ...runs.map(run => typeof run === 'string' ? text(run) : run)],
 });
 const list = (id: string, ...items: ReturnType<typeof item>[]): GuideBlock => ({ kind: 'list', id, ordered: false, items });
-const heading = (id: string, title: string): GuideBlock => ({ kind: 'heading', id, level: 3, runs: [text(title)] });
+const heading = (id: string, title: string): GuideBlock => ({ kind: 'heading', id, level: 3, role: 'subsection', runs: [text(title)] });
 const figure = (id: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
   kind: 'image', id, src: `guias/crianza/${id}.png`, width, height, alt, caption, layout: 'wide',
 });
@@ -109,7 +109,7 @@ export class BreedingGuide {
     ...guide,
     glossary: BREEDING_GLOSSARY,
     aliases: { introduccion: 'originales', conceptos: 'antes-del-cruce' },
-    sections: guide.contents.map(({ id, title }) => ({ id, blocks: [{ kind: 'heading', level: 2, id: `${id}-titulo`, runs: [text(title)] }, ...body[id]] })),
+    sections: guide.contents.map(({ id, title }) => ({ id, blocks: [{ kind: 'heading', level: 2, role: 'section', adornment: 'pennant', id: `${id}-titulo`, runs: [text(title)] }, ...body[id]] })),
     footer: [p('fuentes-crianza', 'Fuentes consultadas en noviembre de 2026: ',
       link('guía de crianza de PokeMMO Companion', 'https://pokemmo.wiki/guides/pokemmo-breeding-guide'), ', ',
       link('guía comunitaria sobre Alfa y habilidad oculta', 'https://forums.pokemmo.com/index.php?/topic/142087-my-breeding-guide-revised-nov-2022/'), ' y ',

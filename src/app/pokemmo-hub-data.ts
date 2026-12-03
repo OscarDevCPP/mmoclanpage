@@ -1,5 +1,5 @@
 import { GUIDE_CATALOG } from './guide-catalog';
-import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
+import type { GuideBlock, GuideSection, InlineRun, GuideHeadingRole, HeadingAdornment } from './guide-content';
 
 export const HUB_GLOSSARY = {
   Oferta: 'Cantidad de unidades del ítem anunciadas en el GTL en la fecha del dato que muestra la gráfica.',
@@ -15,7 +15,7 @@ const strong = (text: string, english = false): InlineRun => ({
 const term = (text: keyof typeof HUB_GLOSSARY): InlineRun => ({ text, marks: [{ kind: 'glossary', term: text }] });
 type Part = string | InlineRun;
 const runs = (parts: readonly Part[]): InlineRun[] => parts.map(part => typeof part === 'string' ? { text: part, marks: [] } : part);
-const heading = (id: string, title: string, level: 2 | 3): GuideBlock => ({ kind: 'heading', id, level, runs: runs([title]) });
+const heading = (id: string, title: string, level: 2 | 3, role: GuideHeadingRole, adornment?: HeadingAdornment): GuideBlock => ({ kind: 'heading', id, level, role, adornment, runs: runs([title]) });
 const paragraph = (id: string, ...parts: Part[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs(parts) });
 const screenshot = (id: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
   kind: 'image', id, src: `compendio/pokemmo-hub/${id}.png`, layout: 'wide', width, height, alt,
@@ -27,7 +27,7 @@ const list = (id: string, ordered: boolean, ...items: readonly Part[][]): GuideB
 
 type Topic = typeof GUIDE_CATALOG.pokemmoHub.contents[number];
 const section = ({ id, title }: Topic, ...blocks: GuideBlock[]): GuideSection => ({
-  id, blocks: [heading(`${id}-titulo`, title, 2), ...blocks],
+  id, blocks: [heading(`${id}-titulo`, title, 2, 'section', 'pennant'), ...blocks],
 });
 const [intro, find, market, projects, extras] = GUIDE_CATALOG.pokemmoHub.contents;
 
@@ -40,9 +40,9 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
       'Busca el botón con la bandera y el nombre del idioma en el pie de página.'),
   ),
   section(find,
-    heading('buscar-combinacion', 'Busca por habilidad y movimiento', 3),
+    heading('buscar-combinacion', 'Busca por habilidad y movimiento', 3, 'subsection'),
     paragraph('buscar-requisitos', 'Abre ', visit('Pokemon Search', '/tools/pokemon-search/'), ' cuando sepas qué quieres que haga un Pokémon, pero no qué especie elegir. Por ejemplo, para buscar candidatos para el farmeo con Día de Pago, selecciona ', strong('Pickup', true), ' (Recogida) en ', strong('Ability', true), ' y ', strong('Pay Day', true), ' (Día de Pago) en ', strong('Select Move 1', true), '. Entre los resultados aparece Meowth. Luego abre su ficha en la Pokédex y comprueba cómo aprende el movimiento.'),
-    heading('buscar-ubicacion', 'Consulta ubicaciones en la Pokédex', 3),
+    heading('buscar-ubicacion', 'Consulta ubicaciones en la Pokédex', 3, 'subsection'),
     paragraph('buscar-especie', 'Si ya sabes qué Pokémon buscas, usa la Pokédex para saber dónde encontrarlo. Veamos el caso de Ditto.'),
     list('ditto-pasos', true,
       ['Abre la ', visit('Pokédex', '/tools/pokedex/'), ' y escribe ', strong('Ditto'), ' en el campo ', strong('Nombre'), '.'],
@@ -69,13 +69,13 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
       runs: runs(['El listado del Hub avisa que no muestra ítems que no estén anunciados en el GTL. Prueba con el nombre en el idioma de la web y confirma la disponibilidad en el juego.']) },
   ),
   section(projects,
-    heading('proyecto-crianza', 'Crianza y preparación de equipos', 3),
+    heading('proyecto-crianza', 'Crianza y preparación de equipos', 3, 'subsection'),
     paragraph('proyecto-cruces', 'Abre el ', visit('Simulador de crianza', '/tools/breeding/'), ', indica cuántos IV perfectos quieres y si necesitas una naturaleza concreta. Usa el árbol para ordenar los cruces y la estimación para hacerte un presupuesto. Antes de comprar padres, revisa nuestra ', link('guía de crianza', GUIDE_CATALOG.breeding.path), ' y comprueba el cruce en la vista previa del criador.'),
     screenshot('simulador-crianza', 1120, 570,
       'Simulación de dos padres, uno con 31 IV en PS y otro con 31 IV en Velocidad; el árbol une ambos rasgos en la cría.',
       'En este ejemplo, cada rama aporta un IV perfecto: PS (HP) o Velocidad (Speed). La cifra de arriba estima gastos del cruce, no la compra de los padres.'),
     paragraph('proyecto-movimientos-huevo', 'Para heredar un ataque, elige el Pokémon y el movimiento en la ', visit('Calculadora de movimientos huevo', '/tools/egg-moves-calculator/'), ' para ver las cadenas de cría posibles.'),
-    heading('proyecto-gimnasios', 'Ingresos de las revanchas', 3),
+    heading('proyecto-gimnasios', 'Ingresos de las revanchas', 3, 'subsection'),
     paragraph('proyecto-ganancias', 'En la ', visit('portada del Hub'), ', abre ', strong('Información rápida'), ' → ', strong('Gym Earnings Calculator', true), '. Marca solo los gimnasios o entrenadores que piensas vencer y selecciona el ', term('multiplicador'), ' que usarás. El total estima ingresos. Puedes introducir el coste de la bonificación para que el Hub lo descuente; resta aparte lo que gastes en otros consumibles. Si aún no tienes equipo o ruta, empieza por nuestra ', link('introducción al farmeo de gimnasios', GUIDE_CATALOG.gymIntro.path), '.'),
     screenshot('calculadora-gimnasios', 675, 365,
       'Calculadora con un gimnasio seleccionado, una bonificación del 50 % y un coste manual de 3.000. El resultado pasa de 12.948 de ingresos a 9.948 tras el descuento.',
@@ -92,7 +92,7 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
 ];
 
 export const HUB_FOOTER: readonly GuideBlock[] = [
-  heading('hub-fuentes-titulo', 'Fuentes y videos', 2),
+  heading('hub-fuentes-titulo', 'Fuentes y videos', 2, 'sources'),
   paragraph('hub-fuentes-fecha', 'Capturas de ', visit('PokeMMO Hub'), ', del ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '. Los videos pueden mostrar una versión anterior del sitio.'),
   list('hub-fuentes-lista', false,
     [link('Presentación de PokeMMO Hub en el foro de PokeMMO', 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/'), '.'],
