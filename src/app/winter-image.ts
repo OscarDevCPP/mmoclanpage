@@ -5,11 +5,10 @@ type Pine = { kind: 'pine'; placement: 'top-left' | 'top-right' | 'bottom-left' 
 type Log =
   | { kind: 'horizontal-log'; placement: 'top' | 'bottom' }
   | { kind: 'vertical-log'; placement: 'left' | 'right' };
-type Placement = Readonly<{ scale: number; edge: 'inside' | 'outside' }>;
-type PlacedLog = Readonly<Log> & Placement;
+type PlacedLog = Readonly<Log & { thickness?: number }>;
 
 export type WinterImageDecoration =
-  | (Readonly<Pine> & Placement & Readonly<{ extra?: PlacedLog }>)
+  | (Readonly<Pine> & Readonly<{ extra?: PlacedLog }>)
   | (PlacedLog & Readonly<{ extra?: never }>);
 
 @Directive({
@@ -17,15 +16,17 @@ export type WinterImageDecoration =
   host: {
     '[attr.data-winter-image]': 'active()?.kind ?? null',
     '[attr.data-winter-placement]': 'active()?.placement ?? null',
-    '[attr.data-winter-edge]': 'active()?.edge ?? null',
-    '[style.--winter-image-scale]': 'active()?.scale ?? null',
+    '[style.--winter-image-thickness.px]': 'thickness()',
     '[attr.data-winter-extra]': 'active()?.extra?.kind ?? null',
     '[attr.data-winter-extra-placement]': 'active()?.extra?.placement ?? null',
-    '[attr.data-winter-extra-edge]': 'active()?.extra?.edge ?? null',
-    '[style.--winter-extra-scale]': 'active()?.extra?.scale ?? null',
+    '[style.--winter-extra-thickness.px]': 'active()?.extra?.thickness ?? null',
   },
 })
 export class WinterImage {
   readonly decoration = input.required<WinterImageDecoration | null>({ alias: 'appWinterImage' });
   protected readonly active = computed(() => WINTER_ENABLED ? this.decoration() : null);
+  protected readonly thickness = computed(() => {
+    const decoration = this.active();
+    return decoration && decoration.kind !== 'pine' ? decoration.thickness ?? null : null;
+  });
 }

@@ -1,4 +1,4 @@
-/* Empty pseudo-elements on explicit frames; neither changes the image box. */
+/* Absolute artwork is measured against the editorial frame, not the viewport. */
 @media (forced-colors: none) {
   .winter-images :where([data-winter-image]) { position: relative; }
 
@@ -6,67 +6,48 @@
   .winter-images [data-winter-extra]::before {
     content: '';
     position: absolute;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
-    background: center / contain no-repeat;
+    clip-path: inset(0);
     image-rendering: pixelated;
   }
-  .winter-images [data-winter-image]::after {
-    --ornament-scale: var(--winter-image-scale);
-  }
-  .winter-images [data-winter-extra]::before {
-    --ornament-scale: var(--winter-extra-scale);
-  }
+  .winter-images [data-winter-image]::after { --log-thickness: var(--winter-image-thickness); }
+  .winter-images [data-winter-extra]::before { --log-thickness: var(--winter-extra-thickness); }
 
+  /* A square tile fits the short dimension; the sprite occupies its corner quadrant. */
   .winter-images [data-winter-image='pine']::after {
-    width: min(18%, calc(clamp(19px, 5vw, 54px) * var(--ornament-scale)));
-    aspect-ratio: 1;
-    background-image: url('./winter-pine.svg');
+    inset: 0;
+    background: var(--pine-art) var(--pine-corner) / contain no-repeat;
   }
-  .winter-images [data-winter-image='pine'][data-winter-edge='outside']::after {
-    width: calc(clamp(12px, 2vw, 17px) * var(--ornament-scale));
-  }
-  .winter-images [data-winter-placement^='top-']::after { top: 2px; }
-  .winter-images [data-winter-placement^='bottom-']::after { bottom: 2px; }
-  .winter-images [data-winter-placement$='-left']::after { left: 2px; }
-  .winter-images [data-winter-placement$='-right']::after { right: 2px; }
-  .winter-images [data-winter-placement^='top-'][data-winter-edge='outside']::after { top: auto; bottom: calc(100% + 1px); }
-  .winter-images [data-winter-placement^='bottom-'][data-winter-edge='outside']::after { bottom: auto; top: calc(100% + 1px); }
-  .winter-images [data-winter-placement='top-left']::after { transform: rotate(90deg); }
-  .winter-images [data-winter-placement='top-right']::after { transform: rotate(180deg); }
-  .winter-images [data-winter-placement='bottom-right']::after { transform: rotate(-90deg); }
+  .winter-images [data-winter-placement='top-left'] { --pine-art: url('./winter-pine.svg#top-left'); --pine-corner: left top; }
+  .winter-images [data-winter-placement='top-right'] { --pine-art: url('./winter-pine.svg#top-right'); --pine-corner: right top; }
+  .winter-images [data-winter-placement='bottom-left'] { --pine-art: url('./winter-pine.svg#bottom-left'); --pine-corner: left bottom; }
+  .winter-images [data-winter-placement='bottom-right'] { --pine-art: url('./winter-pine.svg#bottom-right'); --pine-corner: right bottom; }
 
+  /* Keep the cut ends at the bark's scale; only the middle strip tiles. */
   .winter-images [data-winter-image='horizontal-log']::after,
   .winter-images [data-winter-extra='horizontal-log']::before {
-    left: 50%;
-    width: min(70%, calc(clamp(63px, 14vw, 140px) * var(--ornament-scale)));
-    aspect-ratio: 112 / 12;
-    transform: translateX(-50%);
-    background-image: url('./winter-log.svg#horizontal');
+    inset-inline: 8%;
+    height: min(var(--log-thickness, 7px), 24%);
+    /* A bark core joins the caps even when tiny SVG slices rasterize away. */
+    background: repeating-linear-gradient(90deg, #865236 0 3px, #593829 3px 5px, #b77b50 5px 9px)
+      center / calc(100% - 2px) 70% no-repeat;
+    border-image: url('./winter-log.svg#horizontal') 0 12 fill / 0 min(var(--log-thickness, 7px), 10%) / 0 round stretch;
   }
-  .winter-images [data-winter-placement='top']::after,
-  .winter-images [data-winter-extra-placement='top']::before { top: 2px; }
-  .winter-images [data-winter-placement='bottom']::after,
-  .winter-images [data-winter-extra-placement='bottom']::before { bottom: 2px; }
-  .winter-images [data-winter-placement='top'][data-winter-edge='outside']::after,
-  .winter-images [data-winter-extra-placement='top'][data-winter-extra-edge='outside']::before { top: auto; bottom: calc(100% + 1px); }
-  .winter-images [data-winter-placement='bottom'][data-winter-edge='outside']::after,
-  .winter-images [data-winter-extra-placement='bottom'][data-winter-extra-edge='outside']::before { bottom: auto; top: calc(100% + 1px); }
-
   .winter-images [data-winter-image='vertical-log']::after,
   .winter-images [data-winter-extra='vertical-log']::before {
-    top: 50%;
-    height: min(82%, calc(clamp(63px, 14vw, 115px) * var(--ornament-scale)));
-    aspect-ratio: 12 / 112;
-    transform: translateY(-50%);
-    background-image: url('./winter-log.svg#vertical');
+    inset-block: 8%;
+    width: min(var(--log-thickness, 7px), 24%);
+    background: repeating-linear-gradient(#865236 0 3px, #593829 3px 5px, #b77b50 5px 9px)
+      center / 70% calc(100% - 2px) no-repeat;
+    border-image: url('./winter-log.svg#vertical') 12 0 fill / min(var(--log-thickness, 7px), 10%) 0 / 0 stretch round;
   }
+  .winter-images [data-winter-placement='top']::after,
+  .winter-images [data-winter-extra-placement='top']::before { top: 0; }
+  .winter-images [data-winter-placement='bottom']::after,
+  .winter-images [data-winter-extra-placement='bottom']::before { bottom: 0; }
   .winter-images [data-winter-placement='left']::after,
-  .winter-images [data-winter-extra-placement='left']::before { left: 2px; }
+  .winter-images [data-winter-extra-placement='left']::before { left: 0; }
   .winter-images [data-winter-placement='right']::after,
-  .winter-images [data-winter-extra-placement='right']::before { right: 2px; }
-  .winter-images [data-winter-placement='left'][data-winter-edge='outside']::after,
-  .winter-images [data-winter-extra-placement='left'][data-winter-extra-edge='outside']::before { left: auto; right: calc(100% + 1px); }
-  .winter-images [data-winter-placement='right'][data-winter-edge='outside']::after,
-  .winter-images [data-winter-extra-placement='right'][data-winter-extra-edge='outside']::before { right: auto; left: calc(100% + 1px); }
+  .winter-images [data-winter-extra-placement='right']::before { right: 0; }
 }

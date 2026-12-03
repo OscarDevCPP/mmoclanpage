@@ -106,19 +106,21 @@ Para adornar una imagen editorial, elige su variante **a mano** en la plantilla
 incluir su leyenda:
 
 ```html
-<div [appWinterImage]="{ kind: 'horizontal-log', placement: 'top', scale: 0.88, edge: 'outside' }">
+<div [appWinterImage]="{ kind: 'vertical-log', placement: 'left', thickness: 1.5 }">
   <img src="compendio/pvp/teambuilding/calculadora-garra-dragon.webp" alt="Resultado de Garra Dragón">
 </div>
 ```
 
 `pine` acepta las cuatro esquinas; `horizontal-log`, `top` o `bottom`; y
-`vertical-log`, `left` o `right`. `scale` multiplica el tamaño responsivo; la
-variante no cambia en móvil. Usa `edge: 'outside'` para capturas o carteles con
-contenido hasta el borde. Solo si queda espacio, añade un segundo tronco con
-`extra: { kind: 'vertical-log', placement: 'right', scale: 0.64, edge: 'inside' }`.
-Comprueba ambos tamaños de pantalla: conserva sujetos, texto, foco y controles
-libres. No se dibujan adornos en colores forzados ni en cinemáticas. No apliques
-la directiva a logos, avatares, iconos, sprites funcionales ni vídeos; una
+`vertical-log`, `left` o `right`. El tronco recorre el 84 % del borde, con
+`thickness` en píxeles para ajustar solo el grosor (7 por defecto). El pino
+se mide en un cuadrado de esquina cuyo lado es la mitad del lado corto del
+marco: su silueta ocupa al menos el 80 % en ambos ejes.
+Todos los adornos se superponen dentro de la imagen. Solo si queda espacio,
+añade un segundo tronco con `extra: { kind: 'vertical-log', placement: 'right', thickness: 6 }`.
+Comprueba el resultado en móvil, intermedio y escritorio: conserva sujetos,
+texto, foco y controles libres. No se dibujan adornos en colores forzados ni en cinemáticas. No
+apliques la directiva a logos, avatares, iconos, sprites funcionales ni vídeos; una
 composición se adorna como unidad, no por objeto.
 
 Para retirar definitivamente **solo los adornos de las imágenes**, elimina los

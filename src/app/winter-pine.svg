@@ -1,12 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-  <!-- Bottom-left original: two stair-stepped sprays, tied with a clan-red ribbon. -->
-  <path fill="#102a25" d="M1 31V22h2v-8h2V7h2V1h4v5h3v6h3v5h5v2h6v3h4v5h-4v2h-7v2Z"/>
-  <path fill="#245747" d="M3 29v-7h2v-8h2V7h2V4h2v6h3v6h3v4h5v2h6v2h2v2h-5v2h-8v2H5v-1Z"/>
-  <path fill="#448169" d="M5 22h2v-8h2V7h2v8h3v4h3v3h7v2h4v2h-9v-2h-5v-2h-3v-4H9v6H5Z"/>
-  <path fill="#bddcd3" d="M7 8h2V3h2v5H9v5H7Zm5 6h2v4h-2Zm6 8h6v2h4v2h-5v-2h-5Z"/>
-  <path fill="#f6eee1" d="M9 3h2v4H9Zm10 19h4v2h-4Z"/>
-  <path fill="#522d29" d="M2 29h4v-3h3v-3h3v-2h3v3h-3v3H9v3H6v2H2Z"/>
-  <path fill="#722c36" d="M3 23h5v2h2v-2h3v-2h4v5h-4v2h-2v3H8v-3H6v-1H3Z"/>
-  <path fill="#c65355" d="M4 24h4v2h3v-2h3v-2h2v3h-4v2h-2v3H9v-3H7v-1H4Z"/>
-  <path fill="#f4bd6d" d="M8 25h3v3H8Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Each view puts the same 32px sprite in a corner of its 64px tile. -->
+  <view id="bottom-left" viewBox="0 0 64 64"/>
+  <view id="top-left" viewBox="64 0 64 64"/>
+  <view id="top-right" viewBox="128 0 64 64"/>
+  <view id="bottom-right" viewBox="192 0 64 64"/>
+  <defs>
+    <g id="pine" transform="translate(1 1) scale(.9375)">
+      <path fill="#102a25" d="M1 31V22h2v-8h2V7h2V1h4v5h3v6h3v5h5v2h6v3h4v5h-4v2h-7v2Z"/>
+      <path fill="#245747" d="M3 29v-7h2v-8h2V7h2V4h2v6h3v6h3v4h5v2h6v2h2v2h-5v2h-8v2H5v-1Z"/>
+      <path fill="#448169" d="M5 22h2v-8h2V7h2v8h3v4h3v3h7v2h4v2h-9v-2h-5v-2h-3v-4H9v6H5Z"/>
+      <path fill="#bddcd3" d="M7 8h2V3h2v5H9v5H7Zm5 6h2v4h-2Zm6 8h6v2h4v2h-5v-2h-5Z"/>
+      <path fill="#f6eee1" d="M9 3h2v4H9Zm10 19h4v2h-4Z"/>
+      <path fill="#522d29" d="M2 29h4v-3h3v-3h3v-2h3v3h-3v3H9v3H6v2H2Z"/>
+      <path fill="#722c36" d="M3 23h5v2h2v-2h3v-2h4v5h-4v2h-2v3H8v-3H6v-1H3Z"/>
+      <path fill="#c65355" d="M4 24h4v2h3v-2h3v-2h2v3h-4v2h-2v3H9v-3H7v-1H4Z"/>
+      <path fill="#f4bd6d" d="M8 25h3v3H8Z"/>
+    </g>
+  </defs>
+  <use href="#pine" transform="translate(0 32)"/>
+  <use href="#pine" transform="translate(96 0) rotate(90)"/>
+  <use href="#pine" transform="translate(192 32) rotate(180)"/>
+  <use href="#pine" transform="translate(224 64) rotate(-90)"/>
 </svg>
