@@ -1,6 +1,7 @@
+import type { WinterImageDecoration } from './winter-image';
 import type { RaidId } from './raid-catalog';
 
-type RouteFigure = { readonly file: string; readonly alt: string; readonly caption: string; readonly width: number; readonly height: number };
+type RouteFigure = { readonly file: string; readonly winter: WinterImageDecoration; readonly alt: string; readonly caption: string; readonly width: number; readonly height: number };
 interface RaidRoute {
   readonly figures: readonly RouteFigure[];
   readonly steps: readonly string[];
@@ -11,8 +12,8 @@ interface RaidRoute {
 export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   heatran: {
     figures: [
-      { file: 'heatran-terraza', width: 673, height: 310, alt: 'En la sala de roca volcánica, la flecha señala la escalera de la terraza superior.', caption: 'Escalera de la terraza superior (OfficialDarku, 16:12).' },
-      { file: 'heatran-pasillo', width: 486, height: 343, alt: 'En el cruce de la cueva, la flecha gira hacia el pasillo estrecho entre paredes de roca.', caption: 'Localiza el pasillo estrecho al cruzar las terrazas (OfficialDarku, 16:37).' },
+      { file: 'heatran-terraza', winter: { kind: 'pine', placement: 'top-left', scale: 0.9, edge: 'outside' }, width: 673, height: 310, alt: 'En la sala de roca volcánica, la flecha señala la escalera de la terraza superior.', caption: 'Escalera de la terraza superior (OfficialDarku, 16:12).' },
+      { file: 'heatran-pasillo', winter: { kind: 'vertical-log', placement: 'right', scale: 0.84, edge: 'outside' }, width: 486, height: 343, alt: 'En el cruce de la cueva, la flecha gira hacia el pasillo estrecho entre paredes de roca.', caption: 'Localiza el pasillo estrecho al cruzar las terrazas (OfficialDarku, 16:37).' },
     ],
     steps: [
       'Desde Zona Sobrevivir, sal por la Ruta 226 y sigue por la Ruta 227 hasta Montaña Dura. Continúa por el sendero exterior hasta entrar en la cueva.',
@@ -22,8 +23,8 @@ export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   },
   cresselia: {
     figures: [
-      { file: 'cresselia-puerto', width: 430, height: 225, alt: 'Flecha hacia la pasarela de madera que une el lado oeste del puerto con el barco.', caption: 'Ciudad Canal: ve al muelle señalado (Laion Games, 6:28).' },
-      { file: 'cresselia-isla', width: 391, height: 270, alt: 'Mapa de Isla Plenilunio: desde el embarcadero, la flecha señala el paso al norte por el lado este.', caption: 'Isla Plenilunio: busca el paso al norte por el lado este (Laion Games, 6:28).' },
+      { file: 'cresselia-puerto', winter: { kind: 'horizontal-log', placement: 'top', scale: 0.86, edge: 'outside' }, width: 430, height: 225, alt: 'Flecha hacia la pasarela de madera que une el lado oeste del puerto con el barco.', caption: 'Ciudad Canal: ve al muelle señalado (Laion Games, 6:28).' },
+      { file: 'cresselia-isla', winter: { kind: 'vertical-log', placement: 'right', scale: 0.78, edge: 'outside' }, width: 391, height: 270, alt: 'Mapa de Isla Plenilunio: desde el embarcadero, la flecha señala el paso al norte por el lado este.', caption: 'Isla Plenilunio: busca el paso al norte por el lado este (Laion Games, 6:28).' },
     ],
     steps: [
       'En Ciudad Canal, habla con el personaje cerca de la casa del marinero y toma el barco a Isla Plenilunio desde el puerto.',
@@ -33,9 +34,9 @@ export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   },
   meloetta: {
     figures: [
-      { file: 'meloetta-estacion', width: 300, height: 209, alt: 'Flecha hacia la puerta de la Estación Engranaje, arriba de las escaleras.', caption: 'Entra por la puerta de la Estación Engranaje (Laion Games, 5:32).' },
-      { file: 'meloetta-anden', width: 287, height: 191, alt: 'Flecha sobre la franja marrón del suelo de la estación.', caption: 'Sigue la línea marrón hasta el andén a Pueblo Biscuit (Laion Games, 5:32).' },
-      { file: 'meloetta-altar', width: 297, height: 250, alt: 'Flecha hacia los escalones de madera de la plataforma del altar luminoso.', caption: 'En Pueblo Biscuit, sube a la plataforma del altar (Laion Games, 5:32).' },
+      { file: 'meloetta-estacion', winter: { kind: 'pine', placement: 'top-right', scale: 0.9, edge: 'outside' }, width: 300, height: 209, alt: 'Flecha hacia la puerta de la Estación Engranaje, arriba de las escaleras.', caption: 'Entra por la puerta de la Estación Engranaje (Laion Games, 5:32).' },
+      { file: 'meloetta-anden', winter: { kind: 'horizontal-log', placement: 'top', scale: 0.84, edge: 'outside' }, width: 287, height: 191, alt: 'Flecha sobre la franja marrón del suelo de la estación.', caption: 'Sigue la línea marrón hasta el andén a Pueblo Biscuit (Laion Games, 5:32).' },
+      { file: 'meloetta-altar', winter: { kind: 'vertical-log', placement: 'right', scale: 0.85, edge: 'outside' }, width: 297, height: 250, alt: 'Flecha hacia los escalones de madera de la plataforma del altar luminoso.', caption: 'En Pueblo Biscuit, sube a la plataforma del altar (Laion Games, 5:32).' },
     ],
     steps: [
       'En Ciudad Mayólica, entra en la Estación Engranaje y toma la línea marrón hacia Pueblo Biscuit. No necesitas combatir en el metro para llegar.',
@@ -45,8 +46,8 @@ export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   },
   cobalion: {
     figures: [
-      { file: 'cobalion-primera', width: 457, height: 352, alt: 'En la primera sala, el trazo rojo cruza hacia el este y gira al sur, hacia la escalera junto al muro central.', caption: 'Primera sala: rodea la roca central hasta la escalera (Laion Games, 6:05).' },
-      { file: 'cobalion-segunda', width: 422, height: 267, alt: 'En la segunda sala, el trazo rojo sube desde el acceso oeste, cruza hacia el este y gira al norte hacia la escalera central.', caption: 'Segunda sala: toma la escalera central hacia Estancia Orientación (Laion Games, 6:05).' },
+      { file: 'cobalion-primera', winter: { kind: 'vertical-log', placement: 'right', scale: 0.88, edge: 'outside' }, width: 457, height: 352, alt: 'En la primera sala, el trazo rojo cruza hacia el este y gira al sur, hacia la escalera junto al muro central.', caption: 'Primera sala: rodea la roca central hasta la escalera (Laion Games, 6:05).' },
+      { file: 'cobalion-segunda', winter: { kind: 'pine', placement: 'top-right', scale: 0.92, edge: 'outside' }, width: 422, height: 267, alt: 'En la segunda sala, el trazo rojo sube desde el acceso oeste, cruza hacia el este y gira al norte hacia la escalera central.', caption: 'Segunda sala: toma la escalera central hacia Estancia Orientación (Laion Games, 6:05).' },
     ],
     steps: [
       'En Teselia, usa Surf desde la Ruta 6 para llegar a la entrada de Cueva Loza.',
@@ -57,9 +58,9 @@ export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   },
   terrakion: {
     figures: [
-      { file: 'terrakion-entrada', width: 459, height: 231, alt: 'Desde el arco de piedra de la Liga, la flecha apunta a la boca de la cueva a la derecha.', caption: 'Desde la Liga, entra por la cueva de la derecha (Laion Games, 5:33).' },
-      { file: 'terrakion-escalera', width: 469, height: 231, alt: 'En el piso con dos escaleras, la flecha señala la de la izquierda.', caption: 'Dentro, baja por la escalera de la izquierda (Laion Games, 5:33).' },
-      { file: 'terrakion-camara', width: 459, height: 213, alt: 'En el piso siguiente, el trazo sale desde el pasillo central y gira hacia la abertura de la izquierda.', caption: 'Toma la abertura de la izquierda para entrar en la Cámara de Pruebas (Laion Games, 5:33).' },
+      { file: 'terrakion-entrada', winter: { kind: 'pine', placement: 'top-left', scale: 0.84, edge: 'outside' }, width: 459, height: 231, alt: 'Desde el arco de piedra de la Liga, la flecha apunta a la boca de la cueva a la derecha.', caption: 'Desde la Liga, entra por la cueva de la derecha (Laion Games, 5:33).' },
+      { file: 'terrakion-escalera', winter: { kind: 'horizontal-log', placement: 'top', scale: 0.88, edge: 'outside' }, width: 469, height: 231, alt: 'En el piso con dos escaleras, la flecha señala la de la izquierda.', caption: 'Dentro, baja por la escalera de la izquierda (Laion Games, 5:33).' },
+      { file: 'terrakion-camara', winter: { kind: 'vertical-log', placement: 'right', scale: 0.8, edge: 'outside' }, width: 459, height: 213, alt: 'En el piso siguiente, el trazo sale desde el pasillo central y gira hacia la abertura de la izquierda.', caption: 'Toma la abertura de la izquierda para entrar en la Cámara de Pruebas (Laion Games, 5:33).' },
     ],
     steps: [
       'Desde la Liga Pokémon de Teselia, baja a la entrada superior de Calle Victoria. Entra por la abertura a la derecha del arco de piedra.',
@@ -69,7 +70,7 @@ export const RAID_ROUTES: Readonly<Record<RaidId, RaidRoute>> = {
   },
   virizion: {
     figures: [
-      { file: 'virizion-desvio', width: 459, height: 266, alt: 'Mapa del extremo este del Bosque Azulejo: una flecha roja señala el paso al norte entre los árboles.', caption: 'Al este del camino principal, toma el paso al norte hacia Claro Reflexión (Laion Games, 4:35).' },
+      { file: 'virizion-desvio', winter: { kind: 'pine', placement: 'top-right', scale: 0.85, edge: 'outside' }, width: 459, height: 266, alt: 'Mapa del extremo este del Bosque Azulejo: una flecha roja señala el paso al norte entre los árboles.', caption: 'Al este del camino principal, toma el paso al norte hacia Claro Reflexión (Laion Games, 4:35).' },
     ],
     steps: [
       'Entra en el Bosque Azulejo, en Teselia. Desde el camino principal, busca el paso hacia el este, a la derecha en el mapa.',

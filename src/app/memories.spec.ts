@@ -66,8 +66,20 @@ describe('Recuerdos', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     const page = await harness.navigateByUrl('/recuerdos', Memories);
-    page.memories.update(memories => [...memories, { date: '2026-12-01', label: '1 de diciembre de 2026', title: 'Foto posterior', file: 'foto-posterior.jpeg', type: 'image', story: 'Ejemplo de prueba.' }]);
     page.finish(); harness.detectChanges();
+    const variants = () => Object.fromEntries(Array.from(harness.routeNativeElement!
+      .querySelectorAll<HTMLElement>('.photo [data-winter-image]'), frame => [
+        frame.querySelector('img')!.getAttribute('src'),
+        [frame.dataset['winterImage'], frame.dataset['winterPlacement'], frame.dataset['winterEdge']],
+      ]));
+    const before = variants();
+    expect(Object.keys(before)).toHaveLength(3);
+    expect(before['recuerdos/3_recuerdo_primer_evento_de_hallowen.jpeg']).toEqual(['vertical-log', 'right', 'outside']);
+    page.memories.update(memories => [...[...memories].reverse(), { date: '2026-12-01', label: '1 de diciembre de 2026', title: 'Foto posterior', file: 'foto-posterior.jpeg', type: 'image', winter: { kind: 'pine', placement: 'top-left', scale: 1, edge: 'outside' }, story: 'Ejemplo de prueba.' }]);
+    page.finish(); harness.detectChanges();
+    const after = variants();
+    expect(Object.keys(after)).toHaveLength(4);
+    expect(after).toMatchObject(before);
     const articles = harness.routeNativeElement!.querySelectorAll('.memory');
     expect(articles).toHaveLength(5);
     const videoArticle = Array.from(articles).find(article => article.querySelector('video'))!;

@@ -1,3 +1,4 @@
+import { WINTER_ENABLED } from './winter-campaign';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { PresentationState } from './presentation-state';
@@ -11,8 +12,6 @@ import { afterNextRender, Component, computed, DestroyRef, inject, signal } from
 
 type Theme = 'system' | 'light' | 'dark';
 const THEME_KEY = 'black-talon.theme';
-// Interruptor manual de la campaña; sin calendario automático.
-const WINTER_ENABLED = true;
 
 @Component({
   selector: 'app-root',

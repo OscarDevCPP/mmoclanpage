@@ -93,32 +93,42 @@ Para comprobar localmente la base temporal, ejecuta `npm run build -- --base-hre
 
 ### Ambientación de invierno
 
-La campaña es manual y está activada actualmente. Para activarla, cambia
-`WINTER_ENABLED` a `true` en `src/app/app.ts` y vuelve a compilar; para
-apagarla, devuelve el valor a `false`. No usa fechas automáticas y apagada no
-crea la capa decorativa ni muestra los adornos de las imágenes. No hace falta
-quitar sus configuraciones ni sus imports. Las banderolas de Black Talon son
-permanentes y no dependen de la campaña. La nieve dura 7 segundos por entrada:
-los copos siguen cayendo mientras se desvanecen entre los 5,5 y los 7 segundos.
+La campaña es manual y está activada actualmente. Para apagarla, cambia
+`WINTER_ENABLED` a `false` en `src/app/winter-campaign.ts` y vuelve a compilar.
+No hace falta quitar configuraciones: no se crean efectos ni atributos
+estacionales. Las banderolas de Black Talon permanecen. La nieve dura 7 segundos
+por entrada: los copos siguen cayendo mientras se desvanecen entre los 5,5 y
+los 7 segundos.
 
-Para adornar una imagen, importa `WinterImage` una vez en el componente y aplica
-`[appWinterImage]` a un contenedor que enmarque solo la imagen, no su leyenda.
-Por ejemplo: `{ kind: 'pine', placement: 'bottom-right', scale: 1 }`.
-`pine` admite las cuatro esquinas, `horizontal-log` admite `top` y `bottom`,
-y `vertical-log` admite `left` y `right`. `scale` es un multiplicador (`1`
-para el tamaño normal), limitado por el espacio del marco. Comprueba que el
-arte no tape el motivo ni el texto. No lo apliques a vídeos, controles, carteles
-con texto ni cinemáticas. En pantallas de hasta 700 px o con colores forzados no
-se dibuja.
+Para adornar una imagen editorial, elige su variante **a mano** en la plantilla
+(o en el dato `winter` del medio si lo dibuja un componente compartido). Importa
+`WinterImage` en el componente y aplica la directiva al marco de la imagen, sin
+incluir su leyenda:
+
+```html
+<div [appWinterImage]="{ kind: 'horizontal-log', placement: 'top', scale: 0.88, edge: 'outside' }">
+  <img src="compendio/pvp/teambuilding/calculadora-garra-dragon.webp" alt="Resultado de Garra Dragón">
+</div>
+```
+
+`pine` acepta las cuatro esquinas; `horizontal-log`, `top` o `bottom`; y
+`vertical-log`, `left` o `right`. `scale` multiplica el tamaño responsivo; la
+variante no cambia en móvil. Usa `edge: 'outside'` para capturas o carteles con
+contenido hasta el borde. Solo si queda espacio, añade un segundo tronco con
+`extra: { kind: 'vertical-log', placement: 'right', scale: 0.64, edge: 'inside' }`.
+Comprueba ambos tamaños de pantalla: conserva sujetos, texto, foco y controles
+libres. No se dibujan adornos en colores forzados ni en cinemáticas. No apliques
+la directiva a logos, avatares, iconos, sprites funcionales ni vídeos; una
+composición se adorna como unidad, no por objeto.
 
 Para retirar definitivamente **solo los adornos de las imágenes**, elimina los
-usos de `appWinterImage` y sus configuraciones en Recuerdos y Misiones, los
-imports de `WinterImage`, la clase condicional `winter-images` del shell y el
-import de `winter-image.css` en `src/styles.css`. Borra `src/app/winter-image.*`,
-`src/app/winter-pine.svg` y `src/app/winter-log.svg`. Esto deja intactas la nieve,
-la guirnalda y las banderolas.
+usos de `appWinterImage`, sus configuraciones tipadas y los imports de
+`WinterImage`; quita la clase condicional `winter-images` del shell y el import
+`winter-image.css` de `src/styles.css`. Borra `src/app/winter-image.*`,
+`src/app/winter-pine.svg` y `src/app/winter-log.svg`. Conserva los marcos que
+sostienen la geometría y deja intactas nieve, guirnalda y banderolas.
 
 Para retirar también el resto de la campaña, elimina el import y el elemento
-`app-winter`, la constante `WINTER_ENABLED` y su propiedad en el shell, el
+`app-winter`, `src/app/winter-campaign.ts` y la propiedad `winterEnabled` del shell, el
 elemento y las reglas `.winter-garland`, los archivos `src/app/winter.*` y
 `src/app/winter-garland.svg`, y la prueba de apagado en `src/app/app.spec.ts`.

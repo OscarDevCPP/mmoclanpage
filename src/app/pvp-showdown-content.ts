@@ -1,3 +1,4 @@
+import type { WinterImageDecoration } from './winter-image';
 import { GUIDE_CATALOG } from './guide-catalog';
 import type { GuideBlock, GuideSection, InlineRun, GuideHeadingRole, HeadingAdornment } from './guide-content';
 
@@ -29,8 +30,8 @@ const h = (id: string, title: string, level: 2 | 3 | 4, role: GuideHeadingRole, 
 const list = (id: string, ordered: boolean, items: Run[][]): GuideBlock => ({
   kind: 'list', id, ordered, items: items.map((item, i) => ({ id: `${id}-${i + 1}`, runs: runs(item) })),
 });
-const image = (id: string, file: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
-  kind: 'image', id, src: `compendio/pvp/showdown/${file}.webp`, width, height, alt, caption, layout: 'wide',
+const image = (id: string, winter: WinterImageDecoration, file: string, width: number, height: number, alt: string, caption: string): GuideBlock => ({
+  kind: 'image', id, winter, src: `compendio/pvp/showdown/${file}.webp`, width, height, alt, caption, layout: 'wide',
 });
 
 const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> = {
@@ -41,7 +42,7 @@ const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> =
       [label('Choose name'), ': escribe el nombre que quieras usar y confírmalo. Elegir un nombre no lo registra. Si quieres conservarlo y el cliente te ofrece ', label('Register'), ', abre ese formulario, elige una contraseña propia para el simulador, repítela, resuelve el CAPTCHA y espera la confirmación. Si el nombre ya está registrado en Pokémon Showdown, usa el acceso de abajo con tu cuenta o elige otro nombre.'],
       [label('Login with Showdown'), ': si ya tienes una cuenta de Pokémon Showdown, no hace falta crear otra para usar esta vía. Inicia sesión en el sitio original, vuelve a PokeMMO Showdown y pulsa ese botón. Sigue la autorización si aparece. Si prefieres crear una cuenta del servicio original, hazlo en ', link('Pokémon Showdown', urls.original), ' antes de volver al simulador. No introduzcas tu contraseña del juego PokeMMO.'],
     ]),
-    image('captura-acceso', 'login', 339, 185, 'Cuadro Choose a name, con un campo de nombre y el botón Login with Showdown.', 'El cuadro separa elegir un nombre de iniciar sesión con una cuenta de Pokémon Showdown.'),
+    image('captura-acceso', { kind: 'pine', placement: 'top-right', scale: 0.85, edge: 'outside' }, 'login', 339, 185, 'Cuadro Choose a name, con un campo de nombre y el botón Login with Showdown.', 'El cuadro separa elegir un nombre de iniciar sesión con una cuenta de Pokémon Showdown.'),
   ],
   'preparar-equipo': [
     p('builder-empezar', 'Abre el ', link('Teambuilder', urls.builder), ' y pulsa ', label('New Team'), '. En ', label('Format'), ', elige la tier que vas a jugar. Para el ejemplo de ', link('Construcción de equipos', GUIDE_CATALOG.teambuilding.path, 'equipo-de-ejemplo'), ', selecciona ', label('[Gen 5] PokeMMO OU'), ', no un OU del simulador original.'),
@@ -51,13 +52,13 @@ const body: Record<typeof guide.contents[number]['id'], readonly GuideBlock[]> =
       ['Comprueba que estén los seis con sus objetos. Pulsa ', label('Validate'), ' para comprobar el borrador en el formato seleccionado. Si hay un aviso, lee qué Pokémon, objeto o regla señala antes de cambiar nada. Que el simulador lo acepte no confirma la disponibilidad ni la legalidad en el juego.'],
       ['Para exportar, vuelve a ', label('Import/Export'), ' y copia el texto. Puedes guardarlo como respaldo o enviarlo a un amigo. No hace falta subir el equipo para tener una copia. Si decides subirlo al servidor, consulta las ', link('opciones de privacidad', urls.privacy), ' antes de compartirlo.'],
     ]),
-    image('captura-importar', 'import', 635, 274, 'Editor Import/Export con texto de sets pegado y el botón Save encima.', 'Pega el texto entero del equipo en Import/Export y usa Save para volver a la lista de los seis.'),
+    image('captura-importar', { kind: 'horizontal-log', placement: 'top', scale: 0.85, edge: 'outside' }, 'import', 635, 274, 'Editor Import/Export con texto de sets pegado y el botón Save encima.', 'Pega el texto entero del equipo en Import/Export y usa Save para volver a la lista de los seis.'),
     h('armar-desde-cero', 'Armar o modificar un set', 3, 'subsection'),
     p('editar-set', 'Pulsa ', label('Add Pokémon'), ' y busca el integrante. En su ficha puedes elegir el objeto (', label('Item'), '), la habilidad (', label('Ability'), ') y hasta cuatro movimientos (', label('Moves'), '). En ', label('Stats'), ' ajusta naturaleza, IV y el ', term('spread', 'spread'), '. Si vas a experimentar, conserva una copia del ', term('set', 'set'), ' original para poder comparar.'),
     { kind: 'subsection', id: 'tabla-de-tipos', blocks: [
       h('tabla-de-tipos-titulo', 'Revisar la defensa del equipo', 4, 'subsection'),
       p('leer-tabla', 'Con el equipo listo, pulsa ', label('Type Chart'), ' para abrir ', label('Defensive Coverage'), '. Cada fila representa un tipo de ataque. ', label('Weak'), ' cuenta los miembros débiles y ', label('Resist'), ' agrupa resistencias e inmunidades. Mira las casillas individuales: en la fila Hielo, Garchomp y Dragonite reciben ×4 y Virizion ×2.'),
-      image('captura-tipos', 'types', 642, 505, 'Matriz defensiva de seis Pokémon. En la fila Hielo hay dos casillas ×4 y una ×2; Weak muestra 3.', 'En la fila ICE, compara las casillas de cada Pokémon, no solo el total de Weak. La tabla no comprueba si un Pokémon puede entrar ante todos los movimientos de un rival.'),
+      image('captura-tipos', { kind: 'vertical-log', placement: 'right', scale: 0.98, edge: 'outside' }, 'types', 642, 505, 'Matriz defensiva de seis Pokémon. En la fila Hielo hay dos casillas ×4 y una ×2; Weak muestra 3.', 'En la fila ICE, compara las casillas de cada Pokémon, no solo el total de Weak. La tabla no comprueba si un Pokémon puede entrar ante todos los movimientos de un rival.'),
     ] },
   ],
   'retar-a-un-amigo': [

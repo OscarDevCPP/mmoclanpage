@@ -1,3 +1,4 @@
+import { WinterImage } from './winter-image';
 import { CinematicPlayer } from './cinematic-player';
 import { PresentationState } from './presentation-state';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
@@ -8,7 +9,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 const KEY = 'black-talon.sorteos.presentation.v1';
 @Component({
-  selector: 'app-sorteos', host: { '(window:keydown)': 'onKey($event)' }, imports: [RouterLink, NgOptimizedImage, NgTemplateOutlet, CinematicPlayer], templateUrl: './sorteos.html', styleUrls: ['./missions.css', './mission-guide.css', './sorteos.css']
+  selector: 'app-sorteos', host: { '(window:keydown)': 'onKey($event)' }, imports: [WinterImage, RouterLink, NgOptimizedImage, NgTemplateOutlet, CinematicPlayer], templateUrl: './sorteos.html', styleUrls: ['./missions.css', './mission-guide.css', './sorteos.css']
 })
 export class Sorteos {
   private readonly presentation = inject(PresentationState);

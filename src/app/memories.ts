@@ -5,7 +5,10 @@ import { PresentationState } from './presentation-state';
 
 import { WinterImage, type WinterImageDecoration } from './winter-image';
 
-interface Memory { date: string; label: string; title: string; file: string; type: 'image' | 'video'; story: string; winter?: WinterImageDecoration; }
+type Memory = { date: string; label: string; title: string; file: string; story: string } & (
+  | { type: 'image'; winter: WinterImageDecoration }
+  | { type: 'video' }
+);
 
 const KEY = 'black-talon.memories.presentation.v1';
 @Component({ selector: 'app-memories', imports: [RouterLink, CinematicPlayer, WinterImage], templateUrl: './memories.html', styleUrls: ['./missions.css', './mission-guide.css', './events.css', './memories.css'], host: { '(window:keydown)': 'onKey($event)' } })
@@ -25,9 +28,9 @@ export class Memories {
     { title: 'La portada del álbum', speaker: 'HuronVNLZ', image: 'portada-album', text: '«Aquí empezó todo». Al fin encontraste dónde ponerlo.' },
   ];
   readonly memories = signal<Memory[]>([
-    { date: '2026-09-17', label: '17 de septiembre de 2026', title: 'Nuestro primer evento', file: '1_recuerdo_primer_evento.jpeg', type: 'image', winter: { kind: 'pine', placement: 'bottom-right', scale: 1 }, story: 'Nos reunimos en Ciudad Verde, Kanto, canal 1 para nuestro primer evento de PvP aleatorios, organizado por maykelsito. Cintiacamila ganó 500k.' },
-    { date: '2026-10-12', label: '12 de octubre de 2026', title: 'La primera clase de la Academia', file: '2_recuerdo_primera_clase.jpeg', type: 'image', winter: { kind: 'horizontal-log', placement: 'bottom', scale: 1 }, story: 'Compartimos nuestra primera clase de PvP en Red Wings Academy con maykelsito. Gracias al profesor y a quienes nos acompañaron para aprender juntos.' },
-    { date: '2026-11-13', label: '13 de noviembre de 2026', title: 'Nuestro primer Halloween', file: '3_recuerdo_primer_evento_de_hallowen.jpeg', type: 'image', story: 'Vivimos juntos nuestro primer Halloween. Felicitaciones a quienes pudieron aprovecharlo y ánimo a quienes no; esperamos compartir muchos Halloween más.' },
+    { date: '2026-09-17', label: '17 de septiembre de 2026', title: 'Nuestro primer evento', file: '1_recuerdo_primer_evento.jpeg', type: 'image', winter: { kind: 'pine', placement: 'top-right', scale: 0.82, edge: 'outside' }, story: 'Nos reunimos en Ciudad Verde, Kanto, canal 1 para nuestro primer evento de PvP aleatorios, organizado por maykelsito. Cintiacamila ganó 500k.' },
+    { date: '2026-10-12', label: '12 de octubre de 2026', title: 'La primera clase de la Academia', file: '2_recuerdo_primera_clase.jpeg', type: 'image', winter: { kind: 'horizontal-log', placement: 'bottom', scale: 0.82, edge: 'outside' }, story: 'Compartimos nuestra primera clase de PvP en Red Wings Academy con maykelsito. Gracias al profesor y a quienes nos acompañaron para aprender juntos.' },
+    { date: '2026-11-13', label: '13 de noviembre de 2026', title: 'Nuestro primer Halloween', file: '3_recuerdo_primer_evento_de_hallowen.jpeg', type: 'image', winter: { kind: 'vertical-log', placement: 'right', scale: 0.82, edge: 'outside' }, story: 'Vivimos juntos nuestro primer Halloween. Felicitaciones a quienes pudieron aprovecharlo y ánimo a quienes no; esperamos compartir muchos Halloween más.' },
     { date: '2026-11-13', label: '13 de noviembre de 2026', title: 'Se abrieron las puertas de los 12 Templos', file: '4_recuerdo_presentacion_2_los_12_templos.mp4', type: 'video', story: 'El anuncio de los 12 Templos convocó a quienes querían convertirse en Guardianes y representar un tipo de Pokémon. Se invitó a los aspirantes a elegir su tipo y se anunció un torneo para poner a prueba sus habilidades. Fue el comienzo de una nueva historia para el clan.' },
   ]);
   readonly sortedMemories = computed(() => [...this.memories()].sort((a, b) => b.date.localeCompare(a.date)));

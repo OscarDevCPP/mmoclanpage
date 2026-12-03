@@ -1,3 +1,4 @@
+import { WinterImage } from './winter-image';
 import { CinematicPlayer } from './cinematic-player';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
@@ -6,7 +7,7 @@ import { PresentationState } from './presentation-state';
 import { sortedEventMemories } from './events-data';
 
 const KEY = 'black-talon.events.presentation.v1';
-@Component({ selector: 'app-events', imports: [RouterLink, NgOptimizedImage, CinematicPlayer], templateUrl: './events.html', styleUrls: ['./missions.css', './mission-guide.css', './events.css'], host: { '(window:keydown)': 'onKey($event)' } })
+@Component({ selector: 'app-events', imports: [WinterImage, RouterLink, NgOptimizedImage, CinematicPlayer], templateUrl: './events.html', styleUrls: ['./missions.css', './mission-guide.css', './events.css'], host: { '(window:keydown)': 'onKey($event)' } })
 export class Events {
   private readonly presentation = inject(PresentationState);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

@@ -13,7 +13,8 @@
 .guide .heading--section { margin-block-start: 1.5em; }
 .guide section { scroll-margin-top: 6rem; }
 .contents { border-left: .25rem solid var(--accent-text); padding-left: 1.2rem; }
-.diagram { width: min(100%, 25rem); height: auto; margin: 1.5rem auto; fill: none; stroke: var(--accent-text); stroke-width: 2; }
+.diagram-frame { display: block; width: min(100%, 25rem); margin: 1.5rem auto; }
+.diagram { display: block; width: 100%; height: auto; fill: none; stroke: var(--accent-text); stroke-width: 2; }
 .diagram rect { fill: var(--surface); }
 .diagram text { fill: var(--text); stroke: none; font: 14px var(--font-body); text-anchor: middle; }
 

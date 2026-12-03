@@ -110,8 +110,8 @@ function bossGuide(id: RaidId): GuideDefinition {
   const raid = RAID_DETAILS[id];
   const lineup = RAID_LINEUPS[id];
   const route = RAID_ROUTES[id];
-  const routeFigures = route.figures.map(({ file, alt, caption, width, height }): GuideBlock => ({
-    kind: 'image', id: `ruta-${file}`, src: `compendio/raids/rutas/${file}.webp`, alt, caption, width, height, layout: 'wide',
+  const routeFigures = route.figures.map(({ file, alt, caption, width, height, winter }): GuideBlock => ({
+    kind: 'image', winter, id: `ruta-${file}`, src: `compendio/raids/rutas/${file}.webp`, alt, caption, width, height, layout: 'wide',
   }));
   return { ...meta, glossary: RAID_GLOSSARY, sections: [
     section(plan,

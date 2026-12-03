@@ -1,3 +1,4 @@
+import { WinterImage } from './winter-image';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
@@ -21,7 +22,7 @@ export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, he
 
 @Component({
   selector: 'app-guide-page',
-  imports: [NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns],
+  imports: [WinterImage, NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns],
   host: { '(document:click)': 'outside($event)', '(document:focusin)': 'focusChanged($event)', '(document:keydown.escape)': 'escape()', '(window:scroll)': 'reposition()', '(window:resize)': 'reposition()' },
   templateUrl: './guide-page.html',
   styleUrl: './guide-page.css',

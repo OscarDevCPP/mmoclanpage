@@ -1,42 +1,72 @@
-/* The shell owns campaign and presentation state. The frame never changes the image box. */
-@media (min-width: 701px) and (forced-colors: none) {
-  .winter-images [data-winter-image] { position: relative; }
-  .winter-images [data-winter-image]::after {
+/* Empty pseudo-elements on explicit frames; neither changes the image box. */
+@media (forced-colors: none) {
+  .winter-images :where([data-winter-image]) { position: relative; }
+
+  .winter-images [data-winter-image]::after,
+  .winter-images [data-winter-extra]::before {
     content: '';
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     background: center / contain no-repeat;
     image-rendering: pixelated;
   }
+  .winter-images [data-winter-image]::after {
+    --ornament-scale: var(--winter-image-scale);
+  }
+  .winter-images [data-winter-extra]::before {
+    --ornament-scale: var(--winter-extra-scale);
+  }
+
   .winter-images [data-winter-image='pine']::after {
-    inline-size: min(19%, calc(5rem * var(--winter-image-scale)));
+    width: min(18%, calc(clamp(19px, 5vw, 54px) * var(--ornament-scale)));
     aspect-ratio: 1;
     background-image: url('./winter-pine.svg');
   }
-  .winter-images [data-winter-placement^='top-']::after { top: -.65rem; }
-  .winter-images [data-winter-placement^='bottom-']::after { bottom: -.65rem; }
-  .winter-images [data-winter-placement$='-left']::after { left: -.65rem; }
-  .winter-images [data-winter-placement$='-right']::after { right: -.65rem; }
+  .winter-images [data-winter-image='pine'][data-winter-edge='outside']::after {
+    width: calc(clamp(12px, 2vw, 17px) * var(--ornament-scale));
+  }
+  .winter-images [data-winter-placement^='top-']::after { top: 2px; }
+  .winter-images [data-winter-placement^='bottom-']::after { bottom: 2px; }
+  .winter-images [data-winter-placement$='-left']::after { left: 2px; }
+  .winter-images [data-winter-placement$='-right']::after { right: 2px; }
+  .winter-images [data-winter-placement^='top-'][data-winter-edge='outside']::after { top: auto; bottom: calc(100% + 1px); }
+  .winter-images [data-winter-placement^='bottom-'][data-winter-edge='outside']::after { bottom: auto; top: calc(100% + 1px); }
   .winter-images [data-winter-placement='top-left']::after { transform: rotate(90deg); }
   .winter-images [data-winter-placement='top-right']::after { transform: rotate(180deg); }
   .winter-images [data-winter-placement='bottom-right']::after { transform: rotate(-90deg); }
-  .winter-images [data-winter-image='horizontal-log']::after {
+
+  .winter-images [data-winter-image='horizontal-log']::after,
+  .winter-images [data-winter-extra='horizontal-log']::before {
     left: 50%;
-    width: clamp(45%, calc(72% * var(--winter-image-scale)), 90%);
+    width: min(70%, calc(clamp(63px, 14vw, 140px) * var(--ornament-scale)));
     aspect-ratio: 112 / 12;
     transform: translateX(-50%);
     background-image: url('./winter-log.svg#horizontal');
   }
-  .winter-images [data-winter-placement='top']::after { top: -.65rem; }
-  .winter-images [data-winter-placement='bottom']::after { bottom: -.65rem; }
-  .winter-images [data-winter-image='vertical-log']::after {
+  .winter-images [data-winter-placement='top']::after,
+  .winter-images [data-winter-extra-placement='top']::before { top: 2px; }
+  .winter-images [data-winter-placement='bottom']::after,
+  .winter-images [data-winter-extra-placement='bottom']::before { bottom: 2px; }
+  .winter-images [data-winter-placement='top'][data-winter-edge='outside']::after,
+  .winter-images [data-winter-extra-placement='top'][data-winter-extra-edge='outside']::before { top: auto; bottom: calc(100% + 1px); }
+  .winter-images [data-winter-placement='bottom'][data-winter-edge='outside']::after,
+  .winter-images [data-winter-extra-placement='bottom'][data-winter-extra-edge='outside']::before { bottom: auto; top: calc(100% + 1px); }
+
+  .winter-images [data-winter-image='vertical-log']::after,
+  .winter-images [data-winter-extra='vertical-log']::before {
     top: 50%;
-    height: clamp(45%, calc(85% * var(--winter-image-scale)), 95%);
+    height: min(82%, calc(clamp(63px, 14vw, 115px) * var(--ornament-scale)));
     aspect-ratio: 12 / 112;
     transform: translateY(-50%);
     background-image: url('./winter-log.svg#vertical');
   }
-  .winter-images [data-winter-placement='left']::after { left: .2rem; }
-  .winter-images [data-winter-placement='right']::after { right: .2rem; }
+  .winter-images [data-winter-placement='left']::after,
+  .winter-images [data-winter-extra-placement='left']::before { left: 2px; }
+  .winter-images [data-winter-placement='right']::after,
+  .winter-images [data-winter-extra-placement='right']::before { right: 2px; }
+  .winter-images [data-winter-placement='left'][data-winter-edge='outside']::after,
+  .winter-images [data-winter-extra-placement='left'][data-winter-extra-edge='outside']::before { left: auto; right: calc(100% + 1px); }
+  .winter-images [data-winter-placement='right'][data-winter-edge='outside']::after,
+  .winter-images [data-winter-extra-placement='right'][data-winter-extra-edge='outside']::before { right: auto; left: calc(100% + 1px); }
 }
