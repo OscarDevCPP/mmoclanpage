@@ -9,7 +9,7 @@ describe('Fuentes', () => {
     const fixture = TestBed.createComponent(GuideSources);
     fixture.componentRef.setInput('sources', [
       { title: 'Primera', href: 'https://example.org/1', author: 'Equipo', site: 'Equipo', type: 'Guía', published: '2024', consulted: '2025', contribution: 'Explica el primer paso.' },
-      { title: 'Segunda', href: 'https://example.org/2', site: 'Otro sitio' },
+      { title: 'Segunda', href: 'https://example.org/2', site: 'Otro sitio', contribution: 'Segundo aporte.' },
     ]);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -34,11 +34,11 @@ describe('Fuentes', () => {
     const fixture = TestBed.createComponent(GuideSources);
     const sources = [
       { title: 'Primera', href: ' https://example.org/page?q=1#uno ', author: 'Original', contribution: 'Primer aporte.' },
-      { title: 'Otra', href: 'https://example.org/otra' },
+      { title: 'Otra', href: 'https://example.org/otra', contribution: 'Otro aporte.' },
       { title: 'Duplicada', href: 'https://example.org/page?q=1#uno', author: 'Ignorado', site: 'Sitio', published: '2024', contribution: 'Segundo aporte.' },
       { title: 'Repetida', href: 'https://example.org/page?q=1#uno', type: 'Guía', consulted: '2025', contribution: 'Primer aporte.' },
-      { title: 'Fragmento', href: 'https://example.org/page?q=1#dos' },
-      { title: 'Consulta', href: 'https://example.org/page?q=2#uno' },
+      { title: 'Fragmento', href: 'https://example.org/page?q=1#dos', contribution: 'Otro fragmento.' },
+      { title: 'Consulta', href: 'https://example.org/page?q=2#uno', contribution: 'Otra consulta.' },
     ];
     const original = structuredClone(sources);
     fixture.componentRef.setInput('sources', sources);
@@ -51,7 +51,7 @@ describe('Fuentes', () => {
     expect(items[0].textContent).not.toContain('Ignorado');
     expect(items[0].textContent?.match(/Primer aporte\./g)).toHaveLength(1);
     expect(sources).toEqual(original);
-    fixture.componentRef.setInput('sources', [{ title: 'Nueva', href: 'https://example.org/nueva' }]);
+    fixture.componentRef.setInput('sources', [{ title: 'Nueva', href: 'https://example.org/nueva', contribution: 'Nuevo aporte.' }]);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('ul > li')).toHaveLength(1);
   });
@@ -64,7 +64,7 @@ describe('Fuentes', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const guide: GuideDefinition = { title: 'Prueba', category: 'PvE', path: '/prueba', subtitle: '', contents: [], sections: [], footer: [
       { kind: 'paragraph', id: 'credito', runs: [{ text: 'Crédito conservado', marks: [] }] },
-      { kind: 'sources', id: 'lista', sources: [{ title: 'Recurso', href: 'https://example.org' }] },
+      { kind: 'sources', id: 'lista', sources: [{ title: 'Recurso', href: 'https://example.org', contribution: 'Aporte.' }] },
     ] };
     const fixture = TestBed.createComponent(GuidePage);
     fixture.componentRef.setInput('guide', guide); fixture.detectChanges();

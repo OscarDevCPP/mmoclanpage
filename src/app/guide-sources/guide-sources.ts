@@ -3,7 +3,7 @@ import { Component, computed, input } from '@angular/core';
 export interface GuideSource {
   readonly title: string;
   readonly href: string;
-  readonly contribution?: string;
+  readonly contribution: string;
   readonly author?: string;
   readonly site?: string;
   readonly type?: string;

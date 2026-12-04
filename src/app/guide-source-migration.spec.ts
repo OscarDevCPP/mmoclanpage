@@ -44,7 +44,7 @@ describe('Migración de fuentes del Compendio', () => {
         expect(footer.textContent).toContain('no confirma las reglas de Navidad 2026');
       }
       expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);
-      if (['/compendio/pve/crianza', '/compendio/pve/introduccion-farmeo-gimnasios', '/compendio/pvp/pokemmo-showdown'].includes(path)) {
+      {
         const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
         for (const entry of entries) {
           const link = entry.querySelector('a')!;

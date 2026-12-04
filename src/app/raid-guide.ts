@@ -62,11 +62,11 @@ function introduction(): GuideDefinition {
       note('revisar-intento', { tone: 'trick', title: 'Busquen el turno en que cambió el plan', body: 'Si el combate sale distinto, revisen dónde se desvió antes de cambiar un Pokémon del equipo.' }),
       paragraph('crianza-enlace', 'Si ya sabes qué puesto te toca y necesitas preparar un Pokémon con tu EO, consulta la ', link('guía de crianza', '/compendio/pve/crianza', 'antes-de-criar'), '.')),
   ], footer: sources([
-    { title: 'Catálogo comunitario de legendarios permanentes', href: LEGENDS },
-    { title: 'Pokédex y acceso a las raids', href: DEX },
-    { title: 'Cómo formar un Link (notas oficiales)', href: LINK },
-    { title: 'Heatran: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/185480-changelog-xmas-2024/' },
-    { title: 'Tres raids permanentes de Teselia: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/196308-changelog-lunar-new-year-2026/' },
+    { title: 'Catálogo comunitario de legendarios permanentes', href: LEGENDS, contribution: 'Referencia para localizar los legendarios de la lista.' },
+    { title: 'Pokédex y acceso a las raids', href: DEX, contribution: 'Referencia para los registros de la Pokédex requeridos para el acceso.' },
+    { title: 'Cómo formar un Link (notas oficiales)', href: LINK, contribution: 'Documenta la formación de grupos Link entre jugadores.' },
+    { title: 'Heatran: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/185480-changelog-xmas-2024/', contribution: 'Anuncio histórico de la incorporación de Heatran.' },
+    { title: 'Tres raids permanentes de Teselia: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/196308-changelog-lunar-new-year-2026/', contribution: 'Anuncio histórico de las incursiones de Cobalion, Terrakion y Virizion.' },
   ]) };
 }
 
@@ -152,13 +152,13 @@ function bossGuide(id: RaidId): GuideDefinition {
       list('referencias-alternativas', raid.alternatives.map(option => [link(option.title, option.url), text(`. ${option.context}`)])),
       note('una-version', { tone: 'warning', title: 'No mezclen equipos y turnos', body: 'Cuando el Link elija una versión, sigan sus sets, sus turnos y sus objetivos. Un cambio de equipo puede alterar el orden de las acciones.' })),
   ], footer: sources([
-    { title: `Guía escrita y sets de ${raid.strategy}`, href: raid.written },
-    { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck },
-    { title: raid.videoLabel, href: raid.video },
-    ...(raid.references ?? []).map(ref => ({ title: ref.title, href: ref.url })),
-    { title: 'Dónde encontrar las raids legendarias', href: LEGENDS },
-    { title: 'Nombres de movimientos de quinta generación', href: 'https://www.pkmnstats.com/dex/quinta/movimientos/' },
-    { title: 'nombres de objetos de PokeMMO en español', href: 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json' },
+    { title: `Guía escrita y sets de ${raid.strategy}`, href: raid.written, contribution: 'Referencia original para comparar los sets de cada puesto.' },
+    { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck, contribution: id === 'cresselia' ? 'PDF de referencia para los sets, velocidades y turnos de Combo Latino V2.' : id === 'meloetta' ? 'Referencia adicional de la estrategia Starfall.' : 'Ficha de consulta de la raid para contrastar sus datos.' },
+    { title: raid.videoLabel, href: raid.video, contribution: `Vídeo de referencia para la raid de ${RAID_NAMES[id]}; revisa la variante indicada en el título.` },
+    ...(raid.references ?? []).map(ref => ({ title: ref.title, href: ref.url, contribution: ref.contribution })),
+    { title: 'Dónde encontrar las raids legendarias', href: LEGENDS, contribution: 'Catálogo comunitario para localizar legendarios permanentes.' },
+    { title: 'Nombres de movimientos de quinta generación', href: 'https://www.pkmnstats.com/dex/quinta/movimientos/', contribution: 'Referencia de nomenclatura para los movimientos usados en los sets.' },
+    { title: 'nombres de objetos de PokeMMO en español', href: 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json', contribution: 'Archivo de nombres en español para los objetos de los sets.' },
   ]) };
 }
 

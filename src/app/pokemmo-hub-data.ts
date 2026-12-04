@@ -97,7 +97,7 @@ export const HUB_FOOTER: readonly GuideBlock[] = [
   { kind: 'sources', id: 'hub-fuentes-lista', sources: [
     { title: 'Presentación de PokeMMO Hub en el foro de PokeMMO', href: 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/', contribution: 'Presenta las herramientas comunitarias de economía, calculadoras y guías del sitio.' },
     { title: 'PaludaGameplays: PokeMMO Hub', href: 'https://www.youtube.com/watch?v=BSnAshKmAL0', contribution: 'Video en español sobre datos del GTL, crianza, bayas y otras herramientas.' },
-    { title: 'patrouski: presentación de PokeMMO Hub', href: 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s', contribution: 'Video en inglés, desde 5:56.' },
+    { title: 'patrouski: presentación de PokeMMO Hub', href: 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s', contribution: 'Presentación de las herramientas de PokeMMO Hub en inglés, desde 5:56.' },
     { title: 'YoungCabbage: PokeMMO Hub', href: 'https://www.youtube.com/watch?v=Di5o3EekbVg&t=319s', contribution: 'Video en inglés sobre consulta de precios y planificación de cosméticos, desde 5:19.' },
   ] },
 ];
