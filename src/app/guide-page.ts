@@ -1,3 +1,4 @@
+import { GuideSources } from './guide-sources/guide-sources';
 import { itemIcon } from './pokemon-icons';
 import { WinterImage } from './winter-image';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
@@ -24,7 +25,7 @@ export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, he
 
 @Component({
   selector: 'app-guide-page',
-  imports: [WinterImage, NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns, RegionalRaidSelector],
+  imports: [GuideSources, WinterImage, NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns, RegionalRaidSelector],
   host: { '(document:click)': 'outside($event)', '(document:focusin)': 'focusChanged($event)', '(document:keydown.escape)': 'escape()', '(window:scroll)': 'reposition()', '(window:resize)': 'reposition()' },
   templateUrl: './guide-page.html',
   styleUrl: './guide-page.css',

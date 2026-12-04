@@ -21,6 +21,7 @@
 <ng-template #renderBlocks let-blocks>
   @for (block of blocks; track block.id) {
         @switch (block.kind) {
+          @case ('sources') { <app-guide-sources [sources]="block.sources" /> }
           @case ('heading') {
             @if (block.level === 2) { <h2 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h2> }
             @else if (block.level === 3) { <h3 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h3> }
