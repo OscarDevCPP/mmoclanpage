@@ -27,7 +27,7 @@
         </span>
         <span class="preview-field">
           <span class="visually-hidden">Naturaleza: {{ natureAccessible(build().nature) }}.</span>
-          <span aria-hidden="true"><b>Nat.:</b> {{ natureDisplay(build().nature) }}</span>
+          <span aria-hidden="true"><b>Nat.:</b>{{ ' ' }}<ng-container *ngTemplateOutlet="nature" /></span>
         </span>
       </span>
     </summary>
@@ -67,7 +67,7 @@
         {{ display(build().item) }}
       </dd>
     </div>
-    <div><dt>Naturaleza</dt><dd [attr.aria-label]="natureAccessible(build().nature)">{{ natureDisplay(build().nature) }}</dd></div>
+    <div><dt>Naturaleza</dt><dd [attr.aria-label]="natureAccessible(build().nature)"><ng-container *ngTemplateOutlet="nature" /></dd></div>
     <div><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd></div>
   </dl>
   <div class="build-specs">
@@ -95,5 +95,13 @@
   @if (build().note?.trim()) {
     @if (build().explicitRequirements) { <p class="build-note">{{ build().note }}</p> }
     @else { <details class="build-description"><summary>Descripción</summary><p>{{ build().note }}</p></details> }
+  }
+</ng-template>
+
+<ng-template #nature>
+  @if (build().nature; as nature) {
+    @if (nature.kind === 'allowed') {
+      @for (name of nature.values; track $index; let last = $last) {<span class="nature-name">{{ name }}@if (!last) {<span>/</span>}</span>@if (!last) {<wbr>}}@if (nature.optional) { *}@if (nature.recommended) { (recomendado)}
+    } @else {{{ natureDisplay(nature) }}}
   }
 </ng-template>

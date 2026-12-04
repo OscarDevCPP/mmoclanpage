@@ -85,6 +85,13 @@ describe('Ficha Pokémon reutilizable', () => {
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
       .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme/Alegre']);
     expect(element.querySelectorAll('.loadout dd')[1]?.textContent).toContain('Firme/Alegre');
+    const natureViews = [element.querySelector('.build-preview .preview-field:last-child [aria-hidden="true"]')!, element.querySelectorAll('.loadout dd')[1]];
+    for (const view of natureViews) {
+      expect([...view.querySelectorAll('.nature-name')].map(node => node.textContent)).toEqual(['Firme/', 'Alegre']);
+      expect(view.querySelectorAll('wbr')).toHaveLength(1);
+    }
+    expect(element.querySelectorAll('.loadout dd')[1].getAttribute('aria-label')).toBe('Firme/Alegre');
+    expect(element.querySelector('.build-preview .preview-field:last-child .visually-hidden')?.textContent).toContain('Firme/Alegre');
     expect(element.querySelector('.build-preview .visually-hidden')?.textContent).toContain('Velocidad: 0 (recomendado)');
     expect(element.querySelector('.build-portrait .preview-item .item-sprite')?.getAttribute('src')).toMatch(/covert-cloak\.png$/);
     expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')).toBeNull();
