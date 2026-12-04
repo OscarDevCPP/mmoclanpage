@@ -14,7 +14,7 @@ export interface RegionalRaid {
     <div class="selector">
       <p><strong>Referencia histórica: Navidad 2025.</strong> Las ubicaciones y MO pueden cambiar. El consejo resume estrategias comunitarias de 2024, no mecánicas confirmadas para 2026.</p>
       @if (!current()) {
-        <div class="bosses" aria-label="Selecciona un Pokémon de una raid histórica">
+        <div class="bosses" [animate.enter]="hasOpened() ? 'arrive' : ''" animate.leave="depart" aria-label="Selecciona un Pokémon de una raid histórica">
           @for (raid of raids(); track raid.name) {
             <button type="button" [attr.data-boss]="raid.name" (click)="select(raid.name)">
               @if (sprite(raid.name); as url) { <img [src]="url" alt="" width="64" height="64" loading="lazy"> }
@@ -23,7 +23,7 @@ export interface RegionalRaid {
           }
         </div>
       } @else if (current(); as raid) {
-        <div class="detail-layout">
+        <div class="detail-layout" animate.enter="arrive" animate.leave="depart">
           <nav class="boss-rail" aria-label="Pokémon de raids históricas">
             @for (boss of raids(); track boss.name) {
               <button type="button" [attr.aria-label]="boss.name" [attr.title]="boss.name" [attr.aria-pressed]="selected() === boss.name" (click)="select(boss.name)">
@@ -35,17 +35,28 @@ export interface RegionalRaid {
           </nav>
           <div class="details" aria-live="polite">
             <button class="close" type="button" aria-label="Volver a la cuadrícula" title="Volver a la cuadrícula" (click)="close()">×</button>
-            <h3>{{ raid.name }} · {{ raid.stars }} estrellas</h3>
-            <p>{{ raid.advice }}</p>
-            <ul>@for (location of raid.locations; track location.region) {
+            @for (card of [raid]; track card.name) {
+            <div class="raid-card" animate.enter="arrive-card" animate.leave="depart">
+            <h3>{{ card.name }} · {{ card.stars }} estrellas</h3>
+            <p>{{ card.advice }}</p>
+            <ul>@for (location of card.locations; track location.region) {
               <li><strong>{{ location.region }}:</strong> {{ location.place }} — {{ location.hm }}</li>
             }</ul>
+            </div>
+            }
           </div>
         </div>
       }
     </div>`,
   styles: [`
-    .selector { margin-block: 1.5rem; } .bosses { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 135px),1fr)); gap:.6rem; }
+    .selector { margin-block: 1.5rem; }
+    .bosses.depart, .detail-layout.depart, .raid-card.depart { position:absolute; width:100%; pointer-events:none; }
+    .selector, .details { position:relative; }
+    .arrive, .arrive-card { animation: reveal 180ms ease-out both; }
+    .depart { animation: conceal 140ms ease-in both; }
+    @keyframes reveal { from { opacity:0; transform:translateY(4px); } }
+    @keyframes conceal { to { opacity:0; transform:translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .arrive, .arrive-card, .depart { animation-duration:1ms; } } .bosses { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 135px),1fr)); gap:.6rem; }
     button { font:inherit; color:var(--text-color, inherit); background:var(--surface, transparent); border:2px solid #438c83; border-radius:.8rem; padding:.65rem .3rem; display:flex; flex-direction:column; align-items:center; gap:.12rem; cursor:pointer; }
     button:nth-child(3n+2) { border-color:#b96b73; } button:nth-child(3n) { border-color:#a77922; }
     button[aria-pressed=true] { box-shadow: inset 0 0 0 3px #bd8c2d; } button span:first-of-type { font-weight:700; }
@@ -65,14 +76,28 @@ export class RegionalRaidSelector {
   readonly raids = input.required<readonly RegionalRaid[]>();
   readonly selected = signal<string | null>(null);
   readonly sprite = pokemonSprite;
+  readonly hasOpened = signal(false);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
-  select(name: string) { this.selected.set(name); }
+  select(name: string) {
+    if (this.selected() === name) return;
+    const outgoing = this.host.nativeElement.querySelector<HTMLElement>(this.selected() ? '.raid-card:not([inert])' : '.bosses:not([inert])');
+    outgoing?.setAttribute('inert', '');
+    outgoing?.setAttribute('aria-hidden', 'true');
+    this.hasOpened.set(true);
+    this.selected.set(name);
+  }
   close() {
     const name = this.selected();
+    const outgoing = this.host.nativeElement.querySelector<HTMLElement>('.detail-layout:not([inert])');
+    outgoing?.setAttribute('inert', '');
+    outgoing?.setAttribute('aria-hidden', 'true');
     this.selected.set(null);
-    setTimeout(() => this.host.nativeElement.querySelectorAll<HTMLButtonElement>('[data-boss]').forEach(button => {
-      if (button.dataset['boss'] === name) button.focus();
-    }));
+    setTimeout(() => {
+      if (this.selected() !== null) return;
+      this.host.nativeElement.querySelectorAll<HTMLButtonElement>('.bosses:not([inert]) [data-boss]').forEach(button => {
+        if (button.dataset['boss'] === name) button.focus();
+      });
+    });
   }
   current() { return this.raids().find(raid => raid.name === this.selected()); }
 }

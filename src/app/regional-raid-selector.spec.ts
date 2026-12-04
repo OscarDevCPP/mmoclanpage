@@ -37,6 +37,7 @@ describe('Selector de raids históricas', () => {
     rail[1].click(); fixture.detectChanges();
     expect(root.querySelector('.details')?.textContent).toContain('Raichu');
     expect(rail[1].getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.boss-rail button')).toBe(rail[0]);
     root.querySelector<HTMLButtonElement>('.close')!.click(); fixture.detectChanges();
     expect(root.querySelector('.details')).toBeNull();
     await new Promise(resolve => setTimeout(resolve));
