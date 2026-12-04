@@ -62,7 +62,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).not.toContain('No está demostrado que completar las cinco Ligas');
     expect(page.querySelector('#raids')?.textContent).toContain('Si quieres preparar alguno antes del evento');
     expect(page.querySelector('#raids')?.textContent).toContain('No hace falta criar los diez');
-    expect(page.querySelector('#raids')?.textContent).not.toMatch(/jefe/i);
+    expect(page.querySelector('#raids')?.textContent).toContain('no un requisito de entrada');
     const lostPresent = page.querySelector<HTMLButtonElement>('button[data-term="lost-present"]')!;
     expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
     lostPresent.click();
@@ -129,16 +129,21 @@ describe('Consejos de preparación de Navidad', () => {
     }
     const expectedMoves: Record<string, string[]> = {
       Volcarona: ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'],
-      Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)'],
-      Lucario: ['A Bocajarro (Lucha)', 'Puño Meteoro (Acero)'],
+      Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)', 'Infortunio (Fantasma)'],
+      Lucario: ['A Bocajarro (Lucha)'],
       Blaziken: ['Envite Ígneo (Fuego)', 'A Bocajarro (Lucha)'],
-      Darmanitan: ['Envite Ígneo (Fuego)'],
+      Darmanitan: ['Envite Ígneo (Fuego)', 'Fuerza Bruta (Lucha)'],
       Gallade: ['Psicocorte (Psíquico)', 'A Bocajarro (Lucha)'],
-      Vanilluxe: ['Rayo Hielo (Hielo)'],
+      Vanilluxe: ['Rayo Hielo (Hielo)', 'Ventisca (Hielo)'],
       Cloyster: ['Concha Filo (Agua)', 'Carámbano (Hielo)'],
-      Krookodile: ['Triturar (Siniestro)', 'Terremoto (Tierra)'],
-      Medicham: ['Cabezazo Zen (Psíquico)', 'Patada Salto Alta (Lucha)'],
+      Krookodile: ['Triturar (Siniestro)', 'Buena Baza (Siniestro)', 'Terremoto (Tierra)'],
+      Medicham: ['Psicocorte (Psíquico)', 'Patada Salto Alta (Lucha)'],
     };
+    const abilities: Record<string, string> = { Volcarona: 'Cuerpo Llama', Chandelure: 'Absorbe Fuego', Lucario: 'Foco Interno', Blaziken: 'Mar Llamas', Darmanitan: 'Potencia Bruta', Gallade: 'Cortante', Vanilluxe: 'Nevada', Cloyster: 'Encadenado', Krookodile: 'Intimidación', Medicham: 'Energía Pura' };
+    for (const build of builds.builds) expect(build.ability).toEqual({ kind: 'exact', value: abilities[build.name], recommended: true });
+    expect(cards[2].textContent).not.toContain('Puño Meteoro');
+    expect(cards[9].textContent).not.toContain('Cabezazo Zen');
+    expect(builds.builds.find(build => build.name === 'Vanilluxe')?.nature).toMatchObject({ value: 'Miedosa' });
     for (const [name, moves] of Object.entries(expectedMoves)) {
       const card = cards.find(entry => entry.querySelector('summary')?.textContent?.includes(name))!;
       expect(card).toBeTruthy();
