@@ -30,7 +30,7 @@ describe('Consejos de preparación de Navidad', () => {
       }
     }
     expect(lists[0].textContent).toContain('entregaban a Santa');
-    expect(lists[1].textContent).toContain('capturas a los Elfbots');
+    expect(lists[1].textContent).toContain('capturar sus Pokémon y entregárselos');
     expect(lists[2].textContent).toContain('100 regalos');
     expect(lists[2].textContent).toContain('como seguidor');
     expect(lists[3].textContent).toContain('Xmas Mystery Boxes');
@@ -41,9 +41,9 @@ describe('Consejos de preparación de Navidad', () => {
     }
     expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Elfbots');
-    expect(page.querySelector('#como-jugar')?.textContent).toContain('Si ambos circuitos regresan');
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('atender un swarm mientras esperas');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
-    expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
+    expect(page.querySelector('#como-jugar')?.textContent).not.toContain('No está demostrado que completar las cinco Ligas');
     expect(page.querySelector('#raids')?.textContent).toContain('Si quieres preparar alguno antes del evento');
     expect(page.querySelector('#raids')?.textContent).toContain('No hace falta criar los diez');
     expect(page.querySelector('#raids')?.textContent).not.toMatch(/jefe/i);
