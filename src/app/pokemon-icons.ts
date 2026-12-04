@@ -19,6 +19,8 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
   "Blissey": 242,
   "Bronzong": 437,
   "Chandelure": 609,
+  "Cloyster": 91,
+  "Emboar": 500,
   "Charizard": 6,
   "Claydol": 344,
   "Cobalion": 638,

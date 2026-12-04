@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, ElementRef, inject, input, signal } from '@angular/core';
 import { pokemonSprite } from './pokemon-icons';
 
 export interface RegionalRaid {
@@ -13,22 +13,34 @@ export interface RegionalRaid {
   template: `
     <div class="selector">
       <p><strong>Referencia histórica: Navidad 2025.</strong> Las ubicaciones y MO pueden cambiar. El consejo resume estrategias comunitarias de 2024, no mecánicas confirmadas para 2026.</p>
-      <div class="bosses" aria-label="Selecciona un jefe histórico">
-        @for (raid of raids(); track raid.name) {
-          <button type="button" [attr.aria-pressed]="selected() === raid.name" (click)="select(raid.name)">
-            @if (sprite(raid.name); as url) { <img [src]="url" alt="" width="64" height="64" loading="lazy"> }
-            <span>{{ raid.name }}</span><span>{{ raid.stars }} estrellas</span>
-            <span>{{ selected() === raid.name ? 'Seleccionado' : 'Ver ubicaciones' }}</span>
-          </button>
-        }
-      </div>
-      @if (current(); as raid) {
-        <div class="details" aria-live="polite">
-          <h3>{{ raid.name }} · {{ raid.stars }} estrellas</h3>
-          <p>{{ raid.advice }}</p>
-          <ul>@for (location of raid.locations; track location.region) {
-            <li><strong>{{ location.region }}:</strong> {{ location.place }} — {{ location.hm }}</li>
-          }</ul>
+      @if (!current()) {
+        <div class="bosses" aria-label="Selecciona un jefe histórico">
+          @for (raid of raids(); track raid.name) {
+            <button type="button" [attr.data-boss]="raid.name" (click)="select(raid.name)">
+              @if (sprite(raid.name); as url) { <img [src]="url" alt="" width="64" height="64" loading="lazy"> }
+              <span>{{ raid.name }}</span><span>{{ raid.stars }} estrellas</span><span>Ver ubicaciones</span>
+            </button>
+          }
+        </div>
+      } @else if (current(); as raid) {
+        <div class="detail-layout">
+          <nav class="boss-rail" aria-label="Jefes históricos">
+            @for (boss of raids(); track boss.name) {
+              <button type="button" [attr.aria-label]="boss.name" [attr.title]="boss.name" [attr.aria-pressed]="selected() === boss.name" (click)="select(boss.name)">
+                @if (sprite(boss.name); as url) { <img [src]="url" alt="" width="48" height="48" loading="lazy"> }
+                <span class="boss-name">{{ boss.name }}</span>
+                @if (selected() === boss.name) { <span aria-hidden="true">✓</span> }
+              </button>
+            }
+          </nav>
+          <div class="details" aria-live="polite">
+            <button class="close" type="button" aria-label="Volver a la cuadrícula" title="Volver a la cuadrícula" (click)="close()">×</button>
+            <h3>{{ raid.name }} · {{ raid.stars }} estrellas</h3>
+            <p>{{ raid.advice }}</p>
+            <ul>@for (location of raid.locations; track location.region) {
+              <li><strong>{{ location.region }}:</strong> {{ location.place }} — {{ location.hm }}</li>
+            }</ul>
+          </div>
         </div>
       }
     </div>`,
@@ -38,13 +50,29 @@ export interface RegionalRaid {
     button:nth-child(3n+2) { border-color:#b96b73; } button:nth-child(3n) { border-color:#a77922; }
     button[aria-pressed=true] { box-shadow: inset 0 0 0 3px #bd8c2d; } button span:first-of-type { font-weight:700; }
     button span:last-child { font-size:.8rem; } img { object-fit:contain; image-rendering:pixelated; }
-    .details { margin-top:1rem; border-inline-start:4px solid #438c83; padding:.4rem 1rem; } .details li { margin-block:.4rem; }
+    .detail-layout { display:grid; grid-template-columns:minmax(65px, 90px) minmax(0, 1fr); gap:1rem; align-items:start; }
+    .boss-rail { display:flex; flex-direction:column; gap:.4rem; max-height:36rem; overflow-y:auto; padding:.25rem; }
+    .boss-rail button { width:100%; font-size:.7rem; overflow-wrap:anywhere; }
+    .boss-rail button[aria-pressed=true] { border:3px solid #a77922; box-shadow: inset 0 0 0 2px currentColor; }
+    .boss-name { font-weight:700; }
+    .details { position:relative; min-width:0; border-inline-start:4px solid #438c83; padding:.4rem 1rem; overflow-wrap:anywhere; }
+    .details h3 { padding-inline-end:2.5rem; } .details li { margin-block:.4rem; }
+    button.close { position:absolute; right:0; top:0; font-size:1.5rem; padding:.1rem .5rem; }
+
   `],
 })
 export class RegionalRaidSelector {
   readonly raids = input.required<readonly RegionalRaid[]>();
   readonly selected = signal<string | null>(null);
   readonly sprite = pokemonSprite;
-  select(name: string) { this.selected.set(this.selected() === name ? null : name); }
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  select(name: string) { this.selected.set(name); }
+  close() {
+    const name = this.selected();
+    this.selected.set(null);
+    setTimeout(() => this.host.nativeElement.querySelectorAll<HTMLButtonElement>('[data-boss]').forEach(button => {
+      if (button.dataset['boss'] === name) button.focus();
+    }));
+  }
   current() { return this.raids().find(raid => raid.name === this.selected()); }
 }

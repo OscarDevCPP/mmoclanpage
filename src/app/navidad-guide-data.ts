@@ -32,8 +32,21 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
   section(raids,
     p('link', 'Las raids son combates cooperativos contra un jefe. Durante las ediciones recientes se organizaban Links de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Comprueba las reglas y la disponibilidad de emparejamiento del encuentro concreto; no trasladamos aquí reglas de raids permanentes.'),
     p('eo', 'Antes de invertir, considera preparar atacantes con tu propio entrenador original (EO) y acordar los apoyos con el grupo. Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Dos atacantes no garantizan la entrada, y aquí no atribuimos una cifra de EO a Jirachi.'),
-    p('fichas-intro', 'Estos ejemplos son orientaciones editoriales, no requisitos oficiales, sets exactos ni equipos para un jefe. Los 2×31 propuestos son para daño y Velocidad cuando esta sea útil; la naturaleza favorece el daño. Caav citó Volcarona y Chandelure en estrategias de 2024; Lucario es solo un ejemplo editorial de atacante físico de Lucha, no un uso histórico atribuido a esa fuente. Decide movimientos, EV, objeto y velocidad con tu Link cuando exista una estrategia comprobada.'),
-    { kind: 'builds', id: 'ejemplos', builds: [build('Volcarona', 'Ataque Especial', 'Modesta', 'Ejemplo ofensivo: caav la menciona para Tangrowth y Gardevoir en 2024. Perfil y set dependen del encuentro.'), build('Chandelure', 'Ataque Especial', 'Modesta', 'Ejemplo ofensivo: caav la menciona para Gardevoir en 2024. No es una solución universal.'), build('Lucario', 'Ataque', 'Firme', 'Ejemplo editorial de atacante físico de Lucha; no se atribuye esta especie a las estrategias históricas citadas. Ajusta la Velocidad al plan del grupo.')] },
+    p('fichas-intro', 'Estos ejemplos son orientaciones editoriales, no requisitos oficiales, sets exactos ni equipos para un jefe. Los 2×31 propuestos son para daño y Velocidad cuando esta sea útil; la naturaleza favorece el daño. Caav citó Volcarona y Chandelure en estrategias de 2024; Lucario es solo un ejemplo editorial de atacante físico de Lucha, no un uso histórico atribuido a esa fuente. No necesitas criar todas estas especies: elige perfiles que complementen a tu Link. Decide movimientos, EV, objeto y velocidad con tu Link cuando exista una estrategia comprobada.'),
+    { kind: 'disclosure', id: 'crianza', title: 'Pokémon recomendados para criar', blocks: [
+      { kind: 'builds', id: 'ejemplos', grid: true, builds: [
+        build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.'),
+        build('Chandelure', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Fantasma; citada para Gardevoir en 2024.'),
+        build('Lucario', 'Ataque', 'Firme', 'Ejemplo editorial de atacante físico de Lucha; no se atribuye esta especie a las estrategias históricas citadas.'),
+        build('Emboar', 'Ataque', 'Firme', 'Atacante físico de Fuego/Lucha, citado en una secuencia coordinada de Jirachi 2024; ajusta su velocidad al plan.'),
+        build('Darmanitan', 'Ataque', 'Alegre', 'Atacante físico de Fuego: ejemplo editorial del perfil para jefes ordinarios; citado en Articuno 2025 experimental.'),
+        build('Jynx', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citada para una fase de Tangrowth 2024.'),
+        build('Vanilluxe', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citado para una fase de Tangrowth 2024; no confundir con el jefe.'),
+        build('Cloyster', 'Ataque', 'Alegre', 'Atacante físico de Hielo, citado en una composición para Togekiss 2024.'),
+        build('Krookodile', 'Ataque', 'Alegre', 'Atacante físico de Siniestro/Tierra, citado para Gardevoir 2024; ejemplo editorial del perfil Siniestro para Chimecho.'),
+        build('Hydreigon', 'Ataque Especial', 'Miedosa', 'Atacante especial de Siniestro/Dragón, citado para Gardevoir y Salamence 2024; no implica un mismo set.'),
+      ] },
+    ] },
     p('tabla-intro', 'Selecciona un jefe para consultar las ubicaciones de la tabla comunitaria de 2025. Una MO no indicada no significa que el trayecto no la necesite. Las bicicletas se conservan cuando la fuente las menciona.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
@@ -41,5 +54,6 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
 export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'heading', id: 'fuentes-titulo', level: 2, role: 'sources', runs: [text('Fuentes y alcance')] },
   p('fuentes-2025', 'Consulta documental, 3 de diciembre de 2026: ', link('guía comunitaria y tabla de 2025', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/'), ' y ', link('discusión sobre Sudowoodo', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/'), '.'),
+  p('fuente-articuno', link('Estrategia experimental de Articuno 2025', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'), '.'),
   p('fuentes-caav', link('Fichas comunitarias de caav para 2024', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'), '; ', link('anuncio oficial 2023', 'https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/'), ' y ', link('anuncio oficial 2025', 'https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/'), '. Las guías son editables y no sustituyen una comprobación en el cliente.'),
 ];

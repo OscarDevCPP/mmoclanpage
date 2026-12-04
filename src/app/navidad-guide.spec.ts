@@ -18,7 +18,12 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
     expect(page.querySelector('#raids')?.textContent).toContain('no requisitos oficiales');
     const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(10);
+    const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
+    expect(group.open).toBe(false);
+    expect(group.querySelector('summary')?.textContent).toContain('Pokémon recomendados para criar');
+    expect(group.querySelector('.build-grid')).toBeTruthy();
+    group.open = true;
     for (const [card, name, nature, damage] of [[cards[0], 'Volcarona', 'Modesta', 'Ataque Especial'], [cards[1], 'Chandelure', 'Modesta', 'Ataque Especial'], [cards[2], 'Lucario', 'Firme', 'Ataque']] as const) {
       expect(card.querySelector('summary')?.textContent).toContain(name);
       expect(card.querySelector('summary')?.textContent).toContain(nature);

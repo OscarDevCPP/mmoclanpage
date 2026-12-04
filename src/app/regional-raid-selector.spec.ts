@@ -9,7 +9,7 @@ import { RegionalRaidSelector } from './regional-raid-selector';
 import { pokemonSprite } from './pokemon-icons';
 
 describe('Selector de raids históricas', () => {
-  it('presenta doce jefes, cinco regiones y permite seleccionar o cerrar sin depender de imágenes', () => {
+  it('presenta doce jefes, cinco regiones y permite seleccionar o cerrar sin depender de imágenes', async () => {
     expect(NAVIDAD_RAIDS).toHaveLength(12);
     expect(NAVIDAD_RAIDS.every(r => r.locations.length === 5 && !!pokemonSprite(r.name))).toBe(true);
     for (const name of ['Sawsbuck', 'Togekiss']) {
@@ -21,20 +21,26 @@ describe('Selector de raids históricas', () => {
     fixture.componentRef.setInput('raids', NAVIDAD_RAIDS);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(root);
     const buttons = root.querySelectorAll<HTMLButtonElement>('button');
     expect(buttons).toHaveLength(12);
     expect(root.textContent).toContain('Referencia histórica: Navidad 2025');
     expect(buttons[0].textContent).toContain('Glaceon');
     buttons[0].querySelector('img')?.dispatchEvent(new Event('error'));
     buttons[0].click(); fixture.detectChanges();
-    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.bosses')).toBeNull();
     expect(root.querySelector('.details')?.querySelectorAll('li')).toHaveLength(5);
     expect(root.querySelector('.details')?.textContent).toContain('MO no indicada en la fuente');
-    buttons[1].click(); fixture.detectChanges();
-    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    const rail = root.querySelectorAll<HTMLButtonElement>('.boss-rail button');
+    expect(rail).toHaveLength(12);
+    expect(rail[0].getAttribute('aria-pressed')).toBe('true');
+    rail[1].click(); fixture.detectChanges();
     expect(root.querySelector('.details')?.textContent).toContain('Raichu');
-    buttons[1].click(); fixture.detectChanges();
+    expect(rail[1].getAttribute('aria-pressed')).toBe('true');
+    root.querySelector<HTMLButtonElement>('.close')!.click(); fixture.detectChanges();
     expect(root.querySelector('.details')).toBeNull();
+    await new Promise(resolve => setTimeout(resolve));
+    expect(document.activeElement?.getAttribute('data-boss')).toBe('Raichu');
   });
   it('integra ruta, índice de tres secciones y catálogo PvE', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });

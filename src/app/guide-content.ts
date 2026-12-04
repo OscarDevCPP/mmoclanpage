@@ -25,7 +25,7 @@ export type GuideBlock =
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }
   | { readonly kind: 'regional-raids'; readonly id: string; readonly raids: readonly RegionalRaid[] }
   | { readonly kind: 'raid-turns'; readonly id: string; readonly turns: readonly RaidTurn[] }
-  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean }
+  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean; readonly grid?: boolean }
   | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }
   | { readonly kind: 'disclosure'; readonly id: string; readonly title: string; readonly blocks: readonly GuideBlock[] };
