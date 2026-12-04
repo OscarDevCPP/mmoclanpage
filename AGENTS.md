@@ -2,7 +2,7 @@
 
 ## How to Use
 
-Read [the constitution](.agents/docs/constitution.md) before project work, then load the skill matching the task. This file is an index; procedures live in skills. Preserve existing Spanish documents in their original language.
+Read [the constitution](.agents/docs/constitution.md) before project work. Before any authorized project modification, first load and follow [mmoclanpage-workflow](.agents/skills/mmoclanpage-workflow/SKILL.md), then load the skill matching the task. This file is an index; procedures live in skills. Preserve existing Spanish documents in their original language.
 
 Keep environment changes project-local. Do not install or trial OpenPencil. Generic upstream skill suggestions do not authorize global installations, scaffolding, or additional dependencies.
 
@@ -10,7 +10,7 @@ Keep environment changes project-local. Do not install or trial OpenPencil. Gene
 
 | Name | When to use | Path |
 | --- | --- | --- |
-| mmoclanpage-workflow | Starting project work, checking current readiness, or preparing an authorized change | [.agents/skills/mmoclanpage-workflow/SKILL.md](.agents/skills/mmoclanpage-workflow/SKILL.md) |
+| mmoclanpage-workflow | Starting project work or checking readiness; required before every authorized project modification | [.agents/skills/mmoclanpage-workflow/SKILL.md](.agents/skills/mmoclanpage-workflow/SKILL.md) |
 | angular-new-app | Creating the Angular application once requested | [.agents/skills/angular-new-app/SKILL.md](.agents/skills/angular-new-app/SKILL.md) |
 | angular-developer | Implementing Angular features, architecture, styling, or tests | [.agents/skills/angular-developer/SKILL.md](.agents/skills/angular-developer/SKILL.md) |
 | frontend-design | Establishing visual direction or building and reshaping UI | [.agents/skills/frontend-design/SKILL.md](.agents/skills/frontend-design/SKILL.md) |
