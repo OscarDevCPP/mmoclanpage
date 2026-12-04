@@ -127,6 +127,34 @@ describe('Consejos de preparación de Navidad', () => {
         if (recommended) expect(build.iv[stat]).toEqual({ kind: 'exact', value: 31, recommended: true });
       }
     }
+    const expectedMoves: Record<string, string[]> = {
+      Volcarona: ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'],
+      Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)'],
+      Lucario: ['A Bocajarro (Lucha)', 'Puño Meteoro (Acero)'],
+      Blaziken: ['Envite Ígneo (Fuego)', 'A Bocajarro (Lucha)'],
+      Darmanitan: ['Envite Ígneo (Fuego)'],
+      Gallade: ['Psicocorte (Psíquico)', 'A Bocajarro (Lucha)'],
+      Vanilluxe: ['Rayo Hielo (Hielo)'],
+      Cloyster: ['Concha Filo (Agua)', 'Carámbano (Hielo)'],
+      Krookodile: ['Triturar (Siniestro)', 'Terremoto (Tierra)'],
+      Medicham: ['Cabezazo Zen (Psíquico)', 'Patada Salto Alta (Lucha)'],
+    };
+    for (const [name, moves] of Object.entries(expectedMoves)) {
+      const card = cards.find(entry => entry.querySelector('summary')?.textContent?.includes(name))!;
+      expect(card).toBeTruthy();
+      card.open = true;
+      for (const move of moves) expect(card.textContent).toContain(move);
+      expect(builds.builds.find(entry => entry.name === name)?.moves).toEqual(
+        moves.map(value => ({ kind: 'exact', value, optional: true })),
+      );
+    }
+    expect(cards.find(card => card.textContent?.includes('Cloyster'))?.textContent).toContain('Encadenado');
+    expect(cards.find(card => card.textContent?.includes('Krookodile'))?.textContent).toContain('comprueba a quién afecta');
+    expect(cards.find(card => card.textContent?.includes('Medicham'))?.textContent).toContain('recibe daño');
+    expect(supports.textContent).toContain('Viento Afín');
+    expect(supports.textContent).toContain('Pantalla Luz');
+    expect(supports.textContent).toContain('Truco');
+    expect(supports.textContent).toContain('Niebla');
     for (const index of [0, 2]) {
       expect(cards[index].querySelector('summary')?.textContent).toContain('252 rec.');
       expect(cards[index].textContent).toContain('252 rec.');

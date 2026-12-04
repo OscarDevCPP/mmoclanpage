@@ -19,12 +19,12 @@ const p = (id: string, ...runs: (string | InlineRun)[]): GuideBlock => ({ kind: 
 const section = (topic: typeof GUIDE_CATALOG.navidad.contents[number], ...blocks: GuideBlock[]): GuideSection => ({ id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, role: 'section', adornment: 'pennant', runs: [text(topic.title)] }, ...blocks] });
 const unknown = { kind: 'unknown' } as const;
 const stats = (): Record<Stat, typeof unknown> => ({ PS: unknown, Ataque: unknown, Defensa: unknown, 'Ataque Especial': unknown, 'Defensa Especial': unknown, Velocidad: unknown });
-const build = (name: string, damage: 'Ataque' | 'Ataque Especial', nature: string, note: string): PokemonBuild => ({
+const build = (name: string, damage: 'Ataque' | 'Ataque Especial', nature: string, note: string, moves: readonly string[]): PokemonBuild => ({
   name,
   iv: { ...stats(), [damage]: { kind: 'exact', value: 31, recommended: true }, Velocidad: { kind: 'exact', value: 31, recommended: true } },
   ev: { ...stats(), [damage]: { kind: 'exact', value: 252, recommended: true }, Velocidad: { kind: 'exact', value: 252, recommended: true } },
   nature: { kind: 'exact', value: nature, recommended: true }, ability: unknown, item: unknown,
-  moves: [], explicitRequirements: true, note,
+  moves: moves.map(value => ({ kind: 'exact', value, optional: true })), explicitRequirements: true, note,
 });
 const support = (name: string, moves: readonly string[], note: string): PokemonBuild => ({
   name, iv: stats(), ev: stats(), nature: unknown, ability: { kind: 'exact', value: 'Bromista' }, item: unknown,
@@ -75,19 +75,19 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     ] },
     p('eo', 'Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa para atacantes cuando encaje, no un requisito.'),
     { kind: 'tip', id: 'recomendacion-eo', title: 'Empieza por un atacante con tu EO', runs: [text('Considera criar primero un atacante físico o especial con tu entrenador original (EO). En muchas estrategias hay menos puestos de apoyo: si otro compañero ya cubre ese papel, puedes cambiar tu apoyo por daño sin perder el Pokémon con tu EO. Si tu único Pokémon con tu EO era el apoyo, al retirarlo podrías dejar de cumplir el requisito. Cuando haya una cláusula de EO, comprueba cuántos Pokémon con tu EO pide cada raid: contar con al menos uno es una base, pero la cantidad puede ser mayor. Es un consejo para adaptarte, no una obligación de usar atacantes ni una garantía de encajar en cualquier estrategia.')] },
-    p('fichas-intro', 'Estas fichas reúnen atacantes de tipos que han sido útiles en raids navideñas anteriores. Si quieres preparar alguno antes del evento, cada ficha te orienta sobre su naturaleza, IV y EV. No hace falta criar los diez.'),
+    p('fichas-intro', 'Estas fichas reúnen atacantes de tipos que han sido útiles en raids navideñas anteriores. Si quieres preparar alguno antes del evento, cada ficha te orienta sobre su naturaleza, IV, EV y movimientos principales por tipo. Son opciones, no requisitos ni las mejores para todos los encuentros. No hace falta criar los diez.'),
     { kind: 'disclosure', id: 'crianza', title: 'Atacantes', blocks: [
       { kind: 'builds', id: 'ejemplos', grid: true, builds: [
-        build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.'),
-        build('Chandelure', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Fantasma; citada para Gardevoir en 2024.'),
-        build('Lucario', 'Ataque', 'Firme', 'Atacante físico de Lucha: una opción para complementar al grupo.'),
-        build('Blaziken', 'Ataque', 'Firme', 'Atacante físico de Fuego/Lucha: una opción para complementar al grupo.'),
-        build('Darmanitan', 'Ataque', 'Alegre', 'Atacante físico de Fuego, incluido en una estrategia experimental para Articuno en 2025.'),
-        build('Gallade', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
-        build('Vanilluxe', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citado para una fase de Tangrowth 2024; no confundir con el Pokémon de la raid.'),
-        build('Cloyster', 'Ataque', 'Alegre', 'Atacante físico de Hielo, citado en una composición para Togekiss 2024.'),
-        build('Krookodile', 'Ataque', 'Alegre', 'Atacante físico de Siniestro/Tierra, citado para Gardevoir en 2024; su perfil Siniestro puede ser una opción para Chimecho.'),
-        build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
+        build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.', ['Lanzallamas (Fuego)', 'Zumbido (Bicho)']),
+        build('Chandelure', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Fantasma; citada para Gardevoir en 2024.', ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)']),
+        build('Lucario', 'Ataque', 'Firme', 'Atacante físico de Lucha: una opción para complementar al grupo. A Bocajarro reduce las defensas de quien lo usa.', ['A Bocajarro (Lucha)', 'Puño Meteoro (Acero)']),
+        build('Blaziken', 'Ataque', 'Firme', 'Atacante físico de Fuego/Lucha: una opción para complementar al grupo. Envite Ígneo causa retroceso y A Bocajarro reduce las defensas de quien lo usa.', ['Envite Ígneo (Fuego)', 'A Bocajarro (Lucha)']),
+        build('Darmanitan', 'Ataque', 'Alegre', 'Atacante físico de Fuego, incluido en una estrategia experimental para Articuno en 2025. Envite Ígneo causa retroceso; esta opción corresponde a la forma estándar.', ['Envite Ígneo (Fuego)']),
+        build('Gallade', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo. A Bocajarro reduce las defensas de quien lo usa.', ['Psicocorte (Psíquico)', 'A Bocajarro (Lucha)']),
+        build('Vanilluxe', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citado para una fase de Tangrowth 2024; no confundir con el Pokémon de la raid.', ['Rayo Hielo (Hielo)']),
+        build('Cloyster', 'Ataque', 'Alegre', 'Atacante físico de Hielo, citado en una composición para Togekiss 2024. Encadenado aprovecha Carámbano al garantizar cinco golpes.', ['Concha Filo (Agua)', 'Carámbano (Hielo)']),
+        build('Krookodile', 'Ataque', 'Alegre', 'Atacante físico de Siniestro/Tierra, citado para Gardevoir en 2024; su perfil Siniestro puede ser una opción para Chimecho. Antes de usar Terremoto, comprueba a quién afecta en el encuentro.', ['Triturar (Siniestro)', 'Terremoto (Tierra)']),
+        build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo. Si falla Patada Salto Alta, quien la usa recibe daño.', ['Cabezazo Zen (Psíquico)', 'Patada Salto Alta (Lucha)']),
       ] },
     ] },
     { kind: 'disclosure', id: 'apoyos', title: 'Apoyos', blocks: [
@@ -108,6 +108,7 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   p('fuentes-objetos', 'Para los objetos: ', link('Item Dex comunitario', 'https://forums.pokemmo.com/index.php?/topic/111967-pokemmo-item-dex-2nd-edition/'), ', ', link('objetos para raids', 'https://zekwiki.wixsite.com/pokemmo-raids-wikifr/en/objets'), ', ', link('tablas por tipo', 'https://forums.pokemmo.com/index.php?/topic/188874-all-pokemmo-plates-and-where-to-find-them/'), ' y ', link('guía bilingüe de preparación', 'https://forums.pokemmo.com/index.php?/topic/150294-eng-es-halloween-preparation-guide-to-make-profits/'), '.'),
   p('fuentes-2025', 'Consultadas el 3 de diciembre de 2026: ', link('guía comunitaria y tabla de 2025', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/'), ' y ', link('discusión sobre Sudowoodo', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/'), '.'),
   p('fuente-raids', 'Sobre las cláusulas y la preparación: ', link('PokeMMO Companion', 'https://pokemmo.wiki/guides/pokemmo-raids'), ' y ', link('discusión sobre Pokémon con otro EO', 'https://forums.pokemmo.com/index.php?/topic/186053-no-ot-pok%C3%A9mon-in-raids/'), '.'),
+  p('fuentes-atacantes', 'Movimientos de atacantes en fuentes comunitarias: PikaMMO (', link('Volcarona', 'https://pikammo.fr/Pokemmo/en/pokedex/volcarona'), ', ', link('Chandelure', 'https://pikammo.fr/Pokemmo/en/pokedex/chandelure'), ', ', link('Lucario', 'https://pikammo.fr/Pokemmo/en/pokedex/lucario'), ', ', link('Blaziken', 'https://pikammo.fr/Pokemmo/pokedex/blaziken'), ', ', link('ejemplo de Blaziken', 'https://pikammo.fr/Pokemmo/en/money/trainer-runs'), ', ', link('Darmanitan', 'https://pikammo.fr/Pokemmo/pokedex/darmanitan'), ' y ', link('Krookodile', 'https://pikammo.fr/Pokemmo/en/pokedex/krookodile'), '); MMOBreeder (', link('Gallade', 'https://mmobreeder.com/pt/pokemon/gallade'), ', ', link('Vanilluxe', 'https://mmobreeder.com/pokemon/vanilluxe'), ', ', link('Cloyster', 'https://mmobreeder.com/pt/pokemon/cloyster'), ' y ', link('Medicham', 'https://mmobreeder.com/pokemon/medicham'), '). Los listados no demuestran que sean óptimos para cada raid; comprueba nombres y mecánicas en el cliente.'),
   p('fuentes-apoyos', 'Opciones de apoyo consultadas el 4 de diciembre de 2026: ', link('Whimsicott', 'https://pokemmo.shoutwiki.com/wiki/Whimsicott'), ', ', link('Sableye', 'https://pokemmo.shoutwiki.com/wiki/Sableye'), ', ', link('Murkrow', 'https://mmobreeder.com/pokemon/murkrow'), ' y ', link('Trapicheo', 'https://mmobreeder.com/moves/switcheroo'), '. Fuentes comunitarias; nombres sin comprobar en el cliente en español.'),
   p('fuente-articuno', link('Estrategia experimental de Articuno 2025', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'), '.'),
   p('fuentes-caav', link('Fichas comunitarias de caav para 2024', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'), '; ', link('anuncio oficial 2023', 'https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/'), ' y ', link('anuncio oficial 2025', 'https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/'), '. Las guías comunitarias pueden cambiar; comprueba los detalles en el juego.'),
