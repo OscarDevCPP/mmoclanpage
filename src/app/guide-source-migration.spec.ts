@@ -31,8 +31,11 @@ describe('Migración de fuentes del Compendio', () => {
       expect(page.querySelectorAll('#fuentes')).toHaveLength(1);
       const footer = page.querySelector('#fuentes')!;
       expect(footer.querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
-      expect(footer.querySelectorAll('app-guide-sources ul > li')).toHaveLength(count);
-      expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(count);
+      expect(footer.querySelectorAll('app-guide-sources')).toHaveLength(1);
+      const links = Array.from(footer.querySelectorAll('app-guide-sources ul > li > a'));
+      expect(new Set(links.map(link => link.getAttribute('href')?.trim())).size).toBe(links.length);
+      expect(links).toHaveLength(count);
+      expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);
     }
   }, 20000);
 

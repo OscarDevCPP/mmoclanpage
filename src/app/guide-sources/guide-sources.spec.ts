@@ -23,6 +23,31 @@ describe('Fuentes', () => {
     expect(items[1].textContent).toContain('Segundo sitio'.replace('Segundo', 'Otro'));
     expect(items[1].textContent).not.toContain('consultado');
   });
+  it('agrupa solo destinos iguales, conserva la primera entrada y reúne aportes distintos sin mutar', () => {
+    const fixture = TestBed.createComponent(GuideSources);
+    const sources = [
+      { title: 'Primera', href: ' https://example.org/page?q=1#uno ', author: 'Original', contribution: 'Primer aporte.' },
+      { title: 'Otra', href: 'https://example.org/otra' },
+      { title: 'Duplicada', href: 'https://example.org/page?q=1#uno', author: 'Ignorado', site: 'Sitio', published: '2024', contribution: 'Segundo aporte.' },
+      { title: 'Repetida', href: 'https://example.org/page?q=1#uno', type: 'Guía', consulted: '2025', contribution: 'Primer aporte.' },
+      { title: 'Fragmento', href: 'https://example.org/page?q=1#dos' },
+      { title: 'Consulta', href: 'https://example.org/page?q=2#uno' },
+    ];
+    const original = structuredClone(sources);
+    fixture.componentRef.setInput('sources', sources);
+    fixture.detectChanges();
+    const items = (fixture.nativeElement as HTMLElement).querySelectorAll('ul > li');
+    expect(items).toHaveLength(4);
+    expect(Array.from(items, item => item.querySelector('i')?.textContent)).toEqual(['Primera', 'Otra', 'Fragmento', 'Consulta']);
+    expect(items[0].querySelector('a')?.getAttribute('href')).toBe('https://example.org/page?q=1#uno');
+    for (const value of ['Original', 'Sitio', 'Guía', '2024', '2025', 'Primer aporte.', 'Segundo aporte.']) expect(items[0].textContent).toContain(value);
+    expect(items[0].textContent).not.toContain('Ignorado');
+    expect(items[0].textContent?.match(/Primer aporte\./g)).toHaveLength(1);
+    expect(sources).toEqual(original);
+    fixture.componentRef.setInput('sources', [{ title: 'Nueva', href: 'https://example.org/nueva' }]);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('ul > li')).toHaveLength(1);
+  });
   it('no muestra contenido para una colección vacía', () => {
     const fixture = TestBed.createComponent(GuideSources);
     fixture.componentRef.setInput('sources', []); fixture.detectChanges();

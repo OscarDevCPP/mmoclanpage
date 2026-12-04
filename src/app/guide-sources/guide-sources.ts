@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 export interface GuideSource {
   readonly title: string;
@@ -14,10 +14,10 @@ export interface GuideSource {
 @Component({
   selector: 'app-guide-sources',
   template: `
-    @if (sources().length) {
+    @if (uniqueSources().length) {
       <h2 class="heading heading--sources"><span>Fuentes</span></h2>
       <ul>
-        @for (source of sources(); track $index) {
+        @for (source of uniqueSources(); track $index) {
           <li><a [href]="source.href"><i>{{ source.title }}</i></a>@if (source.author) {, {{ source.author }}}@if (source.site && source.site !== source.author) {, {{ source.site }}}@if (source.type) {, {{ source.type }}}@if (source.published) {, publicado: {{ source.published }}}@if (source.consulted) {, consultado: {{ source.consulted }}}@if (source.contribution) { — {{ source.contribution }}}</li>
         }
       </ul>
@@ -27,4 +27,32 @@ export interface GuideSource {
 })
 export class GuideSources {
   readonly sources = input.required<readonly GuideSource[]>();
+
+  readonly uniqueSources = computed(() => {
+    const entries = new Map<string, { source: GuideSource; contributions: string[] }>();
+    for (const source of this.sources()) {
+      const key = source.href.trim();
+      const entry = entries.get(key);
+      if (!entry) {
+        entries.set(key, { source: { ...source, href: key }, contributions: source.contribution ? [source.contribution] : [] });
+        continue;
+      }
+      const first = entry.source;
+      entry.source = {
+        ...first,
+        author: first.author || source.author,
+        site: first.site || source.site,
+        type: first.type || source.type,
+        published: first.published || source.published,
+        consulted: first.consulted || source.consulted,
+      };
+      if (source.contribution && !entry.contributions.includes(source.contribution)) {
+        entry.contributions.push(source.contribution);
+      }
+    }
+    return Array.from(entries.values(), ({ source, contributions }) => ({
+      ...source,
+      contribution: contributions.join(' '),
+    }));
+  });
 }
