@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, signal } from '@angular/core';
+import { afterNextRender, Component, ElementRef, inject, Injector, input, signal } from '@angular/core';
 import { pokemonSprite } from './pokemon-icons';
 
 export interface RegionalRaid {
@@ -26,7 +26,7 @@ export interface RegionalRaid {
         <div class="detail-layout" animate.enter="arrive" animate.leave="depart">
           <nav class="boss-rail" aria-label="Pokémon de raids históricas">
             @for (boss of raids(); track boss.name) {
-              <button type="button" [attr.aria-label]="boss.name" [attr.title]="boss.name" [attr.aria-pressed]="selected() === boss.name" (click)="select(boss.name)">
+              <button type="button" [attr.data-boss]="boss.name" [attr.aria-label]="boss.name" [attr.title]="boss.name" [attr.aria-pressed]="selected() === boss.name" (click)="select(boss.name)">
                 @if (sprite(boss.name); as url) { <img [src]="url" alt="" width="48" height="48" loading="lazy"> }
                 <span class="boss-name">{{ boss.name }}</span>
                 @if (selected() === boss.name) { <span aria-hidden="true">✓</span> }
@@ -63,7 +63,7 @@ export interface RegionalRaid {
     button span:last-child { font-size:.8rem; } img { object-fit:contain; image-rendering:pixelated; }
     .detail-layout { display:grid; grid-template-columns:minmax(0, 1fr); gap:1rem; align-items:start; }
     .boss-rail { display:flex; flex-wrap:wrap; gap:.4rem; min-width:0; padding:.25rem; }
-    .boss-rail button { width:4.5rem; max-width:100%; font-size:.7rem; overflow-wrap:anywhere; }
+    .boss-rail button { min-width:4.5rem; min-height:44px; max-width:100%; padding-inline:.5rem; font-size:.7rem; white-space:nowrap; }
     .boss-rail button[aria-pressed=true] { border:3px solid #a77922; box-shadow: inset 0 0 0 2px currentColor; }
     .boss-name { font-weight:700; }
     .details { position:relative; min-width:0; border-inline-start:4px solid #438c83; padding:.4rem 1rem; overflow-wrap:anywhere; }
@@ -78,13 +78,16 @@ export class RegionalRaidSelector {
   readonly sprite = pokemonSprite;
   readonly hasOpened = signal(false);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private readonly injector = inject(Injector);
   select(name: string) {
     if (this.selected() === name) return;
-    const outgoing = this.host.nativeElement.querySelector<HTMLElement>(this.selected() ? '.raid-card:not([inert])' : '.bosses:not([inert])');
+    const opening = this.selected() === null;
+    const outgoing = this.host.nativeElement.querySelector<HTMLElement>(opening ? '.bosses:not([inert])' : '.raid-card:not([inert])');
     outgoing?.setAttribute('inert', '');
     outgoing?.setAttribute('aria-hidden', 'true');
     this.hasOpened.set(true);
     this.selected.set(name);
+    if (opening) this.focusAfterRender('.boss-rail', name);
   }
   close() {
     const name = this.selected();
@@ -92,12 +95,15 @@ export class RegionalRaidSelector {
     outgoing?.setAttribute('inert', '');
     outgoing?.setAttribute('aria-hidden', 'true');
     this.selected.set(null);
-    setTimeout(() => {
-      if (this.selected() !== null) return;
-      this.host.nativeElement.querySelectorAll<HTMLButtonElement>('.bosses:not([inert]) [data-boss]').forEach(button => {
+    if (name) this.focusAfterRender('.bosses', name);
+  }
+  private focusAfterRender(container: string, name: string) {
+    afterNextRender(() => {
+      if (container === '.boss-rail' ? this.selected() !== name : this.selected() !== null) return;
+      this.host.nativeElement.querySelectorAll<HTMLButtonElement>(`${container}:not([inert]) [data-boss]`).forEach(button => {
         if (button.dataset['boss'] === name) button.focus();
       });
-    });
+    }, { injector: this.injector });
   }
   current() { return this.raids().find(raid => raid.name === this.selected()); }
 }

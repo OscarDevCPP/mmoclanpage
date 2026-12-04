@@ -27,7 +27,8 @@ describe('Selector de raids históricas', () => {
     expect(root.textContent).toContain('Referencia histórica: Navidad 2025');
     expect(buttons[0].textContent).toContain('Glaceon');
     buttons[0].querySelector('img')?.dispatchEvent(new Event('error'));
-    buttons[0].click(); fixture.detectChanges();
+    buttons[0].focus();
+    buttons[0].click(); await fixture.whenStable();
     expect(root.querySelector('.bosses')).toBeNull();
     expect(root.querySelector('.details')?.querySelectorAll('li')).toHaveLength(5);
     expect(root.querySelector('.details')?.textContent).toContain('MO por confirmar');
@@ -35,16 +36,19 @@ describe('Selector de raids históricas', () => {
     expect(rail).toHaveLength(12);
     expect(root.querySelector('.boss-rail')?.nextElementSibling?.classList.contains('details')).toBe(true);
     expect(rail[0].getAttribute('aria-pressed')).toBe('true');
-    rail[1].click(); fixture.detectChanges();
+    expect(document.activeElement).toBe(rail[0]);
+    rail[1].focus();
+    rail[1].click(); await fixture.whenStable();
     expect(root.querySelector('.details')?.textContent).toContain('Raichu');
     expect(rail[1].getAttribute('aria-pressed')).toBe('true');
+    expect(document.activeElement).toBe(rail[1]);
     expect(root.querySelector('.boss-rail button')).toBe(rail[0]);
-    root.querySelector<HTMLButtonElement>('.close')!.click(); fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.close')!.click(); await fixture.whenStable();
     expect(root.querySelector('.details')).toBeNull();
-    await new Promise(resolve => setTimeout(resolve));
     expect(document.activeElement?.getAttribute('data-boss')).toBe('Raichu');
-    (document.activeElement as HTMLButtonElement).click(); fixture.detectChanges();
+    (document.activeElement as HTMLButtonElement).click(); await fixture.whenStable();
     expect(root.querySelector('.details')?.textContent).toContain('Raichu');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Raichu');
   });
   it('integra ruta, índice de tres secciones y catálogo PvE', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
