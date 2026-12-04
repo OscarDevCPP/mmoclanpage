@@ -115,7 +115,10 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
           ev: { ...stats(), Velocidad: { kind: 'exact', value: 252 } },
           nature: { kind: 'allowed', values: ['Miedosa', 'Alegre', 'Activa', 'Ingenua'] },
           ability: { kind: 'exact', value: 'Ritmo Propio' }, item: { kind: 'exact', value: 'Pañuelo Elegido' },
-          moves: [{ kind: 'allowed', values: ['Anticura', 'Dulce Aroma'], optional: true }],
+          moves: [
+            { kind: 'exact', value: 'Anticura', optional: true },
+            { kind: 'exact', value: 'Dulce Aroma', optional: true },
+          ],
         },
       ] },
     ] },

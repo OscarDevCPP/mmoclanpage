@@ -158,7 +158,10 @@ describe('Consejos de preparación de Navidad', () => {
     const smeargle = supportBuilds.builds.find(b => b.name === 'Smeargle')!;
     expect(smeargle.nature).toEqual({ kind: 'allowed', values: ['Miedosa', 'Alegre', 'Activa', 'Ingenua'] });
     expect(smeargle.item).toMatchObject({ value: 'Pañuelo Elegido' });
-    expect(smeargle.moves).toEqual([{ kind: 'allowed', values: ['Anticura', 'Dulce Aroma'], optional: true }]);
+    expect(smeargle.moves).toEqual([
+      { kind: 'exact', value: 'Anticura', optional: true },
+      { kind: 'exact', value: 'Dulce Aroma', optional: true },
+    ]);
     const expectedMoves: Record<string, string[]> = {
       Volcarona: ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'],
       Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)', 'Infortunio (Fantasma)'],
