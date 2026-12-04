@@ -3,13 +3,13 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
-const expected: readonly [string, number][] = [
+const expected: readonly [string, number | null][] = [
   ['/compendio/pve/crianza', 5],
   ['/compendio/pve/farmeo-para-principiantes', 19],
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
-  ['/compendio/pve/navidad-2026', 5],
+  ['/compendio/pve/navidad-2026', null],
   ['/compendio/pvp/pokemmo-showdown', 8],
   ['/compendio/pvp/construccion-de-equipos', 11],
   ['/compendio/pve/incursiones-legendarias', 5],
@@ -34,10 +34,13 @@ describe('Migración de fuentes del Compendio', () => {
       expect(footer.querySelectorAll('app-guide-sources')).toHaveLength(1);
       const links = Array.from(footer.querySelectorAll('app-guide-sources ul > li > a'));
       expect(new Set(links.map(link => link.getAttribute('href')?.trim())).size).toBe(links.length);
-      expect(links).toHaveLength(count);
+      if (count !== null) expect(links).toHaveLength(count);
       if (path === '/compendio/pve/navidad-2026') {
         const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
         expect(entries.every(entry => entry.textContent?.includes(' — '))).toBe(true);
+        expect(footer.textContent).toContain('Actividades y novedades de la edición de 2025');
+        expect(footer.textContent).toContain('Ubicaciones y MO de las raids de 2025');
+        expect(footer.textContent).toContain('Movimientos y habilidades para las fichas');
         expect(footer.textContent).toContain('no confirma las reglas de Navidad 2026');
       }
       expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);

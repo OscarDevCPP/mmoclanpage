@@ -18,9 +18,9 @@ Follow the project workflow and honor the approved scope. Use this skill to coor
 
 ## Write the source list
 
-Use the shared `sources` block for at most five principal sources in each guide when drafting or revising; use fewer when they suffice, and never fill slots or invent sources. Select by what the guide actually supports: prefer primary, current sources for current claims, and distinguish historical community evidence from confirmed facts. Choose complementary coverage, avoid redundancy, and use one entry per work or collection. Give each a precise title, direct link, and short, specific reader-facing contribution. Record publication and consultation dates separately only when supported; do not invent authors, dates or contributions.
+Use the shared `sources` block for the shortest set that supports the guide's main points. Include a reference when it supports an important claim, adds a distinct perspective, or supplies necessary attribution; do not discard material evidence merely for brevity. Prefer primary, current sources for current facts and a good synthesis when it avoids redundant references. Group entries from the same work or collection, and distinguish historical or community evidence from confirmed rules. Give each entry a precise title, direct link, and short, specific reader-facing contribution. Record publication and consultation dates separately only when supported; do not invent authors, dates or contributions.
 
-When a specific fact needs its own reference, link it inline at the point of use instead of duplicating it without value in the principal list. Preserve necessary credits and attribution. The component displays the editorially selected list it receives; do not truncate it visually, in rendering logic, or by order. The source list does not replace inline links.
+Link a specific reference inline where it is used when it genuinely improves traceability, not to move a filler list into the text. Preserve necessary credits and attribution. The component displays the editorially selected list it receives; do not truncate it visually, in rendering logic, or by order. The source list does not replace inline links.
 
 ## Pokémon builds and images
 
