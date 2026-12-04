@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
 import { prerenderPaths } from './prerender-paths.mjs';
 
 const root = 'dist/black-talon';
@@ -24,7 +25,12 @@ for (const path of paths) {
     assert.match(critical, /:root:not\(\[data-js\]\)[\s\S]*?\.cinematic,\s*\.replay[\s\S]*?display:\s*none/);
     const names = { '/actividades/misiones': 'missions', '/actividades/sorteos': 'sorteos', '/actividades/red-wings-academy': 'academy', '/actividades/eventos-semanales': 'events', '/recuerdos': 'memories' };
     assert.ok(critical.includes(`[data-presentation-seen="${names[path]}"]`), `${path}: missing seen-state selector`);
-    assert.match(html, /class="cinema-page cinema-active"/);
+    if (path === '/actividades/misiones') {
+      const document = new JSDOM(html).window.document;
+      assert.ok(document.querySelector('.cinema-page.cinema-active'), `${path}: missing cinematic body classes`);
+    } else {
+      assert.match(html, /class="cinema-page cinema-active"/);
+    }
     assert.match(html, /<h1[^>]*>/);
   }
 }
