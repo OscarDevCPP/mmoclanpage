@@ -1,0 +1,35 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
+import { GUIDE_CATALOG } from './guide-catalog';
+import { NavidadGuide } from './navidad-guide';
+
+describe('Consejos de preparación de Navidad', () => {
+  it('explica los circuitos, el acceso y las fichas como recomendaciones, no requisitos', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('Global tanto en español como en inglés');
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('Elfbots');
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('Si ambos circuitos regresan');
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
+    expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
+    expect(page.querySelector('#raids')?.textContent).toContain('no requisitos oficiales');
+    const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
+    expect(cards).toHaveLength(3);
+    for (const [card, name, nature, damage] of [[cards[0], 'Volcarona', 'Modesta', 'Ataque Especial'], [cards[1], 'Chandelure', 'Modesta', 'Ataque Especial'], [cards[2], 'Lucario', 'Firme', 'Ataque']] as const) {
+      expect(card.querySelector('summary')?.textContent).toContain(name);
+      expect(card.querySelector('summary')?.textContent).toContain(nature);
+      expect(card.querySelector('summary')?.textContent).toContain('2×31');
+      card.open = true;
+      expect(card.textContent).toContain('31 rec.');
+      expect(card.querySelector(`[aria-label="${damage}"]`)).toBeTruthy();
+      expect(card.textContent).toContain('recomendado');
+    }
+    expect(cards[2].textContent).toContain('no se atribuye esta especie');
+    expect(page.querySelector('a[href*="194733-xmas-2025"]')).toBeTruthy();
+    expect(page.querySelector('a[href*="2PACX-1vRCh5UmtV90"]')).toBeTruthy();
+  });
+});
