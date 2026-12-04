@@ -112,13 +112,23 @@ describe('Consejos de preparación de Navidad', () => {
     const grid = items.querySelector('ul.guide-list-grid')!;
     expect(grid.querySelectorAll('li')).toHaveLength(19);
     expect(items.querySelectorAll('p')).toHaveLength(1);
-    expect(items.textContent).toContain('más daño en la raid');
+    expect(items.textContent).toContain('Hay muchas opciones y algunas cuestan más que otras.');
     expect(items.textContent).not.toContain('Volcarona');
     const icons = [...items.querySelectorAll<HTMLImageElement>('.inline-item-icon')];
     expect(icons).toHaveLength(19);
     expect(icons.every(icon => icon.getAttribute('src')?.includes('c0542f7c51215d9672439012838c99f520596cbd'))).toBe(true);
     expect([...grid.querySelectorAll('.item-card-name')].map(el => el.textContent?.trim())).toEqual(['Vidasfera', 'Cinta Elegida', 'Gafas Elegidas', 'Cinta Fuerte', 'Gafas Especiales', 'Cinta Xperto', 'Carbón', 'Cinturón Negro', 'Agua Mística', 'Antiderretir', 'Polvo Plata', 'Hechizo', 'Rev. Metálico', 'Cuchara Tor.', 'Arena Fina', 'Gafas Sol', 'Metrónomo', 'Gemas', 'Tablas']);
-    expect(grid.querySelectorAll('.item-card-effect')).toHaveLength(19);
+    const effects = [...grid.querySelectorAll('.item-card-effect')].map(el => el.textContent?.trim());
+    expect(effects).toEqual([
+      '+30 % daño de ataques físicos y especiales a costa de PS.',
+      '+50 % Ataque · Te fija en un movimiento.', '+50 % Atq. Esp. · Te fija en un movimiento.',
+      '+10 % potencia de movimientos físicos.', '+10 % potencia de movimientos especiales.',
+      '+20 % potencia de movimientos supereficaces.',
+      ...['Fuego', 'Lucha', 'Agua', 'Hielo', 'Bicho', 'Fantasma', 'Acero', 'Psíquico', 'Tierra', 'Siniestro'].map(type => `+20 % a movimientos de ${type}.`),
+      '+20 % potencia al repetir el mismo movimiento.',
+      '+50 % potencia a un movimiento de su tipo; se consumen.',
+      '+20 % a movimientos de su tipo mientras están equipadas.',
+    ]);
     expect(grid.textContent).toContain('se consumen');
     expect(grid.textContent).toContain('supereficaces');
     const firstName = icons[0].parentElement!.parentElement!.textContent;
@@ -126,6 +136,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(icons[0].hidden).toBe(true);
     expect(icons[0].parentElement!.parentElement!.textContent).toBe(firstName);
     expect(page.querySelector('a[href*="111967-pokemmo-item-dex"]')).toBeTruthy();
+    expect(page.querySelector('a[href*="188874-all-pokemmo-plates"]')).toBeTruthy();
     expect(page.querySelector('a[href*="194733-xmas-2025"]')).toBeTruthy();
     expect(page.querySelector('a[href*="2PACX-1vRCh5UmtV90"]')).toBeTruthy();
   });
