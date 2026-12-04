@@ -12,7 +12,31 @@ describe('Consejos de preparación de Navidad', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
     const page = harness.routeNativeElement!;
-    expect(page.querySelector('#como-jugar')?.textContent).toContain('Global tanto en español como en inglés');
+    const play = page.querySelector('#como-jugar')!;
+    expect(play.textContent).toContain('Global tanto en español como en inglés');
+    expect(play.textContent).toContain('Terminar Kanto');
+    const headings = [...play.querySelectorAll('h3')];
+    expect(headings.map(h => h.textContent?.trim())).toEqual(['Regalos perdidos', 'Swarms o enjambres', 'Búsqueda de Starmie', 'Xmas Randoms: antecedente de PvP']);
+    const lists = [...play.querySelectorAll('ul')];
+    expect(lists).toHaveLength(4);
+    for (const list of lists) {
+      const items = list.querySelectorAll('li');
+      expect(items).toHaveLength(3);
+      for (const [index, label] of ['En qué consiste', 'Qué necesitas', 'Qué puedes conseguir'].entries()) {
+        expect(items[index].textContent).toContain(label);
+      }
+    }
+    expect(lists[0].textContent).toContain('entregaban a Santa');
+    expect(lists[1].textContent).toContain('capturas a los Elfbots');
+    expect(lists[2].textContent).toContain('100 regalos');
+    expect(lists[2].textContent).toContain('como seguidor');
+    expect(lists[3].textContent).toContain('Xmas Mystery Boxes');
+    expect(play.querySelector('#primer-paso[data-tone="recommendation"]')).toBeTruthy();
+    expect(play.querySelector('#bonus[data-tone="info"]')).toBeTruthy();
+    for (const id of ['swarm', 'link', 'eo', 'mo']) {
+      expect(page.querySelectorAll(`button[data-term="${id}"]`)).toHaveLength(1);
+    }
+    expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Elfbots');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Si ambos circuitos regresan');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');

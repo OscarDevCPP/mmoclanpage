@@ -2,8 +2,16 @@ import { GUIDE_CATALOG } from './guide-catalog';
 import { NAVIDAD_RAIDS } from './navidad-raids-data';
 import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
 import type { PokemonBuild, Stat } from './pokemon-build';
+import { RAID_GLOSSARY } from './raid-glossary';
 
+export const NAVIDAD_GLOSSARY = {
+  eo: RAID_GLOSSARY.eo,
+  link: 'Grupo que forman los jugadores en PokeMMO para jugar juntos.',
+  swarm: 'Enjambre: aparición temporal de Pokémon en una zona del juego.',
+  mo: 'Máquina Oculta: permite enseñar movimientos que pueden ayudar a recorrer ciertas zonas.',
+} as const;
 const text = (text: string): InlineRun => ({ text, marks: [] });
+const term = (key: keyof typeof NAVIDAD_GLOSSARY, label: string): InlineRun => ({ text: label, marks: [{ kind: 'glossary', term: key }] });
 const link = (text: string, href: string): InlineRun => ({ text, marks: [{ kind: 'link', href }] });
 const p = (id: string, ...runs: (string | InlineRun)[]): GuideBlock => ({ kind: 'paragraph', id, runs: runs.map(r => typeof r === 'string' ? text(r) : r) });
 const section = (topic: typeof GUIDE_CATALOG.navidad.contents[number], ...blocks: GuideBlock[]): GuideSection => ({ id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, role: 'section', adornment: 'pennant', runs: [text(topic.title)] }, ...blocks] });
@@ -23,16 +31,37 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     p('temporadas', 'PokeMMO celebra eventos de temporada como Halloween, Navidad y Año Nuevo Chino. Navidad ha ofrecido regalos, enjambres y recompensas; puedes participar en estas actividades sin hacer raids. Las actividades y reglas pueden cambiar cada año.'),
   ),
   section(play,
-    p('primer-paso', 'Como preparación, terminar Kanto y avanzar en otras regiones facilita desplazarte, aunque no es un requisito general del evento. Cuando empiece, revisa el anuncio y habilita Global tanto en español como en inglés para ver más avisos; pregunta allí o a tu clan dónde recoger y entregar los regalos.'),
-    p('regalos', 'En ediciones anteriores se recogían Lost Presents por el mapa y se entregaban a Santa a cambio de recompensas. Los regalos normales y grandes tenían condiciones y recompensas distintas según la edición. Antes de entregarlos, comprueba cómo funciona el canje ese año.'),
-    p('swarms', 'Los swarms son otra actividad: localiza los enjambres, captura los Pokémon solicitados y entrégalos a los Elfbots del evento. En 2025 daban Mysterious Balls y recompensas estacionales; consulta las reglas del año antes de empezar. Si ambos circuitos regresan, puedes buscar y devolver regalos, atender un swarm mientras esperas y volver después a los regalos, según los avisos y reglas de esa edición.'),
-    p('starmie', 'En 2025, devolver 100 regalos desbloqueaba la búsqueda de Starmie. Comenzaba en el árbol de Ciudad Carmín: sigue las pistas por regiones. Como preparación, conviene avanzar por las cinco regiones y abrir zonas de acceso avanzado, incluidas las Islas Sevii, para poder seguir las pistas. No está demostrado que completar las cinco Ligas sea un requisito formal ni que tener acceso a las zonas garantice completar la búsqueda.'),
-    p('sudowoodo', 'Para el último Starmie de 2025 se pedía llevar a Sudowoodo en el equipo; algunos jugadores aconsejaban ponerlo primero y como seguidor. La búsqueda ofrecía Star Bodysuit, Star Backpiece y Star Cone Hat; no está confirmado en qué paso se obtenía cada objeto.'),
-    p('bonus', 'Como precedentes, hubo bonus de encuentros shiny y en 2025 se introdujo el modo PvP Xmas Randoms. Ninguno está prometido para 2026.'),
+    { kind: 'tip', id: 'primer-paso', title: 'Prepárate para desplazarte', runs: [text('Terminar Kanto y avanzar en otras regiones facilita desplazarte, aunque no es un requisito general del evento. Cuando empiece, revisa el anuncio y habilita Global tanto en español como en inglés para ver más avisos; pregunta allí o a tu clan dónde recoger y entregar los regalos.')] },
+    { kind: 'heading', id: 'regalos', level: 3, role: 'subsection', runs: [text('Regalos perdidos')] },
+    { kind: 'list', id: 'regalos-detalle', ordered: false, items: [
+      { id: 'regalos-consiste', runs: [text('En qué consiste: en ediciones anteriores, se recogían Lost Presents por el mapa y se entregaban a Santa.')] },
+      { id: 'regalos-necesitas', runs: [text('Qué necesitas: buscar los regalos y llegar hasta Santa. Comprueba las condiciones de recogida y canje de 2026 cuando se anuncien.')] },
+      { id: 'regalos-consigues', runs: [text('Qué puedes conseguir: recompensas por las entregas. Los regalos normales y grandes tenían condiciones y premios distintos según la edición.')] },
+    ] },
+    { kind: 'heading', id: 'swarms', level: 3, role: 'subsection', runs: [term('swarm', 'Swarms'), text(' o enjambres')] },
+    { kind: 'list', id: 'swarms-detalle', ordered: false, items: [
+      { id: 'swarms-consiste', runs: [text('En qué consiste: localizar enjambres, capturar los Pokémon solicitados y entregar esas capturas a los Elfbots del evento.')] },
+      { id: 'swarms-necesitas', runs: [text('Qué necesitas: Poké Balls, acceso al lugar del enjambre y conocer lo que piden los Elfbots. Comprueba qué capturas aceptan en 2026.')] },
+      { id: 'swarms-consigues', runs: [text('Qué puedes conseguir: en 2025 se ofrecían Mysterious Balls y recompensas estacionales; los premios de 2026 están por confirmar.')] },
+    ] },
+    p('circuitos', 'Si ambos circuitos regresan, puedes buscar regalos, atender un swarm mientras esperas y volver después a los regalos, según los avisos y reglas de esa edición.'),
+    { kind: 'heading', id: 'starmie', level: 3, role: 'subsection', runs: [text('Búsqueda de Starmie')] },
+    { kind: 'list', id: 'starmie-detalle', ordered: false, items: [
+      { id: 'starmie-consiste', runs: [text('En qué consiste: en 2025, tras devolver 100 regalos a Santa, la búsqueda comenzaba en el árbol de Ciudad Carmín y continuaba siguiendo pistas por las regiones.')] },
+      { id: 'starmie-necesitas', runs: [text('Qué necesitas: en 2025, para el último Starmie se pedía llevar a Sudowoodo; jugadores indicaron ponerlo primero y como seguidor. Conviene avanzar por las cinco regiones y abrir zonas de acceso avanzado, incluidas las Islas Sevii. No está demostrado que completar las cinco Ligas sea un requisito formal ni que tener acceso a las zonas garantice completar la búsqueda. Las condiciones de 2026 están por confirmar.')] },
+      { id: 'starmie-consigues', runs: [text('Qué puedes conseguir: en 2025 la búsqueda ofrecía Star Bodysuit, Star Backpiece y Star Cone Hat; no está confirmado en qué paso se obtenía cada pieza.')] },
+    ] },
+    { kind: 'heading', id: 'randoms', level: 3, role: 'subsection', runs: [text('Xmas Randoms: antecedente de PvP')] },
+    { kind: 'list', id: 'randoms-detalle', ordered: false, items: [
+      { id: 'randoms-consiste', runs: [text('En qué consiste: en 2025 se introdujo Xmas Randoms, un modo especial de PvP. Su regreso en 2026 no está confirmado.')] },
+      { id: 'randoms-necesitas', runs: [text('Qué necesitas: si regresa, consulta las reglas y condiciones de participación anunciadas para esa edición.')] },
+      { id: 'randoms-consigues', runs: [text('Qué puedes conseguir: en 2025 las victorias daban Xmas Mystery Boxes. Los premios de 2026 están por confirmar.')] },
+    ] },
+    { kind: 'tip', id: 'bonus', tone: 'info', title: 'Bonus shiny histórico', runs: [text('En ediciones anteriores hubo bonus de encuentros shiny que no se limitaban a una sola actividad. No está confirmado para 2026.')] },
   ),
   section(raids,
-    p('link', 'Las raids son combates cooperativos contra un jefe. Durante las ediciones recientes se organizaban Links de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Antes de entrar, comprueba las reglas y si hay emparejamiento disponible para ese encuentro: pueden ser diferentes de las raids permanentes.'),
-    p('eo', 'Antes de invertir, considera preparar atacantes con tu propio entrenador original (EO) y acordar los apoyos con el grupo. Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
+    p('link', 'Las raids son combates cooperativos contra un jefe. Durante las ediciones recientes se organizaban ', term('link', 'Links'), ' de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Antes de entrar, comprueba las reglas y si hay emparejamiento disponible para ese encuentro: pueden ser diferentes de las raids permanentes.'),
+    p('eo', 'Antes de invertir, considera preparar atacantes con tu propio entrenador original (', term('eo', 'EO'), ') y acordar los apoyos con el grupo. Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
     p('fichas-intro', 'Estas fichas te ayudan a elegir atacantes; no son requisitos oficiales ni equipos completos para un jefe. Los 2×31 propuestos son para daño y Velocidad, con una naturaleza que favorece el daño o la velocidad. No necesitas criar las diez especies: elige perfiles que complementen a tu Link. Cuando tengáis una estrategia comprobada, acordad los movimientos, EV, objeto y velocidad que necesitéis.'),
     { kind: 'disclosure', id: 'crianza', title: 'Pokémon recomendados para criar', blocks: [
       { kind: 'builds', id: 'ejemplos', grid: true, builds: [
@@ -48,7 +77,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
       ] },
     ] },
-    p('tabla-intro', 'Selecciona un jefe para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las MO estén por confirmar, comprueba el trayecto antes de salir.'),
+    p('tabla-intro', 'Selecciona un jefe para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
 ];
