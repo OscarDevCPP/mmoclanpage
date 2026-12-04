@@ -26,6 +26,10 @@ const build = (name: string, damage: 'Ataque' | 'Ataque Especial', nature: strin
   nature: { kind: 'exact', value: nature, recommended: true }, ability: unknown, item: unknown,
   moves: [], explicitRequirements: true, note,
 });
+const support = (name: string, moves: readonly string[], note: string): PokemonBuild => ({
+  name, iv: stats(), ev: stats(), nature: unknown, ability: { kind: 'exact', value: 'Bromista' }, item: unknown,
+  moves: moves.map(value => ({ kind: 'exact', value, optional: true })), note,
+});
 const [intro, play, raids] = GUIDE_CATALOG.navidad.contents;
 export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
   section(intro,
@@ -69,9 +73,10 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
       { id: 'entrada-clausulas', runs: [text('Cláusulas: cuando se apliquen, no repitas una línea evolutiva ni un objeto equipado dentro de tu equipo: por ejemplo, Vaporeon y Jolteon o dos Vidasferas. Esto no es lo mismo que dos compañeros lleven la misma especie.')] },
       { id: 'entrada-plazas', runs: [text('Plazas: reserva las que exijan tu EO para tus Pokémon y completa el equipo con uno comprado o prestado cuando la entrada permita Pokémon con otro EO.')] },
     ] },
-    p('eo', 'Antes del evento, considera criar y entrenar atacantes con tu propio EO. Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
+    p('eo', 'Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa para atacantes cuando encaje, no un requisito.'),
+    { kind: 'tip', id: 'recomendacion-eo', title: 'Empieza por un atacante con tu EO', runs: [text('Considera criar primero un atacante físico o especial con tu entrenador original (EO). En muchas estrategias hay menos puestos de apoyo: si otro compañero ya cubre ese papel, puedes cambiar tu apoyo por daño sin perder el Pokémon con tu EO. Si tu único Pokémon con tu EO era el apoyo, al retirarlo podrías dejar de cumplir el requisito. Cuando haya una cláusula de EO, comprueba cuántos Pokémon con tu EO pide cada raid: contar con al menos uno es una base, pero la cantidad puede ser mayor. Es un consejo para adaptarte, no una obligación de usar atacantes ni una garantía de encajar en cualquier estrategia.')] },
     p('fichas-intro', 'Estas fichas reúnen atacantes de tipos que han sido útiles en raids navideñas anteriores. Si quieres preparar alguno antes del evento, cada ficha te orienta sobre su naturaleza, IV y EV. No hace falta criar los diez.'),
-    { kind: 'disclosure', id: 'crianza', title: 'Pokémon recomendados para criar', blocks: [
+    { kind: 'disclosure', id: 'crianza', title: 'Atacantes', blocks: [
       { kind: 'builds', id: 'ejemplos', grid: true, builds: [
         build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.'),
         build('Chandelure', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Fantasma; citada para Gardevoir en 2024.'),
@@ -85,6 +90,14 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
       ] },
     ] },
+    { kind: 'disclosure', id: 'apoyos', title: 'Apoyos', blocks: [
+      p('apoyos-intro', 'Estos apoyos con Bromista ofrecen opciones de movimientos según la estrategia; no son listas exhaustivas ni sets fijos. Naturaleza, IV y EV no son obligatorios por defecto. Como orientación opcional para aguantar, puedes buscar IV superiores a 25 en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que la estrategia no pida otros valores concretos.'),
+      { kind: 'builds', id: 'fichas-apoyos', grid: true, builds: [
+        support('Whimsicott', ['Viento Afín', 'Pantalla Luz', 'Trapicheo'], 'Trapicheo figura como movimiento huevo de Cottonee.'),
+        support('Sableye', ['Reflejo', 'Pantalla Luz', 'Truco'], 'Bromista es su habilidad oculta.'),
+        support('Murkrow', ['Viento Afín', 'Niebla'], 'Bromista es su habilidad oculta.'),
+      ] },
+    ] },
     NAVIDAD_ITEMS,
     p('tabla-intro', 'Selecciona un Pokémon de la raid para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
@@ -95,6 +108,7 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   p('fuentes-objetos', 'Para los objetos: ', link('Item Dex comunitario', 'https://forums.pokemmo.com/index.php?/topic/111967-pokemmo-item-dex-2nd-edition/'), ', ', link('objetos para raids', 'https://zekwiki.wixsite.com/pokemmo-raids-wikifr/en/objets'), ', ', link('tablas por tipo', 'https://forums.pokemmo.com/index.php?/topic/188874-all-pokemmo-plates-and-where-to-find-them/'), ' y ', link('guía bilingüe de preparación', 'https://forums.pokemmo.com/index.php?/topic/150294-eng-es-halloween-preparation-guide-to-make-profits/'), '.'),
   p('fuentes-2025', 'Consultadas el 3 de diciembre de 2026: ', link('guía comunitaria y tabla de 2025', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/'), ' y ', link('discusión sobre Sudowoodo', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/'), '.'),
   p('fuente-raids', 'Sobre las cláusulas y la preparación: ', link('PokeMMO Companion', 'https://pokemmo.wiki/guides/pokemmo-raids'), ' y ', link('discusión sobre Pokémon con otro EO', 'https://forums.pokemmo.com/index.php?/topic/186053-no-ot-pok%C3%A9mon-in-raids/'), '.'),
+  p('fuentes-apoyos', 'Opciones de apoyo consultadas el 4 de diciembre de 2026: ', link('Whimsicott', 'https://pokemmo.shoutwiki.com/wiki/Whimsicott'), ', ', link('Sableye', 'https://pokemmo.shoutwiki.com/wiki/Sableye'), ', ', link('Murkrow', 'https://mmobreeder.com/pokemon/murkrow'), ' y ', link('Trapicheo', 'https://mmobreeder.com/moves/switcheroo'), '. Fuentes comunitarias; nombres sin comprobar en el cliente en español.'),
   p('fuente-articuno', link('Estrategia experimental de Articuno 2025', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'), '.'),
   p('fuentes-caav', link('Fichas comunitarias de caav para 2024', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'), '; ', link('anuncio oficial 2023', 'https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/'), ' y ', link('anuncio oficial 2025', 'https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/'), '. Las guías comunitarias pueden cambiar; comprueba los detalles en el juego.'),
 ];

@@ -72,13 +72,24 @@ describe('Consejos de preparación de Navidad', () => {
     lostPresent.click();
     harness.detectChanges();
     expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
-    const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
+    const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')].slice(0, 10);
     expect(cards).toHaveLength(10);
     const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
     expect(group.open).toBe(false);
-    expect(group.querySelector('summary')?.textContent).toContain('Pokémon recomendados para criar');
+    expect(group.querySelector('summary')?.textContent).toContain('Atacantes');
     expect(group.querySelector('.build-grid')).toBeTruthy();
+    const supports = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')][1];
+    expect(supports.open).toBe(false);
+    expect(supports.querySelectorAll('.build-disclosure')).toHaveLength(3);
+    expect(page.querySelector('#recomendacion-eo[data-tone="recommendation"]')?.textContent).toContain('podrías dejar de cumplir');
     group.open = true;
+    expect(supports.open).toBe(false);
+    supports.open = true;
+    expect(group.open).toBe(true);
+    for (const name of ['Whimsicott', 'Sableye', 'Murkrow']) expect(supports.textContent).toContain(name);
+    expect(supports.textContent).toContain('Trapicheo');
+    expect(supports.textContent).toContain('habilidad oculta');
+    expect(supports.textContent).toContain('no son obligatorios');
     for (const [card, name, nature, damage] of [[cards[0], 'Volcarona', 'Modesta', 'Ataque Especial'], [cards[1], 'Chandelure', 'Modesta', 'Ataque Especial'], [cards[2], 'Lucario', 'Firme', 'Ataque']] as const) {
       expect(card.querySelector('summary')?.textContent).toContain(name);
       expect(card.querySelector('summary')?.textContent).toContain(nature);
@@ -123,7 +134,7 @@ describe('Consejos de preparación de Navidad', () => {
     const disclosures = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')];
     const items = disclosures.find(d => d.querySelector('summary')?.textContent?.includes('Objetos para aumentar el daño'))!;
     expect(items.open).toBe(false);
-    expect(disclosures.indexOf(items)).toBe(1);
+    expect(disclosures.indexOf(items)).toBe(2);
     items.open = true;
     const grid = items.querySelector('ul.guide-list-grid')!;
     expect(grid.querySelectorAll('li')).toHaveLength(19);
