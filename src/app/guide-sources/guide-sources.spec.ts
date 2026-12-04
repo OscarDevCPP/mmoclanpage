@@ -17,7 +17,14 @@ describe('Fuentes', () => {
     const items = el.querySelectorAll('ul > li');
     expect(items.length).toBe(2);
     expect(items[0].querySelector('a i')?.textContent).toBe('Primera');
-    expect(items[0].querySelector('a')?.getAttribute('href')).toBe('https://example.org/1');
+    const link = items[0].querySelector('a')!;
+    expect(link.getAttribute('href')).toBe('https://example.org/1');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')?.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+    expect(link.getAttribute('aria-label')).toBe('Primera (se abre en una nueva pestaña)');
+    expect(link.textContent).toBe('Primera');
+    expect(items[0].querySelector('.source-contribution')?.textContent).toBe('Explica el primer paso.');
+    expect(link.querySelector('.source-contribution')).toBeNull();
     expect(items[0].textContent?.match(/Equipo/g)?.length).toBe(1);
     for (const text of ['Guía', '2024', '2025', 'Explica el primer paso.']) expect(items[0].textContent).toContain(text);
     expect(items[1].textContent).toContain('Segundo sitio'.replace('Segundo', 'Otro'));

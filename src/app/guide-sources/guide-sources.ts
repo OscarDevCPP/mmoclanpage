@@ -18,7 +18,7 @@ export interface GuideSource {
       <h2 class="heading heading--sources"><span>Fuentes</span></h2>
       <ul>
         @for (source of uniqueSources(); track $index) {
-          <li><a [href]="source.href"><i>{{ source.title }}</i></a>@if (source.author) {, {{ source.author }}}@if (source.site && source.site !== source.author) {, {{ source.site }}}@if (source.type) {, {{ source.type }}}@if (source.published) {, publicado: {{ source.published }}}@if (source.consulted) {, consultado: {{ source.consulted }}}@if (source.contribution) { — {{ source.contribution }}}</li>
+          <li><a [href]="source.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="source.title + ' (se abre en una nueva pestaña)'"><i>{{ source.title }}</i></a>@if (source.author) {, {{ source.author }}}@if (source.site && source.site !== source.author) {, {{ source.site }}}@if (source.type) {, {{ source.type }}}@if (source.published) {, publicado: {{ source.published }}}@if (source.consulted) {, consultado: {{ source.consulted }}}@if (source.contribution) { — <span class="source-contribution">{{ source.contribution }}</span>}</li>
         }
       </ul>
     }
