@@ -47,9 +47,9 @@ export const GYM_SECTIONS: GuideSection[] = [
     paragraph('ruta-limites', 'Los gimnasios de Ciudad Canal y Ciudad Puntaneva tienen atajos por teletransporte, pero quedan fuera de esta ruta, al igual que Ciudad Corazón, por posibles rivales con Absorbe Fuego. Ciudad Porcelana y Ciudad Esmalte son alternativas opcionales. La composición rival puede exigir adaptarse.') ] },
 ];
 export const GYM_FOOTER: GuideBlock[] = [{ kind: 'sources', id: 'fuentes-lista', sources: [
-  { title: 'ChihuahuanRaven — Easy Gym Rerun Guide', href: 'https://forums.pokemmo.com/index.php?/topic/172877-chihuahuanravens-easy-gym-rerun-guide/' },
-  { title: 'MMO Breeder — Ruta de Estallido de ChihuahuanRaven', href: 'https://mmobreeder.com/guides/money-making/chihuahuanraven-gym-rerun' },
-  { title: 'PokeMMO Support — Revanchas de entrenadores y líderes', href: 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches' },
-  { title: 'PokeMMO — Notas de Shiny Wars 2026', href: 'https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/' },
-  { title: 'WikiDex: localidades', href: 'https://www.wikidex.net/wiki/Lista_de_ciudades' },
+  { title: 'ChihuahuanRaven — Easy Gym Rerun Guide', href: 'https://forums.pokemmo.com/index.php?/topic/172877-chihuahuanravens-easy-gym-rerun-guide/', contribution: 'Presenta un recorrido por regiones con equipo, orden de combates y advertencias.' },
+  { title: 'MMO Breeder — Ruta de Estallido de ChihuahuanRaven', href: 'https://mmobreeder.com/guides/money-making/chihuahuanraven-gym-rerun', contribution: 'Organiza la ruta de ChihuahuanRaven con fichas del equipo y paradas por región.' },
+  { title: 'PokeMMO Support — Revanchas de entrenadores y líderes', href: 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches', contribution: 'Explica los períodos de espera y requisitos descritos para repetir combates.' },
+  { title: 'PokeMMO — Notas de Shiny Wars 2026', href: 'https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/', contribution: 'Documenta cambios anunciados para omitir puzles en visitas posteriores a gimnasios.' },
+  { title: 'WikiDex: localidades', href: 'https://www.wikidex.net/wiki/Lista_de_ciudades', contribution: 'Permite consultar nombres de localidades por región y en distintos idiomas.' },
 ] }];

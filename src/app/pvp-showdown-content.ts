@@ -88,13 +88,13 @@ export const SHOWDOWN_SECTIONS: readonly GuideSection[] = guide.contents.map(({ 
 export const SHOWDOWN_SOURCES: readonly GuideBlock[] = [
   { kind: 'sources', id: 'showdown-fuentes', sources: [
     { title: 'Anuncio original de suhleam en el foro de PokeMMO', href: urls.announcement, contribution: 'Origen del simulador y adaptación del motor.' },
-    { title: 'Pantalla de acceso', href: urls.play },
-    { title: 'Teambuilder', href: urls.builder },
-    { title: 'Código público del cliente: acceso', href: `${urls.play}js/client-topbar.js` },
-    { title: 'registro', href: `${urls.play}js/client.js` },
-    { title: 'retos', href: `${urls.play}js/client-mainmenu.js` },
-    { title: 'Privacidad de equipos y partidas', href: urls.privacy },
-    { title: 'anuncio de League match', href: urls.news },
+    { title: 'Pantalla de acceso', href: urls.play, contribution: 'El anuncio del proyecto la identifica como entrada al cliente del simulador.' },
+    { title: 'Teambuilder', href: urls.builder, contribution: 'El anuncio del proyecto describe esta herramienta para crear y guardar equipos.' },
+    { title: 'Código público del cliente: acceso', href: `${urls.play}js/client-topbar.js`, contribution: 'Muestra el código de los controles de nombre, registro y acceso con Showdown.' },
+    { title: 'registro', href: `${urls.play}js/client.js`, contribution: 'Muestra el código del cliente relacionado con nombres y autenticación.' },
+    { title: 'retos', href: `${urls.play}js/client-mainmenu.js`, contribution: 'Muestra el código del menú y de los controles asociados a retos.' },
+    { title: 'Privacidad de equipos y partidas', href: urls.privacy, contribution: 'Expone la descripción del operador sobre almacenamiento de equipos, partidas y repeticiones.' },
+    { title: 'anuncio de League match', href: urls.news, contribution: 'Incluye el anuncio de League Match y de cómo se identifican sus repeticiones.' },
   ] },
   p('showdown-capturas-contexto', 'Las capturas de la pantalla de acceso y el Teambuilder se realizaron el 28 de noviembre de 2026. El código público documenta botones y opciones: se verificaron las pantallas públicas; no se creó una cuenta ni se envió un reto. La documentación del operador sobre privacidad y League match se consultó el 28 de noviembre de 2026.'),
 ];

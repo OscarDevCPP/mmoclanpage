@@ -113,11 +113,11 @@ export class BreedingGuide {
     sections: guide.contents.map(({ id, title }) => ({ id, blocks: [{ kind: 'heading', level: 2, role: 'section', adornment: 'pennant', id: `${id}-titulo`, runs: [text(title)] }, ...body[id]] })),
     footer: [
       { kind: 'sources', id: 'fuentes-crianza-lista', sources: [
-        { title: 'guía de crianza de PokeMMO Companion', href: 'https://pokemmo.wiki/guides/pokemmo-breeding-guide' },
-        { title: 'guía comunitaria sobre Alfa y habilidad oculta', href: 'https://forums.pokemmo.com/index.php?/topic/142087-my-breeding-guide-revised-nov-2022/' },
-        { title: 'reglas de compatibilidad del foro', href: 'https://forums.pokemmo.com/index.php?/topic/49440-the-breeding-guide/' },
-        { title: 'casos de trajes en MMOBreeder', href: 'https://mmobreeder.com/guides/costume-pokemon' },
-        { title: 'referencia de movimientos huevo y recordador', href: 'https://pokemmo.fandom.com/wiki/Breeding' },
+        { title: 'guía de crianza de PokeMMO Companion', href: 'https://pokemmo.wiki/guides/pokemmo-breeding-guide', contribution: 'Describe cómo planificar cruces, asignar objetos y calcular costes fijos.' },
+        { title: 'guía comunitaria sobre Alfa y habilidad oculta', href: 'https://forums.pokemmo.com/index.php?/topic/142087-my-breeding-guide-revised-nov-2022/', contribution: 'Incluye ejemplos para organizar cruces y apartados sobre Alfas y habilidades ocultas.' },
+        { title: 'reglas de compatibilidad del foro', href: 'https://forums.pokemmo.com/index.php?/topic/49440-the-breeding-guide/', contribution: 'Reúne explicaciones sobre compatibilidad, herencia y planificación de IV.' },
+        { title: 'casos de trajes en MMOBreeder', href: 'https://mmobreeder.com/guides/costume-pokemon', contribution: 'Recoge ejemplos de Pokémon con traje y aborda su compatibilidad en la crianza.' },
+        { title: 'Breeding — PokeMMO Wiki', href: 'https://pokemmo.fandom.com/wiki/Breeding', contribution: 'Referencia histórica de esta guía para los movimientos huevo y el recordador.' },
       ] },
       p('fuentes-crianza', 'Fuentes consultadas en noviembre de 2026.'),
     ],
