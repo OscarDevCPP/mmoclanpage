@@ -61,7 +61,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
     expect(page.querySelector('#como-jugar')?.textContent).not.toContain('No está demostrado que completar las cinco Ligas');
     expect(page.querySelector('#raids')?.textContent).toContain('Si quieres preparar alguno antes del evento');
-    expect(page.querySelector('#raids')?.textContent).toContain('No hace falta criar los diez');
+    expect(page.querySelector('#raids')?.textContent).toContain('No hace falta criarlos todos');
     expect(page.querySelector('#raids')?.textContent).toContain('no un requisito de entrada');
     const lostPresent = page.querySelector<HTMLButtonElement>('button[data-term="lost-present"]')!;
     expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
@@ -80,7 +80,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(group.querySelector('.build-grid')).toBeTruthy();
     const supports = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')][1];
     expect(supports.open).toBe(false);
-    expect(supports.querySelectorAll('.build-disclosure')).toHaveLength(3);
+    expect(supports.querySelectorAll('.build-disclosure')).toHaveLength(5);
     expect(page.querySelector('#recomendacion-eo[data-tone="recommendation"]')?.textContent).toContain('podrías dejar de cumplir');
     group.open = true;
     expect(supports.open).toBe(false);
@@ -118,8 +118,8 @@ describe('Consejos de preparación de Navidad', () => {
     if (disclosure?.kind !== 'disclosure') throw new Error('Fichas no encontradas');
     const builds = disclosure.blocks.find(block => block.kind === 'builds');
     if (builds?.kind !== 'builds') throw new Error('Fichas no encontradas');
-    expect(builds.builds).toHaveLength(10);
-    for (const build of builds.builds) {
+    expect(builds.builds).toHaveLength(16);
+    for (const build of builds.builds.slice(0, 10)) {
       const damage = ['Volcarona', 'Chandelure', 'Vanilluxe'].includes(build.name) ? 'Ataque Especial' : 'Ataque';
       for (const stat of Object.keys(build.ev) as (keyof typeof build.ev)[]) {
         const recommended = stat === damage || stat === 'Velocidad';
@@ -127,6 +127,37 @@ describe('Consejos de preparación de Navidad', () => {
         if (recommended) expect(build.iv[stat]).toEqual({ kind: 'exact', value: 31, recommended: true });
       }
     }
+    for (const [name, damage, ability, moves] of [
+      ['Typhlosion', 'Ataque Especial', 'Mar Llamas', ['Estallido', 'Lanzallamas', 'Onda Certera']],
+      ['Charizard', 'Ataque Especial', 'Mar Llamas', ['Lanzallamas', 'Anillo Ígneo', 'Onda Certera']],
+      ['Tyranitar', 'Ataque', 'Chorro Arena', ['Buena Baza', 'Triturar', 'Roca Afilada']],
+      ['Garchomp', 'Ataque', 'Velo Arena', ['Terremoto', 'Triturar']],
+      ['Rampardos', 'Ataque', 'Rompemoldes', ['Terremoto', 'Testarazo']],
+      ['Archeops', 'Ataque', 'Flaqueza', ['Testarazo']],
+    ] as const) {
+      const entry = builds.builds.find(b => b.name === name)!;
+      expect(entry.iv[damage]).toMatchObject({ kind: 'exact', value: 31 });
+      expect(entry.iv.Velocidad).toMatchObject({ kind: 'exact', value: 31 });
+      expect(entry.ev[damage]).toMatchObject({ kind: 'exact', value: 252 });
+      expect(entry.ev.Velocidad).toMatchObject({ kind: 'exact', value: 252 });
+      expect(entry.nature).toMatchObject({ value: damage === 'Ataque' ? 'Firme' : 'Modesta' });
+      expect(entry.ability).toMatchObject({ value: ability });
+      expect(entry.moves.map(m => m.kind === 'exact' ? m.value : '')).toEqual(moves);
+    }
+    const supportBlock = NAVIDAD_SECTIONS.flatMap(s => s.blocks).find(b => b.id === 'apoyos');
+    if (supportBlock?.kind !== 'disclosure') throw new Error('Apoyos no encontrados');
+    const supportBuilds = supportBlock.blocks.find(b => b.kind === 'builds');
+    if (supportBuilds?.kind !== 'builds') throw new Error('Fichas no encontradas');
+    const bronzong = supportBuilds.builds.find(b => b.name === 'Bronzong')!;
+    expect(bronzong.iv.Velocidad).toEqual({ kind: 'unknown' });
+    for (const stat of ['PS', 'Defensa', 'Defensa Especial'] as const) expect(bronzong.iv[stat]).toMatchObject({ value: 31 });
+    expect(bronzong.ev.PS).toMatchObject({ value: 252 });
+    expect(bronzong.ev.Defensa).toMatchObject({ value: 126 });
+    expect(bronzong.ev['Defensa Especial']).toMatchObject({ value: 126 });
+    const smeargle = supportBuilds.builds.find(b => b.name === 'Smeargle')!;
+    expect(smeargle.nature).toMatchObject({ kind: 'stat-rule', increases: 'Velocidad' });
+    expect(smeargle.item).toMatchObject({ value: 'Pañuelo Elegido' });
+    expect(smeargle.moves).toEqual([{ kind: 'allowed', values: ['Anticura', 'Dulce Aroma'], optional: true }]);
     const expectedMoves: Record<string, string[]> = {
       Volcarona: ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'],
       Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)', 'Infortunio (Fantasma)'],
@@ -140,7 +171,7 @@ describe('Consejos de preparación de Navidad', () => {
       Medicham: ['Psicocorte (Psíquico)', 'Patada Salto Alta (Lucha)'],
     };
     const abilities: Record<string, string> = { Volcarona: 'Cuerpo Llama', Chandelure: 'Absorbe Fuego', Lucario: 'Foco Interno', Blaziken: 'Mar Llamas', Darmanitan: 'Potencia Bruta', Gallade: 'Cortante', Vanilluxe: 'Nevada', Cloyster: 'Encadenado', Krookodile: 'Intimidación', Medicham: 'Energía Pura' };
-    for (const build of builds.builds) expect(build.ability).toEqual({ kind: 'exact', value: abilities[build.name], recommended: true });
+    for (const build of builds.builds.slice(0, 10)) expect(build.ability).toEqual({ kind: 'exact', value: abilities[build.name], recommended: true });
     expect(cards[2].textContent).not.toContain('Puño Meteoro');
     expect(cards[9].textContent).not.toContain('Cabezazo Zen');
     expect(builds.builds.find(build => build.name === 'Vanilluxe')?.nature).toMatchObject({ value: 'Miedosa' });
