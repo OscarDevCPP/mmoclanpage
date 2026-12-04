@@ -34,6 +34,7 @@ const [intro, play, raids] = GUIDE_CATALOG.navidad.contents;
 export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
   section(intro,
     p('marco', 'El evento de Navidad reúne actividades y recompensas especiales durante un tiempo limitado. Aún no hay una fecha confirmada para 2026: por lo ocurrido entre 2023 y 2025, podría comenzar alrededor de Navidad o en la última semana de diciembre.'),
+    p('antecedente-2023', 'Consulta el ', link('anuncio oficial de Navidad 2023', 'https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/'), ' para el antecedente de esa edición.'),
     p('temporadas', 'PokeMMO celebra eventos de temporada como Halloween, Navidad y Año Nuevo Chino. Navidad ha ofrecido regalos, enjambres y recompensas; puedes participar en estas actividades sin hacer raids. Las actividades y reglas pueden cambiar cada año.'),
   ),
   section(play,
@@ -57,6 +58,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
       { id: 'starmie-necesitas', runs: [text('Qué necesitas: para completar la búsqueda tendrás que recorrer las cinco regiones. Avanza lo suficiente para llegar a zonas como las Islas Sevii y lleva a Sudowoodo como seguidor para el último Starmie.')] },
       { id: 'starmie-consigues', runs: [text('Qué puedes conseguir: en 2025 la búsqueda ofrecía Star Bodysuit, Star Backpiece y Star Cone Hat; no está confirmado en qué paso se obtenía cada pieza.')] },
     ] },
+    p('starmie-fuente', 'El uso de Sudowoodo procede de una ', link('discusión comunitaria de 2025', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/'), '.'),
     { kind: 'heading', id: 'randoms', level: 3, role: 'subsection', runs: [text('Xmas Randoms: antecedente de PvP')] },
     { kind: 'list', id: 'randoms-detalle', ordered: false, items: [
       { id: 'randoms-consiste', runs: [text('En qué consiste: en 2025 se introdujo Xmas Randoms, un modo especial de PvP.')] },
@@ -96,6 +98,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         build('Archeops', 'Ataque', 'Firme', undefined, ['Testarazo'], 'Flaqueza'),
       ] },
     ] },
+    p('articuno-fuente', 'La referencia de Darmanitan procede de una ', link('estrategia experimental comunitaria para Articuno en 2025', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'), '.'),
     { kind: 'disclosure', id: 'apoyos', title: 'Apoyos', blocks: [
       p('apoyos-intro', 'Estos apoyos ofrecen opciones de movimientos según la estrategia; no son listas exhaustivas ni sets fijos. En las fichas de Whimsicott, Sableye y Murkrow, naturaleza, IV y EV no son obligatorios por defecto. Como orientación opcional para aguantar, puedes buscar IV superiores a 25 en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que la estrategia no pida otros valores concretos.'),
       { kind: 'builds', id: 'fichas-apoyos', builds: [
@@ -123,31 +126,16 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
       ] },
     ] },
     NAVIDAD_ITEMS,
+    p('objetos-fuentes', 'Para los objetos, consulta el ', link('Item Dex comunitario', 'https://forums.pokemmo.com/index.php?/topic/111967-pokemmo-item-dex-2nd-edition/'), ' y la ', link('tabla comunitaria de placas', 'https://forums.pokemmo.com/index.php?/topic/188874-all-pokemmo-plates-and-where-to-find-them/'), '.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
 ];
 export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'sources', id: 'fuentes-lista', sources: [
-    { title: "Item Dex comunitario", href: "https://forums.pokemmo.com/index.php?/topic/111967-pokemmo-item-dex-2nd-edition/", contribution: "Referencia para objetos." },
-    { title: "objetos para raids", href: "https://zekwiki.wixsite.com/pokemmo-raids-wikifr/en/objets", contribution: "Referencia para objetos." },
-    { title: "tablas por tipo", href: "https://forums.pokemmo.com/index.php?/topic/188874-all-pokemmo-plates-and-where-to-find-them/", contribution: "Referencia para objetos." },
-    { title: "guía bilingüe de preparación", href: "https://forums.pokemmo.com/index.php?/topic/150294-eng-es-halloween-preparation-guide-to-make-profits/", contribution: "Referencia para objetos." },
-    { title: "guía comunitaria y tabla de 2025", href: "https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/", contribution: "Referencia histórica de Navidad 2025." },
-    { title: "discusión sobre Sudowoodo", href: "https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/", contribution: "Referencia histórica de Navidad 2025." },
-    { title: "PokeMMO Companion", href: "https://pokemmo.wiki/guides/pokemmo-raids", contribution: "Referencia sobre cláusulas y preparación para raids." },
-    { title: "discusión sobre Pokémon con otro EO", href: "https://forums.pokemmo.com/index.php?/topic/186053-no-ot-pok%C3%A9mon-in-raids/", contribution: "Referencia sobre cláusulas y preparación para raids." },
-    { title: "Pokédex", href: "https://pikammo.fr/Pokemmo/en/pokedex", contribution: "Movimientos de atacantes y preparación de fichas.", site: "PikaMMO" },
-    { title: "ejemplo de Blaziken", href: "https://pikammo.fr/Pokemmo/en/money/trainer-runs", contribution: "Referencia comunitaria para movimientos de atacantes.", site: "PikaMMO" },
-    { title: "Pokédex", href: "https://mmobreeder.com/pokedex", contribution: "Movimientos y habilidades de atacantes y apoyos.", site: "MMOBreeder" },
-    { title: "Categoría Pokémon", href: "https://pokemmo.shoutwiki.com/wiki/Category:Pok%C3%A9mon", contribution: "Movimientos y habilidades de atacantes y apoyos.", site: "PokeMMO Wiki" },
-    { title: "confirmación oficial de Cortante", href: "https://forums.pokemmo.com/index.php?/topic/158309-blaziken-speed-boost-banned-also-devs-serperior-contrary-gallade-sharpness/", contribution: "Referencia para movimientos y habilidades." },
-    { title: "Trapicheo", href: "https://mmobreeder.com/moves/switcheroo", contribution: "Referencia comunitaria para apoyos." },
-    { title: "Testarazo", href: "https://mmobreeder.com/moves/head-smash", contribution: "Referencia comunitaria para fichas y preparación." },
-    { title: "tutores", href: "https://forums.pokemmo.com/index.php?/topic/157054-pokemmo-tutor-moves-listing-and-requirements-2nd-edition/", contribution: "Referencia comunitaria para fichas y preparación." },
-    { title: "Dulce Aroma", href: "https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/", contribution: "Referencia comunitaria para fichas y preparación." },
-    { title: "Estrategia experimental de Articuno 2025", href: "https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/", contribution: "Estrategia experimental de 2025." },
-    { title: "Fichas comunitarias de caav para 2024", href: "https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub" },
-    { title: "anuncio oficial 2023", href: "https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/" },
-    { title: "anuncio oficial 2025", href: "https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/" },
+    { title: 'Anuncio oficial de Navidad 2025', href: 'https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/', contribution: 'Actividades y novedades de la edición de 2025.' },
+    { title: 'Guía y tabla comunitaria de Navidad 2025', href: 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/', contribution: 'Ubicaciones y MO de las raids de 2025.' },
+    { title: 'Fichas comunitarias de caav para 2024', href: 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub', contribution: 'Referencias históricas de jefes y preparación de 2024.' },
+    { title: 'Guía de raids', href: 'https://pokemmo.wiki/guides/pokemmo-raids', site: 'PokeMMO Companion', contribution: 'Cláusulas y preparación para raids; no confirma las reglas de Navidad 2026.' },
+    { title: 'Pokédex', href: 'https://mmobreeder.com/pokedex', site: 'MMOBreeder', contribution: 'Movimientos y habilidades para las fichas de atacantes y apoyos.' },
   ] },
 ];

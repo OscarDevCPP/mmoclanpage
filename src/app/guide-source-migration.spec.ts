@@ -9,7 +9,7 @@ const expected: readonly [string, number][] = [
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
-  ['/compendio/pve/navidad-2026', 21],
+  ['/compendio/pve/navidad-2026', 5],
   ['/compendio/pvp/pokemmo-showdown', 8],
   ['/compendio/pvp/construccion-de-equipos', 11],
   ['/compendio/pve/incursiones-legendarias', 5],
@@ -35,6 +35,11 @@ describe('Migración de fuentes del Compendio', () => {
       const links = Array.from(footer.querySelectorAll('app-guide-sources ul > li > a'));
       expect(new Set(links.map(link => link.getAttribute('href')?.trim())).size).toBe(links.length);
       expect(links).toHaveLength(count);
+      if (path === '/compendio/pve/navidad-2026') {
+        const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
+        expect(entries.every(entry => entry.textContent?.includes(' — '))).toBe(true);
+        expect(footer.textContent).toContain('no confirma las reglas de Navidad 2026');
+      }
       expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);
     }
   }, 20000);
