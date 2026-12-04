@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { NavidadGuide } from './navidad-guide';
+import { NAVIDAD_SECTIONS } from './navidad-guide-data';
 
 describe('Consejos de preparación de Navidad', () => {
   it('explica los circuitos, el acceso y las fichas como recomendaciones, no requisitos', async () => {
@@ -16,7 +17,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Si ambos circuitos regresan');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
-    expect(page.querySelector('#raids')?.textContent).toContain('no requisitos oficiales');
+    expect(page.querySelector('#raids')?.textContent).toContain('no son requisitos oficiales');
     const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
     expect(cards).toHaveLength(10);
     const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
@@ -33,7 +34,21 @@ describe('Consejos de preparación de Navidad', () => {
       expect(card.querySelector(`[aria-label="${damage}"]`)).toBeTruthy();
       expect(card.textContent).toContain('recomendado');
     }
-    expect(cards[2].textContent).toContain('no se atribuye esta especie');
+    for (const [index, name] of [[3, 'Blaziken'], [5, 'Gallade'], [9, 'Medicham']] as const) {
+      const card = cards[index];
+      expect(card.querySelector('summary')?.textContent).toContain(name);
+      expect(card.querySelector('summary')?.textContent).toContain('2×31');
+      card.open = true;
+      const ivs = NAVIDAD_SECTIONS.flatMap(section => section.blocks).find(block => block.id === 'crianza');
+      expect(ivs?.kind).toBe('disclosure');
+      if (ivs?.kind !== 'disclosure') throw new Error('Fichas no encontradas');
+      const builds = ivs.blocks.find(block => block.kind === 'builds');
+      if (builds?.kind !== 'builds') throw new Error('Fichas no encontradas');
+      const build = builds.builds.find(entry => entry.name === name)!;
+      expect(build.iv.Ataque).toEqual({ kind: 'exact', value: 31, recommended: true });
+      expect(build.iv.Velocidad).toEqual({ kind: 'exact', value: 31, recommended: true });
+      expect(build.iv['Ataque Especial']).toEqual({ kind: 'unknown' });
+    }
     expect(page.querySelector('a[href*="194733-xmas-2025"]')).toBeTruthy();
     expect(page.querySelector('a[href*="2PACX-1vRCh5UmtV90"]')).toBeTruthy();
   });

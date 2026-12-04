@@ -14,7 +14,7 @@ describe('Selector de raids históricas', () => {
     expect(NAVIDAD_RAIDS.every(r => r.locations.length === 5 && !!pokemonSprite(r.name))).toBe(true);
     for (const name of ['Sawsbuck', 'Togekiss']) {
       const hoenn = NAVIDAD_RAIDS.find(r => r.name === name)!.locations.find(l => l.region === 'Hoenn')!;
-      expect(hoenn.hm).toContain('MO no indicada en la fuente');
+      expect(hoenn.hm).toContain('MO por confirmar');
       expect(hoenn.hm).toContain('bici');
     }
     const fixture = TestBed.createComponent(RegionalRaidSelector);
@@ -30,7 +30,7 @@ describe('Selector de raids históricas', () => {
     buttons[0].click(); fixture.detectChanges();
     expect(root.querySelector('.bosses')).toBeNull();
     expect(root.querySelector('.details')?.querySelectorAll('li')).toHaveLength(5);
-    expect(root.querySelector('.details')?.textContent).toContain('MO no indicada en la fuente');
+    expect(root.querySelector('.details')?.textContent).toContain('MO por confirmar');
     const rail = root.querySelectorAll<HTMLButtonElement>('.boss-rail button');
     expect(rail).toHaveLength(12);
     expect(rail[0].getAttribute('aria-pressed')).toBe('true');

@@ -16,6 +16,7 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
   "Armaldo": 348,
   "Bisharp": 625,
   "Blastoise": 9,
+  "Blaziken": 257,
   "Blissey": 242,
   "Bronzong": 437,
   "Chandelure": 609,
