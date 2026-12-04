@@ -25,7 +25,7 @@ for (const path of paths) {
     assert.match(critical, /:root:not\(\[data-js\]\)[\s\S]*?\.cinematic,\s*\.replay[\s\S]*?display:\s*none/);
     const names = { '/actividades/misiones': 'missions', '/actividades/sorteos': 'sorteos', '/actividades/red-wings-academy': 'academy', '/actividades/eventos-semanales': 'events', '/recuerdos': 'memories' };
     assert.ok(critical.includes(`[data-presentation-seen="${names[path]}"]`), `${path}: missing seen-state selector`);
-    if (path === '/actividades/misiones') {
+    if (['/actividades/misiones', '/actividades/sorteos'].includes(path)) {
       const document = new JSDOM(html).window.document;
       assert.ok(document.querySelector('.cinema-page.cinema-active'), `${path}: missing cinematic body classes`);
     } else {
