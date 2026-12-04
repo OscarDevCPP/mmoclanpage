@@ -77,7 +77,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     { kind: 'tip', id: 'recomendacion-eo', title: 'Empieza por un atacante con tu EO', runs: [text('Considera criar primero un atacante físico o especial con tu entrenador original (EO). En muchas estrategias hay menos puestos de apoyo: si otro compañero ya cubre ese papel, puedes cambiar tu apoyo por daño sin perder el Pokémon con tu EO. Si tu único Pokémon con tu EO era el apoyo, al retirarlo podrías dejar de cumplir el requisito. Cuando haya una cláusula de EO, comprueba cuántos Pokémon con tu EO pide cada raid: contar con al menos uno es una base, pero la cantidad puede ser mayor. Es un consejo para adaptarte, no una obligación de usar atacantes ni una garantía de encajar en cualquier estrategia.')] },
     p('fichas-intro', 'Estas fichas reúnen atacantes de tipos que han sido útiles en raids navideñas anteriores. Si quieres preparar alguno antes del evento, cada ficha te orienta sobre su naturaleza, IV, EV, habilidad sugerida y movimientos principales o de cobertura. La habilidad es una sugerencia para el set, no un requisito de entrada; puede haber alternativas. Son opciones, no requisitos ni las mejores para todos los encuentros. No hace falta criarlos todos.'),
     { kind: 'disclosure', id: 'crianza', title: 'Atacantes', blocks: [
-      { kind: 'builds', id: 'ejemplos', grid: true, builds: [
+      { kind: 'builds', id: 'ejemplos', builds: [
         build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024. Cuerpo Llama puede quemar por contacto, sin garantía.', ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'], 'Cuerpo Llama'),
         build('Chandelure', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Fantasma; citada para Gardevoir en 2024. Absorbe Fuego es situacional ante ataques de Fuego y no activa Infortunio por sí sola; Infortunio aprovecha un problema de estado del objetivo, si es posible aplicarlo.', ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)', 'Infortunio (Fantasma)'], 'Absorbe Fuego'),
         build('Lucario', 'Ataque', 'Firme', 'Atacante físico de Lucha: una opción para complementar al grupo. A Bocajarro reduce las defensas de quien lo usa. Foco Interno puede evitar retrocesos cuando corresponda.', ['A Bocajarro (Lucha)'], 'Foco Interno'),
@@ -98,7 +98,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     ] },
     { kind: 'disclosure', id: 'apoyos', title: 'Apoyos', blocks: [
       p('apoyos-intro', 'Estos apoyos ofrecen opciones de movimientos según la estrategia; no son listas exhaustivas ni sets fijos. En las fichas de Whimsicott, Sableye y Murkrow, naturaleza, IV y EV no son obligatorios por defecto. Como orientación opcional para aguantar, puedes buscar IV superiores a 25 en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que la estrategia no pida otros valores concretos.'),
-      { kind: 'builds', id: 'fichas-apoyos', grid: true, builds: [
+      { kind: 'builds', id: 'fichas-apoyos', builds: [
         support('Whimsicott', ['Viento Afín', 'Pantalla Luz', 'Trapicheo'], 'Trapicheo figura como movimiento huevo de Cottonee.'),
         support('Sableye', ['Reflejo', 'Pantalla Luz', 'Truco'], 'Bromista es su habilidad oculta.'),
         support('Murkrow', ['Viento Afín', 'Niebla'], 'Bromista es su habilidad oculta.'),
@@ -113,14 +113,13 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         {
           name: 'Smeargle', iv: { ...stats(), Velocidad: { kind: 'exact', value: 31 } },
           ev: { ...stats(), Velocidad: { kind: 'exact', value: 252 } },
-          nature: { kind: 'stat-rule', increases: 'Velocidad' },
+          nature: { kind: 'allowed', values: ['Miedosa', 'Alegre', 'Activa', 'Ingenua'] },
           ability: { kind: 'exact', value: 'Ritmo Propio' }, item: { kind: 'exact', value: 'Pañuelo Elegido' },
           moves: [{ kind: 'allowed', values: ['Anticura', 'Dulce Aroma'], optional: true }],
         },
       ] },
     ] },
     NAVIDAD_ITEMS,
-    p('tabla-intro', 'Selecciona un Pokémon de la raid para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
 ];

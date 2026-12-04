@@ -36,7 +36,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(lists[3].textContent).toContain('Xmas Mystery Boxes');
     expect(play.querySelector('#primer-paso[data-tone="recommendation"]')).toBeTruthy();
     expect(play.querySelector('#bonus[data-tone="info"]')).toBeTruthy();
-    for (const id of ['swarm', 'link', 'eo', 'mo', 'lost-present']) {
+    for (const id of ['swarm', 'link', 'eo', 'lost-present']) {
       expect(page.querySelectorAll(`button[data-term="${id}"]`)).toHaveLength(1);
     }
     expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
@@ -77,7 +77,8 @@ describe('Consejos de preparación de Navidad', () => {
     const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
     expect(group.open).toBe(false);
     expect(group.querySelector('summary')?.textContent).toContain('Atacantes');
-    expect(group.querySelector('.build-grid')).toBeTruthy();
+    expect(group.querySelector('.pillar-cards-list')).toBeTruthy();
+    expect(group.querySelector('.build-grid')).toBeNull();
     const supports = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')][1];
     expect(supports.open).toBe(false);
     expect(supports.querySelectorAll('.build-disclosure')).toHaveLength(5);
@@ -155,7 +156,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(bronzong.ev.Defensa).toMatchObject({ value: 126 });
     expect(bronzong.ev['Defensa Especial']).toMatchObject({ value: 126 });
     const smeargle = supportBuilds.builds.find(b => b.name === 'Smeargle')!;
-    expect(smeargle.nature).toMatchObject({ kind: 'stat-rule', increases: 'Velocidad' });
+    expect(smeargle.nature).toEqual({ kind: 'allowed', values: ['Miedosa', 'Alegre', 'Activa', 'Ingenua'] });
     expect(smeargle.item).toMatchObject({ value: 'Pañuelo Elegido' });
     expect(smeargle.moves).toEqual([{ kind: 'allowed', values: ['Anticura', 'Dulce Aroma'], optional: true }]);
     const expectedMoves: Record<string, string[]> = {

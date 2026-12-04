@@ -83,7 +83,8 @@ describe('Ficha Pokémon reutilizable', () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
-      .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme o Alegre']);
+      .toEqual(['IV: 2×31 PS/Atq / ≥ 20 Def / 0 rec. Vel.', 'EV: 252 Atq / 252 Vel.', 'Nat.: Firme/Alegre']);
+    expect(element.querySelectorAll('.loadout dd')[1]?.textContent).toContain('Firme/Alegre');
     expect(element.querySelector('.build-preview .visually-hidden')?.textContent).toContain('Velocidad: 0 (recomendado)');
     expect(element.querySelector('.build-portrait .preview-item .item-sprite')?.getAttribute('src')).toMatch(/covert-cloak\.png$/);
     expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')).toBeNull();

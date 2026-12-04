@@ -33,6 +33,7 @@ describe('Selector de raids históricas', () => {
     expect(root.querySelector('.details')?.textContent).toContain('MO por confirmar');
     const rail = root.querySelectorAll<HTMLButtonElement>('.boss-rail button');
     expect(rail).toHaveLength(12);
+    expect(root.querySelector('.boss-rail')?.nextElementSibling?.classList.contains('details')).toBe(true);
     expect(rail[0].getAttribute('aria-pressed')).toBe('true');
     rail[1].click(); fixture.detectChanges();
     expect(root.querySelector('.details')?.textContent).toContain('Raichu');
@@ -42,12 +43,15 @@ describe('Selector de raids históricas', () => {
     expect(root.querySelector('.details')).toBeNull();
     await new Promise(resolve => setTimeout(resolve));
     expect(document.activeElement?.getAttribute('data-boss')).toBe('Raichu');
+    (document.activeElement as HTMLButtonElement).click(); fixture.detectChanges();
+    expect(root.querySelector('.details')?.textContent).toContain('Raichu');
   });
   it('integra ruta, índice de tres secciones y catálogo PvE', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
     const page = harness.routeNativeElement!;
+    expect(page.textContent).not.toContain('Selecciona un Pokémon de la raid para consultar dónde apareció');
     expect(page.querySelector('h1')?.textContent).toContain(GUIDE_CATALOG.navidad.title);
     expect([...page.querySelectorAll('.contents a')].map(a => a.textContent)).toEqual(GUIDE_CATALOG.navidad.contents.map(x => x.title));
     for (const item of GUIDE_CATALOG.navidad.contents) expect(page.querySelector(`#${item.id}`)).toBeTruthy();

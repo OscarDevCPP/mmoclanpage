@@ -26,8 +26,8 @@
           <span aria-hidden="true"><b>EV:</b> {{ preview().ev.text }}</span>
         </span>
         <span class="preview-field">
-          <span class="visually-hidden">Naturaleza: {{ accessible(build().nature) }}.</span>
-          <span aria-hidden="true"><b>Nat.:</b> {{ display(build().nature) }}</span>
+          <span class="visually-hidden">Naturaleza: {{ natureAccessible(build().nature) }}.</span>
+          <span aria-hidden="true"><b>Nat.:</b> {{ natureDisplay(build().nature) }}</span>
         </span>
       </span>
     </summary>
@@ -67,7 +67,7 @@
         {{ display(build().item) }}
       </dd>
     </div>
-    <div><dt>Naturaleza</dt><dd [attr.aria-label]="accessible(build().nature)">{{ display(build().nature) }}</dd></div>
+    <div><dt>Naturaleza</dt><dd [attr.aria-label]="natureAccessible(build().nature)">{{ natureDisplay(build().nature) }}</dd></div>
     <div><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd></div>
   </dl>
   <div class="build-specs">

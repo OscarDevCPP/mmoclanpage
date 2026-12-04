@@ -27,13 +27,13 @@ export interface PokemonBuild {
   explicitRequirements?: boolean;
 }
 export const STATS: readonly Stat[] = ['PS', 'Ataque', 'Defensa', 'Ataque Especial', 'Defensa Especial', 'Velocidad'];
-export function describeRequirement(value: NumericRequirement | NatureRequirement | Requirement<string>): string {
+export function describeRequirement(value: NumericRequirement | NatureRequirement | Requirement<string>, separator = ' o '): string {
   let label: string;
   switch (value.kind) {
     case 'unknown': return 'Sin información';
     case 'any': return 'Indiferente';
     case 'exact': label = String(value.value); break;
-    case 'allowed': label = value.values.join(' o '); break;
+    case 'allowed': label = value.values.join(separator); break;
     case 'stat-rule': label = `Sube ${value.increases}${value.doesNotDecrease ? `; no baja ${value.doesNotDecrease}` : ''}`; break;
     case 'range': {
       const min = value.min ? `${value.min.inclusive ? '≥' : '>'} ${value.min.value}` : '';
@@ -96,6 +96,11 @@ export class PokemonBuildCard {
     return describeRequirement(value).replace(' (opcional)', ' *');
   }
   accessible(value: NumericRequirement | NatureRequirement | Requirement<string>): string { return describeRequirement(value).replaceAll('≥', 'mayor o igual que').replaceAll('≤', 'menor o igual que').replaceAll('>', 'mayor que').replaceAll('<', 'menor que'); }
+  natureDisplay(value: NatureRequirement): string {
+    if (value.kind === 'unknown' || value.kind === 'any') return '-';
+    return describeRequirement(value, '/').replace(' (opcional)', ' *');
+  }
+  natureAccessible(value: NatureRequirement): string { return value.kind === 'allowed' ? describeRequirement(value, '/') : this.accessible(value); }
   display(value: NumericRequirement | NatureRequirement | Requirement<string>): string {
     if (value.kind === 'unknown' || value.kind === 'any') return '-';
     return describeRequirement(value).replace(' (opcional)', ' *');
