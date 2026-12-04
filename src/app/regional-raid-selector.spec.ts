@@ -12,6 +12,11 @@ describe('Selector de raids históricas', () => {
   it('presenta doce jefes, cinco regiones y permite seleccionar o cerrar sin depender de imágenes', () => {
     expect(NAVIDAD_RAIDS).toHaveLength(12);
     expect(NAVIDAD_RAIDS.every(r => r.locations.length === 5 && !!pokemonSprite(r.name))).toBe(true);
+    for (const name of ['Sawsbuck', 'Togekiss']) {
+      const hoenn = NAVIDAD_RAIDS.find(r => r.name === name)!.locations.find(l => l.region === 'Hoenn')!;
+      expect(hoenn.hm).toContain('MO no indicada en la fuente');
+      expect(hoenn.hm).toContain('bici');
+    }
     const fixture = TestBed.createComponent(RegionalRaidSelector);
     fixture.componentRef.setInput('raids', NAVIDAD_RAIDS);
     fixture.detectChanges();
