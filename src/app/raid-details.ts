@@ -25,6 +25,7 @@ interface RaidDetails {
   readonly crosscheckLabel?: string;
   readonly video: string;
   readonly videoLabel: string;
+  readonly videoContribution: string;
   readonly notes: Readonly<Partial<Record<number, string>>>;
   readonly targets: Readonly<Partial<Record<number, Readonly<Partial<Record<number, string>>>>>>;
 }
@@ -40,6 +41,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://es.scribd.com/document/990522841/GUIA-DE-HEATRAN', crosscheck: 'https://mmobreeder.com/es/raids/heatran',
     references: [{ title: 'Tabla Linfa (MMOBreeder)', url: 'https://mmobreeder.com/es/items/splash-plate', contribution: 'Referencia del objeto Tabla Linfa para los sets de la estrategia.' }, { title: 'Hidrochorro (MMOBreeder)', url: 'https://mmobreeder.com/es/moves/water-sport', contribution: 'Referencia del movimiento de estado que Pelipper usa en el cuarto turno.' }],
     video: 'https://www.youtube.com/watch?v=kIajKkwFiZM', videoLabel: 'Dig 4.0 en vídeo — Th3_Fastest (inglés, estrategia alternativa)',
+    videoContribution: 'La descripción del autor indica que esta variante admite dos posibles acompañantes del jefe.',
     preparation: 'Para Nidoking, la guía da dos opciones de naturaleza: Modesta o Miedosa. No fija un mínimo de Velocidad ni distingue entre puestos.',
     preparationNote: { tone: 'warning', title: 'Mantengan el orden de los equipos', body: 'Respeten P1–P4 y el orden de los Pokémon dentro de cada equipo. Cambiarlos puede hacer que Heatran reaccione de otra forma.' },
     notes: { 1: 'Weavile de P1 entra sin objeto para robar los Restos de Heatran.', 4: 'Pelipper activa Llovizna al entrar y usa Hidrochorro, un movimiento de estado que debilita el Fuego. No es Hidrobomba.', 9: 'P2 ya no tiene Pokémon disponibles y no actúa. Los otros tres puestos usan Salmuera.' },
@@ -55,6 +57,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://adefz5ds.github.io/PokeMMO-Guides-Hub/guides/raid-cresselia.html', crosscheck: 'https://adefz5ds.github.io/PokeMMO-Guides-Hub/docs/guia-raid-cresselia.pdf',
     crosscheckLabel: 'Combo Latino V2 en PDF (15 de marzo de 2026)',
     video: 'https://www.youtube.com/watch?v=AvmnNLs-CWw', videoLabel: 'Combo Latino en vídeo — PAXPO (español; para sets y turnos, usa el PDF V2)',
+    videoContribution: 'El autor atribuye la estrategia a un trabajo conjunto de cuatro creadores; para los sets y turnos de V2, usa el PDF de esta guía.',
     references: [{ title: 'Vídeo de Ackoo SweetGamer enlazado en el PDF', url: 'https://www.youtube.com/watch?v=38hsfhJgR7Q', contribution: 'Vídeo enlazado por el PDF de Combo Latino V2.' }, { title: 'Pokédex de PokeMMO: habilidades de Gothitelle (inglés)', url: 'https://mmobreeder.com/pokemon/gothitelle', contribution: 'Referencia de las habilidades de Gothitelle, que participa en la estrategia.' }, { title: 'Icono de Póliza de Tipo (MMOBreeder)', url: 'https://mmobreeder.com/es/items/type-policy', contribution: 'Referencia visual del icono de Póliza de Tipo para las fichas.' }, { title: 'Icono de Manto Encubierto (MMOBreeder)', url: 'https://mmobreeder.com/es/items/covert-mantle', contribution: 'Referencia visual del icono de Manto Encubierto para las fichas.' }],
     preparation: 'En el apartado «Velocidades» del PDF V2 puedes ver en qué orden debe actuar cada Pokémon.',
     preparationNote: { tone: 'warning', title: 'Antes de entrenar a Gengar de P4', body: 'El reparto del PDF suma 512 EV, pero el máximo es 510. Revisa la nota de su ficha antes de copiarlo.' },
@@ -71,6 +74,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://drive.google.com/file/d/1Z0EYmFpaU-v12VNT249Fe1uW5NG8uin2/view', crosscheck: 'https://tomato-lettuce-37en.squarespace.com/guides/meloetta-starfall-strat',
     crosscheckLabel: 'Guía de Starfall en inglés',
     video: 'https://www.youtube.com/watch?v=16BrZRQ4MRE', videoLabel: 'Starfall V3 en vídeo — PerdoMMo (español, otra variante)',
+    videoContribution: 'La descripción enlaza un documento de preparación de los Pokémon y atribuye la estrategia a xPhobos.',
     preparationNote: { tone: 'warning', title: 'Cada Slowbro tiene su propia Velocidad', body: 'Revisa el Slowbro de tu puesto antes de criarlo o comprarlo. Usar el set de otro puesto puede cambiar quién actúa primero.' },
     notes: { 1: 'Mr. Mime pasa su Pañuelo Elegido a Chimecho. Reinicien si Meloetta ataca a Jirachi en vez de a Raichu.', 2: 'Reinicien si Krookodile se golpea a sí mismo por la confusión de Chimecho.', 3: 'Es el turno del Concierto. Reinicien si Jirachi no cae en dos Rayos Carga de Meloetta.', 4: 'Último Lugar contrarresta el Tempo. Reinicien si Escavalier de P2 se debilita.', 5: 'Reinicien si Meloetta no cambia de forma con al menos +4 de Ataque Especial.', 6: 'Reinicien si cae Reuniclus. El objeto que lanza Dusclops es la Llamasfera.', 9: 'Meloetta debería atacar al Slowbro de P4.' },
     targets: { 1: { 2: 'Chimecho' }, 4: { 1: 'Meloetta' }, 6: { 1: 'Meloetta', 2: 'Meloetta' }, 7: { 2: 'Meloetta' }, 9: { 3: 'Slowbro de P2', 4: 'Slowbro de P3' }, 10: { 2: 'Cualquiera' } },
@@ -85,6 +89,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://www.crimsoncoremmo.co.uk/guides/cobalion-goat-of-all-time-strat', crosscheck: 'https://mmobreeder.com/es/raids/cobalion',
     references: [{ title: 'Hilo de Cobalion: Council y la estrategia de Gastrodon — CALLMESENSEIX', url: 'https://forums.pokemmo.com/index.php?/topic/196360-cobalion-raid-guide/', contribution: 'Recoge estrategias alternativas de Council y Gastrodon para Cobalion.' }],
     video: 'https://www.youtube.com/watch?v=QPwoUsN4Z_4', videoLabel: 'La raid de Cobalion en vídeo — PaludaGameplays (español)',
+    videoContribution: 'La descripción enumera los primeros turnos con Fuego Fatuo, Pantalla de Luz y Viento Afín.',
     notes: { 1: 'Sequía de Ninetales establece el sol para la apertura.', 3: 'Nidoking debe actuar después del Empoleon rival. Reuniclus pone Espacio Raro al final; Whimsicott pasa la Llamasfera a Cobalion.', 4: 'Reuniclus debe usar Gravedad antes que los Ampharos.', 8: 'Si Cobalion sobrevive, P4 cierra con Ferrothorn en el turno siguiente.', 9: 'Solo si Cobalion sigue en pie. Ferrothorn usa Protección para aguantar mientras Punta Acero y el Casco Dentado desgastan a Cobalion cuando hace contacto.' },
     targets: { 3: { 3: 'Cobalion (entregar Llamasfera)' }, 8: { 4: 'Cobalion' } },
   },
@@ -98,6 +103,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://www.crimsoncoremmo.co.uk/guides/terrakion-lucid-clay-strat', crosscheck: 'https://mmobreeder.com/es/raids/terrakion',
     references: [{ title: 'Hilo de Terrakion: Sword in Stone — CALLMESENSEIX', url: 'https://forums.pokemmo.com/index.php?/topic/196362-terrakion-raid-guide/', contribution: 'Referencia de Sword in Stone, una estrategia alternativa para Terrakion.' }],
     video: 'https://www.youtube.com/watch?v=hyYp0M570E8', videoLabel: 'Lucid Clay — Th3_Fastest (inglés)',
+    videoContribution: 'La descripción remite al documento escrito de la estrategia, como complemento de la referencia audiovisual.',
     notes: { 3: 'Jirachi deja preparado Deseo para el Claydol del mismo puesto en el turno siguiente.', 4: 'Poliwrath debe actuar primero. Cambia Fuerza de P4 va a Stoutland, no a Terrakion.', 5: 'Los Claydol copian los aumentos de sus compañeros. Fíjate a cuál debe apuntar el de tu puesto.', 6: 'Claydol de P4 debe actuar primero bajo Espacio Raro para establecer Gravedad.', 9: 'Último Lugar deja que Gallade coloque Espacio Raro antes de que actúe Terrakion.', 12: 'Aquí suele terminar el combate. Si Terrakion aguanta, pasa al turno siguiente.', 13: 'Solo si Terrakion sigue en pie.', 14: 'Último remate previsto para P1.' },
     targets: { 4: { 2: 'Poliwrath de P1', 4: 'Stoutland' }, 5: { 1: 'Claydol de P2', 3: 'Claydol de P2' }, 9: { 1: 'Terrakion' }, 11: { 3: 'Un compañero atacante' }, 12: { 3: 'Un compañero atacante' }, 13: { 3: 'Un compañero atacante' } },
   },
@@ -112,6 +118,7 @@ export const RAID_DETAILS: Readonly<Record<RaidId, RaidDetails>> = {
     written: 'https://docs.google.com/document/d/1qhd2Pye53d5CVbBzw4BETMieT84Cc8Pq5cpLsLLjA1Y/edit', crosscheck: 'https://mmobreeder.com/es/raids/virizion',
     references: [{ title: 'Bird Up 3.0 — traducción de HexTusk (publicación en su perfil del foro)', url: 'https://forums.pokemmo.com/index.php?%2Fprofile%2F475734-hextusk%2F=&%2Fprofile%2F475734-hextusk%2Fcontent%2Fpage%2F9%2F=&all_activity=1', contribution: 'Traducción de la estrategia Bird Up 3.0 publicada en el perfil de HexTusk.' }],
     video: 'https://www.youtube.com/watch?v=_rZYqPWNNy0', videoLabel: 'Bird Up 3.0 — Jejgunz (demostración enlazada por el autor)',
+    videoContribution: 'En la descripción, el autor comenta que optó por no usar Excavar al final para evitar el tiempo de espera.',
     notes: { 4: 'Los Skarmory se debilitan; no hay movimiento que pulsar.', 8: 'La caída de los Gliscor de P1 y P2 está prevista. Si Virizion se desvía hacia el de P3, revisen su reparto antes de volver a entrar.', 12: 'Excavar golpea automáticamente: no vuelvas a seleccionarlo.', 14: 'Los Garchomp completan el Excavar del turno anterior.', 15: 'Si llegan a este turno, Excavar no es obligatorio: el daño de Casco Dentado y Piel Tosca termina el combate.' },
     targets: { 1: { 3: 'Virizion (entregar Llamasfera)' }, 8: { 3: 'Virizion' }, 9: { 1: 'Virizion' } },
   },

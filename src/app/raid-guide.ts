@@ -154,7 +154,7 @@ function bossGuide(id: RaidId): GuideDefinition {
   ], footer: sources([
     { title: `Guía escrita y sets de ${raid.strategy}`, href: raid.written, contribution: 'Referencia original para comparar los sets de cada puesto.' },
     { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck, contribution: id === 'cresselia' ? 'PDF de referencia para los sets, velocidades y turnos de Combo Latino V2.' : id === 'meloetta' ? 'Desglosa los turnos, condiciones de reinicio y velocidades de Starfall.' : 'Reúne ubicación, requisitos, datos del jefe y estrategias comunitarias.' },
-    { title: raid.videoLabel, href: raid.video, contribution: `Vídeo de referencia para la raid de ${RAID_NAMES[id]}; revisa la variante indicada en el título.` },
+    { title: raid.videoLabel, href: raid.video, contribution: raid.videoContribution },
     ...(raid.references ?? []).map(ref => ({ title: ref.title, href: ref.url, contribution: ref.contribution })),
     { title: 'Dónde encontrar las raids legendarias', href: LEGENDS, contribution: 'Catálogo comunitario para localizar legendarios permanentes.' },
     { title: 'Nombres de movimientos de quinta generación', href: 'https://www.pkmnstats.com/dex/quinta/movimientos/', contribution: 'Referencia de nomenclatura para los movimientos usados en los sets.' },
