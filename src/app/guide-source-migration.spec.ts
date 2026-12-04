@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 
 const expected: readonly [string, number | null][] = [
   ['/compendio/pve/crianza', 5],
-  ['/compendio/pve/farmeo-para-principiantes', 19],
+  ['/compendio/pve/farmeo-para-principiantes', 13],
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
@@ -35,6 +35,17 @@ describe('Migración de fuentes del Compendio', () => {
       const links = Array.from(footer.querySelectorAll('app-guide-sources ul > li > a'));
       expect(new Set(links.map(link => link.getAttribute('href')?.trim())).size).toBe(links.length);
       if (count !== null) expect(links).toHaveLength(count);
+      if (path === '/compendio/pve/farmeo-para-principiantes') {
+        const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
+        const pokedex = entries[4];
+        expect(pokedex.querySelector('a')?.getAttribute('href')).toBe('https://mmobreeder.com/pokedex');
+        expect(pokedex.querySelector('a')?.textContent).toContain('Pokédex de PokeMMO');
+        expect(pokedex.querySelector('.source-contribution')?.textContent).toContain('movimientos y habilidades');
+        expect(links.map(link => link.getAttribute('href'))).toEqual(expect.arrayContaining([
+          'https://mmobreeder.com/es/guides/money-making',
+          'https://mmobreeder.com/es/items/everstone',
+        ]));
+      }
       if (path === '/compendio/pve/navidad-2026') {
         const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
         expect(entries.every(entry => entry.textContent?.includes(' — '))).toBe(true);
