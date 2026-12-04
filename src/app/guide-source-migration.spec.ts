@@ -9,7 +9,7 @@ const expected: readonly [string, number][] = [
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
-  ['/compendio/pve/navidad-2026', 44],
+  ['/compendio/pve/navidad-2026', 21],
   ['/compendio/pvp/pokemmo-showdown', 8],
   ['/compendio/pvp/construccion-de-equipos', 11],
   ['/compendio/pve/incursiones-legendarias', 5],
