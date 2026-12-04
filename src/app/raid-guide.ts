@@ -153,7 +153,7 @@ function bossGuide(id: RaidId): GuideDefinition {
       note('una-version', { tone: 'warning', title: 'No mezclen equipos y turnos', body: 'Cuando el Link elija una versión, sigan sus sets, sus turnos y sus objetivos. Un cambio de equipo puede alterar el orden de las acciones.' })),
   ], footer: sources([
     { title: `Guía escrita y sets de ${raid.strategy}`, href: raid.written, contribution: 'Referencia original para comparar los sets de cada puesto.' },
-    { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck, contribution: id === 'cresselia' ? 'PDF de referencia para los sets, velocidades y turnos de Combo Latino V2.' : id === 'meloetta' ? 'Referencia adicional de la estrategia Starfall.' : 'Ficha de consulta de la raid para contrastar sus datos.' },
+    { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck, contribution: id === 'cresselia' ? 'PDF de referencia para los sets, velocidades y turnos de Combo Latino V2.' : id === 'meloetta' ? 'Desglosa los turnos, condiciones de reinicio y velocidades de Starfall.' : 'Reúne ubicación, requisitos, datos del jefe y estrategias comunitarias.' },
     { title: raid.videoLabel, href: raid.video, contribution: `Vídeo de referencia para la raid de ${RAID_NAMES[id]}; revisa la variante indicada en el título.` },
     ...(raid.references ?? []).map(ref => ({ title: ref.title, href: ref.url, contribution: ref.contribution })),
     { title: 'Dónde encontrar las raids legendarias', href: LEGENDS, contribution: 'Catálogo comunitario para localizar legendarios permanentes.' },
