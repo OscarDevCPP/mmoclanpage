@@ -40,6 +40,22 @@ describe('Consejos de preparación de Navidad', () => {
       expect(page.querySelectorAll(`button[data-term="${id}"]`)).toHaveLength(1);
     }
     expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
+    const raidBlocks = NAVIDAD_SECTIONS.find(section => section.id === 'raids')!.blocks;
+    const entryIndex = raidBlocks.findIndex(block => block.id === 'reglas-entrada');
+    expect(raidBlocks[entryIndex]).toMatchObject({ kind: 'heading', level: 3 });
+    expect(raidBlocks[entryIndex + 1]).toMatchObject({ kind: 'list', ordered: false, items: [{}, {}, {}] });
+    expect(entryIndex).toBeGreaterThan(raidBlocks.findIndex(block => block.id === 'link'));
+    expect(entryIndex).toBeLessThan(raidBlocks.findIndex(block => block.id === 'eo'));
+    const entryHeading = [...page.querySelectorAll('#raids h3')].find(h => h.textContent?.includes('Reglas de entrada'))!;
+    const entryList = entryHeading.nextElementSibling!;
+    expect(entryList.tagName).toBe('UL');
+    expect(entryList.querySelectorAll('li')).toHaveLength(3);
+    expect(entryList.textContent).toContain('cada jugador');
+    expect(entryList.textContent).toContain('Vaporeon y Jolteon');
+    expect(entryList.textContent).toContain('dos Vidasferas');
+    expect(entryList.textContent).toContain('comprado o prestado');
+    expect(entryList.textContent).not.toMatch(/\b95\b|Jirachi/);
+    expect(entryHeading.closest('details')).toBeNull();
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Elfbots');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('atender un swarm mientras esperas');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
