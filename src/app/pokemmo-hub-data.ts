@@ -93,12 +93,11 @@ export const HUB_SECTIONS: readonly GuideSection[] = [
 ];
 
 export const HUB_FOOTER: readonly GuideBlock[] = [
-  heading('hub-fuentes-titulo', 'Fuentes y videos', 2, 'sources'),
   paragraph('hub-fuentes-fecha', 'Capturas de ', visit('PokeMMO Hub'), ', del ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '. Los videos pueden mostrar una versión anterior del sitio.'),
-  list('hub-fuentes-lista', false,
-    [link('Presentación de PokeMMO Hub en el foro de PokeMMO', 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/'), '.'],
-    [link('PaludaGameplays: datos del GTL, crianza, bayas y más', 'https://www.youtube.com/watch?v=BSnAshKmAL0'), ' (español).'],
-    [link('patrouski: presentación de PokeMMO Hub', 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s'), ' (inglés, desde 5:56).'],
-    [link('YoungCabbage: consulta de precios y planificación de cosméticos', 'https://www.youtube.com/watch?v=Di5o3EekbVg&t=319s'), ' (inglés, desde 5:19).'],
-  ),
+  { kind: 'sources', id: 'hub-fuentes-lista', sources: [
+    { title: 'Presentación de PokeMMO Hub en el foro de PokeMMO', href: 'https://forums.pokemmo.com/index.php?/topic/157107-website-open-source-pokemmo-hub-tools-calculators-economy-investments-cosmetics-guides/' },
+    { title: 'PaludaGameplays: datos del GTL, crianza, bayas y más', href: 'https://www.youtube.com/watch?v=BSnAshKmAL0', contribution: 'Video en español.' },
+    { title: 'patrouski: presentación de PokeMMO Hub', href: 'https://www.youtube.com/watch?v=q1ouRbYtfUQ&t=356s', contribution: 'Video en inglés, desde 5:56.' },
+    { title: 'YoungCabbage: consulta de precios y planificación de cosméticos', href: 'https://www.youtube.com/watch?v=Di5o3EekbVg&t=319s', contribution: 'Video en inglés, desde 5:19.' },
+  ] },
 ];

@@ -118,13 +118,19 @@ export const TEAMBUILDING_SECTIONS: readonly GuideSection[] = guide.contents.map
 }));
 
 export const TEAMBUILDING_SOURCES: readonly GuideBlock[] = [
-  heading('teambuilding-fuentes-titulo', 'Fuentes', 2, 'sources'),
-  list('teambuilding-fuentes', false, [
-    [link('Equipos de ejemplo', sources.samples), ' y ', link('PokéPaste del equipo', sources.paste), ': plantilla comunitaria y sets originales. Las funciones de cada puesto se explican en esta guía.'],
-    [link('Guía de construcción de PokeMMO Showdown', sources.communityGuide), ', ', link('StratDex', sources.stratdex), ' y ', link('estadísticas de uso', sources.stats), ': roles, sets y referencia comunitaria sobre amenazas.'],
-    [link('Sinergia y núcleos', sources.smogonCores), ' y ', link('Enfoques de construcción en UU', sources.smogonApproaches), ' de Smogon: método y ejemplos de razonamiento, no reglas ni sets vigentes de PokeMMO.'],
-    [link('Tabla de tipos de PokeMMO Help', sources.typeChart), ': consulta de tipos ofensivos y defensivos para un Pokémon o combinación.'],
-    [link('Teambuilder', sources.builder), ', ', link('calculadora de daño', sources.calc), ' y ', link('repositorio de la calculadora', sources.calcRepo), ': importación, validación del simulador y cálculos del ejercicio.'],
-  ]),
+  { kind: 'sources', id: 'teambuilding-fuentes', sources: [
+    { title: 'Equipos de ejemplo', href: sources.samples, contribution: 'Plantilla comunitaria y sets originales.' },
+    { title: 'PokéPaste del equipo', href: sources.paste, contribution: 'Plantilla comunitaria y sets originales.' },
+    { title: 'Guía de construcción de PokeMMO Showdown', href: sources.communityGuide },
+    { title: 'StratDex', href: sources.stratdex },
+    { title: 'estadísticas de uso', href: sources.stats },
+    { title: 'Sinergia y núcleos', href: sources.smogonCores, site: 'Smogon' },
+    { title: 'Enfoques de construcción en UU', href: sources.smogonApproaches, site: 'Smogon' },
+    { title: 'Tabla de tipos de PokeMMO Help', href: sources.typeChart, contribution: 'Consulta de tipos ofensivos y defensivos para un Pokémon o combinación.' },
+    { title: 'Teambuilder', href: sources.builder },
+    { title: 'calculadora de daño', href: sources.calc },
+    { title: 'repositorio de la calculadora', href: sources.calcRepo },
+  ] },
+  p('teambuilding-contexto-fuentes', 'Las funciones de cada puesto se explican en esta guía. La guía comunitaria, StratDex y las estadísticas ofrecen referencias sobre roles, sets y amenazas. Los recursos de Smogon aportan método y ejemplos de razonamiento, no reglas ni sets vigentes de PokeMMO. Las herramientas permiten importar, validar en el simulador y hacer los cálculos del ejercicio.'),
   p('teambuilding-fecha', 'Consulta de fuentes, Teambuilder y cálculos en las herramientas comunitarias: ', { text: '28 de noviembre de 2026', marks: [{ kind: 'time', datetime: '2026-11-28' }] }, '.'),
 ];

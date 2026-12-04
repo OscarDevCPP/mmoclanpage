@@ -46,10 +46,10 @@ export const GYM_SECTIONS: GuideSection[] = [
     route('teselia', 'Teselia · 5 líderes y dos entrenadores extra', ['Ciudad Gres, líder de Agua: apertura estándar. No cures.', 'Ciudad Gres, líder de Planta: usa los dos Typhlosion. No cures.', 'Ciudad Gres, líder de Fuego: usa Typhlosion y Blastoise.', 'Ciudad Teja: gimnasio Hielo.', 'Ciudad Fayenza: gimnasio Tierra.', 'Ruta 13: primer entrenador rico extra; usa Rapidez de Typhlosion.', 'Ruta 13: segundo entrenador rico extra; usa Rapidez de Typhlosion.']),
     paragraph('ruta-limites', 'Los gimnasios de Ciudad Canal y Ciudad Puntaneva tienen atajos por teletransporte, pero quedan fuera de esta ruta, al igual que Ciudad Corazón, por posibles rivales con Absorbe Fuego. Ciudad Porcelana y Ciudad Esmalte son alternativas opcionales. La composición rival puede exigir adaptarse.') ] },
 ];
-export const GYM_FOOTER: GuideBlock[] = [{ kind: 'heading', id: 'fuentes-h', level: 2, role: 'sources', runs: run('Fuentes') }, { kind: 'list', id: 'fuentes-lista', ordered: false, items: [
-  ['ChihuahuanRaven — Easy Gym Rerun Guide', 'https://forums.pokemmo.com/index.php?/topic/172877-chihuahuanravens-easy-gym-rerun-guide/'],
-  ['MMO Breeder — Ruta de Estallido de ChihuahuanRaven', 'https://mmobreeder.com/guides/money-making/chihuahuanraven-gym-rerun'],
-  ['PokeMMO Support — Revanchas de entrenadores y líderes', 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches'],
-  ['PokeMMO — Notas de Shiny Wars 2026', 'https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/'],
-  ['WikiDex: localidades', 'https://www.wikidex.net/wiki/Lista_de_ciudades'],
-].map(([text, href], index) => ({ id: `fuente-${index}`, runs: [{ text, marks: [{ kind: 'link', href }] }] })) }];
+export const GYM_FOOTER: GuideBlock[] = [{ kind: 'sources', id: 'fuentes-lista', sources: [
+  { title: 'ChihuahuanRaven — Easy Gym Rerun Guide', href: 'https://forums.pokemmo.com/index.php?/topic/172877-chihuahuanravens-easy-gym-rerun-guide/' },
+  { title: 'MMO Breeder — Ruta de Estallido de ChihuahuanRaven', href: 'https://mmobreeder.com/guides/money-making/chihuahuanraven-gym-rerun' },
+  { title: 'PokeMMO Support — Revanchas de entrenadores y líderes', href: 'https://support.pokemmo.com/knowledgebase/article/trainer-and-gym-leader-rematches' },
+  { title: 'PokeMMO — Notas de Shiny Wars 2026', href: 'https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/' },
+  { title: 'WikiDex: localidades', href: 'https://www.wikidex.net/wiki/Lista_de_ciudades' },
+] }];

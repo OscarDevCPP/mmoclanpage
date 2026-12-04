@@ -86,11 +86,15 @@ export const SHOWDOWN_SECTIONS: readonly GuideSection[] = guide.contents.map(({ 
 }));
 
 export const SHOWDOWN_SOURCES: readonly GuideBlock[] = [
-  h('showdown-fuentes-titulo', 'Fuentes y capturas', 2, 'sources'),
-  list('showdown-fuentes', false, [
-    [link('Anuncio original de suhleam en el foro de PokeMMO', urls.announcement), ': origen del simulador y adaptación del motor.'],
-    [link('Pantalla de acceso', urls.play), ' y ', link('Teambuilder', urls.builder), ': capturas realizadas el 28 de noviembre de 2026.'],
-    [link('Código público del cliente: acceso', `${urls.play}js/client-topbar.js`), ', ', link('registro', `${urls.play}js/client.js`), ' y ', link('retos', `${urls.play}js/client-mainmenu.js`), ': botones y opciones. Se verificaron las pantallas públicas; no se creó una cuenta ni se envió un reto.'],
-    [link('Privacidad de equipos y partidas', urls.privacy), ' y ', link('anuncio de League match', urls.news), ': documentación del operador consultada el 28 de noviembre de 2026.'],
-  ]),
+  { kind: 'sources', id: 'showdown-fuentes', sources: [
+    { title: 'Anuncio original de suhleam en el foro de PokeMMO', href: urls.announcement, contribution: 'Origen del simulador y adaptación del motor.' },
+    { title: 'Pantalla de acceso', href: urls.play },
+    { title: 'Teambuilder', href: urls.builder },
+    { title: 'Código público del cliente: acceso', href: `${urls.play}js/client-topbar.js` },
+    { title: 'registro', href: `${urls.play}js/client.js` },
+    { title: 'retos', href: `${urls.play}js/client-mainmenu.js` },
+    { title: 'Privacidad de equipos y partidas', href: urls.privacy },
+    { title: 'anuncio de League match', href: urls.news },
+  ] },
+  p('showdown-capturas-contexto', 'Las capturas de la pantalla de acceso y el Teambuilder se realizaron el 28 de noviembre de 2026. El código público documenta botones y opciones: se verificaron las pantallas públicas; no se creó una cuenta ni se envió un reto. La documentación del operador sobre privacidad y League match se consultó el 28 de noviembre de 2026.'),
 ];

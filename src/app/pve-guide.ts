@@ -559,61 +559,15 @@ export const PVE_GUIDE: readonly GuideSection[] = [
 ];
 
 export const PVE_FOOTER: readonly GuideBlock[] = [
-  {
-    "kind": "paragraph",
-    "id": "pve-block-31",
-    "runs": [
-      {
-        "text": "Adaptación de ",
-        "marks": []
-      },
-      {
-        "text": "6 Pillars: Gym Run Strategy",
-        "marks": [
-          {
-            "kind": "link",
-            "href": "https://docs.google.com/document/d/1XnFfsSVh1x5sEBLzvkletNfBuKY5ymSL_UHKNjoDaeE/edit?tab=t.0"
-          }
-        ]
-      },
-      {
-        "text": ", de FreeReign, Mnoverick y Zakr, con actualización atribuida a CyanRenegade. Las rutas enlazadas contienen detalles y condiciones adicionales; la información y la economía del juego pueden cambiar.",
-        "marks": []
-      }
-    ]
-  },
-  {
-    "kind": "paragraph",
-    "id": "pve-block-32",
-    "runs": [
-      {
-        "text": "Guía original consultada el ",
-        "marks": [
-          {
-            "kind": "emphasis"
-          }
-        ]
-      },
-      {
-        "text": "26 de noviembre de 2026",
-        "marks": [
-          {
-            "kind": "emphasis"
-          },
-          {
-            "kind": "time",
-            "datetime": "2026-11-26"
-          }
-        ]
-      },
-      {
-        "text": ".",
-        "marks": [
-          {
-            "kind": "emphasis"
-          }
-        ]
-      }
-    ]
-  }
+  { kind: 'sources', id: 'pve-fuentes', sources: [
+    { title: '6 Pillars: Gym Run Strategy', href: 'https://docs.google.com/document/d/1XnFfsSVh1x5sEBLzvkletNfBuKY5ymSL_UHKNjoDaeE/edit?tab=t.0', contribution: 'Guía de la que se adapta esta página.' },
+  ] },
+  { kind: 'paragraph', id: 'pve-creditos', runs: [
+    { text: 'La guía original es de FreeReign, Mnoverick y Zakr, con actualización atribuida a CyanRenegade. Las rutas enlazadas contienen detalles y condiciones adicionales; la información y la economía del juego pueden cambiar.', marks: [] },
+  ] },
+  { kind: 'paragraph', id: 'pve-consulta', runs: [
+    { text: 'Guía original consultada el ', marks: [{ kind: 'emphasis' }] },
+    { text: '26 de noviembre de 2026', marks: [{ kind: 'emphasis' }, { kind: 'time', datetime: '2026-11-26' }] },
+    { text: '.', marks: [{ kind: 'emphasis' }] },
+  ] },
 ];

@@ -111,11 +111,15 @@ export class BreedingGuide {
     glossary: BREEDING_GLOSSARY,
     aliases: { introduccion: 'originales', conceptos: 'antes-del-cruce' },
     sections: guide.contents.map(({ id, title }) => ({ id, blocks: [{ kind: 'heading', level: 2, role: 'section', adornment: 'pennant', id: `${id}-titulo`, runs: [text(title)] }, ...body[id]] })),
-    footer: [p('fuentes-crianza', 'Fuentes consultadas en noviembre de 2026: ',
-      link('guía de crianza de PokeMMO Companion', 'https://pokemmo.wiki/guides/pokemmo-breeding-guide'), ', ',
-      link('guía comunitaria sobre Alfa y habilidad oculta', 'https://forums.pokemmo.com/index.php?/topic/142087-my-breeding-guide-revised-nov-2022/'), ' y ',
-      link('reglas de compatibilidad del foro', 'https://forums.pokemmo.com/index.php?/topic/49440-the-breeding-guide/'), ', ',
-      link('casos de trajes en MMOBreeder', 'https://mmobreeder.com/guides/costume-pokemon'), ' y ',
-      link('referencia de movimientos huevo y recordador', 'https://pokemmo.fandom.com/wiki/Breeding'), '.')],
+    footer: [
+      { kind: 'sources', id: 'fuentes-crianza-lista', sources: [
+        { title: 'guía de crianza de PokeMMO Companion', href: 'https://pokemmo.wiki/guides/pokemmo-breeding-guide' },
+        { title: 'guía comunitaria sobre Alfa y habilidad oculta', href: 'https://forums.pokemmo.com/index.php?/topic/142087-my-breeding-guide-revised-nov-2022/' },
+        { title: 'reglas de compatibilidad del foro', href: 'https://forums.pokemmo.com/index.php?/topic/49440-the-breeding-guide/' },
+        { title: 'casos de trajes en MMOBreeder', href: 'https://mmobreeder.com/guides/costume-pokemon' },
+        { title: 'referencia de movimientos huevo y recordador', href: 'https://pokemmo.fandom.com/wiki/Breeding' },
+      ] },
+      p('fuentes-crianza', 'Fuentes consultadas en noviembre de 2026.'),
+    ],
   };
 }

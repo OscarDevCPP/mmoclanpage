@@ -29,8 +29,8 @@ const list = (id: string, values: readonly (string | readonly InlineRun[])[], or
 const section = (topic: GuideDefinition['contents'][number], ...blocks: GuideBlock[]): GuideSection => ({
   id: topic.id, blocks: [{ kind: 'heading', id: `${topic.id}-titulo`, level: 2, role: 'section', adornment: 'pennant', runs: [text(topic.title)] }, ...blocks],
 });
-const sources = (...blocks: GuideBlock[]): readonly GuideBlock[] => [
-  { kind: 'heading', id: 'referencias', level: 2, role: 'sources', runs: [text('Fuentes')] }, ...blocks,
+const sources = (entries: Extract<GuideBlock, { kind: 'sources' }>['sources']): readonly GuideBlock[] => [
+  { kind: 'sources', id: 'referencias', sources: entries },
   paragraph('fecha-fuentes', 'Fuentes consultadas el ', { text: '29 de noviembre de 2026', marks: [{ kind: 'time', datetime: TEXT_DATE }] }, '.'),
 ];
 
@@ -61,12 +61,13 @@ function introduction(): GuideDefinition {
       ], true),
       note('revisar-intento', { tone: 'trick', title: 'Busquen el turno en que cambió el plan', body: 'Si el combate sale distinto, revisen dónde se desvió antes de cambiar un Pokémon del equipo.' }),
       paragraph('crianza-enlace', 'Si ya sabes qué puesto te toca y necesitas preparar un Pokémon con tu EO, consulta la ', link('guía de crianza', '/compendio/pve/crianza', 'antes-de-criar'), '.')),
-  ], footer: sources(list('fuentes-generales', [
-    [link('Catálogo comunitario de legendarios permanentes', LEGENDS)], [link('Pokédex y acceso a las raids', DEX)],
-    [link('Cómo formar un Link (notas oficiales)', LINK)],
-    [link('Heatran: anuncio oficial', 'https://forums.pokemmo.com/index.php?/topic/185480-changelog-xmas-2024/')],
-    [link('Tres raids permanentes de Teselia: anuncio oficial', 'https://forums.pokemmo.com/index.php?/topic/196308-changelog-lunar-new-year-2026/')],
-  ])) };
+  ], footer: sources([
+    { title: 'Catálogo comunitario de legendarios permanentes', href: LEGENDS },
+    { title: 'Pokédex y acceso a las raids', href: DEX },
+    { title: 'Cómo formar un Link (notas oficiales)', href: LINK },
+    { title: 'Heatran: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/185480-changelog-xmas-2024/' },
+    { title: 'Tres raids permanentes de Teselia: anuncio oficial', href: 'https://forums.pokemmo.com/index.php?/topic/196308-changelog-lunar-new-year-2026/' },
+  ]) };
 }
 
 const SET_PASTES: Partial<Record<RaidId, readonly (string | null)[]>> = {
@@ -150,11 +151,15 @@ function bossGuide(id: RaidId): GuideDefinition {
       paragraph('elegir-estrategia', `Aquí explicamos una sola strat: ${raid.strategy}. También pueden probar las de abajo. Elijan con su Link la que mejor les encaje según los Pokémon que tengan y los puestos que pueda cubrir cada quien.`),
       list('referencias-alternativas', raid.alternatives.map(option => [link(option.title, option.url), text(`. ${option.context}`)])),
       note('una-version', { tone: 'warning', title: 'No mezclen equipos y turnos', body: 'Cuando el Link elija una versión, sigan sus sets, sus turnos y sus objetivos. Un cambio de equipo puede alterar el orden de las acciones.' })),
-  ], footer: sources(list('fuentes-de-estrategia', [
-    [link(`Guía escrita y sets de ${raid.strategy}`, raid.written)], [link(raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, raid.crosscheck)],
-    [link(raid.videoLabel, raid.video)], ...(raid.references ?? []).map(ref => [link(ref.title, ref.url)]), [link('Dónde encontrar las raids legendarias', LEGENDS)],
-    [link('Nombres de movimientos de quinta generación', 'https://www.pkmnstats.com/dex/quinta/movimientos/'), text(' y '), link('nombres de objetos de PokeMMO en español', 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json')],
-  ])) };
+  ], footer: sources([
+    { title: `Guía escrita y sets de ${raid.strategy}`, href: raid.written },
+    { title: raid.crosscheckLabel ?? `Ficha de ${RAID_NAMES[id]} en MMOBreeder`, href: raid.crosscheck },
+    { title: raid.videoLabel, href: raid.video },
+    ...(raid.references ?? []).map(ref => ({ title: ref.title, href: ref.url })),
+    { title: 'Dónde encontrar las raids legendarias', href: LEGENDS },
+    { title: 'Nombres de movimientos de quinta generación', href: 'https://www.pkmnstats.com/dex/quinta/movimientos/' },
+    { title: 'nombres de objetos de PokeMMO en español', href: 'https://github.com/PokeMMO-Tools/pokemmo-data/blob/HEAD/locales/es-ES/item_names.json' },
+  ]) };
 }
 
 @Component({ selector: 'app-raid-guide', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })

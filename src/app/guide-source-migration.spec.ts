@@ -1,0 +1,48 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
+
+const expected: readonly [string, number][] = [
+  ['/compendio/pve/crianza', 5],
+  ['/compendio/pve/farmeo-para-principiantes', 19],
+  ['/compendio/pve/pokemmo-hub', 4],
+  ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
+  ['/compendio/pve/seis-pilares', 1],
+  ['/compendio/pve/navidad-2026', 44],
+  ['/compendio/pvp/pokemmo-showdown', 8],
+  ['/compendio/pvp/construccion-de-equipos', 11],
+  ['/compendio/pve/incursiones-legendarias', 5],
+  ['/compendio/pve/incursiones-legendarias/heatran', 8],
+  ['/compendio/pve/incursiones-legendarias/cresselia', 10],
+  ['/compendio/pve/incursiones-legendarias/meloetta', 6],
+  ['/compendio/pve/incursiones-legendarias/cobalion', 7],
+  ['/compendio/pve/incursiones-legendarias/terrakion', 7],
+  ['/compendio/pve/incursiones-legendarias/virizion', 7],
+];
+
+describe('Migración de fuentes del Compendio', () => {
+  it('muestra una lista semántica con títulos enlazados en cada guía migrada', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    for (const [path, count] of expected) {
+      await harness.navigateByUrl(path);
+      const page = harness.routeNativeElement!;
+      expect(page.querySelectorAll('#fuentes')).toHaveLength(1);
+      const footer = page.querySelector('#fuentes')!;
+      expect(footer.querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
+      expect(footer.querySelectorAll('app-guide-sources ul > li')).toHaveLength(count);
+      expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(count);
+    }
+  }, 20000);
+
+  it('conserva las excepciones de Fundamentos y Diccionario', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/compendio/pvp/fundamentos');
+    expect(harness.routeNativeElement!.querySelector('#fuentes')).toBeNull();
+    await harness.navigateByUrl('/compendio/pvp/diccionario');
+    expect(harness.routeNativeElement!.querySelector('app-guide-sources')).toBeNull();
+    expect(harness.routeNativeElement!.textContent).toContain('Fuentes y criterio editorial');
+  });
+});
