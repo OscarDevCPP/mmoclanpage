@@ -12,6 +12,9 @@ describe('Consejos de preparación de Navidad', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
     const page = harness.routeNativeElement!;
+    expect(GUIDE_CATALOG.navidad.title).toBe('Evento de Navidad 2026');
+    expect(GUIDE_CATALOG.navidad.path).toBe('/compendio/pve/navidad-2026');
+    expect(page.querySelector('h1')?.textContent).toContain('Evento de Navidad 2026');
     const play = page.querySelector('#como-jugar')!;
     expect(play.textContent).toContain('Global tanto en español como en inglés');
     expect(play.textContent).toContain('Terminar Kanto');
@@ -42,6 +45,8 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
     expect(page.querySelector('#raids')?.textContent).toContain('no son requisitos oficiales');
+    expect(page.querySelector('#raids')?.textContent).toContain('Cría y entrena tus atacantes antes del evento');
+    expect(page.querySelector('#raids')?.textContent).toContain('Cuando encuentres grupo, elige cuál de tus atacantes llevar');
     const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
     expect(cards).toHaveLength(10);
     const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
@@ -90,6 +95,21 @@ describe('Consejos de preparación de Navidad', () => {
       expect(cards[index].querySelector('summary')?.textContent).toContain('252 rec.');
       expect(cards[index].textContent).toContain('252 rec.');
     }
+    const disclosures = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')];
+    const items = disclosures.find(d => d.querySelector('summary')?.textContent?.includes('Objetos para aumentar el daño'))!;
+    expect(items.open).toBe(false);
+    expect(disclosures.indexOf(items)).toBe(1);
+    items.open = true;
+    for (const name of ['Volcarona', 'Chandelure', 'Lucario', 'Blaziken', 'Darmanitan', 'Gallade', 'Medicham', 'Vanilluxe', 'Cloyster', 'Krookodile']) expect(items.textContent).toContain(name);
+    for (const term of ['físico', 'especial', 'te fijan en un movimiento', 'se consumen', 'supereficaces']) expect(items.textContent).toContain(term);
+    const icons = [...items.querySelectorAll<HTMLImageElement>('.inline-item-icon')];
+    expect(icons).toHaveLength(15);
+    expect(icons.every(icon => icon.getAttribute('src')?.includes('c0542f7c51215d9672439012838c99f520596cbd'))).toBe(true);
+    const firstName = icons[0].parentElement!.textContent;
+    icons[0].dispatchEvent(new Event('error'));
+    expect(icons[0].hidden).toBe(true);
+    expect(icons[0].parentElement!.textContent).toBe(firstName);
+    expect(page.querySelector('a[href*="111967-pokemmo-item-dex"]')).toBeTruthy();
     expect(page.querySelector('a[href*="194733-xmas-2025"]')).toBeTruthy();
     expect(page.querySelector('a[href*="2PACX-1vRCh5UmtV90"]')).toBeTruthy();
   });

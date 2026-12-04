@@ -5,6 +5,7 @@ import type { PokemonBuild } from './pokemon-build';
 
 export type InlineMark =
   | { readonly kind: 'glossary'; readonly term: string }
+  | { readonly kind: 'item-icon' }
   | { readonly kind: 'emphasis' }
   | { readonly kind: 'italic' }
   | { readonly kind: 'language'; readonly value: string }

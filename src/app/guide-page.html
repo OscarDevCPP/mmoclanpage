@@ -72,6 +72,7 @@
 </ng-template>
 <ng-template #runs let-items>
   @for (run of items; track $index) {
+    @if (itemIcon(run); as icon) { <img class="inline-item-icon" [src]="icon" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true"> }
     @if (term(run); as name) {
       <span class="glossary"><button type="button" class="glossary-trigger" [attr.data-term]="name" [attr.aria-expanded]="openTerm() === name" [attr.aria-controls]="openTerm() === name ? definitionId(name) : null" [attr.aria-describedby]="openTerm() === name ? definitionId(name) : null" #trigger (click)="toggle(name, trigger)">{{ run.text }}</button>@if (openTerm() === name) { <span class="glossary-definition" [id]="definitionId(name)" role="note">{{ guide().glossary?.[name] }}</span> }</span>
     }

@@ -1,4 +1,5 @@
 import { GUIDE_CATALOG } from './guide-catalog';
+import { NAVIDAD_ITEMS } from './navidad-items-data';
 import { NAVIDAD_RAIDS } from './navidad-raids-data';
 import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
 import type { PokemonBuild, Stat } from './pokemon-build';
@@ -61,8 +62,8 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
   ),
   section(raids,
     p('link', 'Las raids son combates cooperativos contra un jefe. Durante las ediciones recientes se organizaban ', term('link', 'Links'), ' de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Antes de entrar, comprueba las reglas y si hay emparejamiento disponible para ese encuentro: pueden ser diferentes de las raids permanentes.'),
-    p('eo', 'Antes de invertir, considera preparar atacantes con tu propio entrenador original (', term('eo', 'EO'), ') y acordar los apoyos con el grupo. Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
-    p('fichas-intro', 'Estas fichas te ayudan a elegir atacantes; no son requisitos oficiales ni equipos completos para un jefe. Los 2×31 propuestos son para daño y Velocidad, con una naturaleza que favorece el daño o la velocidad. No necesitas criar las diez especies: elige perfiles que complementen a tu Link. Cuando tengáis una estrategia comprobada, acordad los movimientos, EV, objeto y velocidad que necesitéis.'),
+    p('eo', 'Antes del evento, considera criar y entrenar atacantes con tu propio entrenador original (', term('eo', 'EO'), '). Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
+    p('fichas-intro', 'Estas fichas no son requisitos oficiales ni equipos completos para un jefe. Cría y entrena tus atacantes antes del evento, aunque todavía no tengas un Link. No necesitas los diez: empieza con dos opciones que cubran tipos distintos, como Fuego y Lucha, y procura que tengan tu EO. Las fichas te orientan sobre qué IV, EV y naturaleza preparar; los 2×31 propuestos son para daño y Velocidad. Cuando encuentres grupo, elige cuál de tus atacantes llevar y ajusta sus movimientos o su objeto a la raid.'),
     { kind: 'disclosure', id: 'crianza', title: 'Pokémon recomendados para criar', blocks: [
       { kind: 'builds', id: 'ejemplos', grid: true, builds: [
         build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.'),
@@ -77,12 +78,14 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
       ] },
     ] },
+    NAVIDAD_ITEMS,
     p('tabla-intro', 'Selecciona un jefe para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
 ];
 export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'heading', id: 'fuentes-titulo', level: 2, role: 'sources', runs: [text('Fuentes y alcance')] },
+  p('fuentes-objetos', 'Para los objetos: ', link('Item Dex comunitario', 'https://forums.pokemmo.com/index.php?/topic/111967-pokemmo-item-dex-2nd-edition/'), ', ', link('objetos para raids', 'https://zekwiki.wixsite.com/pokemmo-raids-wikifr/en/objets'), ' y ', link('guía bilingüe de preparación', 'https://forums.pokemmo.com/index.php?/topic/150294-eng-es-halloween-preparation-guide-to-make-profits/'), '.'),
   p('fuentes-2025', 'Consultadas el 3 de diciembre de 2026: ', link('guía comunitaria y tabla de 2025', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/'), ' y ', link('discusión sobre Sudowoodo', 'https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/page/2/'), '.'),
   p('fuente-articuno', link('Estrategia experimental de Articuno 2025', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'), '.'),
   p('fuentes-caav', link('Fichas comunitarias de caav para 2024', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'), '; ', link('anuncio oficial 2023', 'https://forums.pokemmo.com/index.php?/topic/173051-changelog-pokemmo-holiday-special-2023/'), ' y ', link('anuncio oficial 2025', 'https://forums.pokemmo.com/index.php?/topic/194932-changelog-xmas-2025/'), '. Las guías comunitarias pueden cambiar; comprueba los detalles en el juego.'),

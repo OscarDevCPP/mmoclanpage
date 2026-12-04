@@ -70,3 +70,5 @@
 .route-disclosure li { margin-block: .45rem; }
 
 .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+
+.inline-item-icon:not([hidden]) { display: inline-block; width: 24px; height: 24px; object-fit: contain; vertical-align: middle; margin-inline-end: 0.3em; image-rendering: pixelated; }

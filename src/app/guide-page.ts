@@ -1,3 +1,4 @@
+import { itemIcon } from './pokemon-icons';
 import { WinterImage } from './winter-image';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
@@ -52,6 +53,9 @@ export class GuidePage {
   readonly openTerm = signal<string | null>(null);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
+  itemIcon(run: InlineRun): string | undefined {
+    return run.marks.some(mark => mark.kind === 'item-icon') ? itemIcon(run.text) : undefined;
+  }
   term(run: InlineRun): string | undefined {
     return run.marks.find(mark => mark.kind === 'glossary')?.term;
   }
