@@ -20,7 +20,7 @@ export type GuideBlock =
   | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'note-title'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }
-  | { readonly kind: 'list'; readonly id: string; readonly ordered: boolean; readonly grid?: boolean; readonly items: readonly { readonly id: string; readonly runs: readonly InlineRun[] }[] }
+  | { readonly kind: 'list'; readonly id: string; readonly ordered: boolean; readonly grid?: boolean; readonly itemCards?: boolean; readonly items: readonly { readonly id: string; readonly runs: readonly InlineRun[] }[] }
   | { readonly kind: 'image'; readonly winter: WinterImageDecoration; readonly id: string; readonly src: string; readonly alt: string; readonly width: number; readonly height: number; readonly caption: string; readonly layout: 'wide' | 'aside' }
   | { readonly kind: 'breeding-simulator'; readonly id: string }
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }

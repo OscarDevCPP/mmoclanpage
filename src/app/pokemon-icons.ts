@@ -97,6 +97,15 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
 };
 
 const itemIds: Readonly<Partial<Record<string, string>>> = {
+  "Gemas": "ghost-gem",
+  "Tablas": "splash-plate",
+  "Polvo Plata": "silver-powder",
+  "Hechizo": "spell-tag",
+  "Rev. Metálico": "metal-coat",
+  "Cuchara Tor.": "twisted-spoon",
+  "Arena Fina": "soft-sand",
+  "Gafas Sol": "black-glasses",
+  "Metrónomo": "metronome",
   "Agua Mística": "mystic-water",
   "Amuleto": "cleanse-tag",
   "Banda Focus": "focus-sash",

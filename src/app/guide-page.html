@@ -28,7 +28,7 @@
           }
           @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></p> }
           @case ('paragraph') { <p><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></p> }
-          @case ('list') { @if (block.ordered) { <ol>@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /></li> }</ol> } @else { <ul [class.guide-list-grid]="block.grid">@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /></li> }</ul> } }
+          @case ('list') { @if (block.ordered) { <ol>@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /></li> }</ol> } @else { <ul [class.guide-list-grid]="block.grid" [class.item-cards]="block.itemCards">@for (item of block.items; track item.id) { <li>@if (block.itemCards) { <span class="item-card-name"><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs.slice(0, 1) }" /></span><span class="item-card-effect">{{ item.runs[1].text }}</span> } @else { <ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /> }</li> }</ul> } }
           @case ('builds') { <div class="pillar-cards" [class.pillar-cards-list]="block.collapsible !== false && !block.grid" [class.build-grid]="block.grid">@for (pillar of block.builds; track pillar.name) { <app-pokemon-build [build]="pillar" [collapsible]="block.collapsible ?? true" /> }</div> }
           @case ('regional-raids') { <app-regional-raid-selector [raids]="block.raids" /> }
           @case ('raid-turns') { <app-raid-turns [turns]="block.turns" /> }
