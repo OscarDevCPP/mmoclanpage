@@ -12,7 +12,8 @@ const stats = (): Record<Stat, typeof unknown> => ({ PS: unknown, Ataque: unknow
 const build = (name: string, damage: 'Ataque' | 'Ataque Especial', nature: string, note: string): PokemonBuild => ({
   name,
   iv: { ...stats(), [damage]: { kind: 'exact', value: 31, recommended: true }, Velocidad: { kind: 'exact', value: 31, recommended: true } },
-  ev: stats(), nature: { kind: 'exact', value: nature, recommended: true }, ability: unknown, item: unknown,
+  ev: { ...stats(), [damage]: { kind: 'exact', value: 252, recommended: true }, Velocidad: { kind: 'exact', value: 252, recommended: true } },
+  nature: { kind: 'exact', value: nature, recommended: true }, ability: unknown, item: unknown,
   moves: [], explicitRequirements: true, note,
 });
 const [intro, play, raids] = GUIDE_CATALOG.navidad.contents;
