@@ -98,6 +98,16 @@ export const GUIDE_CATALOG = {
       { id: 'basica', title: 'Ruta básica y avanzadas' },
     ],
   },
+  navidad: {
+    topicsId: 'navidad-2026-topics', loadComponent: () => import('./navidad-guide').then(m => m.NavidadGuide),
+    title: 'NAVIDAD 2026 EN POKEMMO', category: 'PvE', path: '/compendio/pve/navidad-2026',
+    subtitle: 'Prepárate para el evento con los antecedentes de 2023 a 2025.',
+    contents: [
+      { id: 'que-es', title: 'Qué es el evento de Navidad' },
+      { id: 'como-jugar', title: 'Cómo jugar el evento' },
+      { id: 'raids', title: 'Raids de Navidad' },
+    ],
+  },
   raidIntro: RAID_INTRO,
   heatran: raidCatalogEntry('heatran'),
   cresselia: raidCatalogEntry('cresselia'),

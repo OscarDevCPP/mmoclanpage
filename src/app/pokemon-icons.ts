@@ -3,6 +3,14 @@
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/c0542f7c51215d9672439012838c99f520596cbd/sprites';
 
 const pokemonIds: Readonly<Partial<Record<string, number>>> = {
+  "Glaceon": 471,
+  "Chimecho": 358,
+  "Sawsbuck": 586,
+  "Beartic": 614,
+  "Clefable": 36,
+  "Tangrowth": 465,
+  "Gardevoir": 282,
+  "Salamence": 373,
   "Ampharos": 181,
   "Arcanine": 59,
   "Armaldo": 348,

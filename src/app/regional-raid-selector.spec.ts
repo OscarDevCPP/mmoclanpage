@@ -1,0 +1,44 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
+import { GUIDE_CATALOG, GUIDE_CATEGORIES } from './guide-catalog';
+import { NavidadGuide } from './navidad-guide';
+import { NAVIDAD_RAIDS } from './navidad-raids-data';
+import { RegionalRaidSelector } from './regional-raid-selector';
+import { pokemonSprite } from './pokemon-icons';
+
+describe('Selector de raids históricas', () => {
+  it('presenta doce jefes, cinco regiones y permite seleccionar o cerrar sin depender de imágenes', () => {
+    expect(NAVIDAD_RAIDS).toHaveLength(12);
+    expect(NAVIDAD_RAIDS.every(r => r.locations.length === 5 && !!pokemonSprite(r.name))).toBe(true);
+    const fixture = TestBed.createComponent(RegionalRaidSelector);
+    fixture.componentRef.setInput('raids', NAVIDAD_RAIDS);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button');
+    expect(buttons).toHaveLength(12);
+    expect(root.textContent).toContain('Referencia histórica: Navidad 2025');
+    expect(buttons[0].textContent).toContain('Glaceon');
+    buttons[0].querySelector('img')?.dispatchEvent(new Event('error'));
+    buttons[0].click(); fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.details')?.querySelectorAll('li')).toHaveLength(5);
+    expect(root.querySelector('.details')?.textContent).toContain('MO no indicada en la fuente');
+    buttons[1].click(); fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('.details')?.textContent).toContain('Raichu');
+    buttons[1].click(); fixture.detectChanges();
+    expect(root.querySelector('.details')).toBeNull();
+  });
+  it('integra ruta, índice de tres secciones y catálogo PvE', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('h1')?.textContent).toContain(GUIDE_CATALOG.navidad.title);
+    expect([...page.querySelectorAll('.contents a')].map(a => a.textContent)).toEqual(GUIDE_CATALOG.navidad.contents.map(x => x.title));
+    for (const item of GUIDE_CATALOG.navidad.contents) expect(page.querySelector(`#${item.id}`)).toBeTruthy();
+    expect(GUIDE_CATEGORIES.find(c => c.name === 'PvE')?.guides).toContain(GUIDE_CATALOG.navidad);
+  });
+});

@@ -5,7 +5,7 @@ import { prerenderPaths } from './prerender-paths.mjs';
 
 const root = 'dist/black-talon';
 const paths = await prerenderPaths(root);
-assert.equal(paths.length, 24);
+assert.equal(paths.length, 25);
 const titles = new Set(), descriptions = new Set(), canonicals = new Set();
 for (const path of paths) {
   const html = await readFile(join(root, 'browser', path, 'index.html'), 'utf8');

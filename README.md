@@ -69,6 +69,8 @@ Las fichas `builds` empiezan plegadas por defecto. El resumen deriva IV, EV, nat
 
 La guía de crianza usa el bloque `breeding-simulator` con un `id` único en su sección interactiva. El bloque renderiza `BreedingSimulator`; las reglas del ejercicio y sus pruebas están en `breeding-cross.ts` y `breeding-cross.spec.ts`. El lector configura los rasgos de dos padres ya compatibles: el bloque no valida especies ni sustituye la vista previa del criador.
 
+El bloque `regional-raids` muestra un selector de jefes independiente de los turnos. Recibe datos tipados con nombre, estrellas, consejo y ubicaciones por región; conserva explícitamente las MO no indicadas y fecha la referencia histórica en el contenido presentado.
+
 Las raids legendarias comparten `raid-catalog.ts` (rutas e índices), `raid-details.ts` (mecánicas, fuentes, objetivos y avisos), `raid-lineups.ts` (equipos y acciones por turno), `raid-sets.ts` (IV, EV y configuración por puesto) y `raid-build-checks.ts` (condiciones de orden y objetivos de la IA). El bloque `raid-turns` muestra un turno a la vez. El filtro P1–P4 se conserva al cambiar de turno, pero no oculta sus avisos; los puestos no describen la prioridad del combate. En los equipos, cada ficha se abre de forma independiente. Indica cuándo una acción es automática, cuándo falta evidencia y si la variante fue cotejada con fuentes o probada en el cliente. Enlaza los sets completos antes de recomendar una compra o una crianza.
 
 ## Imágenes del equipo
