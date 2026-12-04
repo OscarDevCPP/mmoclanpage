@@ -7,6 +7,7 @@ import { RAID_GLOSSARY } from './raid-glossary';
 
 export const NAVIDAD_GLOSSARY = {
   eo: RAID_GLOSSARY.eo,
+  'lost-present': 'Regalo perdido que encuentras por el mapa y entregas a Santa.',
   link: 'Grupo que forman los jugadores en PokeMMO para jugar juntos.',
   swarm: 'Enjambre: aparición temporal de Pokémon en una zona del juego.',
   mo: 'Máquina Oculta: permite enseñar movimientos que pueden ayudar a recorrer ciertas zonas.',
@@ -35,7 +36,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     { kind: 'tip', id: 'primer-paso', title: 'Prepárate para desplazarte', runs: [text('Terminar Kanto y avanzar en otras regiones facilita desplazarte, aunque no es un requisito general del evento. Cuando empiece, revisa el anuncio y habilita Global tanto en español como en inglés para ver más avisos; pregunta allí o a tu clan dónde recoger y entregar los regalos.')] },
     { kind: 'heading', id: 'regalos', level: 3, role: 'subsection', runs: [text('Regalos perdidos')] },
     { kind: 'list', id: 'regalos-detalle', ordered: false, items: [
-      { id: 'regalos-consiste', runs: [text('En qué consiste: en ediciones anteriores, se recogían Lost Presents por el mapa y se entregaban a Santa.')] },
+      { id: 'regalos-consiste', runs: [text('En qué consiste: en ediciones anteriores, se recogían '), term('lost-present', 'Lost Presents'), text(' por el mapa y se entregaban a Santa.')] },
       { id: 'regalos-necesitas', runs: [text('Qué necesitas: buscar los regalos y llegar hasta Santa. Comprueba las condiciones de recogida y canje de 2026 cuando se anuncien.')] },
       { id: 'regalos-consigues', runs: [text('Qué puedes conseguir: recompensas por las entregas. Los regalos normales y grandes tenían condiciones y premios distintos según la edición.')] },
     ] },
@@ -61,9 +62,9 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     { kind: 'tip', id: 'bonus', tone: 'info', title: 'Bonus shiny histórico', runs: [text('En ediciones anteriores hubo bonus de encuentros shiny que no se limitaban a una sola actividad. No está confirmado para 2026.')] },
   ),
   section(raids,
-    p('link', 'Las raids son combates cooperativos contra un jefe. Durante las ediciones recientes se organizaban ', term('link', 'Links'), ' de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Antes de entrar, comprueba las reglas y si hay emparejamiento disponible para ese encuentro: pueden ser diferentes de las raids permanentes.'),
+    p('link', 'Las raids son combates cooperativos contra un Pokémon de la raid. Durante las ediciones recientes se organizaban ', term('link', 'Links'), ' de cuatro: busca compañeros en el clan o en Global y acuerden qué llevará cada uno. Antes de entrar, comprueba las reglas y si hay emparejamiento disponible para ese encuentro: pueden ser diferentes de las raids permanentes.'),
     p('eo', 'Antes del evento, considera criar y entrenar atacantes con tu propio entrenador original (', term('eo', 'EO'), '). Fuego y Lucha aparecieron en varias propuestas históricas. Una naturaleza favorable y dos IV de 31 en estadísticas pertinentes son una base orientativa cuando encaje, no un requisito. Tener dos atacantes no garantiza que puedas entrar; comprueba los requisitos de cada encuentro, incluido Jirachi.'),
-    p('fichas-intro', 'Estas fichas no son requisitos oficiales ni equipos completos para un jefe. Cría y entrena tus atacantes antes del evento, aunque todavía no tengas un Link. No necesitas los diez: empieza con dos opciones que cubran tipos distintos, como Fuego y Lucha, y procura que tengan tu EO. Las fichas te orientan sobre qué IV, EV y naturaleza preparar; los 2×31 propuestos son para daño y Velocidad. Cuando encuentres grupo, elige cuál de tus atacantes llevar y ajusta sus movimientos o su objeto a la raid.'),
+    p('fichas-intro', 'Estas fichas reúnen atacantes de tipos que han sido útiles en raids navideñas anteriores. Si quieres preparar alguno antes del evento, cada ficha te orienta sobre su naturaleza, IV y EV. No hace falta criar los diez.'),
     { kind: 'disclosure', id: 'crianza', title: 'Pokémon recomendados para criar', blocks: [
       { kind: 'builds', id: 'ejemplos', grid: true, builds: [
         build('Volcarona', 'Ataque Especial', 'Modesta', 'Atacante especial de Fuego/Bicho; citada para Tangrowth y Gardevoir en 2024.'),
@@ -72,14 +73,14 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
         build('Blaziken', 'Ataque', 'Firme', 'Atacante físico de Fuego/Lucha: una opción para complementar al grupo.'),
         build('Darmanitan', 'Ataque', 'Alegre', 'Atacante físico de Fuego, incluido en una estrategia experimental para Articuno en 2025.'),
         build('Gallade', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
-        build('Vanilluxe', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citado para una fase de Tangrowth 2024; no confundir con el jefe.'),
+        build('Vanilluxe', 'Ataque Especial', 'Miedosa', 'Atacante especial de Hielo, citado para una fase de Tangrowth 2024; no confundir con el Pokémon de la raid.'),
         build('Cloyster', 'Ataque', 'Alegre', 'Atacante físico de Hielo, citado en una composición para Togekiss 2024.'),
         build('Krookodile', 'Ataque', 'Alegre', 'Atacante físico de Siniestro/Tierra, citado para Gardevoir en 2024; su perfil Siniestro puede ser una opción para Chimecho.'),
         build('Medicham', 'Ataque', 'Firme', 'Atacante físico de Psíquico/Lucha: una opción para complementar al grupo.'),
       ] },
     ] },
     NAVIDAD_ITEMS,
-    p('tabla-intro', 'Selecciona un jefe para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
+    p('tabla-intro', 'Selecciona un Pokémon de la raid para consultar dónde apareció en 2025 y qué necesitas para llegar. Las ubicaciones pueden cambiar; donde las ', term('mo', 'MO'), ' estén por confirmar, comprueba el trayecto antes de salir.'),
     { kind: 'regional-raids', id: 'selector-historico', raids: NAVIDAD_RAIDS },
   ),
 ];

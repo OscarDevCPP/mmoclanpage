@@ -137,4 +137,4 @@ Para retirar también el resto de la campaña, elimina el import y el elemento
 elemento y las reglas `.winter-garland`, los archivos `src/app/winter.*` y
 `src/app/winter-garland.svg`, y la prueba de apagado en `src/app/app.spec.ts`.
 
-En los bloques de una guía, la marca inline `item-icon` muestra el sprite registrado en `pokemon-icons.ts` junto al nombre visible del objeto. Si falta o falla la imagen, el nombre sigue siendo legible; registra únicamente equivalentes comprobados.
+En una lista sin orden, `grid: true` muestra sus elementos en cuadrícula adaptable. En los bloques de una guía, la marca inline `item-icon` muestra el sprite registrado en `pokemon-icons.ts` junto al nombre visible del objeto. Si falta o falla la imagen, el nombre sigue siendo legible; registra únicamente equivalentes comprobados.

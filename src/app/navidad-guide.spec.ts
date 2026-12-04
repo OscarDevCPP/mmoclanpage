@@ -36,7 +36,7 @@ describe('Consejos de preparación de Navidad', () => {
     expect(lists[3].textContent).toContain('Xmas Mystery Boxes');
     expect(play.querySelector('#primer-paso[data-tone="recommendation"]')).toBeTruthy();
     expect(play.querySelector('#bonus[data-tone="info"]')).toBeTruthy();
-    for (const id of ['swarm', 'link', 'eo', 'mo']) {
+    for (const id of ['swarm', 'link', 'eo', 'mo', 'lost-present']) {
       expect(page.querySelectorAll(`button[data-term="${id}"]`)).toHaveLength(1);
     }
     expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
@@ -44,9 +44,18 @@ describe('Consejos de preparación de Navidad', () => {
     expect(page.querySelector('#como-jugar')?.textContent).toContain('Si ambos circuitos regresan');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('cinco regiones');
     expect(page.querySelector('#como-jugar')?.textContent).toContain('No está demostrado que completar las cinco Ligas');
-    expect(page.querySelector('#raids')?.textContent).toContain('no son requisitos oficiales');
-    expect(page.querySelector('#raids')?.textContent).toContain('Cría y entrena tus atacantes antes del evento');
-    expect(page.querySelector('#raids')?.textContent).toContain('Cuando encuentres grupo, elige cuál de tus atacantes llevar');
+    expect(page.querySelector('#raids')?.textContent).toContain('Si quieres preparar alguno antes del evento');
+    expect(page.querySelector('#raids')?.textContent).toContain('No hace falta criar los diez');
+    expect(page.querySelector('#raids')?.textContent).not.toMatch(/jefe/i);
+    const lostPresent = page.querySelector<HTMLButtonElement>('button[data-term="lost-present"]')!;
+    expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
+    lostPresent.click();
+    harness.detectChanges();
+    expect(lostPresent.getAttribute('aria-expanded')).toBe('true');
+    expect(page.querySelector('#definition-lost-present')?.textContent).toContain('Regalo perdido que encuentras por el mapa y entregas a Santa');
+    lostPresent.click();
+    harness.detectChanges();
+    expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
     const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')];
     expect(cards).toHaveLength(10);
     const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
@@ -100,8 +109,11 @@ describe('Consejos de preparación de Navidad', () => {
     expect(items.open).toBe(false);
     expect(disclosures.indexOf(items)).toBe(1);
     items.open = true;
-    for (const name of ['Volcarona', 'Chandelure', 'Lucario', 'Blaziken', 'Darmanitan', 'Gallade', 'Medicham', 'Vanilluxe', 'Cloyster', 'Krookodile']) expect(items.textContent).toContain(name);
-    for (const term of ['físico', 'especial', 'te fijan en un movimiento', 'se consumen', 'supereficaces']) expect(items.textContent).toContain(term);
+    const grid = items.querySelector('ul.guide-list-grid')!;
+    expect(grid.querySelectorAll('li')).toHaveLength(15);
+    expect(items.querySelectorAll('p')).toHaveLength(1);
+    expect(items.textContent).toContain('más daño en la raid');
+    expect(items.textContent).not.toContain('Volcarona');
     const icons = [...items.querySelectorAll<HTMLImageElement>('.inline-item-icon')];
     expect(icons).toHaveLength(15);
     expect(icons.every(icon => icon.getAttribute('src')?.includes('c0542f7c51215d9672439012838c99f520596cbd'))).toBe(true);

@@ -72,3 +72,7 @@
 .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 
 .inline-item-icon:not([hidden]) { display: inline-block; width: 24px; height: 24px; object-fit: contain; vertical-align: middle; margin-inline-end: 0.3em; image-rendering: pixelated; }
+
+.guide ul.guide-list-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; list-style: none; padding: 0; }
+.guide .guide-list-grid li { margin: 0; padding: .65rem; border: 1px solid var(--muted); border-radius: .4rem; text-align: center; overflow-wrap: anywhere; }
+.guide .guide-list-grid .inline-item-icon:not([hidden]) { display: block; margin: 0 auto .35rem; }

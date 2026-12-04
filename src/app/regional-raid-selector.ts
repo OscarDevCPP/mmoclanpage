@@ -14,7 +14,7 @@ export interface RegionalRaid {
     <div class="selector">
       <p><strong>Referencia histórica: Navidad 2025.</strong> Las ubicaciones y MO pueden cambiar. El consejo resume estrategias comunitarias de 2024, no mecánicas confirmadas para 2026.</p>
       @if (!current()) {
-        <div class="bosses" aria-label="Selecciona un jefe histórico">
+        <div class="bosses" aria-label="Selecciona un Pokémon de una raid histórica">
           @for (raid of raids(); track raid.name) {
             <button type="button" [attr.data-boss]="raid.name" (click)="select(raid.name)">
               @if (sprite(raid.name); as url) { <img [src]="url" alt="" width="64" height="64" loading="lazy"> }
@@ -24,7 +24,7 @@ export interface RegionalRaid {
         </div>
       } @else if (current(); as raid) {
         <div class="detail-layout">
-          <nav class="boss-rail" aria-label="Jefes históricos">
+          <nav class="boss-rail" aria-label="Pokémon de raids históricas">
             @for (boss of raids(); track boss.name) {
               <button type="button" [attr.aria-label]="boss.name" [attr.title]="boss.name" [attr.aria-pressed]="selected() === boss.name" (click)="select(boss.name)">
                 @if (sprite(boss.name); as url) { <img [src]="url" alt="" width="48" height="48" loading="lazy"> }
