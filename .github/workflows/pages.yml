@@ -3,27 +3,60 @@ name: Comprobar y publicar Pages
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Etiqueta anotada MAJOR.MINOR.PATCH (sin prefijo)'
+        required: true
+        type: string
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   metadata:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: read
     outputs:
       base_path: ${{ steps.pages.outputs.base_path }}
+      sha: ${{ steps.release.outputs.sha }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: release
+        name: Verificar etiqueta y fijar commit
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          EVENT_SHA: ${{ github.sha }}
+        run: bash .github/scripts/publish-pages-sha.sh
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
   build:
     needs: metadata
-    if: always() && (github.event_name == 'pull_request' || needs.metadata.result == 'success')
+    if: always() && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.metadata.result == 'success'))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
+      - name: Exigir SHA validado antes del checkout manual
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RELEASE_SHA: ${{ needs.metadata.outputs.sha }}
+        run: '[[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          ref: ${{ needs.metadata.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.23.4'
@@ -33,8 +66,9 @@ jobs:
       - name: Compilar sitio estático
         env:
           BASE_PATH: ${{ needs.metadata.outputs.base_path }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "${{ github.event_name }}" = pull_request ]; then
+          if [ "$EVENT_NAME" = pull_request ]; then
             BASE_PATH="/mmoclanpage"
           fi
           npm run build -- --base-href "${BASE_PATH}/"
