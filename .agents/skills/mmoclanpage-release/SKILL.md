@@ -30,7 +30,7 @@ Use for a requested release or hotfix of this project, not ordinary development 
 
 Write the approved notes in Spanish as plain text. Start with `Black Talon [URSS] — versión MAJOR.MINOR.PATCH`, substituting the exact numeric tag without a prefix. Follow with one or two sentences summarizing the release's impact. For an initial release, describe the initial scope rather than implying a comparison with an earlier version.
 
-Use only relevant plain-text sections, such as `Novedades`, `Mejoras y correcciones`, `Cambios incompatibles`, `Publicación` or `Cambios internos`. Omit empty sections and do not invent changes. Group concrete action-verb bullets by impact rather than listing commits; distinguish public changes from process or internal changes. For incompatible changes, explain their impact and migration or status when applicable. Mention publication only when informative and do not claim deployment without observed evidence.
+Use only relevant plain-text sections, such as `Novedades`, `Mejoras y correcciones`, `Cambios incompatibles`, `Publicación` or `Cambios internos`. Omit empty sections and do not invent changes. Group concrete action-verb bullets by impact rather than listing commits; distinguish public changes from process or internal changes. Begin every bullet with a lowercase English action verb followed by a colon, such as `add:`, `fix:`, `improve:`, `update:`, or `remove:`; write the actual change description in Spanish. For incompatible changes, explain their impact and migration or status when applicable. Mention publication only when informative and do not claim deployment without observed evidence.
 
 Do not begin any note line with `#` or another marker Git may treat as a comment. In the observed 1.0.0 release, AVH `finish -f` stripped an initial Markdown heading despite using a file; exact message verification detected it, and only the local tag was corrected before publication. This format reduces that risk but does not replace the exact approved-message verification.
 
@@ -42,10 +42,10 @@ Black Talon [URSS] — versión MAJOR.MINOR.PATCH
 [Resumen de una o dos frases sobre el impacto del corte.]
 
 Novedades
-- [Describe una novedad concreta y su impacto.]
+- add: [Describe una novedad concreta y su impacto.]
 
 Mejoras y correcciones
-- [Explica una mejora o corrección concreta.]
+- fix: [Explica una mejora o corrección concreta.]
 ```
 
 ## Procedure
