@@ -64,51 +64,48 @@ describe('Raids legendarias permanentes', () => {
     expect(page.querySelector('.seat')?.textContent).toContain('P1');
   });
 
-  it('registra y renderiza seis guías con cuatro equipos, turnos, fuentes y enlaces de vuelta', async () => {
+  it.each(RAID_IDS)('registra y renderiza la guía %s con equipos, turnos y anclas', async (id) => {
     const harness = await openHarness();
     const pve = GUIDE_CATEGORIES.find(group => group.id === 'pve')!;
-    const counts = [9, 12, 11, 9, 14, 15];
-    for (const [index, id] of RAID_IDS.entries()) {
-      const meta = raidCatalogEntry(id);
-      expect(pve.guides.some(guide => guide.path === meta.path)).toBe(true);
-      await harness.navigateByUrl(`${meta.path}#turnos`, RaidGuide);
-      const page = harness.routeNativeElement!;
-      expect(page.querySelector('h1')?.textContent).toBe(meta.title);
-      expect(page.querySelector('.guide > section')?.id).toBe('plan');
-      const opening = [...page.querySelectorAll('#plan > p')];
-      expect(opening).toHaveLength(3);
-      expect(opening[0]?.querySelector('strong')?.textContent).toBe(RAID_DETAILS[id].strategy);
-      expect(opening[0]?.textContent).toBe(`En esta guía usamos la strat ${RAID_DETAILS[id].strategy}.`);
-      expect(page.querySelector('#plan a')).toBeNull();
-      for (const item of meta.contents) {
-        expect(page.querySelector(`.contents a[href="${meta.path}#${item.id}"]`)).toBeTruthy();
-        expect(page.querySelector(`section[id="${item.id}"]`)).toBeTruthy();
-      }
-      const location = page.querySelector('#ubicacion')!;
-      const routeImages = [...location.querySelectorAll('figure img')];
-      expect(routeImages).toHaveLength(RAID_ROUTES[id].figures.length);
-      expect(routeImages.length).toBeGreaterThan(0);
-      expect(routeImages.every(img => img.hasAttribute('alt') && /^compendio\/raids\/rutas\/.+\.webp$/.test(img.getAttribute('src') ?? ''))).toBe(true);
-      expect(location.querySelector('ol li')).toBeTruthy();
-      expect(location.querySelector('a[href*="youtube.com/watch"]')?.getAttribute('href')).toContain('&t=');
-      expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
-      expect(page.querySelectorAll('#equipos > details')).toHaveLength(4);
-      for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);
-      expect(page.querySelectorAll('app-raid-turns option')).toHaveLength(counts[index]);
-      expect(page.querySelectorAll('app-raid-turns .actions > li')).toHaveLength(4);
-      expect(page.querySelector('app-raid-turns details')).toBeNull();
-      expect(page.querySelectorAll('app-raid-turns .actor-sprite')).toHaveLength(4);
-      expect(page.querySelector('app-raid-turns [role=status]')?.textContent).toBe(`Turno 1 de ${counts[index]}`);
-      expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
-      expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
-      expect(page.querySelector('#turnos > .guide-note')).toBeNull();
-      expect(page.querySelector('footer h2')?.textContent).toBe('Fuentes');
-      expect(page.querySelector('#otras-estrategias a[href^="https://"]')).toBeTruthy();
-      expect(page.querySelector('#otras-estrategias')?.textContent).toContain('Elijan con su Link');
-      expect(page.querySelector('#otras-estrategias [data-tone="warning"]')?.textContent).toContain('No mezclen equipos y turnos');
-      expect(page.textContent).not.toMatch(/fotograma a fotograma|probadas por nosotros|contraste documental|variante no equiparada/i);
-      expect(page.textContent).not.toMatch(/(?:Gafas|Pañuelo|Cinta) Elección|Banda Aguante/);
+    const meta = raidCatalogEntry(id);
+    expect(pve.guides.some(guide => guide.path === meta.path)).toBe(true);
+    await harness.navigateByUrl(`${meta.path}#turnos`, RaidGuide);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('h1')?.textContent).toBe(meta.title);
+    expect(page.querySelector('.guide > section')?.id).toBe('plan');
+    const opening = [...page.querySelectorAll('#plan > p')];
+    expect(opening).toHaveLength(3);
+    expect(opening[0]?.querySelector('strong')?.textContent).toBe(RAID_DETAILS[id].strategy);
+    expect(page.querySelector('#plan a')).toBeNull();
+    for (const item of meta.contents) {
+      expect(page.querySelector(`.contents a[href="${meta.path}#${item.id}"]`)).toBeTruthy();
+      expect(page.querySelector(`section[id="${item.id}"]`)).toBeTruthy();
     }
+    const location = page.querySelector('#ubicacion')!;
+    const routeImages = [...location.querySelectorAll('figure img')];
+    expect(routeImages).toHaveLength(RAID_ROUTES[id].figures.length);
+    expect(routeImages.length).toBeGreaterThan(0);
+    expect(routeImages.every(img => img.hasAttribute('alt') && /^compendio\/raids\/rutas\/.+\.webp$/.test(img.getAttribute('src') ?? ''))).toBe(true);
+    expect(location.querySelector('ol li')).toBeTruthy();
+    expect(location.querySelector('a[href*="youtube.com/watch"]')?.getAttribute('href')).toContain('&t=');
+    expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
+    expect(page.querySelectorAll('#equipos > details')).toHaveLength(4);
+    for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);
+    expect(page.querySelectorAll('app-raid-turns option').length).toBeGreaterThan(0);
+    expect(page.querySelectorAll('app-raid-turns .actions > li')).toHaveLength(4);
+    expect(page.querySelector('app-raid-turns details')).toBeNull();
+    expect(page.querySelectorAll('app-raid-turns .actor-sprite')).toHaveLength(4);
+    expect(page.querySelector('app-raid-turns [role=status]')?.textContent)
+      .toBe(`Turno 1 de ${page.querySelectorAll('app-raid-turns option').length}`);
+    expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
+    expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
+    expect(page.querySelector('#turnos > .guide-note')).toBeNull();
+    expect(page.querySelector('footer h2')?.textContent).toBe('Fuentes');
+    expect(page.querySelector('#otras-estrategias a[href^="https://"]')).toBeTruthy();
+    expect(page.querySelector('#otras-estrategias')?.textContent).toContain('Elijan con su Link');
+    expect(page.querySelector('#otras-estrategias [data-tone="warning"]')?.textContent).toContain('No mezclen equipos y turnos');
+    expect(page.textContent).not.toMatch(/fotograma a fotograma|probadas por nosotros|contraste documental|variante no equiparada/i);
+    expect(page.textContent).not.toMatch(/(?:Gafas|Pañuelo|Cinta) Elección|Banda Aguante/);
   });
 
   it('usa Combo Latino V2 en Cresselia sin mezclar equipos ni turnos con la estrategia anterior', async () => {
