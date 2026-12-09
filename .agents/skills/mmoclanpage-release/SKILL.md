@@ -26,6 +26,28 @@ Use for a requested release or hotfix of this project, not ordinary development 
 - If both branches have exclusive changes, present the choice of an isolated hotfix from main first versus a release from develop including both sets. A standard release finishes by merging the release branch into main: the tagged main commit includes changes already reachable from main as well as the approved release branch changes. Do not require main to be an ancestor of the release branch before that merge. Show the exact included and excluded scope in the Spanish notes and explain the integration needed for each option; obtain the human's explicit decision, never silently choose or merge. Stop on disagreement, conflict or ref drift and seek a decision. A standard hotfix backmerges into develop but does not update an active release branch. Stop for an active release rather than assuming it is updated. If the resulting candidate cannot contain the approved scope, ask for a decision rather than manufacturing ancestry.
 - Present the precise baseline and pinned candidate SHAs, branch type and base, expected hook effects, version, commands and affected refs, integration and remote publication plan, and formatted Spanish notes covering the selected changes. Obtain explicit approval of the complete version, notes and plan before `start`, since start itself mutates files and commits. Changes to approved inputs require renewed approval.
 
+## Release Notes Format
+
+Write the approved notes in Spanish as plain text. Start with `Black Talon [URSS] — versión MAJOR.MINOR.PATCH`, substituting the exact numeric tag without a prefix. Follow with one or two sentences summarizing the release's impact. For an initial release, describe the initial scope rather than implying a comparison with an earlier version.
+
+Use only relevant plain-text sections, such as `Novedades`, `Mejoras y correcciones`, `Cambios incompatibles`, `Publicación` or `Cambios internos`. Omit empty sections and do not invent changes. Group concrete action-verb bullets by impact rather than listing commits; distinguish public changes from process or internal changes. Begin every bullet with a lowercase English action verb followed by a colon, such as `add:`, `fix:`, `improve:`, `update:`, or `remove:`; write the actual change description in Spanish. For incompatible changes, explain their impact and migration or status when applicable. Mention publication only when informative and do not claim deployment without observed evidence.
+
+Do not begin any note line with `#` or another marker Git may treat as a comment. In the observed 1.0.0 release, AVH `finish -f` stripped an initial Markdown heading despite using a file; exact message verification detected it, and only the local tag was corrected before publication. This format reduces that risk but does not replace the exact approved-message verification.
+
+Illustrative template; replace all placeholders and omit irrelevant sections:
+
+```text
+Black Talon [URSS] — versión MAJOR.MINOR.PATCH
+
+[Resumen de una o dos frases sobre el impacto del corte.]
+
+Novedades
+- add: [Describe una novedad concreta y su impacto.]
+
+Mejoras y correcciones
+- fix: [Explica una mejora o corrección concreta.]
+```
+
 ## Procedure
 
 1. Recheck all pinned local and remote refs, hooks, cleanliness, branch state and tag absence immediately before acting. Stop on any unexpected change. Start the approved release from develop with `git flow release start VERSION`, or the approved hotfix from main with `git flow hotfix start VERSION`. Check the resulting branch, version commit and hook effects against the plan; stop on any difference.
