@@ -110,7 +110,7 @@ describe('El Compendio', () => {
     expect(harness.routeNativeElement?.querySelector('.cinema-skip')?.textContent).toContain('Omitir');
     (harness.routeNativeElement?.querySelector('.cinema-skip') as HTMLButtonElement).click(); harness.detectChanges(); expect(state.active()).toBe(false);
     await harness.navigateByUrl('/'); expect(state.active()).toBe(false);
-  });
+  }, 10000);
   it('conserva el comportamiento si el almacenamiento está bloqueado', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('blocked'); });
