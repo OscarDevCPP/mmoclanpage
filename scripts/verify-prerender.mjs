@@ -15,6 +15,18 @@ for (const path of paths) {
   const description = one(/<meta name="description" content="([^"]+)"/g);
   const canonical = one(/<link rel="canonical" href="([^"]+)"/g);
   assert.equal(canonical, `https://blacktalon.socamaru.site${path}`);
+  const document = new JSDOM(html).window.document;
+  const social = ['og:title', 'og:description', 'og:url', 'og:image'];
+  for (const property of social) {
+    const tags = document.head.querySelectorAll(`meta[property="${property}"]`);
+    if (path === '/') {
+      assert.equal(tags.length, 1, `${path}: expected one ${property}`);
+      const expected = { 'og:title': title, 'og:description': description, 'og:url': canonical, 'og:image': 'https://blacktalon.socamaru.site/social-home.jpg' };
+      assert.equal(tags[0].content, expected[property]);
+    } else {
+      assert.equal(tags.length, 0, `${path}: unexpected ${property}`);
+    }
+  }
   if (path === '/') assert.equal(title, 'Black Talon [URSS] | Clan de PokeMMO');
   titles.add(title); descriptions.add(description); canonicals.add(canonical);
   if (['/actividades/misiones','/actividades/sorteos','/actividades/red-wings-academy','/actividades/eventos-semanales','/recuerdos'].includes(path)) {
