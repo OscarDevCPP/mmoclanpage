@@ -57,6 +57,13 @@ export class App {
         this.document.head.appendChild(canonical);
       }
       canonical.href = `${OFFICIAL_SITE_URL}${path}`;
+      const socialProperties = ['og:title', 'og:description', 'og:url', 'og:image'];
+      if (path === '' && typeof route?.title === 'string') {
+        const values = [route.title, description, canonical.href, `${OFFICIAL_SITE_URL}social-home.jpg`];
+        socialProperties.forEach((property, index) => meta.updateTag({ property, content: values[index] }));
+      } else {
+        socialProperties.forEach(property => meta.removeTag(`property="${property}"`));
+      }
     });
     const scroller = inject(ViewportScroller);
     scroller.setOffset(() => {
