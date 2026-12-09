@@ -13,6 +13,11 @@ describe('El Compendio', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     let component = await harness.navigateByUrl('/compendio', Resources);
+    expect(component.scenes.map(scene => scene.speaker)).toEqual([
+      'Socamaru', 'GhostyFly', 'Socamaru', 'Weonaso',
+      'GhostyFly', 'HuronVNLZ', 'Maykelsito', 'Socamaru',
+    ]);
+    expect(component.scenes.every(scene => scene.text.trim().length > 0)).toBe(true);
     const state = TestBed.inject(PresentationState);
     expect(state.active()).toBe(true);
     expect(harness.routeNativeElement?.textContent).not.toContain('Escena 1/9');
@@ -116,23 +121,5 @@ describe('El Compendio', () => {
     expect(TestBed.inject(PresentationState).active()).toBe(false);
     fixture.componentInstance.replay(); expect(TestBed.inject(PresentationState).active()).toBe(true);
     fixture.destroy(); expect(TestBed.inject(PresentationState).active()).toBe(false);
-  });
-});
-
-
-describe('Presentación del Compendio', () => {
-  it('conserva turnos y voces sin fijar el texto editorial', async () => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(Resources);
-    await fixture.whenStable();
-    const scenes = fixture.componentInstance.scenes;
-    expect(scenes.map(scene => scene.speaker)).toEqual([
-      'Socamaru', 'GhostyFly', 'Socamaru', 'Weonaso',
-      'GhostyFly', 'HuronVNLZ', 'Maykelsito', 'Socamaru',
-    ]);
-    expect(scenes.every(scene => scene.text.trim().length > 0)).toBe(true);
-    fixture.destroy();
-    localStorage.clear();
   });
 });

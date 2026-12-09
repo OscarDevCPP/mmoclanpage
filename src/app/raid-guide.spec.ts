@@ -22,6 +22,19 @@ async function openHarness() {
   return RouterTestingHarness.create();
 }
 
+describe('Datos de raids legendarias', () => {
+  it.each(RAID_IDS)('%s conserva cuatro puestos y un set por integrante', (id) => {
+    const lineup = RAID_LINEUPS[id];
+    expect(lineup.parties).toHaveLength(4);
+    expect(lineup.turns.length).toBeGreaterThan(0);
+    for (const turn of lineup.turns) expect(turn).toHaveLength(4);
+    const keys = lineup.parties.flatMap((party, index) => party.map(pokemon => `${index + 1}:${pokemon.name}`));
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(Object.keys(RAID_SETS[id]).sort()).toEqual([...keys].sort());
+    for (const key of keys) expect(RAID_SETS[id][key]!.iv || RAID_SETS[id][key]!.note).toBeTruthy();
+  });
+});
+
 describe('Raids legendarias permanentes', () => {
   it('define las raids permanentes, introduce el EO y los Links, y enlaza solo las seis incursiones', async () => {
     const harness = await openHarness();
@@ -91,12 +104,12 @@ describe('Raids legendarias permanentes', () => {
     expect(page.querySelector(`a[href="${RAID_INTRO.path}#requisitos"]`)).toBeTruthy();
     expect(page.querySelectorAll('#equipos > details')).toHaveLength(4);
     for (const details of page.querySelectorAll('#equipos > details')) expect(details.querySelectorAll('app-pokemon-build')).toHaveLength(6);
-    expect(page.querySelectorAll('app-raid-turns option').length).toBeGreaterThan(0);
+    expect(page.querySelectorAll('app-raid-turns option')).toHaveLength(RAID_LINEUPS[id].turns.length);
     expect(page.querySelectorAll('app-raid-turns .actions > li')).toHaveLength(4);
     expect(page.querySelector('app-raid-turns details')).toBeNull();
     expect(page.querySelectorAll('app-raid-turns .actor-sprite')).toHaveLength(4);
     expect(page.querySelector('app-raid-turns [role=status]')?.textContent)
-      .toBe(`Turno 1 de ${page.querySelectorAll('app-raid-turns option').length}`);
+      .toBe(`Turno 1 de ${RAID_LINEUPS[id].turns.length}`);
     expect(page.querySelectorAll('app-pokemon-build .build-disclosure[open]')).toHaveLength(0);
     expect(page.querySelector('footer a[href^="https://www.youtube.com/"]')).toBeTruthy();
     expect(page.querySelector('#turnos > .guide-note')).toBeNull();
@@ -138,17 +151,8 @@ describe('Raids legendarias permanentes', () => {
     expect(page.querySelector('.turn-note')?.textContent).toContain('cayó por un crítico');
   });
 
-  it('mantiene fuente y requisitos por puesto para los 144 Pokémon', async () => {
+  it('renderiza requisitos por puesto y distingue valores desconocidos, rangos y ceros', async () => {
     const harness = await openHarness();
-    for (const id of RAID_IDS) {
-      const keys = RAID_LINEUPS[id].parties.flatMap((party, index) => party.map(pokemon => `${index + 1}:${pokemon.name}`));
-      expect(Object.keys(RAID_SETS[id]).sort()).toEqual(keys.sort());
-      for (const key of keys) {
-        const set = RAID_SETS[id][key]!;
-        expect(set.iv || set.note).toBeTruthy();
-      }
-    }
-
     const page = () => harness.routeNativeElement!;
     const card = (seat: number, name: string) => [...page().querySelectorAll(`#equipos > details:nth-of-type(${seat}) app-pokemon-build`)]
       .find(element => element.querySelector('.build-name')?.textContent === name)!;
