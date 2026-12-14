@@ -12,6 +12,5 @@ export class PvpShowdown {
     sections: SHOWDOWN_SECTIONS,
     footer: SHOWDOWN_SOURCES,
     glossary: PVP_GLOSSARY,
-    description: 'Aprende a entrar a PokeMMO Showdown, importar y validar equipos, retar a un amigo y consultar herramientas de PvP.',
   };
 }

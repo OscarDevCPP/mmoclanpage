@@ -12,6 +12,5 @@ export class PvpTeambuilding {
     sections: TEAMBUILDING_SECTIONS,
     footer: TEAMBUILDING_SOURCES,
     glossary: PVP_GLOSSARY,
-    description: 'Guía de construcción de equipos de PokeMMO: analiza un equipo de Singles OU, impórtalo y compara un ajuste con la calculadora de daño.',
   };
 }

@@ -3,7 +3,6 @@ import { itemIcon } from './pokemon-icons';
 import { WinterImage } from './winter-image';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
 import { RegionalRaidSelector } from './regional-raid-selector';
@@ -39,18 +38,6 @@ export class GuidePage {
     return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
   }
   readonly guide = input.required<GuideDefinition>();
-  private readonly meta = inject(Meta);
-  private readonly destroyRef = inject(DestroyRef);
-  ngOnInit() {
-    const description = this.guide().description;
-    if (!description) return;
-    const previous = this.meta.getTag('name="description"')?.content;
-    this.meta.updateTag({ name: 'description', content: description });
-    this.destroyRef.onDestroy(() => {
-      if (previous !== undefined) this.meta.updateTag({ name: 'description', content: previous });
-      else this.meta.removeTag('name="description"');
-    });
-  }
   readonly openTerm = signal<string | null>(null);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

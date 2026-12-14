@@ -5,6 +5,7 @@ export const GUIDE_CATALOG = {
   pvp: {
     topicsId: 'pvp-introduction-topics', loadComponent: () => import('./pvp-fundamentos').then(m => m.PvpFundamentos),
     title: 'Introducción al competitivo', category: 'PvP', path: '/compendio/pvp/fundamentos',
+    description: 'Introducción al competitivo de PokeMMO: modalidades, preparación, equipos y práctica PvP para la comunidad de Black Talon.',
     subtitle: 'Una primera mirada al PvP de PokeMMO',
     contents: [
       { id: 'introduccion-modalidades', title: 'Formas de jugar al PvP' },
@@ -22,6 +23,7 @@ export const GUIDE_CATALOG = {
   teambuilding: {
     topicsId: 'pvp-teambuilding-topics', loadComponent: () => import('./pvp-teambuilding').then(m => m.PvpTeambuilding),
     title: 'Construcción de equipos', category: 'PvP', path: '/compendio/pvp/construccion-de-equipos',
+    description: 'Guía de construcción de equipos de PokeMMO: analiza un equipo de Singles OU, impórtalo y compara un ajuste con la calculadora de daño.',
     subtitle: 'Aprende a leer, probar y ajustar un equipo de Singles OU de PokeMMO.',
     contents: [
       { id: 'introduccion', title: 'Introducción' },
@@ -32,6 +34,7 @@ export const GUIDE_CATALOG = {
   showdown: {
     topicsId: 'pvp-showdown-topics', loadComponent: () => import('./pvp-showdown').then(m => m.PvpShowdown),
     title: 'PokeMMO Showdown', category: 'PvP', path: '/compendio/pvp/pokemmo-showdown',
+    description: 'Aprende a entrar a PokeMMO Showdown, importar y validar equipos, retar a un amigo y consultar herramientas de PvP.',
     subtitle: 'Prepara un equipo en el simulador y pruébalo con un amigo antes de montarlo en el juego.',
     contents: [
       { id: 'cuenta-y-acceso', title: 'Qué es y cómo entrar' },

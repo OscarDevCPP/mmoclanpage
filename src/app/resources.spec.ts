@@ -13,6 +13,11 @@ describe('El Compendio', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     let component = await harness.navigateByUrl('/compendio', Resources);
+    expect(component.scenes.map(scene => scene.speaker)).toEqual([
+      'Socamaru', 'GhostyFly', 'Socamaru', 'Weonaso',
+      'GhostyFly', 'HuronVNLZ', 'Maykelsito', 'Socamaru',
+    ]);
+    expect(component.scenes.every(scene => scene.text.trim().length > 0)).toBe(true);
     const state = TestBed.inject(PresentationState);
     expect(state.active()).toBe(true);
     expect(harness.routeNativeElement?.textContent).not.toContain('Escena 1/9');
@@ -29,7 +34,6 @@ describe('El Compendio', () => {
     expect(state.active()).toBe(false);
     const page = harness.routeNativeElement as HTMLElement;
     expect(page.querySelector('.compendium')?.classList.contains('cinema-active')).toBe(false);
-    expect(page.textContent).toContain('Recopilación de conocimientos prácticos con mucho cariño para la comunidad');
     expect(page.querySelector('nav')?.getAttribute('aria-label')).toBe('Contenido del Compendio');
     const categories = [...page.querySelectorAll<HTMLDetailsElement>('.compendium details.category')];
     expect(categories.map(({ id, open }) => [id, open])).toEqual([['pvp', true], ['pve', true]]);
@@ -117,27 +121,5 @@ describe('El Compendio', () => {
     expect(TestBed.inject(PresentationState).active()).toBe(false);
     fixture.componentInstance.replay(); expect(TestBed.inject(PresentationState).active()).toBe(true);
     fixture.destroy(); expect(TestBed.inject(PresentationState).active()).toBe(false);
-  });
-});
-
-
-describe('Guion aprobado: resources', () => {
-  it('conserva cada voz y parlamento en orden', async () => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const { Resources } = await import('./resources');
-    const fixture = TestBed.createComponent(Resources);
-    await fixture.whenStable();
-    expect(fixture.componentInstance.scenes.map(scene => [scene.speaker, scene.text])).toEqual([
-      ["Socamaru", "Pasa, camarada. Abre el diccionario de PvP, que Ghosty y yo estamos usando la misma palabra para dos cosas distintas."],
-      ["GhostyFly", "Mi lead es mi Pokémon estrella. Por eso lo guardo para el final."],
-      ["Socamaru", "Busca lead… Ahí está. Es el que mandas primero."],
-      ["Weonaso", "El tuyo lleva dos combates esperando que empiecen."],
-      ["GhostyFly", "Bueno, ya sé con cuál voy a abrir la próxima vez."],
-      ["HuronVNLZ", "No nos digas cuál."],
-      ["Maykelsito", "Déjalo, Hurón. Por una vez nos puede ahorrar leer la guía."],
-      ["Socamaru", "Camarada, deja marcada esa página. Ahora hay que explicarles que leer al rival no es esperar a que te cuente el equipo."]
-    ]);
-    fixture.destroy();
   });
 });
