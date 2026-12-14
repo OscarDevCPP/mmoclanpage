@@ -6,6 +6,7 @@ import { routes } from './app.routes';
 import { PvpFundamentos, popupPosition } from './pvp-fundamentos';
 import { PVP_CONTENTS, PVP_GUIDE } from './pvp-guide';
 import { PresentationState } from './presentation-state';
+import { SeoService } from './seo-service';
 
 describe('Fundamentos del competitivo', () => {
   it('restaura el fragmento inicial tras renderizar sin enfocar la sección', async () => {
@@ -26,6 +27,7 @@ describe('Fundamentos del competitivo', () => {
   });
   it('presenta el panorama aprobado, índice y anclas anteriores', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.inject(SeoService);
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/compendio/pvp/fundamentos', PvpFundamentos);
     const page = harness.routeNativeElement as HTMLElement;

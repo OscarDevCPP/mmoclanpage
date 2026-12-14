@@ -11,6 +11,5 @@ export class PvpFundamentos {
   readonly guide: GuideDefinition = {
     ...GUIDE_CATALOG.pvp, sections: PVP_GUIDE, glossary: PVP_INTRODUCTION_GLOSSARY, adviceSection: 'introduccion-practica',
     aliases: { 'introduccion-combate': 'introduccion-turno', 'introduccion-sinergia': 'introduccion-plan' },
-    description: 'Introducción al competitivo de PokeMMO: modalidades, preparación, equipos y práctica PvP para la comunidad de Black Talon.',
   };
 }

@@ -1,6 +1,6 @@
 import { WINTER_ENABLED } from './winter-campaign';
-import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
-import { Meta } from '@angular/platform-browser';
+import { NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
+import { SeoService } from './seo-service';
 import { PresentationState } from './presentation-state';
 import { Winter } from './winter';
 
@@ -42,29 +42,7 @@ export class App {
 
   constructor() {
     const router = this.router;
-    const meta = inject(Meta);
-    router.events.pipe(takeUntilDestroyed()).subscribe(event => {
-      if (!(event instanceof NavigationEnd)) return;
-      const route = router.routerState.snapshot.root.firstChild;
-      const path = route?.routeConfig?.path;
-      const description = route?.data['description'];
-      if (path === undefined || typeof description !== 'string') return;
-      meta.updateTag({ name: 'description', content: description });
-      let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = this.document.createElement('link');
-        canonical.rel = 'canonical';
-        this.document.head.appendChild(canonical);
-      }
-      canonical.href = `${OFFICIAL_SITE_URL}${path}`;
-      const socialProperties = ['og:title', 'og:description', 'og:url', 'og:image'];
-      if (path === '' && typeof route?.title === 'string') {
-        const values = [route.title, description, canonical.href, `${OFFICIAL_SITE_URL}social-home.jpg`];
-        socialProperties.forEach((property, index) => meta.updateTag({ property, content: values[index] }));
-      } else {
-        socialProperties.forEach(property => meta.removeTag(`property="${property}"`));
-      }
-    });
+    inject(SeoService);
     const scroller = inject(ViewportScroller);
     scroller.setOffset(() => {
       const headerHeight = this.document.querySelector('.site-header')?.getBoundingClientRect().height ?? 60;
