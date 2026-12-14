@@ -75,7 +75,7 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
     paragraph('kanto-starmie', 'Starmie es una primera recomendación para Kanto. Para el inicio, puedes preparar un Staryu que haya aprendido Rayo Burbuja al nivel 18 y conservar ese movimiento al evolucionarlo con Piedra Agua. Revisa el nivel y los movimientos del ejemplar preparado antes de llevarlo al secundario.'),
     { kind: 'builds', id: 'starmie-inicial', builds: [starmie] },
     paragraph('kanto-cobertura', 'Como cobertura de referencia para más adelante, una propuesta comunitaria combina Surf, Rayo, Psíquico y Rayo Hielo. Las fichas comunitarias recogen compatibilidad con máquinas para Staryu y Starmie: si ya dispones de las correspondientes, puedes preparar alternativas, pero no necesitas contar con los cuatro movimientos al nivel 20.'),
-    { kind: 'tip', id: 'surf-campo', tone: 'info', title: 'Surf en combate y fuera de él', runs: text('Usar Surf como ataque no es lo mismo que desplazarse sobre el agua: en Kanto necesitas la Medalla Alma para utilizarlo fuera de combate.') },
+    { kind: 'tip', id: 'surf-campo', tone: 'info', title: 'Surf en combate y fuera de él', runs: text('Usar Surf como ataque no es lo mismo que desplazarse sobre el agua: para utilizarlo fuera de combate necesitas la medalla correspondiente.') },
   ]),
   section('otras-regiones', 'Alternativas y precedentes', [
     paragraph('precedentes', 'Un jugador relató un recorrido preparado con Nidoking en Johto, Shiftry en Hoenn, Pinsir y después Blaziken en Sinnoh, y Archeops en Teselia. Son precedentes de una partida, no una lista de requisitos ni una garantía para todas las rutas.'),
@@ -87,7 +87,6 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
   { title: 'Staryu', href: 'https://mmobreeder.com/pokemon/staryu', contribution: 'Evolución y aprendizaje por nivel de Staryu.' },
   { title: 'Staryu en PikaMMO', href: 'https://www.pikammo.fr/Pokemmo/en/pokedex/staryu', contribution: 'Compatibilidad comunitaria de movimientos por máquina.' },
   { title: 'Starmie en PikaMMO', href: 'https://www.pikammo.fr/Pokemmo/en/pokedex/starmie', contribution: 'Compatibilidad comunitaria de movimientos por máquina.' },
-  { title: 'Surf', href: 'https://pokemmo.fandom.com/wiki/Surf', contribution: 'Referencia comunitaria sobre la medalla necesaria para usar Surf fuera de combate en Kanto.' },
   { title: 'Speedrun to beat all 5 regions', href: 'https://www.reddit.com/r/pokemmo/comments/1cuw53o/speedrun_to_beat_all_5_regions/', contribution: 'Testimonio comunitario de atacantes empleados por región.' },
   { title: 'Gyarados', href: 'https://mmobreeder.com/pokemon/gyarados', contribution: 'Habilidades y niveles de aprendizaje de Gyarados.' },
   { title: 'Porygon y Porygon-Z', href: 'https://mmobreeder.com/pokemon/porygon', contribution: 'Aprendizaje de Triataque de Porygon.' },
