@@ -12,7 +12,7 @@ import { Resources } from './resources';
 const first: GuideDefinition = { title: 'Inicio', category: 'PvE', path: '/prueba/uno', subtitle: 'Primero', contents: [{ id: 'seccion', title: 'Sección' }], sections: [{ id: 'seccion', blocks: [] }] };
 const second: GuideDefinition = { ...first, title: 'Continuación', path: '/prueba/dos' };
 const third: GuideDefinition = { ...first, title: 'Final', path: '/prueba/tres' };
-@Component({ selector: 'test-chapter-one', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' }) class One { guide = first; }
+@Component({ selector: 'test-chapter-one', imports: [GuidePage], template: '<app-guide-page [guide]="guide" [chapterContents]="chapters" />' }) class One { guide = first; chapters = [first, second, third]; }
 @Component({ selector: 'test-chapter-two', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' }) class Two { guide = second; }
 @Component({ selector: 'test-chapter-three', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' }) class Three { guide = third; }
 const entry = chapteredGuide({ topicsId: 'test-topics', title: 'Guía de prueba', category: 'PvE', path: '/prueba', subtitle: 'Prueba', chapters: [
@@ -52,13 +52,19 @@ describe('Guías con capítulos optativos', () => {
     router.setUpLocationChangeListener();
     let page = harness.routeNativeElement!;
     expect(page.querySelector('#seccion')).toBeTruthy();
-    expect(page.querySelector('.contents a')?.getAttribute('href')).toBe('/prueba/uno#seccion');
+    expect(page.querySelector('h1')?.textContent).toBe('Guía de prueba');
+    expect(page.querySelectorAll('.contents > ol > li')).toHaveLength(3);
+    expect(page.querySelector('.contents ol ol a')?.getAttribute('href')).toBe('/prueba/uno#seccion');
+    expect(page.querySelectorAll('.contents ol ol a')[1].getAttribute('href')).toBe('/prueba/dos#seccion');
+    expect(page.querySelector('.chapter-heading')?.textContent).toBe('Inicio');
     expect([...page.querySelectorAll('.chapter-navigation a')].map(a => a.textContent)).toEqual(['SiguienteContinuación']);
     (page.querySelector('.chapter-navigation a') as HTMLAnchorElement).click();
     await harness.fixture.whenStable(); harness.detectChanges();
     expect(router.url).toBe('/prueba/dos');
     page = harness.routeNativeElement!;
     expect([...page.querySelectorAll('.chapter-navigation a')].map(a => a.textContent)).toEqual(['AnteriorInicio', 'SiguienteFinal']);
+    expect(page.querySelector('.contents')).toBeNull();
+    expect(page.querySelector('h1')?.textContent).toBe('Continuación');
     TestBed.inject(Location).back();
     await new Promise(resolve => setTimeout(resolve, 20));
     await harness.fixture.whenStable(); harness.detectChanges();

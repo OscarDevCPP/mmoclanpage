@@ -93,7 +93,7 @@ export const GUIDE_CATALOG = {
     ],
   },
   speedrunKanto: chapteredGuide({
-    topicsId: 'speedrun-kanto-topics', title: 'SPEEDRUN DE KANTO', category: 'PvE',
+    topicsId: 'speedrun-kanto-topics', title: 'Guía de Speedrun - Kanto', category: 'PvE',
     path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto hasta vencer al campeón.',
     chapters: [
       { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
@@ -103,12 +103,12 @@ export const GUIDE_CATALOG = {
     ],
   }),
   speedrun: chapteredGuide({
-    topicsId: 'speedrun-general-topics', title: 'SPEEDRUN: PREPARA TU AVENTURA', category: 'PvE',
+    topicsId: 'speedrun-general-topics', title: 'Guía de Speedrun', category: 'PvE',
     path: '/compendio/pve/speedrun', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
     chapters: [
-      { slug: 'preparacion', title: 'Prepara el secundario', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation) },
-      { slug: 'equipo', title: 'Elige y prepara el equipo', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunTeam) },
-      { slug: 'regiones', title: 'Ideas para cada región', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunRegions) },
+      { slug: 'preparacion', title: 'Capítulo 1: Prepara el secundario', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation) },
+      { slug: 'equipo', title: 'Capítulo 2: Elige y prepara el equipo', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunTeam) },
+      { slug: 'regiones', title: 'Capítulo 3: Ideas para cada región', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunRegions) },
     ],
   }),
   pve: {

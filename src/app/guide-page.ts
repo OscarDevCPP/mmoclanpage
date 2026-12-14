@@ -39,6 +39,8 @@ export class GuidePage {
     return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
   }
   readonly guide = input.required<GuideDefinition>();
+  readonly chapterContents = input<readonly GuideDefinition[]>([]);
+  protected readonly chapterPresentation = inject(ActivatedRoute).snapshot.data['chapterPresentation'] as { readonly guideTitle: string; readonly title: string; readonly index: number } | undefined;
   protected readonly chapterNavigation = inject(ActivatedRoute).snapshot.data['chapterNavigation'] as ChapterNavigation | undefined;
   readonly openTerm = signal<string | null>(null);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

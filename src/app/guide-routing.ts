@@ -57,7 +57,7 @@ export function guideRoutes(guides: readonly GuideCatalogEntry[]): Routes {
     return guide.chapters.map((chapter, index) => ({
       path: chapters[index].path.slice(1),
       title: `${chapter.title} · ${guide.title} · El Compendio · Black Talon`,
-      data: { description, chapterNavigation: { previous: chapters[index - 1], next: chapters[index + 1] } },
+      data: { description, chapterPresentation: { guideTitle: guide.title, title: chapter.title, index }, chapterNavigation: { previous: chapters[index - 1], next: chapters[index + 1] } },
       loadComponent: chapter.loadComponent,
     }));
   });

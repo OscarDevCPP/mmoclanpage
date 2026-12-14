@@ -13,6 +13,9 @@
 .guide .heading--section { margin-block-start: 1.5em; }
 .guide section { scroll-margin-top: 6rem; }
 .contents { border-left: .25rem solid var(--accent-text); padding-left: 1.2rem; }
+.chapter-heading { margin-block: 2rem 1rem; }
+.chapter-contents { list-style: none; padding-inline-start: 0; }
+.contents ol ol { padding-inline-start: 1.5em; }
 .diagram-frame { display: block; width: min(100%, 25rem); margin: 1.5rem auto; }
 .diagram { display: block; width: 100%; height: auto; fill: none; stroke: var(--accent-text); stroke-width: 2; }
 .diagram rect { fill: var(--surface); }

@@ -29,7 +29,7 @@ const starmie: PokemonBuild = {
   note: 'Inicio: conserva Rayo Burbuja aprendido por Staryu al 18. Los demás movimientos dependen de la preparación disponible.',
 };
 const makeGuide = (slug: string, title: string, sections: readonly GuideSection[], footer: readonly GuideBlock[]): GuideDefinition => ({
-  title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: `/compendio/pve/speedrun/${slug}`, subtitle: title,
+  title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: `/compendio/pve/speedrun/${slug}`, subtitle: GUIDE_CATALOG.speedrun.chapters?.find(chapter => chapter.slug === slug)?.title ?? title,
   contents: sections.map(({ id, blocks }) => ({ id, title: blocks[0].kind === 'heading' ? blocks[0].runs[0].text : id })), sections, footer,
 });
 
@@ -95,8 +95,8 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
   { title: 'Team to beat all 5 regions', href: 'https://www.reddit.com/r/pokemmo/comments/1smsyav/whats_the_best_team_to_beat_all_5_regions_asap/', contribution: 'Propuesta comunitaria de Gyarados con Intimidación y Danza Dragón.' },
 ])]);
 
-@Component({ selector: 'app-speedrun-preparation', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
-export class SpeedrunPreparation { readonly guide = preparation; }
+@Component({ selector: 'app-speedrun-preparation', imports: [GuidePage], template: '<app-guide-page [guide]="guide" [chapterContents]="chapters" />' })
+export class SpeedrunPreparation { readonly guide = preparation; readonly chapters = [preparation, team, regions]; }
 @Component({ selector: 'app-speedrun-team', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
 export class SpeedrunTeam { readonly guide = team; }
 @Component({ selector: 'app-speedrun-regions', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
