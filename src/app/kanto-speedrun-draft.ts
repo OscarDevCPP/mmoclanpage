@@ -62,8 +62,9 @@ export const kantoFirstSections: readonly GuideSection[] = [
 export const kantoLaterSections: readonly GuideSection[] = [
   section('tunel-roca', 'De Ciudad Carmín a Pueblo Lavanda', [
     steps('pasos-tunel', [
+      'Si necesitas la MO Destello, desde Ciudad Carmín cruza la Cueva Diglett y ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
       'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
-      'Usa Destello para iluminar la cueva. Si necesitas la MO, desde Ciudad Carmín cruza la Cueva Diglett y ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Desde la entrada del Túnel Roca avanza hacia el este y después al sur; sigue el camino hacia el sureste hasta bajar por la escalera.',
+      'Usa Destello para iluminar la cueva. Desde la entrada del Túnel Roca avanza hacia el este y después al sur; sigue el camino hacia el sureste hasta bajar por la escalera.',
       'En el sótano continúa al suroeste, luego al norte y al noreste. Sigue el camino hacia el oeste y sube por la escalera del noroeste.',
       'En la planta superior avanza hacia el sur y después al este; busca la escalera del noreste y baja de nuevo.',
       'En el sótano avanza hacia el oeste, después hacia el norte y el oeste, y sube la escalera al norte. En la planta superior sigue hacia el sur y el oeste hasta la salida sur.',
@@ -105,7 +106,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
     steps('pasos-silph', [
       'Con el té, pasa por una de las casetas que llevan a Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
       'Toma el ascensor al quinto piso. Desde el ascensor ve al oeste y después al sur; pisa el teletransportador y vuelve a pisarlo. Camina al este para recoger la tarjeta magnética.',
-      'Regresa al ascensor y sube al **tercer piso**. Abre la puerta con la tarjeta y pisa el teletransportador junto a la mesa, a la izquierda. Después de combatir contra tu rival, toma el teletransportador del sureste.',
+      'Regresa al ascensor y baja al **tercer piso**. Abre la puerta con la tarjeta y pisa el teletransportador junto a la mesa, a la izquierda. Después de combatir contra tu rival, toma el teletransportador del sureste.',
       'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
       'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
     ]),
