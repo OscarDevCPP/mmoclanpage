@@ -47,7 +47,7 @@ export class SeoService {
   }
 
   apply(page: PageSeo): void {
-    const canonicalUrl = `${OFFICIAL_SITE_URL}${page.path}`;
+    const canonicalUrl = `${OFFICIAL_SITE_URL}${page.path}${page.path && !page.path.endsWith('/') ? '/' : ''}`;
     const image = page.image ?? DEFAULT_SOCIAL_IMAGE;
     this.title.setTitle(page.title);
     const anchor = this.document.head.querySelector('base');

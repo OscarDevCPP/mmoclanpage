@@ -7,6 +7,28 @@
     "playwright": {
       "command": "npx",
       "args": ["-y", "@playwright/mcp@0.0.86", "--browser", "chromium", "--headless", "--isolated"]
+    },
+    "search-console": {
+      "command": "./tmp/search-console-mcp/venv/bin/mcp-search-console",
+      "enabled": false,
+      "env": {
+        "BROWSER": "/usr/bin/flatpak run com.google.Chrome %s &",
+        "GSC_OAUTH_CLIENT_SECRETS_FILE": "${HOME}/.config/gsc/client_secrets.json",
+        "GSC_ALLOW_WRITE": "false",
+        "GSC_ALLOW_DESTRUCTIVE": "false",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "exposure": "codemode",
+      "toolExposure": {
+        "add_site": "hidden",
+        "delete_site": "hidden",
+        "get_sitemap_details": "hidden",
+        "submit_sitemap": "hidden",
+        "delete_sitemap": "hidden",
+        "manage_sitemaps": "hidden",
+        "get_creator_info": "hidden",
+        "reauthenticate": "hidden"
+      }
     }
   }
 }

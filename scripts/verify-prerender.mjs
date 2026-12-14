@@ -8,14 +8,24 @@ const root = 'dist/black-talon';
 const paths = await prerenderPaths(root);
 assert.equal(paths.length, 25);
 const titles = new Set(), descriptions = new Set(), canonicals = new Set();
+let internalLinks = 0;
 for (const path of paths) {
   const html = await readFile(join(root, 'browser', path, 'index.html'), 'utf8');
   const one = regex => { const all = [...html.matchAll(regex)]; assert.equal(all.length, 1, path); return all[0][1]; };
   const title = one(/<title>(.*?)<\/title>/g);
   const description = one(/<meta name="description" content="([^"]+)"/g);
   const canonical = one(/<link rel="canonical" href="([^"]+)"/g);
-  assert.equal(canonical, `https://blacktalon.socamaru.site${path}`);
+  assert.equal(canonical, `https://blacktalon.socamaru.site${path}${path === '/' ? '' : '/'}`);
   const document = new JSDOM(html).window.document;
+  for (const link of document.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href');
+    const url = new URL(href, canonical);
+    if (url.origin !== 'https://blacktalon.socamaru.site') continue;
+    if (paths.some(route => route === url.pathname.replace(/\/$/, '') || (route === '/' && url.pathname === '/'))) {
+      internalLinks++;
+      assert.ok(url.pathname.endsWith('/'), `${path}: internal href ${href} lacks trailing slash`);
+    }
+  }
   const expected = { 'og:title': document.title, 'og:description': document.querySelector('meta[name="description"]').content, 'og:url': canonical, 'og:type': 'website', 'og:image': 'https://blacktalon.socamaru.site/social-home.jpg', 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': 'Escudo de Black Talon [URSS]' };
   for (const [property, value] of Object.entries(expected)) {
     const tags = document.head.querySelectorAll(`meta[property="${property}"]`);
@@ -46,4 +56,5 @@ const sitemap = await readFile(join(root, 'browser', 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 assert.deepEqual(new Set(urls), canonicals); assert.equal(urls.length, paths.length);
 assert.ok(!sitemap.includes('index.csr.html'));
-console.log(`Verified ${paths.length} prerendered routes, unique metadata and matching sitemap; five cinematic bodies present.`);
+assert.ok(internalLinks > 0, 'Expected rendered internal links');
+console.log(`Verified ${paths.length} prerendered routes, ${internalLinks} internal links, unique metadata and matching sitemap; five cinematic bodies present.`);
