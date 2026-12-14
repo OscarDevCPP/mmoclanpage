@@ -17,7 +17,11 @@ Espera a que el log muestre `Build published to nginx` y abre `http://localhost:
 
 - `make ps`: consulta los contenedores; `make down`: detiene la vista previa.
 - `make up ENGINE=podman`: usa Podman; el valor predeterminado es `docker`. Para usar Podman siempre en este checkout, crea `.docker/local.mk` (ignorado por Git) con `ENGINE = podman`. Una opción de línea de comandos tiene prioridad.
-- `make up SITE_PORT=8081`: cambia el puerto. `make up SITE_HOST=127.0.0.1`: limita el acceso al equipo local.
+- `make up SITE_PORT=8081`: cambia el puerto principal. `make up SITE_HOST=127.0.0.1`: limita el acceso al equipo local.
+
+En un worktree secundario, `make up` reserva automáticamente un puerto estable desde 8490 y un proyecto Compose independiente. `make ps`, `make logs` y `make down` usan esa misma reserva; antes del primer `up` informan que no existe, sin crearla. El acceso predeterminado es `127.0.0.1`; `SITE_HOST` permite cambiarlo explícitamente. `SITE_PORT` no modifica la reserva secundaria. El puerto no se comprueba ni se cambia si otro proceso lo ocupa: Compose informa el conflicto.
+
+Los worktrees de un mismo repositorio comparten el selector `git config --local mmoclanpage.previewEngine podman` (admite `docker` o `podman`); sin clave se usa Docker. Configúralo una sola vez antes del primer `up` secundario, según el motor que corresponda. No copies `.docker/local.mk`: sus opciones de motor solo afectan al principal. El motor efectivo queda vinculado a las reservas y un cambio posterior se rechaza; mantén también el mismo contexto o endpoint externo del motor, que no se controla aquí. Detén cada vista previa secundaria con `make down` antes de mover o eliminar su worktree. Las reservas no se reutilizan automáticamente.
 
 Al guardar en `src/` o `public/`, el contenedor `builder` vuelve a compilar en modo producción. Nginx sirve el HTML prerenderizado y sus recursos; no ejecuta Node ni Angular CLI. Cuando termine el build, refresca la página en el navegador. Si falla, se conserva la última compilación correcta; consulta `make logs`. Si cambias dependencias, configuración de Angular/TypeScript o archivos de `.docker/nginx/`, ejecuta `make up` de nuevo. No se publica nada en GitHub Pages.
 

@@ -20,9 +20,11 @@ if [[ $operation == lookup && ! -e $state && ! -e $lock && ! -e $marker ]]; then
   exit 2
 fi
 # Only reserve may initialize the lock. Existing state without it is inconsistent.
-if [[ ! -e $lock ]]; then
-  [[ $operation == reserve && ! -e $state && ! -e $marker ]] || fail 'missing lock for existing state'
+if [[ ! -e $lock && ( -e $state || -e $marker ) ]]; then
+  # Another initializer may have created the lock and published state meanwhile.
+  [[ -e $lock ]] || fail 'missing lock for existing state'
 fi
+[[ $operation == reserve || -e $lock ]] || fail 'missing lock for existing state'
 exec 9>>"$lock" || fail 'cannot open lock'
 flock -x 9 || fail 'cannot lock state'
 
@@ -47,7 +49,7 @@ if [[ -e $marker ]]; then
   [[ -f $marker ]] || fail 'invalid checkout reservation'
   port=$(cat "$marker") || fail 'cannot read reservation'
   [[ $port =~ ^[0-9]+$ ]] || fail 'invalid checkout reservation'
-  awk -F '\t' -v port="$port" -v path="$gitdir" 'NR > 1 && $1 == port && $2 == path { found++ } END { exit found != 1 }' "$state" || fail 'inconsistent checkout reservation'
+  PREVIEW_GITDIR="$gitdir" awk -F '\t' -v port="$port" 'NR > 1 && $1 == port && $2 == ENVIRON["PREVIEW_GITDIR"] { found++ } END { exit found != 1 }' "$state" || fail 'inconsistent checkout reservation'
   printf '%s\n' "$port"
   exit 0
 fi

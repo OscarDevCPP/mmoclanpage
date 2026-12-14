@@ -1,11 +1,14 @@
 ENGINE ?= docker
 -include .docker/local.mk
 
+ifeq ($(origin SITE_HOST), undefined)
+SITE_HOST_DEFAULT = 1
+endif
 SITE_HOST ?= 0.0.0.0
 SITE_PORT ?= 8080
-export SITE_HOST SITE_PORT
+export ENGINE SITE_HOST SITE_PORT SITE_HOST_DEFAULT
 
-COMPOSE = $(ENGINE) compose
+COMPOSE = bash .docker/preview-compose.sh
 
 .PHONY: up down logs ps
 up:
