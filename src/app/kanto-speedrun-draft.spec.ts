@@ -94,11 +94,26 @@ describe('Borrador de capítulos de Kanto', () => {
   });
   it('presenta dos corredores del S. S. Anne sin eliminar la alternativa de Corte', () => {
     const section = kantoFirstSections.find(item => item.id === 'carmin');
-    expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['anne-1f', 'anne-2f']);
+    expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['anne-1f', 'anne-2f', 'carmin-gimnasio']);
     const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     for (const part of ['Si necesitas la MO Corte', 'escalera 1', 'acceso 2', 'tu rival', 'ya conoce Corte']) expect(text).toContain(part);
+  });
+
+  it('muestra las papeleras de Carmín sin imponer una pareja fija', () => {
+    const section = kantoFirstSections.find(item => item.id === 'carmin');
+    const image = section?.blocks.find(block => block.kind === 'image' && block.id === 'carmin-gimnasio');
+    if (!image || image.kind !== 'image') throw new Error('Falta el plano de Carmín');
+    expect(image.alt).toContain('papeleras');
+    expect(image.caption).toContain('contiguas');
+    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin');
+    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
+    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    expect(text).toContain('comprueba las papeleras vecinas');
+    const source = kantoFirstSources.find(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm');
+    expect(source?.contribution).toContain('Lord RM');
+    expect(source?.contribution).toContain('Jaromaru');
   });
 
   it('representa las siete plantas de la Torre y la escalera central', () => {

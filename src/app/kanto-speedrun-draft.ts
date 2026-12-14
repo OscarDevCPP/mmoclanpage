@@ -56,11 +56,12 @@ export const kantoFirstSections: readonly GuideSection[] = [
       'En la Ruta 5 utiliza el paso subterráneo y continúa al sur por la Ruta 6 hasta Ciudad Carmín.',
       'Si necesitas la MO Corte, entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre 1F hasta la escalera 1 y sube a 2F; atraviesa el corredor hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
       'Si un Pokémon transferido ya conoce Corte, no necesitas recoger la MO. Usa Corte para retirar el árbol que bloquea el acceso al gimnasio.',
-      'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua: comprueba las cuatro direcciones.',
+      'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua: comprueba las papeleras vecinas.',
       'Cuando se abra el paso, derrota a Lt. Surge para conseguir la tercera medalla.',
     ]),
     { kind: 'image', id: 'anne-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne1-plano.webp', width: 576, height: 576, layout: 'wide', alt: 'Plano completo del S. S. Anne 1F con la escalera 1 en el extremo izquierdo del corredor.', caption: '1F: desde la entrada, recorre el corredor y sube por 1.' },
     { kind: 'image', id: 'anne-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne2-plano.webp', width: 544, height: 256, layout: 'wide', alt: 'Plano completo del S. S. Anne 2F con llegada 1 y acceso 2 al camarote del capitán.', caption: '2F: desde 1 atraviesa el corredor y entra al camarote por 2.' },
+    { kind: 'image', id: 'carmin-gimnasio', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/carmin-gimnasio-plano.webp', width: 176, height: 324, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Carmín: entrada inferior, filas de papeleras y barrera antes de la plataforma superior.', caption: 'Busca el primer interruptor en las papeleras y comprueba las contiguas; después cruza la barrera.' },
   ]),
 ];
 
@@ -191,7 +192,7 @@ export const kantoChapterDrafts = [
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
-  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego del escondite Rocket de Jaromaru para VGMaps; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
+  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: escondite Rocket de Jaromaru y gimnasio de Carmín de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas en Rocket.', consulted: '2026-12-14' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
