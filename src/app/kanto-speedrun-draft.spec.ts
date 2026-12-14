@@ -34,21 +34,29 @@ describe('Borrador de capítulos de Kanto', () => {
     const steps = tunnel?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-tunel');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos del Túnel Roca');
     const text = steps.items.map(item => item.runs.map(run => run.text).join('')).join(' ');
-    for (const label of ['entrada norte en 1F', 'conexión 1 a B1F', 'conexión 1 en B1F', 'conexión 2 a 1F', 'conexión 2 en 1F', 'conexión 3 del noreste', 'conexión 3 en B1F', 'conexión 4 al norte a 1F', 'conexión 4 en 1F', 'salida sur']) expect(text).toContain(label);
+    for (const label of ['entrada norte en 1F', 'conexión 1 a B1F', 'conexión 1 en B1F', 'conexión 2 a 1F', 'conexión 2 en 1F', 'conexión 3 a B1F', 'conexión 3 en B1F', 'conexión 4 a 1F', 'conexión 4 en 1F', 'salida sur']) expect(text).toContain(label);
   });
 
-  it('sitúa los recortes de Silph junto a sus pasos con alt y procedencia', () => {
+  it('presenta las plantas de Monte Moon con las transiciones y salida', () => {
+    const moon = kantoFirstSections.find(section => section.id === 'monte-moon');
+    const images = moon?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.id)).toEqual(['moon-1f', 'moon-b1f', 'moon-b2f']);
+    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    const list = moon?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-moon');
+    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de Monte Moon');
+    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const expected of ['escalera 1', 'escalera 2', 'fósiles 3', 'escalera 4', 'salida 5', 'Ruta 4']) expect(text).toContain(expected);
+    expect(text).not.toContain('dos escaleras');
+  });
+
+  it('sitúa cinco plantas de Silph con sus portales junto a los pasos', () => {
     const silph = kantoLaterSections.find(section => section.id === 'azafran-silph');
     const images = silph?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(image => image.src)).toEqual([
-      'compendio/speedrun-kanto/silph-5-portal.webp',
-      'compendio/speedrun-kanto/silph-5-corredor.webp',
-      'compendio/speedrun-kanto/silph-3-portal.webp',
-    ]);
-    for (const image of images) {
-      expect(image.alt).toContain('flecha');
-      expect(image.caption).not.toContain('Guide Strats');
-      expect(image.caption).not.toContain('14 de diciembre de 2026');
-    }
+    expect(images.map(image => image.id)).toEqual(['silph-5f', 'silph-9f', 'silph-3f', 'silph-7f', 'silph-11f']);
+    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    const steps = silph?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-silph');
+    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Silph');
+    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const label of ['portal 1', 'tarjeta magnética en 2', 'puerta 3', 'portal 4', 'portal 5', 'piso 11', 'Sabrina']) expect(text).toContain(label);
   });
 });

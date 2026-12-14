@@ -33,10 +33,14 @@ export const kantoFirstSections: readonly GuideSection[] = [
   ]),
   section('monte-moon', 'Monte Moon', [
     steps('pasos-moon', [
-      'Entra en el **Monte Moon** junto al Centro Pokémon de la Ruta 4. Recorre la planta de entrada hasta la escalera situada al noroeste y baja.',
-      'Continúa al este en el pasaje y baja de nuevo. Sigue la galería hasta el científico que custodia los fósiles; derrótalo y elige uno.',
-      'Sube las dos escaleras que hay después de los fósiles para salir a la Ruta 4.',
+      'Entra en el **Monte Moon** junto al Centro Pokémon. En 1F baja por la escalera 1 a B1F.',
+      'En B1F sigue el pasaje hasta la escalera 2 y baja a B2F.',
+      'En B2F llega a los fósiles 3, derrota al científico y elige uno. Sube por la escalera 4 a B1F.',
+      'En B1F sigue el pasaje hasta la salida 5 y sal a la Ruta 4.',
     ]),
+    { kind: 'image', id: 'moon-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moon1-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon 1F, con la entrada abajo y la escalera 1 arriba a la izquierda.', caption: 'Entra por abajo y baja por la escalera 1.' },
+    { kind: 'image', id: 'moon-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb1-plano.webp', width: 784, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon B1F con la llegada 1, la bajada 2, la llegada 4 y la salida 5.', caption: 'Desde 1 sigue el pasaje hasta 2. Al volver por 4, sigue hasta la salida 5.' },
+    { kind: 'image', id: 'moon-b2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb2-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon B2F, con la llegada 2, la zona de fósiles 3 y la subida 4.', caption: 'Desde 2 llega a los fósiles 3 y después sube por 4.' },
   ]),
   section('celeste', 'Ciudad Celeste y la casa de Bill', [
     steps('pasos-celeste', [
@@ -64,10 +68,10 @@ export const kantoLaterSections: readonly GuideSection[] = [
     steps('pasos-tunel', [
       'Si necesitas la MO Destello, desde Ciudad Carmín cruza la Cueva Diglett y ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
       'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
-      'Usa Destello para iluminar la cueva. Desde la entrada norte en 1F avanza hacia el este y después al sur; sigue el camino hasta bajar por la conexión 1 a B1F.',
-      'Desde la conexión 1 en B1F continúa al suroeste, luego al norte y al noreste. Sigue el camino hacia el oeste y sube por la conexión 2 a 1F.',
-      'Desde la conexión 2 en 1F avanza hacia el sur y después al este; busca la conexión 3 del noreste y baja de nuevo a B1F.',
-      'Desde la conexión 3 en B1F avanza hacia el oeste, después hacia el norte y el oeste, y sube por la conexión 4 al norte a 1F. Desde la conexión 4 en 1F sigue hacia el sur y el oeste hasta la salida sur.',
+      'Usa Destello para iluminar la cueva. Desde la entrada norte en 1F baja por la conexión 1 a B1F.',
+      'Desde la conexión 1 en B1F sube por la conexión 2 a 1F.',
+      'Desde la conexión 2 en 1F baja por la conexión 3 a B1F.',
+      'Desde la conexión 3 en B1F sube por la conexión 4 a 1F. Desde la conexión 4 en 1F continúa hasta la salida sur.',
       'Sigue la Ruta 10 al sur hasta Pueblo Lavanda y continúa al oeste por la Ruta 8. Usa el paso subterráneo para llegar a la Ruta 7 y entra en Ciudad Azulona.',
     ]),
     { kind: 'image', id: 'tunel-mapa-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-mapa-1f.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Túnel Roca 1F: entrada al norte, salida al sur y escaleras numeradas del 1 al 4.', caption: 'Planta 1F: entra por el norte y sigue las conexiones 1, 2, 3 y 4 entre plantas hasta la salida sur. Cada número coincide con la escalera de B1F.' },
@@ -106,23 +110,17 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
     steps('pasos-silph', [
       'Con el té, pasa por una de las casetas que llevan a Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
-      'Toma el ascensor al quinto piso. Desde el ascensor ve al oeste y después al sur; pisa el teletransportador y vuelve a pisarlo. Camina al este para recoger la tarjeta magnética.',
-      'Regresa al ascensor y baja al **tercer piso**. Abre la puerta con la tarjeta y pisa el teletransportador junto a la mesa, a la izquierda. Después de combatir contra tu rival, toma el teletransportador del sureste.',
+      'Toma el ascensor al quinto piso. Pisa el portal 1 para llegar al noveno piso y vuelve a pisar el portal 1 para regresar. Recoge la tarjeta magnética en 2.',
+      'Regresa al ascensor y baja al **tercer piso**. Abre la puerta 3 con la tarjeta y pisa el portal 4 para llegar al séptimo piso.',
+      'Después de combatir contra tu rival, pisa el portal 5 para llegar al piso 11.',
       'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
       'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
     ]),
-    { kind: 'image', id: 'silph-quinto-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
-      src: 'compendio/speedrun-kanto/silph-5-portal.webp', width: 420, height: 230, layout: 'wide',
-      alt: 'Quinto piso de Silph: una flecha señala desde el pasillo al portal marcado con un círculo.',
-      caption: 'Quinto piso, paso 1: baja por el pasillo y pisa el portal señalado; vuelve a pisarlo para regresar.' },
-    { kind: 'image', id: 'silph-quinto-corredor', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
-      src: 'compendio/speedrun-kanto/silph-5-corredor.webp', width: 440, height: 150, layout: 'wide',
-      alt: 'Desde el portal del quinto piso, una flecha apunta a la derecha por el corredor de plantas.',
-      caption: 'Quinto piso, paso 2: al volver al portal, sigue la flecha hacia el este para recoger la tarjeta.' },
-    { kind: 'image', id: 'silph-tercer-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
-      src: 'compendio/speedrun-kanto/silph-3-portal.webp', width: 430, height: 220, layout: 'wide',
-      alt: 'Tercer piso de Silph: una flecha rodea la mesa y señala el portal del rincón inferior izquierdo.',
-      caption: 'Tercer piso: tras abrir la puerta con la tarjeta, sigue la flecha al portal junto a la mesa para llegar al rival.' },
+    { kind: 'image', id: 'silph-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph5-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 5F: portal 1 y ubicación de la tarjeta 2 en el corredor inferior.', caption: '5F: pisa 1, vuelve desde 9F por 1 y recoge la tarjeta en 2.' },
+    { kind: 'image', id: 'silph-9f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph9-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 9F con el portal 1 en el borde inferior, junto a la mesa.', caption: '9F: vuelve a pisar el portal 1 para regresar a 5F.' },
+    { kind: 'image', id: 'silph-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph3-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 3F con puerta 3 a la derecha de la sala central y portal 4 junto a la mesa.', caption: '3F: abre la puerta 3 y pisa el portal 4.' },
+    { kind: 'image', id: 'silph-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph7-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 7F: portal de llegada 4 y portal de salida 5 en la sala superior izquierda.', caption: '7F: llegas por 4; tras el combate, pisa 5.' },
+    { kind: 'image', id: 'silph-11f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph11-plano.webp', width: 272, height: 320, layout: 'wide', alt: 'Plano completo de Silph 11F con portal de llegada 5 a la izquierda del despacho.', caption: '11F: llegas por 5; continúa al despacho.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
@@ -166,6 +164,7 @@ export const kantoChapterDrafts = [
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
+  { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
   { title: 'How To Get the Lift Key', href: 'https://guidestrats.com/pokemon-frlg-lift-key/', contribution: 'Recorrido de Rojo Fuego de Guide Strats, por ReOcelot, para el escondite Rocket; captura obtenida el 14 de diciembre de 2026.', consulted: '2026-12-14' },
   { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
