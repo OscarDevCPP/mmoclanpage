@@ -81,4 +81,15 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
   });
+  it('conserva los paneles y conexiones del escondite Rocket', () => {
+    const rocket = kantoLaterSections.find(section => section.id === 'azulona-rocket');
+    const images = rocket?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.id)).toEqual(['rocket-b1f', 'rocket-b2f', 'rocket-b3f', 'rocket-b4f']);
+    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    const list = rocket?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-azulona');
+    if (!list || list.kind !== 'list') throw new Error('Faltan pasos Rocket');
+    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const label of ['panel 6', 'panel 2', 'repite 4 y 5', 'escalera E', 'llave del ascensor', 'sótano 4', 'Scope Silph']) expect(text).toContain(label);
+    expect(kantoFirstSources.filter(source => source.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
+  });
 });
