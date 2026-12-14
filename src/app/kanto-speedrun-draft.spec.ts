@@ -1,4 +1,4 @@
-import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections } from './kanto-speedrun-draft';
+import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources } from './kanto-speedrun-draft';
 
 describe('Borrador de capítulos de Kanto', () => {
   it('agrupa el recorrido en orden sin duplicar ni perder secciones', () => {
@@ -21,17 +21,16 @@ describe('Borrador de capítulos de Kanto', () => {
     ]);
     images.forEach(image => {
       expect(image.alt).toContain('numerad');
-      expect(image.caption).toContain('Poké Trainer Vault');
-      expect(image.caption).toContain('14 de diciembre de 2026');
-      expect(image.caption).toContain('números añadidos');
+      expect(image.caption).not.toContain('Poké Trainer Vault');
+      expect(image.caption).toContain('1F');
+      expect(image.caption).toContain('B1F');
     });
-    const maps = tunnel?.blocks.find(block => block.kind === 'paragraph' && block.id === 'tunel-mapas-plantas');
-    if (!maps || maps.kind !== 'paragraph') throw new Error('Faltan enlaces a los mapas por planta');
-    const links = maps.runs.flatMap(run => run.marks.filter(mark => mark.kind === 'link').map(mark => ({ text: run.text, href: mark.href })));
-    expect(links).toEqual([
-      { text: 'planta 1F', href: 'compendio/speedrun-kanto/tunel-mapa-1f.webp' },
-      { text: 'sótano B1F', href: 'compendio/speedrun-kanto/tunel-mapa-b1f.webp' },
-    ]);
+    expect(tunnel?.blocks.some(block => block.id === 'tunel-mapas-plantas')).toBe(false);
+    const sources = kantoFirstSources.filter(source => source.href.startsWith('https://poketrainervault.com/') && source.title.startsWith('Túnel Roca'));
+    expect(sources).toHaveLength(1);
+    expect(sources[0].href).toBe('https://poketrainervault.com/fire-red-leaf-green/guides/locations/rock-tunnel/');
+    expect(sources[0].contribution).toContain('1F y B1F');
+    expect(sources[0].contribution).toContain('14 de diciembre de 2026');
     const steps = tunnel?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-tunel');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos del Túnel Roca');
     const text = steps.items.map(item => item.runs.map(run => run.text).join('')).join(' ');
