@@ -92,4 +92,33 @@ describe('Borrador de capítulos de Kanto', () => {
     for (const label of ['panel 6', 'panel 2', 'repite 4 y 5', 'escalera E', 'llave del ascensor', 'sótano 4', 'Scope Silph']) expect(text).toContain(label);
     expect(kantoFirstSources.filter(source => source.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
   });
+  it('presenta dos corredores del S. S. Anne sin eliminar la alternativa de Corte', () => {
+    const section = kantoFirstSections.find(item => item.id === 'carmin');
+    expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['anne-1f', 'anne-2f']);
+    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin');
+    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
+    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const part of ['Si necesitas la MO Corte', 'escalera 1', 'acceso 2', 'tu rival', 'ya conoce Corte']) expect(text).toContain(part);
+  });
+
+  it('representa las siete plantas de la Torre y la escalera central', () => {
+    const section = kantoLaterSections.find(item => item.id === 'torre-flauta');
+    expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['tower-1f', 'tower-2f', 'tower-3f', 'tower-4f', 'tower-5f', 'tower-6f', 'tower-7f']);
+    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-torre');
+    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de la Torre');
+    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const part of ['escalera central 6', 'Scope Silph', 'señor Fuji', 'Poké Flauta']) expect(text).toContain(part);
+  });
+
+  it('conserva las tres transiciones y los dos objetivos de Safari', () => {
+    const section = kantoLaterSections.find(item => item.id === 'fucsia-safari');
+    const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(block => block.id)).toEqual(['safari-centro', 'safari-este', 'safari-norte', 'safari-oeste']);
+    expect(images.every(block => block.alt && block.caption)).toBe(true);
+    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-fucsia');
+    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Safari');
+    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const part of ['paso 3', 'dientes de oro en 4', 'casa secreta 5', 'ya conocen Surf o Fuerza']) expect(text).toContain(part);
+    expect(kantoFirstSources.filter(source => source.href === 'https://www.poketools.com/firered/kanto-safari-zone')).toHaveLength(1);
+  });
 });

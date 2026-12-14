@@ -54,11 +54,13 @@ export const kantoFirstSections: readonly GuideSection[] = [
   section('carmin', 'De Ciudad Celeste a Ciudad Carmín', [
     steps('pasos-carmin', [
       'En la Ruta 5 utiliza el paso subterráneo y continúa al sur por la Ruta 6 hasta Ciudad Carmín.',
-      'Si necesitas la MO Corte, entra en el puerto, presenta el ticket para subir al S. S. Anne y busca la escalera que conduce al capitán: antes combatirás contra tu rival. Habla con el capitán para recibir Corte y sal del barco.',
+      'Si necesitas la MO Corte, entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre 1F hasta la escalera 1 y sube a 2F; atraviesa el corredor hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
       'Si un Pokémon transferido ya conoce Corte, no necesitas recoger la MO. Usa Corte para retirar el árbol que bloquea el acceso al gimnasio.',
       'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua: comprueba las cuatro direcciones.',
       'Cuando se abra el paso, derrota a Lt. Surge para conseguir la tercera medalla.',
     ]),
+    { kind: 'image', id: 'anne-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne1-plano.webp', width: 576, height: 576, layout: 'wide', alt: 'Plano completo del S. S. Anne 1F con la escalera 1 en el extremo izquierdo del corredor.', caption: '1F: desde la entrada, recorre el corredor y sube por 1.' },
+    { kind: 'image', id: 'anne-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne2-plano.webp', width: 544, height: 256, layout: 'wide', alt: 'Plano completo del S. S. Anne 2F con llegada 1 y acceso 2 al camarote del capitán.', caption: '2F: desde 1 atraviesa el corredor y entra al camarote por 2.' },
   ]),
 ];
 
@@ -99,18 +101,30 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
     steps('pasos-torre', [
       'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon.',
-      'Sube por las escaleras y vence a tu rival. Continúa hasta el fantasma junto a la escalera: con el Scope Silph podrás identificarlo y combatirlo.',
-      'Sube, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
+      'Sube por la escalera 1 a 2F y vence a tu rival. Sigue las escaleras 2, 3, 4 y 5 hasta 6F; el mismo número indica ambos extremos de cada escalera.',
+      'En 6F acércate al fantasma junto a la escalera central 6: con el Scope Silph podrás identificarlo y combatirlo. Sube por 6 a 7F.',
+      'Avanza por el pasillo, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
       'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
     ]),
+    { kind: 'image', id: 'tower-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower1-plano.webp', width: 304, height: 312, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 1F: escalera 1.', caption: '1F: sube por 1.' },
+    { kind: 'image', id: 'tower-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower2-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 2F: escaleras 1 y 2.', caption: '2F: llegas por 1; continúa por 2.' },
+    { kind: 'image', id: 'tower-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower3-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 3F: escaleras 2 y 3.', caption: '3F: llegas por 2; continúa por 3.' },
+    { kind: 'image', id: 'tower-4f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower4-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 4F: escaleras 3 y 4.', caption: '4F: llegas por 3; continúa por 4.' },
+    { kind: 'image', id: 'tower-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower5-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 5F: escaleras 4 y 5.', caption: '5F: llegas por 4; continúa por 5.' },
+    { kind: 'image', id: 'tower-6f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower6-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 6F: escalera 5 y escalera central 6.', caption: '6F: llegas por 5; sube por la escalera central 6.' },
+    { kind: 'image', id: 'tower-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower7-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 7F: escalera central 6 y pasillo hacia el fondo.', caption: '7F: desde 6 avanza por el pasillo.' },
   ]),
   section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
     steps('pasos-fucsia', [
       'Entra en el gimnasio de Ciudad Fucsia. Avanza al sureste y después al norte hasta el extremo noreste; desde la esquina camina cinco pasos al oeste, ocho al sur y siete al oeste. Continúa dos pasos al sur y cinco al este hasta Koga. Derrótalo para habilitar Surf fuera de combate.',
-      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari al norte. Desde la zona central ve al noreste; cruza la primera zona hacia el norte y el oeste, y continúa hacia el sur hasta la zona de la casa secreta.',
-      'Si te falta Fuerza, recoge los dientes de oro y entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia. Si te falta Surf, entra en la casa secreta y habla con el hombre para recibirlo.',
+      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari. En Centro bordea el estanque por el lado de la caseta y cruza a Este por 1. Allí rodea el seto por la franja inferior, cruza los peldaños de los dos terraplenes y rodea el superior por su extremo hasta la salida 2.',
+      'En Norte, cruza las lomas por los peldaños y sigue la franja de hierba por encima de los estanques; bordéalos por la arena de su lado izquierdo hasta el paso 3. En Oeste, recoge los dientes de oro en 4 si te falta Fuerza; si te falta Surf, usa la franja abierta sobre el terraplén hasta la casa secreta 5 y habla con el hombre dentro para recibirlo. Si recogiste los dientes, entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia.',
       'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
     ]),
+    { kind: 'image', id: 'safari-centro', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-center-plano.webp', width: 816, height: 576, layout: 'wide', alt: 'Plano completo del Centro de Safari con salida 1 hacia Este.', caption: 'Centro: bordea el estanque por el lado de la caseta y cruza por 1.' },
+    { kind: 'image', id: 'safari-este', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-east-plano.webp', width: 864, height: 560, layout: 'wide', alt: 'Plano completo de Safari Este con entrada 1 y salida 2 hacia Norte.', caption: 'Este: desde 1 rodea el seto por debajo y usa los peldaños para alcanzar 2.' },
+    { kind: 'image', id: 'safari-norte', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-north-plano.webp', width: 912, height: 640, layout: 'wide', alt: 'Plano completo de Safari Norte con entrada 2 y paso izquierdo 3 hacia Oeste.', caption: 'Norte: desde 2 cruza las lomas y rodea los estanques por fuera hasta el paso izquierdo 3.' },
+    { kind: 'image', id: 'safari-oeste', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-west-plano.webp', width: 768, height: 576, layout: 'wide', alt: 'Plano completo de Safari Oeste con entrada 3, dientes de oro 4 y puerta de la casa secreta 5.', caption: 'Oeste: recoge 4 si necesitas Fuerza y entra en 5 si necesitas Surf.' },
   ]),
   section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
     steps('pasos-silph', [
@@ -176,6 +190,7 @@ export const kantoChapterDrafts = [
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
+  { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego del escondite Rocket de Jaromaru para VGMaps; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
