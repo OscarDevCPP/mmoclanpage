@@ -70,7 +70,10 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'En el sótano avanza hacia el oeste, después hacia el norte y el oeste, y sube la escalera al norte. En la planta superior sigue hacia el sur y el oeste hasta la salida sur.',
       'Sigue la Ruta 10 al sur hasta Pueblo Lavanda y continúa al oeste por la Ruta 8. Usa el paso subterráneo para llegar a la Ruta 7 y entra en Ciudad Azulona.',
     ]),
-    { kind: 'image', id: 'tunel-escaleras', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escaleras.svg', width: 720, height: 340, layout: 'wide', alt: 'Secuencia de cuatro escaleras entre la planta de entrada y el sótano del Túnel Roca.', caption: 'Desde la entrada: baja, sube, baja y vuelve a subir antes de alcanzar la salida sur. Esquema propio de las conexiones descritas en la guía comunitaria de PokeMMO; los mapas de Rojo Fuego también figuran en las fuentes. Consulta del 14 de diciembre de 2026.' },
+    { kind: 'image', id: 'tunel-escaleras', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-1.webp', width: 300, height: 300, layout: 'wide', alt: 'Primera escalera del Túnel Roca: una flecha avanza por el corredor hacia la escalera rodeada por un círculo.', caption: 'Túnel Roca, 1 de 4: desde la entrada, llega a esta escalera y baja. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+    { kind: 'image', id: 'tunel-escalera-2', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-2.webp', width: 400, height: 300, layout: 'wide', alt: 'Segunda escalera del Túnel Roca: una flecha apunta hacia la escalera rodeada por un círculo.', caption: 'Túnel Roca, 2 de 4: tras atravesar el sótano, sube por esta escalera. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+    { kind: 'image', id: 'tunel-escalera-3', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-3.webp', width: 400, height: 300, layout: 'wide', alt: 'Tercera escalera del Túnel Roca: una flecha apunta a la derecha hacia la escalera rodeada por un círculo.', caption: 'Túnel Roca, 3 de 4: en la planta superior, llega a esta escalera y baja de nuevo. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+    { kind: 'image', id: 'tunel-escalera-4', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-4.webp', width: 400, height: 300, layout: 'wide', alt: 'Cuarta escalera del Túnel Roca: una flecha señala hacia arriba y a la izquierda, hasta la escalera rodeada por un círculo.', caption: 'Túnel Roca, 4 de 4: sube por esta escalera y sigue el camino hasta la salida sur. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida. El personaje junto al jugador pertenece a la captura original.' },
   ]),
   section('azulona-rocket', 'Ciudad Azulona y el escondite Rocket', [
     steps('pasos-azulona', [
@@ -111,13 +114,17 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
     ]),
     { kind: 'image', id: 'silph-quinto-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
-      src: 'compendio/speedrun-kanto/silph-quinto-piso.svg', width: 720, height: 400, layout: 'wide',
-      alt: 'Esquema del quinto piso de Silph: corredor occidental, portal y tarjeta al este.',
-      caption: 'Quinto piso de Silph: 1. Baja por el corredor occidental. 2. Pisa el portal y vuelve a pisarlo. 3. Ve al este a por la tarjeta. Esquema propio sin escala basado en el mapa de Rojo Fuego y la guía comunitaria de PokeMMO citados en las fuentes; consultados el 14 de diciembre de 2026.' },
+      src: 'compendio/speedrun-kanto/silph-5-portal.webp', width: 420, height: 230, layout: 'wide',
+      alt: 'Quinto piso de Silph: una flecha señala desde el pasillo al portal marcado con un círculo.',
+      caption: 'Quinto piso, paso 1: baja por el pasillo y pisa el portal señalado; vuelve a pisarlo para regresar. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+    { kind: 'image', id: 'silph-quinto-corredor', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
+      src: 'compendio/speedrun-kanto/silph-5-corredor.webp', width: 440, height: 150, layout: 'wide',
+      alt: 'Desde el portal del quinto piso, una flecha apunta a la derecha por el corredor de plantas.',
+      caption: 'Quinto piso, paso 2: al volver al portal, sigue la flecha hacia el este para recoger la tarjeta. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha de la fuente.' },
     { kind: 'image', id: 'silph-tercer-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
-      src: 'compendio/speedrun-kanto/silph-tercer-piso.svg', width: 720, height: 440, layout: 'wide',
-      alt: 'Esquema del tercer piso: desde el ascensor, cruza las salas occidentales hasta el portal junto a una mesa.',
-      caption: 'Tercer piso de Silph: el portal junto a la mesa conduce al rival. Esquema propio sin escala basado en el mapa de Rojo Fuego y la indicación comunitaria de PokeMMO citados en las fuentes; consultados el 14 de diciembre de 2026.' },
+      src: 'compendio/speedrun-kanto/silph-3-portal.webp', width: 430, height: 220, layout: 'wide',
+      alt: 'Tercer piso de Silph: una flecha rodea la mesa y señala el portal del rincón inferior izquierdo.',
+      caption: 'Tercer piso: tras abrir la puerta con la tarjeta, sigue la flecha al portal junto a la mesa para llegar al rival. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
@@ -128,7 +135,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Para salir, vuelve al noreste y acciona la estatua. Baja unos pasos y ve al suroeste para accionar la otra; continúa al sureste, sube la escalera y sal por el sureste.',
       'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
     ]),
-    { kind: 'image', id: 'mansion-borde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion-borde.webp', width: 672, height: 672, layout: 'wide', alt: 'Dos bordes en el suelo de la Mansión Pokémon, el de la izquierda más ancho que el de la derecha.', caption: 'Al llegar al borde de la planta superior, déjate caer por el hueco occidental: el de la izquierda en este recorte. Mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026.' },
+    { kind: 'image', id: 'mansion-borde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion-borde.webp', width: 672, height: 672, layout: 'wide', alt: 'Dos bordes en el suelo de la Mansión Pokémon, el de la izquierda más ancho que el de la derecha.', caption: 'Al llegar al borde de la planta superior, déjate caer por el hueco occidental, indicado por la flecha. Mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026; flecha añadida.' },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -140,7 +147,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Ve hasta el extremo este y empuja la roca situada junto al agujero dentro de él. Déjate caer detrás y empújala al oeste hasta el pulsador. Sube a la plataforma cercana, ve al este por el paso abierto y sube la escalera; después continúa al norte, baja la siguiente y sal al este.',
       'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
     ]),
-    { kind: 'image', id: 'victoria-agujero', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria-agujero.webp', width: 750, height: 660, layout: 'wide', alt: 'Una roca junto a un agujero en Calle Victoria; se ven escaleras y dos personajes del mapa de Rojo Fuego.', caption: 'Empuja la roca del extremo inferior izquierdo al agujero y cae detrás. Recorte del mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026; los personajes son del mapa original.' },
+    { kind: 'image', id: 'victoria-agujero', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria-agujero.webp', width: 750, height: 660, layout: 'wide', alt: 'Una roca junto a un agujero en Calle Victoria; se ven escaleras y dos personajes del mapa de Rojo Fuego.', caption: 'Empuja la roca del extremo inferior izquierdo al agujero señalado por la flecha y cae detrás. Recorte del mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026; flecha añadida y personajes del mapa original.' },
   ]),
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [
@@ -160,14 +167,12 @@ export const kantoChapterDrafts = [
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
-  { title: 'Túnel Roca: planta de entrada', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_1F.webp', contribution: 'Mapa de Rojo Fuego para situar las escaleras y salidas de la planta superior.', consulted: '2026-12-14' },
-  { title: 'Túnel Roca: sótano', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_B1F.webp', contribution: 'Mapa de Rojo Fuego para situar las escaleras del sótano.', consulted: '2026-12-14' },
+  { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Capturas de Rojo Fuego de Guide Strats, por ReOcelot, usadas para los cuatro recortes de escaleras.', consulted: '2026-12-14' },
   { title: 'Escondite Rocket: paneles', href: 'https://static.guidestrats.com/images/04/16989/02-take-these-two-arrow-pads-first-pokemon-frlg-screenshot.jpg', contribution: 'Captura de Rojo Fuego de Guide Strats usada para reconocer los paneles numerados.', consulted: '2026-12-14' },
   { title: 'Mansión Pokémon: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Pok_mon_Mansion_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer el borde occidental.', consulted: '2026-12-14' },
   { title: 'Calle Victoria: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Victory_Road_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer la roca y el agujero.', consulted: '2026-12-14' },
   { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
-  { title: 'Silph Co. 5F', href: 'https://poketrainervault.com/images/frlg/maps/Silph_Co__5F.webp', contribution: 'Mapa de Rojo Fuego usado como referencia geométrica para el esquema original del quinto piso.', consulted: '2026-12-14' },
-  { title: 'Silph Co. 3F', href: 'https://poketrainervault.com/images/frlg/maps/Silph_Co__3F.webp', contribution: 'Mapa de Rojo Fuego usado como referencia geométrica para el esquema original del tercer piso.', consulted: '2026-12-14' },
+  { title: 'Silph Co.: portal, tarjeta y puerta', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/', contribution: 'Capturas de Rojo Fuego de Guide Strats, por ReOcelot, usadas para los recortes de los pisos quinto y tercero.', consulted: '2026-12-14' },
   { title: 'How to get to Giovanni in Silph Co.?', href: 'https://www.supercheats.com/gameboyadvance/questions/pokemonfirered/381281/how-to-get-to-giovanni-in-silp.htm', contribution: 'Referencia de Rojo Fuego para localizar la puerta y el portal junto a la mesa.', consulted: '2026-12-14' },
   { title: 'Kanto Complete Walkthrough', href: 'https://seviichamp.blogspot.com/2022/12/pokemmo-farm-guide-walkthrough-kanto.html', contribution: 'Copia de la guía comunitaria de MightyBoxer: secuencia de la historia y ubicaciones.', consulted: '2026-12-14' },
 ];

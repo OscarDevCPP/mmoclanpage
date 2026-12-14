@@ -12,14 +12,29 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(ids.at(-1)).toBe('liga');
   });
 
-  it('sitúa el esquema de Silph junto a sus pasos y conserva alt y crédito', () => {
+  it('presenta cuatro recortes ordenados de las escaleras con leyenda y procedencia', () => {
+    const tunnel = kantoLaterSections.find(section => section.id === 'tunel-roca');
+    const images = tunnel?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.src)).toEqual([1, 2, 3, 4].map(n => `compendio/speedrun-kanto/tunel-escalera-${n}.webp`));
+    images.forEach((image, index) => {
+      expect(image.alt).toContain('flecha');
+      expect(image.caption).toContain(`${index + 1} de 4`);
+      expect(image.caption).toContain('Guide Strats');
+    });
+  });
+
+  it('sitúa los recortes de Silph junto a sus pasos con alt y procedencia', () => {
     const silph = kantoLaterSections.find(section => section.id === 'azafran-silph');
-    const image = silph?.blocks.find(block => block.kind === 'image' && block.id === 'silph-tercer-piso');
-    expect(image?.kind).toBe('image');
-    if (!image || image.kind !== 'image') throw new Error('Falta el esquema de Silph');
-    expect(image.src).toBe('compendio/speedrun-kanto/silph-tercer-piso.svg');
-    expect(image.alt).toContain('portal');
-    expect(image.caption).toContain('Rojo Fuego');
-    expect(image.caption).toContain('14 de diciembre de 2026');
+    const images = silph?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.src)).toEqual([
+      'compendio/speedrun-kanto/silph-5-portal.webp',
+      'compendio/speedrun-kanto/silph-5-corredor.webp',
+      'compendio/speedrun-kanto/silph-3-portal.webp',
+    ]);
+    for (const image of images) {
+      expect(image.alt).toContain('flecha');
+      expect(image.caption).toContain('Guide Strats');
+      expect(image.caption).toContain('14 de diciembre de 2026');
+    }
   });
 });
