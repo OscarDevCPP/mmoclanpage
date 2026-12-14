@@ -8,24 +8,26 @@ Página de presentación del clan latinoamericano de PokeMMO. La aplicación Ang
 
 ### Vista previa con Nginx
 
-Necesitas Make y Docker con Docker Compose, o Podman con un proveedor Compose instalado. Desde la raíz:
+Necesitas Make, Bash y Docker con Docker Compose, o Podman con un proveedor Compose instalado. Antes de arrancar, usa `make ps` para comprobar la instancia de este checkout. Si builder y nginx están activos, revisa `make logs`, espera la publicación del build actual y comprueba la URL configurada; reutiliza una instancia sana. Sal de los logs con Ctrl+C. Si no es tuya o no puedes identificarla, coordina antes de actuar.
+
+Si no hay instancia y es seguro iniciar una propia, comprueba que el puerto esté libre. `make up` reconstruye y fuerza la recreación: no lo ejecutes a ciegas sobre una instancia existente. En el checkout principal, el bind predeterminado `0.0.0.0` expone el puerto en todas las interfaces IPv4. Para limitarlo al equipo local en el checkout principal:
 
 ```sh
-make up
+make up SITE_HOST=127.0.0.1
 make logs
 ```
 
-Espera a que el log muestre `Build published to nginx` y abre `http://localhost:8080`. Para verlo desde el celular, conéctalo a la misma red Wi-Fi y abre `http://IP_LOCAL_DE_TU_PC:8080`. El puerto se publica en todas las interfaces IPv4: úsalo en una red de confianza, no abras el puerto en el router y, si el cortafuegos lo bloquea, permite el acceso solo desde tu red local.
+Espera `Build published to nginx` y abre `http://127.0.0.1:8080` en el checkout principal con el puerto predeterminado. Para verlo desde el celular se requiere acceso de red: configura `SITE_HOST` apropiadamente y abre `http://IP_LOCAL_DE_TU_PC:8080` desde la misma red Wi-Fi. Usa solo una red de confianza, no abras el puerto en el router y, si el cortafuegos lo bloquea, permite el acceso solo desde tu red local.
 
-- `make ps`: consulta los contenedores; `make down`: detiene la vista previa.
-- `make up ENGINE=podman`: usa Podman; el valor predeterminado es `docker`. Para usar Podman siempre en este checkout, crea `.docker/local.mk` (ignorado por Git) con `ENGINE = podman`. Una opción de línea de comandos tiene prioridad.
+- `make ps`: consulta los contenedores; `make down`: detiene la vista previa propia.
+- `make up ENGINE=podman`: usa Podman; el valor predeterminado es `docker`. Para usar Podman en el checkout principal, crea `.docker/local.mk` (ignorado por Git) con `ENGINE = podman`. Una opción de línea de comandos tiene prioridad. Mantén la misma configuración en los comandos posteriores.
 - `make up SITE_PORT=8081`: cambia el puerto principal. `make up SITE_HOST=127.0.0.1`: limita el acceso al equipo local.
 
 En un worktree secundario, `make up` reserva automáticamente un puerto estable desde 8490 y un proyecto Compose independiente. `make ps`, `make logs` y `make down` usan esa misma reserva; antes del primer `up` informan que no existe, sin crearla. El acceso predeterminado es `127.0.0.1`; `SITE_HOST` permite cambiarlo explícitamente. `SITE_PORT` no modifica la reserva secundaria. El puerto no se comprueba ni se cambia si otro proceso lo ocupa: Compose informa el conflicto.
 
 Los worktrees de un mismo repositorio comparten el selector `git config --local mmoclanpage.previewEngine podman` (admite `docker` o `podman`); sin clave se usa Docker. Configúralo una sola vez antes del primer `up` secundario, según el motor que corresponda. No copies `.docker/local.mk`: sus opciones de motor solo afectan al principal. El motor efectivo queda vinculado a las reservas y un cambio posterior se rechaza; mantén también el mismo contexto o endpoint externo del motor, que no se controla aquí. Detén cada vista previa secundaria con `make down` antes de mover o eliminar su worktree. Las reservas no se reutilizan automáticamente.
 
-Al guardar en `src/` o `public/`, el contenedor `builder` vuelve a compilar en modo producción. Nginx sirve el HTML prerenderizado y sus recursos; no ejecuta Node ni Angular CLI. Cuando termine el build, refresca la página en el navegador. Si falla, se conserva la última compilación correcta; consulta `make logs`. Si cambias dependencias, configuración de Angular/TypeScript o archivos de `.docker/nginx/`, ejecuta `make up` de nuevo. No se publica nada en GitHub Pages.
+Al guardar en `src/` o `public/`, el contenedor `builder` vuelve a compilar en modo producción. Nginx sirve el HTML prerenderizado y sus recursos; no ejecuta Node ni Angular CLI. Cuando termine el build, refresca la página en el navegador. Si falla, se conserva la última compilación correcta; consulta `make logs`. Si cambias dependencias, configuración de Angular/TypeScript o archivos de `.docker/nginx/`, puede requerirse recrear la instancia: coordina antes de afectar una instancia existente. No se publica nada en GitHub Pages.
 
 ### Sin contenedores
 
@@ -33,19 +35,30 @@ Se utilizó Node.js 22.23.4 y npm 10.9.9. En la raíz del proyecto:
 
 ```sh
 npm ci
-npm start
 ```
 
-La CLI mostrará la dirección local. Para ejecutar las pruebas y generar una compilación de producción:
+Para ejecutar las pruebas y generar una compilación de producción sin servir la web:
 
 ```sh
 npm test -- --watch=false
 npm run build
 ```
 
-La compilación estática se genera en `dist/black-talon/browser/`: contiene `index.html`, un `index.html` por cada ruta y sus recursos. Sirve ese directorio con un servidor estático que resuelva índices de directorio; no necesita fallback SPA. La compilación local predeterminada usa la raíz (`/`) como base. El contenido y el emblema son locales; no se necesitan servicios externos para mostrarlos.
+La compilación estática se genera en `dist/black-talon/browser/`: contiene `index.html`, un `index.html` por cada ruta y sus recursos. Para la vista previa usa el builder y nginx del proyecto, no un servidor alternativo. La compilación local predeterminada usa la raíz (`/`) como base. El contenido y el emblema son locales; no se necesitan servicios externos para mostrarlos.
 
 En las cinco presentaciones, el HTML inicial contiene la primera escena. Tras la hidratación, una visita anterior o un fragmento de guía puede mostrar la guía o el álbum: podría verse brevemente la primera escena antes de ese cambio. La preferencia de tema se aplica antes del arranque cuando el almacenamiento está disponible; si está bloqueado, se sigue la preferencia del sistema. En el Compendio, la escena prerenderizada se oculta antes de hidratar si la presentación ya fue vista; el índice también está en el HTML inicial.
+
+## Trabajar desde un fork
+
+Crea un fork en GitHub y clónalo con la URL de tu fork. Desde su directorio, añade el repositorio original como `upstream`, obtén su `develop` y crea tu rama desde esa referencia:
+
+```sh
+git remote add upstream https://github.com/OscarDevCPP/mmoclanpage.git
+git fetch upstream
+git switch -c mi-cambio upstream/develop
+```
+
+Sustituye `mi-cambio` por un nombre propio. Publica la rama en tu fork y, al abrir el PR, selecciona como base `develop` del repositorio original y como origen tu rama. Si ya existe un remoto llamado `upstream`, comprueba su URL antes de añadirlo o usarlo. Consulta la [guía para contribuir](contribuir.md).
 
 ## El Compendio
 
@@ -53,7 +66,7 @@ El índice `/compendio` reúne las guías reales de PvP y PvE. La presentación 
 
 ### Ampliar una guía
 
-El catálogo `src/app/guide-catalog.ts` define título, categoría, ruta, cargador diferido y secciones del índice. El índice general y las rutas se derivan del catálogo; el índice interior usa los mismos metadatos. El contenido de cada guía vive en `pvp-guide.ts` o `pve-guide.ts`, usando los tipos de `guide-content.ts` y el renderer `guide-page`. Mantén únicos los identificadores de sección y conserva los fragmentos públicos existentes.
+El catálogo `src/app/guide-catalog.ts` define título, categoría, ruta, cargador diferido y secciones del índice. El índice general y las rutas se derivan del catálogo; el índice interior usa los mismos metadatos. Para encontrar su contenido, sigue el `loadComponent` de la entrada hasta el componente y sus fuentes. Por ejemplo, crianza carga `breeding-guide.ts`, donde se definen sus secciones; otras guías usan `pvp-guide.ts` o `pve-guide.ts`. Se emplean los tipos de `guide-content.ts` y el renderer `guide-page`. Mantén únicos los identificadores de sección y conserva los fragmentos públicos existentes.
 
 Para incorporar una guía aprobada, crea su contenido y un componente de ruta como `pve-pilares.ts` que entregue al `GuidePage` una `GuideDefinition`; añade una entrada propia al catálogo con su `loadComponent`, `topicsId` y secciones. Por ejemplo, una sección de contenido (ficticia y no publicada) puede tener esta forma:
 
@@ -89,9 +102,9 @@ Los retratos provisionales son un personaje pixel art original y genérico, no o
 
 Las escenas pixel art son ilustraciones originales del proyecto, no imágenes oficiales del juego. Se pueden sustituir individualmente los PNG de `public/activities/`; sus fuentes SVG editables están en `public/activities/source/`.
 
-### Recuerdos de eventos
+### Álbum de Eventos semanales
 
-Los registros del álbum están en `src/app/events-data.ts`. Para añadir uno, incorpora fecha ISO, fecha legible, hora de Perú, organizador, relato, resultados verificados y dimensiones reales de ambas imágenes. Guarda el cartel y la foto completa en `public/eventos/` con el mismo nombre base y el sufijo `_recuerdo` para la foto. El álbum ordena automáticamente por fecha descendente.
+Este álbum es distinto de la página `/recuerdos`; para esta última consulta [Ampliar Recuerdos](alcance-de-contenidos.md#ampliar-recuerdos). Los registros del álbum están en `src/app/events-data.ts`. Para añadir uno, incorpora fecha ISO, fecha legible, hora de Perú, organizador, relato, resultados verificados y dimensiones reales de ambas imágenes. Guarda el cartel y la foto completa en `public/eventos/` con el mismo nombre base y el sufijo `_recuerdo` para la foto. El álbum ordena automáticamente por fecha descendente.
 
 ## Publicación manual en GitHub Pages
 
@@ -99,7 +112,7 @@ El workflow de `.github/workflows/pages.yml` comprueba pruebas y compilación en
 
 La ejecución manual obtiene `base_path` de la configuración de Pages: actualmente corresponde a `/mmoclanpage` y el build añade la barra final. Si en el futuro se configura un dominio propio, Pages puede devolver una base vacía, que produce `/`. Esto no configura ni conecta ningún dominio ni DNS. Un cambio de dominio requiere una nueva compilación y publicación y su propia verificación.
 
-Para comprobar localmente la base temporal, ejecuta `npm run build -- --base-href /mmoclanpage/` y sirve el contenido de `dist/black-talon/browser/` montado en `/mmoclanpage/` con índices de directorio, sin fallback SPA. Para raíz, `npm run build` utiliza `/`.
+Para generar localmente una compilación con esa base, ejecuta `npm run build -- --base-href /mmoclanpage/`. Para raíz, `npm run build` utiliza `/`. Estos comandos compilan, no inician una vista previa.
 
 ### Ambientación de invierno
 
