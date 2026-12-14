@@ -20,6 +20,14 @@ const geodude: PokemonBuild = {
   moves: [{ kind: 'exact', value: 'Trampa Rocas', recommended: true }],
   note: 'Apoyo reutilizable: aprende Trampa Rocas por nivel al 12. Robustez no garantiza que pueda actuar en todos los combates.',
 };
+const starmie: PokemonBuild = {
+  name: 'Starmie',
+  iv: { PS: unknown, Ataque: unknown, Defensa: unknown, 'Ataque Especial': { kind: 'exact', value: 31, recommended: true }, 'Defensa Especial': unknown, Velocidad: { kind: 'exact', value: 31, recommended: true } },
+  ev: { PS: unknown, Ataque: unknown, Defensa: unknown, 'Ataque Especial': { kind: 'exact', value: 252, recommended: true }, 'Defensa Especial': unknown, Velocidad: { kind: 'exact', value: 252, recommended: true } },
+  nature: { kind: 'allowed', values: ['Modesta', 'Miedosa'], recommended: true }, ability: unknown, item: unknown,
+  moves: [{ kind: 'exact', value: 'Rayo Burbuja', recommended: true }],
+  note: 'Inicio: conserva Rayo Burbuja aprendido por Staryu al 18. Los demás movimientos dependen de la preparación disponible.',
+};
 const makeGuide = (slug: string, title: string, sections: readonly GuideSection[], footer: readonly GuideBlock[]): GuideDefinition => ({
   title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: `/compendio/pve/speedrun/${slug}`, subtitle: title,
   contents: sections.map(({ id, blocks }) => ({ id, title: blocks[0].kind === 'heading' ? blocks[0].runs[0].text : id })), sections, footer,
@@ -37,12 +45,14 @@ const preparation = makeGuide('preparacion', 'Prepara el secundario', [
   ]),
   section('nivel', 'Respeta el límite de nivel', [
     paragraph('limite', 'El límite de obediencia cambia con las medallas de la región y aparece en la tarjeta de entrenador. En Kanto comienza en nivel 20: no es el límite de toda la aventura. Prepara un Pokémon que pueda participar en el tramo inicial y sigue el aumento del límite al avanzar.'),
+    paragraph('experiencia', 'Al alcanzar el límite, el Pokémon almacena la experiencia. Según soporte de PokeMMO, cuando aumenta el límite, derrotar al siguiente Pokémon permite recibir la experiencia guardada.'),
   ]),
 ], [sources('fuentes-preparacion', [
   { title: 'The GTL System', href: 'https://support.pokemmo.com/knowledgebase/article/the-gtl-system', contribution: 'Requisitos oficiales para comprar y publicar en el mercado.' },
   { title: 'Mail System', href: 'https://support.pokemmo.com/knowledgebase/article/mail-system', contribution: 'Envío de Pokémon y correo entre personajes.' },
   { title: 'Level Caps and Obedience', href: 'https://pokemmo.wiki/guides/pokemmo-level-caps-and-obedience', contribution: 'Tabla comunitaria de límites por región y medallas.' },
   { title: 'Send helppp', href: 'https://forums.pokemmo.com/index.php?/topic/126812-send-helppp/', contribution: 'Indicación del equipo de moderación sobre el límite en la tarjeta de entrenador.' },
+  { title: 'No Level Item 4 Elite Four', href: 'https://forums.pokemmo.com/index.php?/topic/124646-no-level-item-4-elite-four/', contribution: 'Respuesta de soporte de 2020 sobre la experiencia almacenada al llegar al límite.' },
 ])]);
 
 const team = makeGuide('equipo', 'Elige y prepara el equipo', [
@@ -62,7 +72,10 @@ const team = makeGuide('equipo', 'Elige y prepara el equipo', [
 
 const regions = makeGuide('regiones', 'Ideas para cada región', [
   section('kanto', 'Kanto: empieza con un plan', [
-    paragraph('kanto-starmie', 'Starmie es una primera recomendación para Kanto: una propuesta comunitaria combina Surf, Rayo, Psíquico y Rayo Hielo como cobertura. Prepara sus movimientos y adapta la cobertura al avance del personaje, en lugar de asumir que la configuración final está disponible al empezar.'),
+    paragraph('kanto-starmie', 'Starmie es una primera recomendación para Kanto. Para el inicio, puedes preparar un Staryu que haya aprendido Rayo Burbuja al nivel 18 y conservar ese movimiento al evolucionarlo con Piedra Agua. Revisa el nivel y los movimientos del ejemplar preparado antes de llevarlo al secundario.'),
+    { kind: 'builds', id: 'starmie-inicial', builds: [starmie] },
+    paragraph('kanto-cobertura', 'Como cobertura de referencia para más adelante, una propuesta comunitaria combina Surf, Rayo, Psíquico y Rayo Hielo. Las fichas comunitarias recogen compatibilidad con máquinas para Staryu y Starmie: si ya dispones de las correspondientes, puedes preparar alternativas, pero no necesitas contar con los cuatro movimientos al nivel 20.'),
+    { kind: 'tip', id: 'surf-campo', tone: 'info', title: 'Surf en combate y fuera de él', runs: text('Usar Surf como ataque no es lo mismo que desplazarse sobre el agua: en Kanto necesitas la Medalla Alma para utilizarlo fuera de combate.') },
   ]),
   section('otras-regiones', 'Alternativas y precedentes', [
     paragraph('precedentes', 'Un jugador relató un recorrido preparado con Nidoking en Johto, Shiftry en Hoenn, Pinsir y después Blaziken en Sinnoh, y Archeops en Teselia. Son precedentes de una partida, no una lista de requisitos ni una garantía para todas las rutas.'),
@@ -71,6 +84,10 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
   ]),
 ], [sources('fuentes-regiones', [
   { title: 'Recommended team to finish Kanto storyline fast', href: 'https://www.reddit.com/r/pokemmo/comments/nf359z/recommended_team_to_finish_kanto_storyline_fast/', contribution: 'Recomendación comunitaria de cobertura para Starmie.' },
+  { title: 'Staryu', href: 'https://mmobreeder.com/pokemon/staryu', contribution: 'Evolución y aprendizaje por nivel de Staryu.' },
+  { title: 'Staryu en PikaMMO', href: 'https://www.pikammo.fr/Pokemmo/en/pokedex/staryu', contribution: 'Compatibilidad comunitaria de movimientos por máquina.' },
+  { title: 'Starmie en PikaMMO', href: 'https://www.pikammo.fr/Pokemmo/en/pokedex/starmie', contribution: 'Compatibilidad comunitaria de movimientos por máquina.' },
+  { title: 'Surf', href: 'https://pokemmo.fandom.com/wiki/Surf', contribution: 'Referencia comunitaria sobre la medalla necesaria para usar Surf fuera de combate en Kanto.' },
   { title: 'Speedrun to beat all 5 regions', href: 'https://www.reddit.com/r/pokemmo/comments/1cuw53o/speedrun_to_beat_all_5_regions/', contribution: 'Testimonio comunitario de atacantes empleados por región.' },
   { title: 'Gyarados', href: 'https://mmobreeder.com/pokemon/gyarados', contribution: 'Habilidades y niveles de aprendizaje de Gyarados.' },
   { title: 'Porygon y Porygon-Z', href: 'https://mmobreeder.com/pokemon/porygon', contribution: 'Aprendizaje de Triataque de Porygon.' },
