@@ -10,7 +10,7 @@
     },
     "search-console": {
       "command": "./tmp/search-console-mcp/venv/bin/mcp-search-console",
-      "enabled": false,
+      "enabled": true,
       "env": {
         "BROWSER": "/usr/bin/flatpak run com.google.Chrome %s &",
         "GSC_OAUTH_CLIENT_SECRETS_FILE": "${HOME}/.config/gsc/client_secrets.json",
