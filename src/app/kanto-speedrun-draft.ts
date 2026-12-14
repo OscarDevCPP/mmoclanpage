@@ -2,9 +2,12 @@ import type { GuideBlock, GuideSection } from './guide-content';
 
 // Contenido en preparación: no está conectado al catálogo ni a rutas públicas.
 const plain = (text: string) => [{ text, marks: [] }];
+const marked = (text: string) => text.split('**').map((part, index) => ({
+  text: part, marks: index % 2 ? [{ kind: 'strong' as const }] : [],
+}));
 const steps = (id: string, values: readonly string[]): GuideBlock => ({
   kind: 'list', id, ordered: true,
-  items: values.map((value, index) => ({ id: `${id}-${index + 1}`, runs: plain(value) })),
+  items: values.map((value, index) => ({ id: `${id}-${index + 1}`, runs: marked(value) })),
 });
 const section = (id: string, title: string, blocks: readonly GuideBlock[]): GuideSection => ({
   id,
@@ -28,6 +31,13 @@ export const kantoFirstSections: readonly GuideSection[] = [
       'Sal hacia el este y habla con el ayudante del profesor en la salida hacia la Ruta 3 para recibir las zapatillas. Continúa por la ruta hasta el Centro Pokémon junto al Monte Moon.',
     ]),
   ]),
+  section('monte-moon', 'Monte Moon', [
+    steps('pasos-moon', [
+      'Entra en el **Monte Moon** junto al Centro Pokémon de la Ruta 4. Recorre la planta de entrada hasta la escalera situada al noroeste y baja.',
+      'Continúa al este en el pasaje y baja de nuevo. Sigue la galería hasta el científico que custodia los fósiles; derrótalo y elige uno.',
+      'Sube las dos escaleras que hay después de los fósiles para salir a la Ruta 4.',
+    ]),
+  ]),
   section('celeste', 'Ciudad Celeste y la casa de Bill', [
     steps('pasos-celeste', [
       'Desde la salida oriental del Monte Moon, sigue la Ruta 4 hacia Ciudad Celeste.',
@@ -48,7 +58,89 @@ export const kantoFirstSections: readonly GuideSection[] = [
   ]),
 ];
 
+// Los tramos siguientes también permanecen fuera del catálogo hasta completar sus apoyos visuales.
+export const kantoLaterSections: readonly GuideSection[] = [
+  section('tunel-roca', 'De Ciudad Carmín a Pueblo Lavanda', [
+    steps('pasos-tunel', [
+      'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
+      'Usa Destello para iluminar la cueva. Desde la entrada avanza hacia el este y después al sur; sigue el camino hacia el sureste hasta bajar por la escalera.',
+      'En el sótano continúa al suroeste, luego al norte y al noreste. Sigue el camino hacia el oeste y sube por la escalera del noroeste.',
+      'En la planta superior avanza hacia el sur y después al este; busca la escalera del noreste y baja de nuevo.',
+      'En el sótano avanza hacia el oeste, después hacia el norte y el oeste, y sube la escalera al norte. En la planta superior sigue hacia el sur y el oeste hasta la salida sur.',
+      'Sigue la Ruta 10 al sur hasta Pueblo Lavanda y continúa al oeste por la Ruta 8. Usa el paso subterráneo para llegar a la Ruta 7 y entra en Ciudad Azulona.',
+    ]),
+  ]),
+  section('azulona-rocket', 'Ciudad Azulona y el escondite Rocket', [
+    steps('pasos-azulona', [
+      'Habla con la anciana de la residencia, al oeste del Centro Pokémon, y recibe el té para los guardias de Ciudad Azafrán.',
+      'Ve al sur de la ciudad, corta el árbol y entra en el gimnasio. Derrota a Erika para conseguir la cuarta medalla.',
+      'Entra en el casino y derrota al Rocket que vigila el cartel. Examina el cartel y baja por la escalera descubierta.',
+      'Baja por las escaleras del noreste y después por las del oeste. Avanza al sur, luego al noroeste y al sur hasta el panel que apunta hacia abajo.',
+      'En la zona de paneles, toma sucesivamente los que apuntan **norte, oeste y este**. Camina dos pasos al oeste, tres al sur, tres al oeste, dos al sur y dos al este. Sigue al este y baja la escalera.',
+      'Avanza al norte, derrota al Rocket y recoge la **llave del ascensor**. Sube por la escalera del sureste. Usa los dos paneles que apuntan al norte y sube por la escalera del noreste.',
+      'Toma el primer panel y después el que apunta al norte; continúa hasta el noroeste. Usa el primer panel hacia el este, el panel hacia el sur situado más al este y el panel hacia el oeste.',
+      'Usa el panel hacia el oeste situado más al sur; después toma los paneles este, sur —el situado más al este— y oeste. Camina tres pasos al este, dos al sur y uno al oeste; pisa el panel hacia el este y sube la escalera.',
+      'Ve al noroeste y después al sureste para bajar la escalera. Entra al ascensor, baja al **sótano 4** y derrota a Giovanni. Recoge el Scope Silph y sal del escondite.',
+    ]),
+  ]),
+  section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
+    steps('pasos-torre', [
+      'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon.',
+      'Sube por las escaleras y vence a tu rival. Continúa hasta el fantasma junto a la escalera: con el Scope Silph podrás identificarlo y combatirlo.',
+      'Sube, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
+      'Ve al oeste de Ciudad Azulona, a la Ruta 16, y usa la Poké Flauta frente a Snorlax para despejar el paso. Cruza la entrada y sigue al sur por la Ruta 17; en la Ruta 18 continúa al este hasta Ciudad Fucsia.',
+    ]),
+  ]),
+  section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
+    steps('pasos-fucsia', [
+      'Entra en el gimnasio de Ciudad Fucsia. Avanza al sureste y después al norte hasta el extremo noreste; desde la esquina camina cinco pasos al oeste, ocho al sur y siete al oeste. Continúa dos pasos al sur y cinco al este hasta Koga. Derrótalo para habilitar Surf fuera de combate.',
+      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari al norte. Desde la zona central ve al noreste; cruza la primera zona hacia el norte y el oeste, y continúa hacia el sur hasta la zona de la casa secreta.',
+      'Si te falta Fuerza, recoge los dientes de oro y entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia. Si te falta Surf, entra en la casa secreta y habla con el hombre para recibirlo.',
+      'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
+    ]),
+  ]),
+  section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
+    steps('pasos-silph', [
+      'Con el té, pasa por una de las casetas que llevan a Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
+      'Toma el ascensor al quinto piso. Desde el ascensor ve al oeste y después al sur; pisa el teletransportador y vuelve a pisarlo. Camina al este para recoger la tarjeta magnética.',
+      'Regresa al ascensor y sube al **tercer piso**. Abre la puerta con la tarjeta y pisa el teletransportador junto a la mesa, a la izquierda. Después de combatir contra tu rival, toma el teletransportador del sureste.',
+      'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
+      'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
+    ]),
+  ]),
+  section('canela-mansion', 'Isla Canela y la llave secreta', [
+    steps('pasos-canela', [
+      'Vuelve a Pueblo Paleta y usa Surf al sur por la Ruta 21 hasta Isla Canela.',
+      'Entra en la Mansión Pokémon, al oeste del gimnasio. Ve al noroeste y acciona la estatua. Sube por la escalera del oeste y vuelve a subir; después baja la escalera y acciona la estatua.',
+      'Avanza al sur, sigue al noreste y luego al noroeste hasta subir una escalera. Acciona la estatua de esa planta y encuentra al científico junto al borde. Déjate caer por el lado occidental del hueco y baja por la escalera hasta el sótano.',
+      'En el sótano avanza al oeste y acciona la estatua. Ve al noreste y acciona la siguiente estatua; continúa al oeste hasta recoger la llave secreta.',
+      'Para salir, vuelve al noreste y acciona la estatua. Baja unos pasos y ve al suroeste para accionar la otra; continúa al sureste, sube la escalera y sal por el sureste.',
+      'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
+    ]),
+  ]),
+  section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
+    steps('pasos-victoria', [
+      'Vuelve a Ciudad Verde y entra en el gimnasio. Sigue los paneles hasta Giovanni y derrótalo para conseguir la octava medalla.',
+      'Sal por el oeste a la Ruta 22, combate contra tu rival y continúa hacia el control de medallas. Avanza por la Ruta 23 y usa Surf donde el camino cruza el agua.',
+      'Entra en Calle Victoria y usa Fuerza en la primera roca: empújala una casilla al sur, cinco al este, dos al norte, siete al este, dos al norte, una al este y una al sur.',
+      'Desde la roca avanza al noreste hasta la piedra donde hay una Restauración Todo oculta. Regresa a la roca y empújala dos casillas al oeste y una al norte. Ve al noroeste y sube la escalera.',
+      'Baja la siguiente escalera y desplaza tres casillas al oeste la roca del noreste. Continúa al noroeste y sube. Con la siguiente roca, empuja una casilla al sur, dos al oeste, una al sur y dos al oeste.',
+      'Avanza al sureste y después al norte y noreste hasta subir otra escalera. Empuja la roca dos casillas al norte, 22 al oeste, una al sur, cuatro al oeste, tres al sur y una al este.',
+      'Continúa hasta la roca situada junto al agujero y empújala dentro. Déjate caer tras ella y empújala 19 casillas al oeste. Vuelve al este, sube las escaleras y sigue hasta la salida.',
+      'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
+    ]),
+  ]),
+  section('liga', 'La Liga Pokémon', [
+    steps('pasos-liga', [
+      'Entra en la Liga y vence sucesivamente a Lorelei, Bruno, Agatha y Lance.',
+      'Enfréntate a tu rival y derrótalo como campeón para completar el recorrido.',
+    ]),
+  ]),
+];
+
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
+  { title: 'Saffron, team rockett, how to get to 11f', href: 'https://www.reddit.com/r/pokemmo/comments/144nqz2/saffron_team_rockett_how_to_get_to_11f/', contribution: 'Indicación comunitaria del portal del tercer piso de Silph; consulta mediante resultado indexado.', consulted: '2026-12-14' },
+  { title: 'How to get to Giovanni in Silph Co.?', href: 'https://www.supercheats.com/gameboyadvance/questions/pokemonfirered/381281/how-to-get-to-giovanni-in-silp.htm', contribution: 'Referencia de Rojo Fuego para localizar la puerta y el portal junto a la mesa.', consulted: '2026-12-14' },
   { title: 'Kanto Complete Walkthrough', href: 'https://seviichamp.blogspot.com/2022/12/pokemmo-farm-guide-walkthrough-kanto.html', contribution: 'Copia de la guía comunitaria de MightyBoxer: secuencia de la historia y ubicaciones.', consulted: '2026-12-14' },
 ];
