@@ -10,6 +10,7 @@ import { RaidTurns } from './raid-turns';
 import { PokemonBuildCard } from './pokemon-build';
 import type { GuideDefinition, GuideHeadingRole, GuideNoteTone, HeadingAdornment } from './guide-content';
 import type { InlineRun } from './guide-content';
+import type { ChapterNavigation } from './guide-routing';
 
 export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, height: number, headerBottom: number) {
   const gap = 8;
@@ -38,6 +39,7 @@ export class GuidePage {
     return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
   }
   readonly guide = input.required<GuideDefinition>();
+  protected readonly chapterNavigation = inject(ActivatedRoute).snapshot.data['chapterNavigation'] as ChapterNavigation | undefined;
   readonly openTerm = signal<string | null>(null);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

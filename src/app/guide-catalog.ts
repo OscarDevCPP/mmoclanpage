@@ -1,4 +1,5 @@
 import { RAID_INTRO, raidCatalogEntry } from './raid-catalog';
+import type { GuideCatalogEntry } from './guide-routing';
 
 /** Public guide destinations and the table of contents shared by both indexes. */
 export const GUIDE_CATALOG = {
@@ -120,7 +121,7 @@ export const GUIDE_CATALOG = {
   virizion: raidCatalogEntry('virizion'),
 } as const;
 
-export const GUIDES = Object.values(GUIDE_CATALOG);
+export const GUIDES: readonly GuideCatalogEntry[] = Object.values(GUIDE_CATALOG);
 export const GUIDE_CATEGORIES = [...new Set(GUIDES.map(guide => guide.category))].map(category => ({
   id: category.toLowerCase(), name: category, guides: GUIDES.filter(guide => guide.category === category),
 }));

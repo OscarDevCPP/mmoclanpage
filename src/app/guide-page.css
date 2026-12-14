@@ -83,3 +83,8 @@
 .guide .item-cards .inline-item-icon:not([hidden]) { width: clamp(40px, 4vw, 48px); height: clamp(40px, 4vw, 48px); }
 .item-card-name { font-size: .95rem; font-weight: 700; line-height: 1.25; }
 .item-card-effect { font-size: .875rem; line-height: 1.35; }
+
+.chapter-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-block-start: 1px solid var(--muted); margin-block: 2rem; padding-block-start: 1rem; }
+.chapter-navigation a { display: flex; flex-direction: column; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.chapter-navigation .chapter-next { margin-inline-start: auto; text-align: end; }
+.chapter-navigation span { font-size: .85em; }

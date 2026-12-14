@@ -16,6 +16,12 @@
     </section>
   }
   @if (guide().footer; as footer) { <footer id="fuentes"><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: footer }" /></footer> }
+  @if (chapterNavigation; as navigation) {
+    <nav class="chapter-navigation" aria-label="Navegación entre capítulos">
+      @if (navigation.previous; as previous) { <a [routerLink]="previous.path"><span>Anterior</span><strong>{{ previous.title }}</strong></a> }
+      @if (navigation.next; as next) { <a class="chapter-next" [routerLink]="next.path"><span>Siguiente</span><strong>{{ next.title }}</strong></a> }
+    </nav>
+  }
   <p class="guide-return"><a routerLink="/compendio" aria-label="Volver al Compendio">Volver</a></p>
 </article>
 <ng-template #renderBlocks let-blocks>
