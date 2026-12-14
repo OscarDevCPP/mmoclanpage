@@ -17,23 +17,16 @@
         "GSC_ALLOW_DESTRUCTIVE": "false",
         "MCP_TRANSPORT": "stdio"
       },
-      "exposure": "hidden",
+      "exposure": "codemode",
       "toolExposure": {
-        "get_capabilities": "codemode",
-        "list_properties": "codemode",
-        "get_site_details": "codemode",
-        "get_search_analytics": "codemode",
-        "get_performance_overview": "codemode",
-        "compare_search_periods": "codemode",
-        "get_search_by_page_query": "codemode",
-        "get_advanced_search_analytics": "codemode",
-        "get_ai_performance": "codemode",
-        "diagnose_traffic_drop": "codemode",
-        "inspect_url_enhanced": "codemode",
-        "batch_url_inspection": "codemode",
-        "check_indexing_issues": "codemode",
-        "get_sitemaps": "codemode",
-        "list_sitemaps_enhanced": "codemode"
+        "add_site": "hidden",
+        "delete_site": "hidden",
+        "get_sitemap_details": "hidden",
+        "submit_sitemap": "hidden",
+        "delete_sitemap": "hidden",
+        "manage_sitemaps": "hidden",
+        "get_creator_info": "hidden",
+        "reauthenticate": "hidden"
       }
     }
   }
