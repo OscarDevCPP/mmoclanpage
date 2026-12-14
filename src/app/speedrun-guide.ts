@@ -95,9 +95,16 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
   { title: 'Team to beat all 5 regions', href: 'https://www.reddit.com/r/pokemmo/comments/1smsyav/whats_the_best_team_to_beat_all_5_regions_asap/', contribution: 'Propuesta comunitaria de Gyarados con Intimidación y Danza Dragón.' },
 ])]);
 
+// Las fuentes pertenecen a la guía completa, no se repiten por capítulo.
+const allSources = [preparation, team, regions].flatMap(guide => guide.footer ?? [])
+  .flatMap(block => block.kind === 'sources' ? block.sources : []);
+const chapters = [preparation, team, regions].map((guide, index) => ({
+  ...guide, footer: index === 2 ? [sources('fuentes-speedrun', allSources)] : undefined,
+}));
+
 @Component({ selector: 'app-speedrun-preparation', imports: [GuidePage], template: '<app-guide-page [guide]="guide" [chapterContents]="chapters" />' })
-export class SpeedrunPreparation { readonly guide = preparation; readonly chapters = [preparation, team, regions]; }
+export class SpeedrunPreparation { readonly guide = chapters[0]; readonly chapters = chapters; }
 @Component({ selector: 'app-speedrun-team', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
-export class SpeedrunTeam { readonly guide = team; }
+export class SpeedrunTeam { readonly guide = chapters[1]; }
 @Component({ selector: 'app-speedrun-regions', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
-export class SpeedrunRegions { readonly guide = regions; }
+export class SpeedrunRegions { readonly guide = chapters[2]; }

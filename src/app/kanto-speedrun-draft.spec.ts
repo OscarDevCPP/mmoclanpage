@@ -26,10 +26,10 @@ describe('Borrador de capítulos de Kanto', () => {
       expect(image.caption).toContain('B1F');
     });
     expect(tunnel?.blocks.some(block => block.id === 'tunel-mapas-plantas')).toBe(false);
-    const sources = kantoFirstSources.filter(source => source.href.startsWith('https://poketrainervault.com/') && source.title.startsWith('Túnel Roca'));
+    const sources = kantoFirstSources.filter(source => source.href.startsWith('https://poketrainervault.com/') && source.title.startsWith('Mapas de ubicaciones'));
     expect(sources).toHaveLength(1);
-    expect(sources[0].href).toBe('https://poketrainervault.com/fire-red-leaf-green/guides/locations/rock-tunnel/');
-    expect(sources[0].contribution).toContain('1F y B1F');
+    expect(sources[0].href).toBe('https://poketrainervault.com/fire-red-leaf-green/guides/locations/');
+    expect(sources[0].contribution).toContain('Planos de las mazmorras');
     expect(sources[0].contribution).toContain('14 de diciembre de 2026');
     const steps = tunnel?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-tunel');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos del Túnel Roca');
@@ -47,8 +47,8 @@ describe('Borrador de capítulos de Kanto', () => {
     ]);
     for (const image of images) {
       expect(image.alt).toContain('flecha');
-      expect(image.caption).toContain('Guide Strats');
-      expect(image.caption).toContain('14 de diciembre de 2026');
+      expect(image.caption).not.toContain('Guide Strats');
+      expect(image.caption).not.toContain('14 de diciembre de 2026');
     }
   });
 });

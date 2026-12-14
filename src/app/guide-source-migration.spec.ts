@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
@@ -66,6 +66,30 @@ describe('Migración de fuentes del Compendio', () => {
           expect(link.contains(contribution)).toBe(false);
           expect(link.getAttribute('target')).toBe('_blank');
           expect(link.getAttribute('rel')?.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+        }
+      }
+    }
+  }, 20000);
+
+  it('presenta una única sección de fuentes al final de cada guía Speedrun', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    for (const paths of [
+      ['/compendio/pve/speedrun/preparacion', '/compendio/pve/speedrun/equipo', '/compendio/pve/speedrun/regiones'],
+      ['/compendio/pve/speedrun-kanto', '/compendio/pve/speedrun-kanto/lavanda-azulona', '/compendio/pve/speedrun-kanto/fucsia-azafran', '/compendio/pve/speedrun-kanto/canela-liga'],
+    ]) {
+      for (const [index, path] of paths.entries()) {
+        await harness.navigateByUrl(path + (index === paths.length - 1 ? '#fuentes' : ''));
+        const page = harness.routeNativeElement!;
+        const footers = page.querySelectorAll('footer#fuentes');
+        expect(footers).toHaveLength(index === paths.length - 1 ? 1 : 0);
+        if (footers.length) {
+          expect(footers[0].querySelectorAll('h2')).toHaveLength(1);
+          expect(footers[0].querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
+          const links = Array.from(footers[0].querySelectorAll('li > a')).map(a => a.getAttribute('href'));
+          expect(links.length).toBeGreaterThan(0);
+          expect(new Set(links).size).toBe(links.length);
+          expect(TestBed.inject(Router).url).toBe(path + '#fuentes');
         }
       }
     }

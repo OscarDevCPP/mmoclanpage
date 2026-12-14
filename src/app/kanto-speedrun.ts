@@ -6,14 +6,12 @@ import type { GuideDefinition } from './guide-content';
 
 const guide = (index: number): GuideDefinition => {
   const chapter = kantoChapterDrafts[index];
-  const topics = [[], ['Túnel Roca', 'Escondite Rocket'], ['Silph Co.', 'Saffron,', 'How to get to Giovanni'], ['Mansión Pokémon', 'Calle Victoria', 'Victory Road']][index];
-  const sources = kantoFirstSources.filter(source => source.title === 'Le Guide de Kanto' || source.title === 'Kanto Complete Walkthrough' || topics.some(topic => source.title.startsWith(topic)));
   return {
     title: GUIDE_CATALOG.speedrunKanto.title, category: 'PvE', path: index === 0 ? '/compendio/pve/speedrun-kanto' : `/compendio/pve/speedrun-kanto/${chapter.slug}`,
     subtitle: chapter.title,
     sections: chapter.sections,
     contents: chapter.sections.map(section => ({ id: section.id, title: section.blocks[0].kind === 'heading' ? section.blocks[0].runs[0].text : section.id })),
-    footer: [{ kind: 'sources', id: 'fuentes-kanto', sources }],
+    footer: index === kantoChapterDrafts.length - 1 ? [{ kind: 'sources', id: 'fuentes-kanto', sources: kantoFirstSources }] : undefined,
   };
 };
 

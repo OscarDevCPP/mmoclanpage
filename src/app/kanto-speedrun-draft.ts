@@ -85,7 +85,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Usa el panel hacia el oeste situado más al sur; después toma los paneles este, sur —el situado más al este— y oeste. Camina tres pasos al este, dos al sur y uno al oeste; pisa el panel hacia el este y sube la escalera.',
       'Ve al noroeste y después al sureste para bajar la escalera. Entra al ascensor, baja al **sótano 4** y derrota a Giovanni. Recoge el Scope Silph y sal del escondite.',
     ]),
-    { kind: 'image', id: 'rocket-paneles', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-paneles.webp', width: 788, height: 345, layout: 'wide', alt: 'Paneles de desplazamiento con las marcas 1 y 2, respectivamente hacia el oeste y hacia el este.', caption: 'En el laberinto, los números identifican dos paneles consecutivos: primero el 1 y después el 2. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026.' },
+    { kind: 'image', id: 'rocket-paneles', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-paneles.webp', width: 788, height: 345, layout: 'wide', alt: 'Paneles de desplazamiento con las marcas 1 y 2, respectivamente hacia el oeste y hacia el este.', caption: 'En el laberinto, los números identifican dos paneles consecutivos: primero el 1 y después el 2.' },
   ]),
   section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
     steps('pasos-torre', [
@@ -114,15 +114,15 @@ export const kantoLaterSections: readonly GuideSection[] = [
     { kind: 'image', id: 'silph-quinto-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
       src: 'compendio/speedrun-kanto/silph-5-portal.webp', width: 420, height: 230, layout: 'wide',
       alt: 'Quinto piso de Silph: una flecha señala desde el pasillo al portal marcado con un círculo.',
-      caption: 'Quinto piso, paso 1: baja por el pasillo y pisa el portal señalado; vuelve a pisarlo para regresar. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+      caption: 'Quinto piso, paso 1: baja por el pasillo y pisa el portal señalado; vuelve a pisarlo para regresar.' },
     { kind: 'image', id: 'silph-quinto-corredor', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
       src: 'compendio/speedrun-kanto/silph-5-corredor.webp', width: 440, height: 150, layout: 'wide',
       alt: 'Desde el portal del quinto piso, una flecha apunta a la derecha por el corredor de plantas.',
-      caption: 'Quinto piso, paso 2: al volver al portal, sigue la flecha hacia el este para recoger la tarjeta. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha de la fuente.' },
+      caption: 'Quinto piso, paso 2: al volver al portal, sigue la flecha hacia el este para recoger la tarjeta.' },
     { kind: 'image', id: 'silph-tercer-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
       src: 'compendio/speedrun-kanto/silph-3-portal.webp', width: 430, height: 220, layout: 'wide',
       alt: 'Tercer piso de Silph: una flecha rodea la mesa y señala el portal del rincón inferior izquierdo.',
-      caption: 'Tercer piso: tras abrir la puerta con la tarjeta, sigue la flecha al portal junto a la mesa para llegar al rival. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
+      caption: 'Tercer piso: tras abrir la puerta con la tarjeta, sigue la flecha al portal junto a la mesa para llegar al rival.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
@@ -133,7 +133,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Para salir, vuelve al noreste y acciona la estatua. Baja unos pasos y ve al suroeste para accionar la otra; continúa al sureste, sube la escalera y sal por el sureste.',
       'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
     ]),
-    { kind: 'image', id: 'mansion-borde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion-borde.webp', width: 672, height: 672, layout: 'wide', alt: 'Dos bordes en el suelo de la Mansión Pokémon, el de la izquierda más ancho que el de la derecha.', caption: 'Al llegar al borde de la planta superior, déjate caer por el hueco occidental, indicado por la flecha. Mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026; flecha añadida.' },
+    { kind: 'image', id: 'mansion-borde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion-borde.webp', width: 672, height: 672, layout: 'wide', alt: 'Dos bordes en el suelo de la Mansión Pokémon, el de la izquierda más ancho que el de la derecha.', caption: 'Al llegar al borde de la planta superior, déjate caer por el hueco occidental, indicado por la flecha.' },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -145,7 +145,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Ve hasta el extremo este y empuja la roca situada junto al agujero dentro de él. Déjate caer detrás y empújala al oeste hasta el pulsador. Sube a la plataforma cercana, ve al este por el paso abierto y sube la escalera; después continúa al norte, baja la siguiente y sal al este.',
       'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
     ]),
-    { kind: 'image', id: 'victoria-agujero', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria-agujero.webp', width: 750, height: 660, layout: 'wide', alt: 'Una roca junto a un agujero en Calle Victoria; se ven escaleras y dos personajes del mapa de Rojo Fuego.', caption: 'Empuja la roca del extremo inferior izquierdo al agujero señalado por la flecha y cae detrás. Recorte del mapa de Rojo Fuego de Poké Trainer Vault, capturado el 14 de diciembre de 2026; flecha añadida y personajes del mapa original.' },
+    { kind: 'image', id: 'victoria-agujero', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria-agujero.webp', width: 750, height: 660, layout: 'wide', alt: 'Una roca junto a un agujero en Calle Victoria; se ven escaleras y dos personajes del mapa de Rojo Fuego.', caption: 'Empuja la roca del extremo inferior izquierdo al agujero señalado por la flecha y cae detrás.' },
   ]),
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [
@@ -165,13 +165,11 @@ export const kantoChapterDrafts = [
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
-  { title: 'Túnel Roca: mapas por planta', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/rock-tunnel/', contribution: 'Mapas completos de Rojo Fuego 1F y B1F de Poké Trainer Vault, capturados el 14 de diciembre de 2026; números añadidos.', consulted: '2026-12-14' },
+  { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
-  { title: 'Escondite Rocket: paneles', href: 'https://static.guidestrats.com/images/04/16989/02-take-these-two-arrow-pads-first-pokemon-frlg-screenshot.jpg', contribution: 'Captura de Rojo Fuego de Guide Strats usada para reconocer los paneles numerados.', consulted: '2026-12-14' },
-  { title: 'Mansión Pokémon: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Pok_mon_Mansion_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer el borde occidental.', consulted: '2026-12-14' },
-  { title: 'Calle Victoria: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Victory_Road_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer la roca y el agujero.', consulted: '2026-12-14' },
+  { title: 'How To Get the Lift Key', href: 'https://guidestrats.com/pokemon-frlg-lift-key/', contribution: 'Recorrido de Rojo Fuego de Guide Strats, por ReOcelot, para el escondite Rocket; captura obtenida el 14 de diciembre de 2026.', consulted: '2026-12-14' },
   { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
-  { title: 'Silph Co.: portal, tarjeta y puerta', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/', contribution: 'Capturas de Rojo Fuego de Guide Strats, por ReOcelot, usadas para los recortes de los pisos quinto y tercero.', consulted: '2026-12-14' },
+  { title: 'Silph Co.: portal, tarjeta y puerta', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/', contribution: 'Capturas del recorrido de Rojo Fuego de Guide Strats, por ReOcelot, obtenidas el 14 de diciembre de 2026; incluye marcas de la fuente y añadidas.', consulted: '2026-12-14' },
   { title: 'How to get to Giovanni in Silph Co.?', href: 'https://www.supercheats.com/gameboyadvance/questions/pokemonfirered/381281/how-to-get-to-giovanni-in-silp.htm', contribution: 'Referencia de Rojo Fuego para localizar la puerta y el portal junto a la mesa.', consulted: '2026-12-14' },
   { title: 'Kanto Complete Walkthrough', href: 'https://seviichamp.blogspot.com/2022/12/pokemmo-farm-guide-walkthrough-kanto.html', contribution: 'Copia de la guía comunitaria de MightyBoxer: secuencia de la historia y ubicaciones.', consulted: '2026-12-14' },
 ];
