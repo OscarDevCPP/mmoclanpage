@@ -35,7 +35,7 @@ describe('SeoService', () => {
     expect(document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toBe('Segunda');
     expect(content('og:title')).toBe('Dos');
     expect(content('og:description')).toBe('Segunda');
-    expect(content('og:url')).toBe('https://blacktalon.socamaru.site/two');
+    expect(content('og:url')).toBe('https://blacktalon.socamaru.site/two/');
     expect(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(content('og:url'));
     expect(content('og:type')).toBe('website');
     expect(content('og:image')).toBe(DEFAULT_SOCIAL_IMAGE.url);

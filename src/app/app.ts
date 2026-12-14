@@ -33,7 +33,7 @@ export class App {
     if (restoreFocus) this.document.getElementById('navigation-toggle')?.focus();
   }
   private readonly router = inject(Router);
-  get currentPath(): string { return this.router.url.split(/[?#]/)[0]; }
+  get currentPath(): string { return this.router.url.split(/[?#]/)[0].replace(/\/+$/, '') || '/'; }
   readonly theme = signal<Theme>('system');
   private media: MediaQueryList | null = null;
   private readonly systemDark = signal(false);
