@@ -76,5 +76,9 @@ describe('Borrador de capítulos de Kanto', () => {
     const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     expect(text).toContain('usa Fuerza');
     expect(text).toContain('una casilla abajo, cinco a la derecha');
+    for (const value of ['roca 3', 'roca 5', 'paso 6', 'roca 7', 'escalera 9', 'escalera 10', 'salida 11', 'solo el recorrido de cada roca']) expect(text).toContain(value);
+    const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f']);
+    expect(images.every(image => image.alt && image.caption)).toBe(true);
   });
 });
