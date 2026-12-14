@@ -75,7 +75,14 @@ describe('Borrador de capítulos de Kanto', () => {
     if (!list || list.kind !== 'list') throw new Error('Faltan pasos de Calle Victoria');
     const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     expect(text).toContain('usa Fuerza');
-    expect(text).toContain('una casilla abajo, cinco a la derecha');
+    const detail = section?.blocks.find(block => block.kind === 'disclosure' && block.id === 'victoria-empujes-texto');
+    if (!detail || detail.kind !== 'disclosure') throw new Error('Faltan empujes en texto');
+    const listDetail = detail.blocks.find(block => block.kind === 'list');
+    if (!listDetail || listDetail.kind !== 'list') throw new Error('Falta la lista de empujes');
+    const detailText = listDetail.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    expect(detailText).toContain('una casilla abajo, cinco a la derecha');
+    expect(detailText).toContain('veintidós a la izquierda');
+    expect(text).not.toContain('veintidós a la izquierda');
     for (const value of ['roca 3', 'roca 5', 'paso 6', 'roca 7', 'escalera 9', 'escalera 10', 'salida 11', 'solo el recorrido de cada roca']) expect(text).toContain(value);
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f', 'gimnasio-verde']);
@@ -147,5 +154,15 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(textFor('azafran-silph', 'pasos-silph')).toContain('sal de esa baldosa y vuelve a pisarla');
     expect(textFor('verde-victoria', 'pasos-victoria')).toContain('Pisa los paneles 1 y 2');
     expect(kantoFirstSources.filter(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
+  });
+  it('ilustra Bosque Verde y explica el túnel opcional de Diglett', () => {
+    const forest = kantoFirstSections.find(section => section.id === 'bosque-plateada');
+    expect(forest?.blocks.some(block => block.kind === 'image' && block.id === 'bosque-verde')).toBe(true);
+    const tunnel = kantoLaterSections.find(section => section.id === 'tunel-roca');
+    const list = tunnel?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-tunel');
+    if (!list || list.kind !== 'list') throw new Error('Faltan pasos del túnel');
+    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    expect(text).toContain('sigue el único túnel');
+    expect(text).toContain('Si necesitas la MO Destello');
   });
 });

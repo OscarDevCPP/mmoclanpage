@@ -26,10 +26,11 @@ export const kantoFirstSections: readonly GuideSection[] = [
   ]),
   section('bosque-plateada', 'Bosque Verde y Ciudad Plateada', [
     steps('pasos-plateada', [
-      'Atraviesa el Bosque Verde y sal por el norte. Sigue la Ruta 2 hasta Ciudad Plateada.',
+      'Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.',
       'Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.',
       'Sal hacia el este y habla con el ayudante del profesor en la salida hacia la Ruta 3 para recibir las zapatillas. Continúa por la ruta hasta el Centro Pokémon junto al Monte Moon.',
     ]),
+    { kind: 'image', id: 'bosque-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/bosque-verde-plano.webp', width: 864, height: 1104, layout: 'wide', alt: 'Plano completo del Bosque Verde con la entrada 1, los giros 2 y 3 y la salida 4.', caption: 'Sigue la línea desde la entrada 1 hasta la salida 4.' },
   ]),
   section('monte-moon', 'Monte Moon', [
     steps('pasos-moon', [
@@ -69,7 +70,7 @@ export const kantoFirstSections: readonly GuideSection[] = [
 export const kantoLaterSections: readonly GuideSection[] = [
   section('tunel-roca', 'De Ciudad Carmín a Pueblo Lavanda', [
     steps('pasos-tunel', [
-      'Si necesitas la MO Destello, desde Ciudad Carmín cruza la Cueva Diglett y ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
+      'Si necesitas la MO Destello, desde Ciudad Carmín entra en la Cueva Diglett, baja por la escalera, sigue el único túnel y sube por la escalera del otro extremo. Ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
       'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
       'Usa Destello para iluminar la cueva. Desde la entrada norte en 1F baja por la conexión 1 a B1F.',
       'Desde la conexión 1 en B1F sube por la conexión 2 a 1F.',
@@ -87,16 +88,16 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Entra en el casino y derrota al Rocket que vigila el cartel. Examina el cartel y baja por la escalera descubierta.',
       'En B1F baja por la escalera B a B2F y después por C a B3F. Las mismas letras señalan cada extremo de las escaleras.',
       'En B3F pisa los paneles 1, 2, 3 y 4 en ese orden. La línea corta de cada número señala el panel que eliges pisar; los rombos blancos indican dónde te detienes. Los demás giros de los paneles son automáticos.',
-      'Desde la parada de 2, rodea el tabique por el corredor superior para llegar a 3. Desde la parada de 4 camina dos pasos a la izquierda, tres abajo, tres a la izquierda y dos abajo; el segundo paso a la derecha pisa el panel 5.',
+      'Desde la parada de 2, rodea el tabique por el corredor superior para llegar a 3. Desde el rombo de 4 sigue la línea azul por las esquinas hasta pisar el panel 5.',
       'Desde la parada de 5 sigue el rodeo azul hasta la escalera D y baja a B4F. En el ala K derrota al Rocket y recoge del suelo la **llave del ascensor**. Vuelve a B3F por D.',
       'En B3F rodea el tabique desde D para llegar al panel 6; después vuelve a pisar el panel 2 y regresa por C a B2F.',
       'En B2F pisa 1, 2, 3, 4, 5 y 6. El panel 1 es el superior del par junto a la entrada; el 6 es el inferior de su par. Rodea por el pasillo del borde izquierdo para llegar a 7.',
       'Pisa 7 y repite 4 y 5. Después pisa 8 —el superior del par que incluye 6— y, desde la parada, pisa 9. Sigue el rodeo azul hacia la escalera E y sube a B1F.',
-      'En B1F ve al noroeste y después al sureste; vuelve a bajar a B2F por la misma escalera E. Entra en el ascensor F, elige **sótano 4** y dirígete a la sala G. Derrota a Giovanni, recoge el Scope Silph y sal del escondite.',
+      'En B1F vuelve a bajar a B2F por la misma escalera E. Entra en el ascensor F, elige **sótano 4** y dirígete a la sala G. Derrota a Giovanni, recoge el Scope Silph y sal del escondite.',
     ]),
     { kind: 'image', id: 'rocket-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b1-plano.webp', width: 448, height: 556, layout: 'wide', alt: 'Plano completo de B1F del escondite Rocket: entrada A y escaleras B y E.', caption: 'B1F: entra por A, baja por B y, después del recorrido por B2F, sube y vuelve a bajar por E.' },
     { kind: 'image', id: 'rocket-b2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b2-plano.webp', width: 520, height: 376, layout: 'wide', alt: 'Plano completo de B2F del escondite Rocket: paneles elegidos del 1 al 9, rombos de parada, escaleras B, C y E y ascensor F.', caption: 'B2F: pisa 1–7, repite 4 y 5 y continúa por 8 y 9. El trazo azul muestra el rodeo desde la última parada hacia E; los rombos son paradas.' },
-    { kind: 'image', id: 'rocket-b3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b3-plano.webp', width: 352, height: 448, layout: 'wide', alt: 'Plano completo de B3F del escondite Rocket: escaleras C y D, paneles elegidos 1 a 6 y rombos de parada.', caption: 'B3F: pisa 1–5 y sigue el rodeo azul hacia D. Al regresar, pisa 6 y después de nuevo 2 antes de volver a C.' },
+    { kind: 'image', id: 'rocket-b3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b3-plano.webp', width: 352, height: 448, layout: 'wide', alt: 'Plano completo de B3F del escondite Rocket: escaleras C y D, paneles elegidos 1 a 6 y rombos de parada.', caption: 'B3F: desde la parada de 4 sigue el trazo azul hasta el panel 5; desde su parada sigue el otro rodeo hacia D. Al regresar, pisa 6 y después de nuevo 2 antes de volver a C.' },
     { kind: 'image', id: 'rocket-b4f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b4-plano.webp', width: 384, height: 432, layout: 'wide', alt: 'Plano completo de B4F del escondite Rocket: escalera D, ala de la llave K, ascensor F y sala final G.', caption: 'B4F: consigue la llave en el ala K y vuelve por D. Más tarde llega en el ascensor F y continúa a la sala G.' },
   ]),
   section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
@@ -164,13 +165,21 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Vuelve a Ciudad Verde y entra en el gimnasio. Pisa los paneles 1 y 2; rodea el tabique para llegar a 3 y pisa después 4. Sigue el corredor azul hasta 5 y desde su parada continúa por el corredor hasta Giovanni. Derrótalo para conseguir la octava medalla.',
       'Sal por el oeste a la Ruta 22, combate contra tu rival y continúa hacia el control de medallas. Avanza por la Ruta 23 y usa Surf donde el camino cruza el agua.',
       'Entra en Calle Victoria y usa Fuerza. En los planos, las flechas amarillas indican solo el recorrido de cada roca hasta el rombo blanco; colócate detrás de ella para empujarla en el sentido de cada tramo.',
-      'En 1F lleva la roca 1 al pulsador: empújala una casilla abajo, cinco a la derecha, dos arriba, siete a la derecha, dos arriba, una a la derecha y una abajo. Sube a la pasarela, cruza el paso abierto 2 y toma la escalera 2 a 2F.',
-      'En 2F lleva la roca 3 al pulsador de la izquierda: una casilla abajo, dos a la izquierda, una abajo y dos a la izquierda. Sube a la plataforma, cruza el paso abierto 4 y toma la escalera 4 a 3F.',
-      'En 3F lleva la roca 5 al pulsador: dos casillas arriba, veintidós a la izquierda, una abajo, cuatro a la izquierda, tres abajo y una a la derecha. Vuelve hacia la zona donde estaba la roca, sube a la plataforma y cruza el paso 6. Baja por los peldaños del terreno sin cambiar de planta.',
-      'Empuja la roca 7 una casilla a la derecha, al agujero, y cae detrás. En 2F lleva esa roca, marcada con 8, al pulsador; sube a la plataforma y cruza el paso abierto hacia la escalera 9.',
+      'En 1F lleva la roca 1 al pulsador siguiendo las flechas. Sube a la pasarela, cruza el paso abierto 2 y toma la escalera 2 a 2F.',
+      'En 2F lleva la roca 3 al pulsador de la izquierda siguiendo las flechas. Sube a la plataforma, cruza el paso abierto 4 y toma la escalera 4 a 3F.',
+      'En 3F lleva la roca 5 al pulsador siguiendo las flechas. Vuelve hacia la zona donde estaba la roca, sube a la plataforma y cruza el paso 6. Baja por los peldaños del terreno sin cambiar de planta.',
+      'Empuja la roca 7 al agujero y cae detrás. En 2F lleva esa roca, marcada con 8, al pulsador; sube a la plataforma y cruza el paso abierto hacia la escalera 9.',
       'Sube por 9 a 3F y, en el mismo recinto, baja por la escalera 10 a 2F. Sigue el corredor hasta la salida 11.',
       'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
     ]),
+    { kind: 'disclosure', id: 'victoria-empujes-texto', title: 'Ver los empujes de las rocas en texto', blocks: [
+      steps('victoria-empujes-detalle', [
+        'Roca 1: una casilla abajo, cinco a la derecha, dos arriba, siete a la derecha, dos arriba, una a la derecha y una abajo.',
+        'Roca 3: una casilla abajo, dos a la izquierda, una abajo y dos a la izquierda.',
+        'Roca 5: dos casillas arriba, veintidós a la izquierda, una abajo, cuatro a la izquierda, tres abajo y una a la derecha.',
+        'Roca 7: empújala una casilla a la derecha para que caiga por el agujero. Cae detrás y empuja la roca 8 en línea recta hacia la izquierda hasta el pulsador.',
+      ]),
+    ] },
     { kind: 'image', id: 'victoria-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria1-plano.webp', width: 768, height: 352, layout: 'wide', alt: 'Plano completo de Calle Victoria 1F: recorrido de la roca 1 al pulsador y paso y escalera 2.', caption: '1F: la flecha amarilla muestra el recorrido de la roca 1 hasta el pulsador, marcado con un rombo; cruza el paso y toma la escalera 2.' },
     { kind: 'image', id: 'victoria-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria2-plano.webp', width: 848, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 2F: escaleras 2, 4, 9 y 10; roca 3, llegada 7, roca 8, pulsadores y salida 11.', caption: '2F: lleva las rocas 3 y 8 a sus respectivos pulsadores; 7 indica dónde caes, no la posición de la roca. Las flechas representan solo rocas.' },
     { kind: 'image', id: 'victoria-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria3-plano.webp', width: 736, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 3F: escaleras 4, 9 y 10, roca 5 y su pulsador, paso 6 y roca y agujero 7.', caption: '3F: empuja 5 hasta el pulsador, cruza 6 y empuja 7 al agujero. Las flechas representan solo rocas.' },
@@ -195,7 +204,7 @@ export const kantoChapterDrafts = [
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
-  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín.', consulted: '2026-12-14' },
+  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín.', consulted: '2026-12-14' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
