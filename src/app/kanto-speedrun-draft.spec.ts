@@ -59,4 +59,22 @@ describe('Borrador de capítulos de Kanto', () => {
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     for (const label of ['portal 1', 'tarjeta magnética en 2', 'puerta 3', 'portal 4', 'portal 5', 'piso 11', 'Sabrina']) expect(text).toContain(label);
   });
+  it('identifica las cuatro plantas y el orden de interruptores de la Mansión', () => {
+    const mansion = kantoLaterSections.find(section => section.id === 'canela-mansion');
+    const images = mansion?.blocks.filter(block => block.kind === 'image') ?? [];
+    expect(images.map(image => image.id)).toEqual(['mansion-1f', 'mansion-2f', 'mansion-3f', 'mansion-b1f']);
+    const list = mansion?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-canela');
+    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de la Mansión');
+    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    for (const label of ['hueco ancho de la izquierda', 'estatua 9', 'estatua 10', 'llave secreta en 11', '10 y luego 9', 'sal de la mansión por 12']) expect(text).toContain(label);
+  });
+
+  it('conserva Fuerza y el primer empuje de la roca de Calle Victoria', () => {
+    const section = kantoLaterSections.find(item => item.id === 'verde-victoria');
+    const list = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-victoria');
+    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de Calle Victoria');
+    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    expect(text).toContain('usa Fuerza');
+    expect(text).toContain('una casilla abajo, cinco a la derecha');
+  });
 });
