@@ -24,6 +24,7 @@ export interface GuideCatalogEntry {
   readonly loadComponent: NonNullable<Route['loadComponent']>;
   readonly chapters?: readonly GuideChapter[];
   readonly chapterRoot?: string;
+  readonly firstChapterAtRoot?: boolean;
 }
 
 /** One catalog entry, with an explicit static route for every chapter. */
@@ -34,6 +35,7 @@ export function chapteredGuide(options: {
   readonly path: string;
   readonly subtitle: string;
   readonly description?: string;
+  readonly firstChapterAtRoot?: boolean;
   readonly chapters: readonly [GuideChapter, ...GuideChapter[]];
 }): GuideCatalogEntry {
   const { chapters, path, ...metadata } = options;
@@ -41,7 +43,7 @@ export function chapteredGuide(options: {
       chapters.some(chapter => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(chapter.slug))) {
     throw new Error('Chapter guide paths and slugs must be unique, stable URL segments');
   }
-  const contents = chapters.map(chapter => ({ id: chapter.slug, title: chapter.title, path: `${path}/${chapter.slug}` }));
+  const contents = chapters.map((chapter, index) => ({ id: chapter.slug, title: chapter.title, path: options.firstChapterAtRoot && index === 0 ? path : `${path}/${chapter.slug}` }));
   return { ...metadata, path: contents[0].path, loadComponent: chapters[0].loadComponent, chapterRoot: path, chapters, contents };
 }
 
@@ -51,7 +53,7 @@ export function guideRoutes(guides: readonly GuideCatalogEntry[]): Routes {
     if (!guide.chapters || !guide.chapterRoot) {
       return [{ path: guide.path.slice(1), title: `${guide.title} · El Compendio · Black Talon`, data: { description }, loadComponent: guide.loadComponent }];
     }
-    const chapters = guide.chapters.map(chapter => ({ title: chapter.title, path: `${guide.chapterRoot}/${chapter.slug}` }));
+    const chapters = guide.chapters.map((chapter, index) => ({ title: chapter.title, path: guide.firstChapterAtRoot && index === 0 ? guide.chapterRoot! : `${guide.chapterRoot}/${chapter.slug}` }));
     return guide.chapters.map((chapter, index) => ({
       path: chapters[index].path.slice(1),
       title: `${chapter.title} · ${guide.title} · El Compendio · Black Talon`,

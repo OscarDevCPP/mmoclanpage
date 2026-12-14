@@ -92,6 +92,16 @@ export const GUIDE_CATALOG = {
       { id: 'ruta', title: 'Ruta por regiones' },
     ],
   },
+  speedrunKanto: chapteredGuide({
+    topicsId: 'speedrun-kanto-topics', title: 'SPEEDRUN DE KANTO', category: 'PvE',
+    path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto hasta vencer al campeón.',
+    chapters: [
+      { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
+      { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },
+      { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterThree) },
+      { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFour) },
+    ],
+  }),
   speedrun: chapteredGuide({
     topicsId: 'speedrun-general-topics', title: 'SPEEDRUN: PREPARA TU AVENTURA', category: 'PvE',
     path: '/compendio/pve/speedrun', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
