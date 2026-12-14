@@ -52,7 +52,7 @@ describe('Borrador de capítulos de Kanto', () => {
   it('sitúa cinco plantas de Silph con sus portales junto a los pasos', () => {
     const silph = kantoLaterSections.find(section => section.id === 'azafran-silph');
     const images = silph?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(image => image.id)).toEqual(['silph-5f', 'silph-9f', 'silph-3f', 'silph-7f', 'silph-11f']);
+    expect(images.map(image => image.id)).toEqual(['silph-5f', 'silph-9f', 'silph-3f', 'silph-7f', 'silph-11f', 'gimnasio-azafran']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
     const steps = silph?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-silph');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Silph');
@@ -78,7 +78,7 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(text).toContain('una casilla abajo, cinco a la derecha');
     for (const value of ['roca 3', 'roca 5', 'paso 6', 'roca 7', 'escalera 9', 'escalera 10', 'salida 11', 'solo el recorrido de cada roca']) expect(text).toContain(value);
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f']);
+    expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f', 'gimnasio-verde']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
   });
   it('conserva los paneles y conexiones del escondite Rocket', () => {
@@ -128,12 +128,24 @@ describe('Borrador de capítulos de Kanto', () => {
   it('conserva las tres transiciones y los dos objetivos de Safari', () => {
     const section = kantoLaterSections.find(item => item.id === 'fucsia-safari');
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(block => block.id)).toEqual(['safari-centro', 'safari-este', 'safari-norte', 'safari-oeste']);
+    expect(images.map(block => block.id)).toEqual(['safari-centro', 'safari-este', 'safari-norte', 'safari-oeste', 'gimnasio-fucsia']);
     expect(images.every(block => block.alt && block.caption)).toBe(true);
     const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-fucsia');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Safari');
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     for (const part of ['paso 3', 'dientes de oro en 4', 'casa secreta 5', 'ya conocen Surf o Fuerza']) expect(text).toContain(part);
     expect(kantoFirstSources.filter(source => source.href === 'https://www.poketools.com/firered/kanto-safari-zone')).toHaveLength(1);
+  });
+  it('identifica los gimnasios sin mezclar rutas ni eliminar el retorno de Sabrina', () => {
+    const textFor = (id: string, listId: string) => {
+      const section = kantoLaterSections.find(item => item.id === id);
+      const list = section?.blocks.find(block => block.kind === 'list' && block.id === listId);
+      if (!list || list.kind !== 'list') throw new Error('Faltan pasos de gimnasio');
+      return list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    };
+    expect(textFor('fucsia-safari', 'pasos-fucsia')).toContain('línea del 1 al 7');
+    expect(textFor('azafran-silph', 'pasos-silph')).toContain('sal de esa baldosa y vuelve a pisarla');
+    expect(textFor('verde-victoria', 'pasos-victoria')).toContain('Pisa los paneles 1 y 2');
+    expect(kantoFirstSources.filter(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
   });
 });

@@ -117,7 +117,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
     steps('pasos-fucsia', [
-      'Entra en el gimnasio de Ciudad Fucsia. Avanza al sureste y después al norte hasta el extremo noreste; desde la esquina camina cinco pasos al oeste, ocho al sur y siete al oeste. Continúa dos pasos al sur y cinco al este hasta Koga. Derrótalo para habilitar Surf fuera de combate.',
+      'Entra en el gimnasio de Ciudad Fucsia y sigue la línea del 1 al 7. El 7 te deja frente a Koga. Derrótalo para habilitar Surf fuera de combate.',
       'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari. En Centro bordea el estanque por el lado de la caseta y cruza a Este por 1. Allí rodea el seto por la franja inferior, cruza los peldaños de los dos terraplenes y rodea el superior por su extremo hasta la salida 2.',
       'En Norte, cruza las lomas por los peldaños y sigue la franja de hierba por encima de los estanques; bordéalos por la arena de su lado izquierdo hasta el paso 3. En Oeste, recoge los dientes de oro en 4 si te falta Fuerza; si te falta Surf, usa la franja abierta sobre el terraplén hasta la casa secreta 5 y habla con el hombre dentro para recibirlo. Si recogiste los dientes, entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia.',
       'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
@@ -126,6 +126,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
     { kind: 'image', id: 'safari-este', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-east-plano.webp', width: 864, height: 560, layout: 'wide', alt: 'Plano completo de Safari Este con entrada 1 y salida 2 hacia Norte.', caption: 'Este: desde 1 rodea el seto por debajo y usa los peldaños para alcanzar 2.' },
     { kind: 'image', id: 'safari-norte', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-north-plano.webp', width: 912, height: 640, layout: 'wide', alt: 'Plano completo de Safari Norte con entrada 2 y paso izquierdo 3 hacia Oeste.', caption: 'Norte: desde 2 cruza las lomas y rodea los estanques por fuera hasta el paso izquierdo 3.' },
     { kind: 'image', id: 'safari-oeste', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-west-plano.webp', width: 768, height: 576, layout: 'wide', alt: 'Plano completo de Safari Oeste con entrada 3, dientes de oro 4 y puerta de la casa secreta 5.', caption: 'Oeste: recoge 4 si necesitas Fuerza y entra en 5 si necesitas Surf.' },
+    { kind: 'image', id: 'gimnasio-fucsia', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-fuchsia-plano.webp', width: 240, height: 356, layout: 'wide', alt: 'Plano completo del gimnasio de Fucsia con la línea de entrada y giros numerados del 1 al 7.', caption: 'Desde la entrada, sigue la línea por 1–7 hasta quedar frente a Koga.' },
   ]),
   section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
     steps('pasos-silph', [
@@ -134,13 +135,14 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Regresa al ascensor y baja al **tercer piso**. Abre la puerta 3 con la tarjeta y pisa el portal 4 para llegar al séptimo piso.',
       'Después de combatir contra tu rival, pisa el portal 5 para llegar al piso 11.',
       'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
-      'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
+      'En el gimnasio de Sabrina, pisa los teletransportadores 1, 2, 3 y 4. Aparecerás sobre el 5: sal de esa baldosa y vuelve a pisarla. Después pisa 6 y derrota a Sabrina para conseguir su medalla.',
     ]),
     { kind: 'image', id: 'silph-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph5-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 5F: portal 1 y ubicación de la tarjeta 2 en el corredor inferior.', caption: '5F: pisa 1, vuelve desde 9F por 1 y recoge la tarjeta en 2.' },
     { kind: 'image', id: 'silph-9f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph9-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 9F con el portal 1 en el borde inferior, junto a la mesa.', caption: '9F: vuelve a pisar el portal 1 para regresar a 5F.' },
     { kind: 'image', id: 'silph-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph3-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 3F con puerta 3 a la derecha de la sala central y portal 4 junto a la mesa.', caption: '3F: abre la puerta 3 y pisa el portal 4.' },
     { kind: 'image', id: 'silph-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph7-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 7F: portal de llegada 4 y portal de salida 5 en la sala superior izquierda.', caption: '7F: llegas por 4; tras el combate, pisa 5.' },
     { kind: 'image', id: 'silph-11f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph11-plano.webp', width: 272, height: 320, layout: 'wide', alt: 'Plano completo de Silph 11F con portal de llegada 5 a la izquierda del despacho.', caption: '11F: llegas por 5; continúa al despacho.' },
+    { kind: 'image', id: 'gimnasio-azafran', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-saffron-plano.webp', width: 464, height: 388, layout: 'wide', alt: 'Plano completo del gimnasio de Azafrán con seis teletransportadores numerados: el 5 es la llegada del 4.', caption: 'Pisa 1–4; sal del 5 y vuelve a pisarlo, y después pisa 6.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
@@ -159,7 +161,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
-      'Vuelve a Ciudad Verde y entra en el gimnasio. Sigue los paneles hasta Giovanni y derrótalo para conseguir la octava medalla.',
+      'Vuelve a Ciudad Verde y entra en el gimnasio. Pisa los paneles 1 y 2; rodea el tabique para llegar a 3 y pisa después 4. Sigue el corredor azul hasta 5 y desde su parada continúa por el corredor hasta Giovanni. Derrótalo para conseguir la octava medalla.',
       'Sal por el oeste a la Ruta 22, combate contra tu rival y continúa hacia el control de medallas. Avanza por la Ruta 23 y usa Surf donde el camino cruza el agua.',
       'Entra en Calle Victoria y usa Fuerza. En los planos, las flechas amarillas indican solo el recorrido de cada roca hasta el rombo blanco; colócate detrás de ella para empujarla en el sentido de cada tramo.',
       'En 1F lleva la roca 1 al pulsador: empújala una casilla abajo, cinco a la derecha, dos arriba, siete a la derecha, dos arriba, una a la derecha y una abajo. Sube a la pasarela, cruza el paso abierto 2 y toma la escalera 2 a 2F.',
@@ -172,6 +174,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
     { kind: 'image', id: 'victoria-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria1-plano.webp', width: 768, height: 352, layout: 'wide', alt: 'Plano completo de Calle Victoria 1F: recorrido de la roca 1 al pulsador y paso y escalera 2.', caption: '1F: la flecha amarilla muestra el recorrido de la roca 1 hasta el pulsador, marcado con un rombo; cruza el paso y toma la escalera 2.' },
     { kind: 'image', id: 'victoria-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria2-plano.webp', width: 848, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 2F: escaleras 2, 4, 9 y 10; roca 3, llegada 7, roca 8, pulsadores y salida 11.', caption: '2F: lleva las rocas 3 y 8 a sus respectivos pulsadores; 7 indica dónde caes, no la posición de la roca. Las flechas representan solo rocas.' },
     { kind: 'image', id: 'victoria-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria3-plano.webp', width: 736, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 3F: escaleras 4, 9 y 10, roca 5 y su pulsador, paso 6 y roca y agujero 7.', caption: '3F: empuja 5 hasta el pulsador, cruza 6 y empuja 7 al agujero. Las flechas representan solo rocas.' },
+    { kind: 'image', id: 'gimnasio-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-viridian-plano.webp', width: 320, height: 372, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Verde con paneles 1–5, paradas en rombos y corredores azules.', caption: 'Pisa los paneles 1–5; los rombos señalan paradas y las líneas azules, corredores a pie.' },
   ]),
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [
@@ -192,7 +195,7 @@ export const kantoChapterDrafts = [
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
-  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: escondite Rocket de Jaromaru y gimnasio de Carmín de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas en Rocket.', consulted: '2026-12-14' },
+  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín.', consulted: '2026-12-14' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
