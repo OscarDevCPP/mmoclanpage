@@ -64,23 +64,21 @@ export const kantoLaterSections: readonly GuideSection[] = [
     steps('pasos-tunel', [
       'Si necesitas la MO Destello, desde Ciudad Carmín cruza la Cueva Diglett y ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
       'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
-      'Usa Destello para iluminar la cueva. Desde la entrada norte en 1F avanza hacia el este y después al sur; sigue el camino hacia el sureste hasta bajar por la conexión 1 a B1F.',
-      'Desde la conexión 1 en B1F continúa al suroeste, luego al norte y al noreste. Sigue el camino hacia el oeste y sube por la conexión 2 del noroeste a 1F.',
+      'Usa Destello para iluminar la cueva. Desde la entrada norte en 1F avanza hacia el este y después al sur; sigue el camino hasta bajar por la conexión 1 a B1F.',
+      'Desde la conexión 1 en B1F continúa al suroeste, luego al norte y al noreste. Sigue el camino hacia el oeste y sube por la conexión 2 a 1F.',
       'Desde la conexión 2 en 1F avanza hacia el sur y después al este; busca la conexión 3 del noreste y baja de nuevo a B1F.',
       'Desde la conexión 3 en B1F avanza hacia el oeste, después hacia el norte y el oeste, y sube por la conexión 4 al norte a 1F. Desde la conexión 4 en 1F sigue hacia el sur y el oeste hasta la salida sur.',
       'Sigue la Ruta 10 al sur hasta Pueblo Lavanda y continúa al oeste por la Ruta 8. Usa el paso subterráneo para llegar a la Ruta 7 y entra en Ciudad Azulona.',
     ]),
     { kind: 'paragraph', id: 'tunel-mapas-plantas', runs: [
       { text: 'Para ubicar las escaleras en el terreno, consulta los mapas de Rojo Fuego de Poké Trainer Vault: ', marks: [] },
-      { text: 'planta 1F', marks: [{ kind: 'link', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_1F.webp' }] },
+      { text: 'planta 1F', marks: [{ kind: 'link', href: 'compendio/speedrun-kanto/tunel-mapa-1f.webp' }] },
       { text: ' y ', marks: [] },
-      { text: 'sótano B1F', marks: [{ kind: 'link', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_B1F.webp' }] },
-      { text: '. Los recortes siguientes muestran el extremo de salida de cada conexión; los pasos indican desde cuál se llega y en qué planta se reaparece.', marks: [] },
+      { text: 'sótano B1F', marks: [{ kind: 'link', href: 'compendio/speedrun-kanto/tunel-mapa-b1f.webp' }] },
+      { text: '. Los números emparejan cada escalera entre plantas. Abre cada plano desde estos enlaces para ampliarlo; las marcas aparecen también abajo.', marks: [] },
     ] },
-    { kind: 'image', id: 'tunel-escaleras', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-1.webp', width: 300, height: 300, layout: 'wide', alt: 'Primera escalera del Túnel Roca: una flecha avanza por el corredor hacia la escalera rodeada por un círculo.', caption: 'Conexión 1: desde la entrada norte de 1F, baja por esta escalera y reaparece en B1F. La flecha señala la aproximación. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
-    { kind: 'image', id: 'tunel-escalera-2', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-2.webp', width: 400, height: 300, layout: 'wide', alt: 'Segunda escalera del Túnel Roca: una flecha apunta hacia la escalera rodeada por un círculo.', caption: 'Conexión 2: desde la conexión 1 en B1F, llega a esta escalera y sube a 1F. La flecha señala la aproximación. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
-    { kind: 'image', id: 'tunel-escalera-3', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-3.webp', width: 400, height: 300, layout: 'wide', alt: 'Tercera escalera del Túnel Roca: una flecha apunta a la derecha hacia la escalera rodeada por un círculo.', caption: 'Conexión 3: desde la conexión 2 en 1F, llega a esta escalera y baja a B1F. La flecha señala la aproximación. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida.' },
-    { kind: 'image', id: 'tunel-escalera-4', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-escalera-4.webp', width: 400, height: 300, layout: 'wide', alt: 'Cuarta escalera del Túnel Roca: una flecha señala hacia arriba y a la izquierda, hasta la escalera rodeada por un círculo.', caption: 'Conexión 4: desde la conexión 3 en B1F, sube por esta escalera a 1F; desde allí sigue el camino hasta la salida sur. La flecha señala la aproximación. Recorte de Rojo Fuego de Guide Strats, capturado el 14 de diciembre de 2026; flecha añadida. El personaje junto al jugador pertenece a la captura original.' },
+    { kind: 'image', id: 'tunel-mapa-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-mapa-1f.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Túnel Roca 1F: entrada al norte, salida al sur y escaleras numeradas del 1 al 4.', caption: 'Planta 1F: entra por el norte y sigue las conexiones 1, 2, 3 y 4 hasta la salida sur. Mapa de Poké Trainer Vault, capturado el 14 de diciembre de 2026; números añadidos.' },
+    { kind: 'image', id: 'tunel-mapa-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-mapa-b1f.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Túnel Roca B1F con escaleras numeradas del 1 al 4, correspondientes a las de 1F.', caption: 'Sótano B1F: cada número señala la escalera conectada con el mismo número de 1F. Mapa de Poké Trainer Vault, capturado el 14 de diciembre de 2026; números añadidos.' },
   ]),
   section('azulona-rocket', 'Ciudad Azulona y el escondite Rocket', [
     steps('pasos-azulona', [
@@ -174,8 +172,10 @@ export const kantoChapterDrafts = [
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
-  { title: 'Túnel Roca: mapas por planta', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/rock-tunnel/', contribution: 'Mapas de Rojo Fuego de Poké Trainer Vault para consultar la planta 1F y el sótano B1F.', consulted: '2026-12-14' },
-  { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Capturas de Rojo Fuego de Guide Strats, por ReOcelot, usadas para los cuatro recortes de escaleras.', consulted: '2026-12-14' },
+  { title: 'Túnel Roca: mapas por planta', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/rock-tunnel/', contribution: 'Mapas de Rojo Fuego de Poké Trainer Vault usados para los planos completos de 1F y B1F; números añadidos.', consulted: '2026-12-14' },
+  { title: 'Túnel Roca: mapa 1F', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_1F.webp', contribution: 'Recurso original de Poké Trainer Vault para el plano 1F.', consulted: '2026-12-14' },
+  { title: 'Túnel Roca: mapa B1F', href: 'https://poketrainervault.com/images/frlg/maps/Rock_Tunnel_B1F.webp', contribution: 'Recurso original de Poké Trainer Vault para el plano B1F.', consulted: '2026-12-14' },
+  { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
   { title: 'Escondite Rocket: paneles', href: 'https://static.guidestrats.com/images/04/16989/02-take-these-two-arrow-pads-first-pokemon-frlg-screenshot.jpg', contribution: 'Captura de Rojo Fuego de Guide Strats usada para reconocer los paneles numerados.', consulted: '2026-12-14' },
   { title: 'Mansión Pokémon: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Pok_mon_Mansion_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer el borde occidental.', consulted: '2026-12-14' },
   { title: 'Calle Victoria: tercera planta', href: 'https://poketrainervault.com/images/frlg/maps/Victory_Road_3F.webp', contribution: 'Mapa de Rojo Fuego para reconocer la roca y el agujero.', consulted: '2026-12-14' },
