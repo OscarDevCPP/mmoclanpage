@@ -7,6 +7,33 @@
     "playwright": {
       "command": "npx",
       "args": ["-y", "@playwright/mcp@0.0.86", "--browser", "chromium", "--headless", "--isolated"]
+    },
+    "search-console": {
+      "command": "./tmp/search-console-mcp/venv/bin/mcp-search-console",
+      "enabled": false,
+      "env": {
+        "GSC_ALLOW_WRITE": "false",
+        "GSC_ALLOW_DESTRUCTIVE": "false",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "exposure": "hidden",
+      "toolExposure": {
+        "get_capabilities": "codemode",
+        "list_properties": "codemode",
+        "get_site_details": "codemode",
+        "get_search_analytics": "codemode",
+        "get_performance_overview": "codemode",
+        "compare_search_periods": "codemode",
+        "get_search_by_page_query": "codemode",
+        "get_advanced_search_analytics": "codemode",
+        "get_ai_performance": "codemode",
+        "diagnose_traffic_drop": "codemode",
+        "inspect_url_enhanced": "codemode",
+        "batch_url_inspection": "codemode",
+        "check_indexing_issues": "codemode",
+        "get_sitemaps": "codemode",
+        "list_sitemaps_enhanced": "codemode"
+      }
     }
   }
 }
