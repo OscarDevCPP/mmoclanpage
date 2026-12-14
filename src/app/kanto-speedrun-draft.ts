@@ -75,9 +75,9 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Habla con la anciana de la residencia, al oeste del Centro Pokémon, y recibe el té para los guardias de Ciudad Azafrán.',
       'Ve al sur de la ciudad, corta el árbol y entra en el gimnasio. Derrota a Erika para conseguir la cuarta medalla.',
       'Entra en el casino y derrota al Rocket que vigila el cartel. Examina el cartel y baja por la escalera descubierta.',
-      'Baja por las escaleras del noreste y después por las del oeste. Avanza al sur, luego al noroeste y al sur hasta el panel que apunta hacia abajo.',
+      'Baja por las escaleras del noreste y después por las del oeste hasta el sótano 3. Avanza al sur, luego al noroeste y al sur hasta el panel que apunta hacia abajo.',
       'En la zona de paneles, toma sucesivamente los que apuntan **norte, oeste y este**. Camina dos pasos al oeste, tres al sur, tres al oeste, dos al sur y dos al este. Sigue al este y baja la escalera.',
-      'Avanza al norte, derrota al Rocket y recoge la **llave del ascensor**. Sube por la escalera del sureste. Usa los dos paneles que apuntan al norte y sube por la escalera del noreste.',
+      'En la zona del sótano 4 alcanzada por la escalera, avanza al norte, derrota al Rocket y recoge del suelo la **llave del ascensor**. Regresa por la escalera del sureste. Usa los dos paneles que apuntan al norte y sube por la escalera del noreste.',
       'Toma el primer panel y después el que apunta al norte; continúa hasta el noroeste. Usa el primer panel hacia el este, el panel hacia el sur situado más al este y el panel hacia el oeste.',
       'Usa el panel hacia el oeste situado más al sur; después toma los paneles este, sur —el situado más al este— y oeste. Camina tres pasos al este, dos al sur y uno al oeste; pisa el panel hacia el este y sube la escalera.',
       'Ve al noroeste y después al sureste para bajar la escalera. Entra al ascensor, baja al **sótano 4** y derrota a Giovanni. Recoge el Scope Silph y sal del escondite.',
@@ -88,7 +88,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon.',
       'Sube por las escaleras y vence a tu rival. Continúa hasta el fantasma junto a la escalera: con el Scope Silph podrás identificarlo y combatirlo.',
       'Sube, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
-      'Ve al oeste de Ciudad Azulona, a la Ruta 16, y usa la Poké Flauta frente a Snorlax para despejar el paso. Cruza la entrada y sigue al sur por la Ruta 17; en la Ruta 18 continúa al este hasta Ciudad Fucsia.',
+      'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
     ]),
   ]),
   section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
@@ -107,6 +107,14 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
       'Desde el primer teletransportador, usa sucesivamente los de las esquinas noroeste, suroeste, sureste, suroeste y suroeste. Derrota a Sabrina para conseguir su medalla.',
     ]),
+    { kind: 'image', id: 'silph-quinto-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
+      src: 'compendio/speedrun-kanto/silph-quinto-piso.svg', width: 720, height: 400, layout: 'wide',
+      alt: 'Esquema del quinto piso de Silph: corredor occidental, portal y tarjeta al este.',
+      caption: 'Quinto piso de Silph: pisa el portal dos veces y busca la tarjeta al este. Esquema propio sin escala, basado en el mapa de Rojo Fuego y la guía comunitaria de PokeMMO citados en las fuentes; consultados el 14 de diciembre de 2026.' },
+    { kind: 'image', id: 'silph-tercer-piso', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 },
+      src: 'compendio/speedrun-kanto/silph-tercer-piso.svg', width: 720, height: 440, layout: 'wide',
+      alt: 'Esquema del tercer piso: desde el ascensor, cruza las salas occidentales hasta el portal junto a una mesa.',
+      caption: 'Tercer piso de Silph: el portal junto a la mesa conduce al rival. Esquema propio sin escala basado en el mapa de Rojo Fuego y la indicación comunitaria de PokeMMO citados en las fuentes; consultados el 14 de diciembre de 2026.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
@@ -122,11 +130,10 @@ export const kantoLaterSections: readonly GuideSection[] = [
     steps('pasos-victoria', [
       'Vuelve a Ciudad Verde y entra en el gimnasio. Sigue los paneles hasta Giovanni y derrótalo para conseguir la octava medalla.',
       'Sal por el oeste a la Ruta 22, combate contra tu rival y continúa hacia el control de medallas. Avanza por la Ruta 23 y usa Surf donde el camino cruza el agua.',
-      'Entra en Calle Victoria y usa Fuerza en la primera roca: empújala una casilla al sur, cinco al este, dos al norte, siete al este, dos al norte, una al este y una al sur.',
-      'Desde la roca avanza al noreste hasta la piedra donde hay una Restauración Todo oculta. Regresa a la roca y empújala dos casillas al oeste y una al norte. Ve al noroeste y sube la escalera.',
-      'Baja la siguiente escalera y desplaza tres casillas al oeste la roca del noreste. Continúa al noroeste y sube. Con la siguiente roca, empuja una casilla al sur, dos al oeste, una al sur y dos al oeste.',
-      'Avanza al sureste y después al norte y noreste hasta subir otra escalera. Empuja la roca dos casillas al norte, 22 al oeste, una al sur, cuatro al oeste, tres al sur y una al este.',
-      'Continúa hasta la roca situada junto al agujero y empújala dentro. Déjate caer tras ella y empújala 19 casillas al oeste. Vuelve al este, sube las escaleras y sigue hasta la salida.',
+      'Entra en Calle Victoria y usa Fuerza para llevar la primera roca al pulsador blanco: desplázala hacia el este, el norte y de nuevo al este. Regresa al oeste y sube a la pasarela cuyo paso se ha abierto.',
+      'En la planta siguiente lleva la roca al pulsador blanco del suroeste. Sube a la plataforma y atraviesa el paso abierto.',
+      'Más adelante, desplaza otra roca por la sala hacia el norte, oeste, sur, oeste, sur y este, hasta el pulsador blanco. Continúa por la plataforma abierta hacia el extremo este.',
+      'Empuja la roca situada junto al agujero dentro de él y déjate caer detrás. Empújala al oeste hasta el pulsador; sube a la plataforma cercana y atraviesa el paso recién abierto hacia la salida.',
       'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
     ]),
   ]),
@@ -138,8 +145,19 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
 ];
 
+// Índice de trabajo: no registra rutas ni expone secciones pendientes.
+export const kantoChapterDrafts = [
+  { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', sections: kantoFirstSections },
+  { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', sections: kantoLaterSections.slice(0, 2) },
+  { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', sections: kantoLaterSections.slice(2, 5) },
+  { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', sections: kantoLaterSections.slice(5) },
+] as const;
+
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
+  { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
+  { title: 'Silph Co. 5F', href: 'https://poketrainervault.com/images/frlg/maps/Silph_Co__5F.webp', contribution: 'Mapa de Rojo Fuego usado como referencia geométrica para el esquema original del quinto piso.', consulted: '2026-12-14' },
+  { title: 'Silph Co. 3F', href: 'https://poketrainervault.com/images/frlg/maps/Silph_Co__3F.webp', contribution: 'Mapa de Rojo Fuego usado como referencia geométrica para el esquema original del tercer piso.', consulted: '2026-12-14' },
   { title: 'Saffron, team rockett, how to get to 11f', href: 'https://www.reddit.com/r/pokemmo/comments/144nqz2/saffron_team_rockett_how_to_get_to_11f/', contribution: 'Indicación comunitaria del portal del tercer piso de Silph; consulta mediante resultado indexado.', consulted: '2026-12-14' },
   { title: 'How to get to Giovanni in Silph Co.?', href: 'https://www.supercheats.com/gameboyadvance/questions/pokemonfirered/381281/how-to-get-to-giovanni-in-silp.htm', contribution: 'Referencia de Rojo Fuego para localizar la puerta y el portal junto a la mesa.', consulted: '2026-12-14' },
   { title: 'Kanto Complete Walkthrough', href: 'https://seviichamp.blogspot.com/2022/12/pokemmo-farm-guide-walkthrough-kanto.html', contribution: 'Copia de la guía comunitaria de MightyBoxer: secuencia de la historia y ubicaciones.', consulted: '2026-12-14' },
