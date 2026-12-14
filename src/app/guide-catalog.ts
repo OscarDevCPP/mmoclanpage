@@ -1,4 +1,5 @@
 import { RAID_INTRO, raidCatalogEntry } from './raid-catalog';
+import { chapteredGuide } from './guide-routing';
 import type { GuideCatalogEntry } from './guide-routing';
 
 /** Public guide destinations and the table of contents shared by both indexes. */
@@ -91,6 +92,15 @@ export const GUIDE_CATALOG = {
       { id: 'ruta', title: 'Ruta por regiones' },
     ],
   },
+  speedrun: chapteredGuide({
+    topicsId: 'speedrun-general-topics', title: 'SPEEDRUN: PREPARA TU AVENTURA', category: 'PvE',
+    path: '/compendio/pve/speedrun', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
+    chapters: [
+      { slug: 'preparacion', title: 'Prepara el secundario', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation) },
+      { slug: 'equipo', title: 'Elige y prepara el equipo', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunTeam) },
+      { slug: 'regiones', title: 'Ideas para cada región', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunRegions) },
+    ],
+  }),
   pve: {
     topicsId: 'pve-pillars-topics', loadComponent: () => import('./pve-pilares').then(m => m.PvePilares),
     title: 'LOS SEIS PILARES, FARMEO DE GYMS (AVANZADO)', category: 'PvE', path: '/compendio/pve/seis-pilares',
