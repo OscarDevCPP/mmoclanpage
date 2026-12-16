@@ -53,9 +53,8 @@ describe('Borrador de capítulos de Kanto', () => {
     const images = silph?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['silph-5f', 'silph-9f', 'silph-3f', 'silph-7f', 'silph-11f', 'gimnasio-azafran']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
-    const steps = silph?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-silph');
-    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Silph');
-    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = silph?.blocks.filter(block => block.kind === 'list') ?? [];
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const label of ['portal 1', 'tarjeta magnética en 2', 'puerta 3', 'portal 4', 'portal 5', 'piso 11', 'Sabrina']) expect(text).toContain(label);
   });
   it('identifica las cuatro plantas y el orden de interruptores de la Mansión', () => {
@@ -125,20 +124,18 @@ describe('Borrador de capítulos de Kanto', () => {
   it('representa las siete plantas de la Torre y la escalera central', () => {
     const section = kantoLaterSections.find(item => item.id === 'torre-flauta');
     expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['tower-1f', 'tower-2f', 'tower-3f', 'tower-4f', 'tower-5f', 'tower-6f', 'tower-7f']);
-    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-torre');
-    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de la Torre');
-    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const part of ['escalera central 6', 'Scope Silph', 'señor Fuji', 'Poké Flauta']) expect(text).toContain(part);
   });
 
   it('conserva las tres transiciones y los dos objetivos de Safari', () => {
     const section = kantoLaterSections.find(item => item.id === 'fucsia-safari');
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(block => block.id)).toEqual(['safari-centro', 'safari-este', 'safari-norte', 'safari-oeste', 'gimnasio-fucsia']);
+    expect(images.map(block => block.id)).toEqual(['gimnasio-fucsia', 'safari-centro', 'safari-este', 'safari-norte', 'safari-oeste']);
     expect(images.every(block => block.alt && block.caption)).toBe(true);
-    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-fucsia');
-    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Safari');
-    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const part of ['paso 3', 'dientes de oro en 4', 'casa secreta 5', 'ya conocen Surf o Fuerza']) expect(text).toContain(part);
     expect(kantoFirstSources.filter(source => source.href === 'https://www.poketools.com/firered/kanto-safari-zone')).toHaveLength(1);
   });
@@ -150,7 +147,7 @@ describe('Borrador de capítulos de Kanto', () => {
       return list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     };
     expect(textFor('fucsia-safari', 'pasos-fucsia')).toContain('línea del 1 al 7');
-    expect(textFor('azafran-silph', 'pasos-silph')).toContain('sal de esa baldosa y vuelve a pisarla');
+    expect(textFor('azafran-silph', 'pasos-silph-sabrina')).toContain('sal de esa baldosa y vuelve a pisarla');
     expect(textFor('verde-victoria', 'pasos-victoria')).toContain('Pisa los paneles 1 y 2');
     expect(kantoFirstSources.filter(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
   });

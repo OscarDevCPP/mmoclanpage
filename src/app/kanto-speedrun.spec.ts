@@ -56,6 +56,45 @@ describe('Guía Speedrun de Kanto', () => {
       expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
     }
   });
+  it('intercala los planos de Torre y Safari con numeración continua', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(GuidePage);
+    fixture.componentRef.setInput('guide', new KantoChapterThree().guide);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const expected: Record<string, string[]> = {
+      'torre-flauta': ['tower1-plano.webp', 'tower2-plano.webp', 'tower3-plano.webp', 'tower4-plano.webp', 'tower5-plano.webp', 'tower6-plano.webp', 'tower7-plano.webp'],
+      'fucsia-safari': ['gimnasio-fuchsia-plano.webp', 'safari-center-plano.webp', 'safari-east-plano.webp', 'safari-north-plano.webp', 'safari-west-plano.webp'],
+    };
+    for (const [id, images] of Object.entries(expected)) {
+      const section = root.querySelector(`#${id}`)!;
+      const sequence = Array.from(section.querySelectorAll('ol, img'));
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), 'ol']);
+      let next = 1;
+      for (const list of Array.from(section.querySelectorAll('ol'))) {
+        expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
+        next += list.querySelectorAll(':scope > li').length;
+      }
+      expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
+    }
+  });
+  it('sitúa Silph y el gimnasio de Azafrán junto a sus acciones', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(GuidePage);
+    fixture.componentRef.setInput('guide', new KantoChapterThree().guide);
+    await fixture.whenStable();
+    const section = (fixture.nativeElement as HTMLElement).querySelector('#azafran-silph')!;
+    const images = ['silph5-plano.webp', 'silph9-plano.webp', 'silph3-plano.webp', 'silph7-plano.webp', 'silph11-plano.webp', 'gimnasio-saffron-plano.webp'];
+    const sequence = Array.from(section.querySelectorAll('ol, img'));
+    expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual(images.flatMap(image => ['ol', image]));
+    let next = 1;
+    for (const list of Array.from(section.querySelectorAll('ol'))) {
+      expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
+      next += list.querySelectorAll(':scope > li').length;
+    }
+    expect(section.textContent).toContain('sal de esa baldosa y vuelve a pisarla');
+    expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
+  });
   it('mantiene secciones y anclas coherentes en cada capítulo', () => {
     const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour()];
     chapters.forEach((chapter, index) => {

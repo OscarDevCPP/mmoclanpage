@@ -130,48 +130,89 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
     steps('pasos-torre', [
-      'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon.',
-      'Sube por la escalera 1 a 2F y vence a tu rival. Sigue las escaleras 2, 3, 4 y 5 hasta 6F; el mismo número indica ambos extremos de cada escalera.',
-      'En 6F acércate al fantasma junto a la escalera central 6: con el Scope Silph podrás identificarlo y combatirlo. Sube por 6 a 7F.',
-      'Avanza por el pasillo, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
-      'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
+      'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon. Desde la planta baja sube por la escalera 1 al primer piso. El mismo número indica ambos extremos de cada escalera.',
     ]),
-    { kind: 'image', id: 'tower-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower1-plano.webp', width: 304, height: 312, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 1F: escalera 1.', caption: '1F: sube por 1.' },
-    { kind: 'image', id: 'tower-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower2-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 2F: escaleras 1 y 2.', caption: '2F: llegas por 1; continúa por 2.' },
-    { kind: 'image', id: 'tower-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower3-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 3F: escaleras 2 y 3.', caption: '3F: llegas por 2; continúa por 3.' },
-    { kind: 'image', id: 'tower-4f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower4-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 4F: escaleras 3 y 4.', caption: '4F: llegas por 3; continúa por 4.' },
-    { kind: 'image', id: 'tower-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower5-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 5F: escaleras 4 y 5.', caption: '5F: llegas por 4; continúa por 5.' },
-    { kind: 'image', id: 'tower-6f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower6-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 6F: escalera 5 y escalera central 6.', caption: '6F: llegas por 5; sube por la escalera central 6.' },
-    { kind: 'image', id: 'tower-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower7-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon 7F: escalera central 6 y pasillo hacia el fondo.', caption: '7F: desde 6 avanza por el pasillo.' },
+    { kind: 'image', id: 'tower-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower1-plano.webp', width: 304, height: 312, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, planta baja: escalera 1.', caption: 'Planta baja: escalera 1.' },
+    steps('pasos-torre-piso-1', [
+      'En el primer piso, vence a tu rival y sube por la escalera 2 al segundo piso.',
+    ], 2),
+    { kind: 'image', id: 'tower-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower2-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, primer piso: escaleras 1 y 2.', caption: 'Primer piso: escaleras 1 y 2.' },
+    steps('pasos-torre-piso-2', [
+      'En el segundo piso, sube por la escalera 3 al tercer piso.',
+    ], 3),
+    { kind: 'image', id: 'tower-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower3-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, segundo piso: escaleras 2 y 3.', caption: 'Segundo piso: escaleras 2 y 3.' },
+    steps('pasos-torre-piso-3', [
+      'En el tercer piso, sube por la escalera 4 al cuarto piso.',
+    ], 4),
+    { kind: 'image', id: 'tower-4f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower4-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, tercer piso: escaleras 3 y 4.', caption: 'Tercer piso: escaleras 3 y 4.' },
+    steps('pasos-torre-piso-4', [
+      'En el cuarto piso, sube por la escalera 5 al quinto piso.',
+    ], 5),
+    { kind: 'image', id: 'tower-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower5-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, cuarto piso: escaleras 4 y 5.', caption: 'Cuarto piso: escaleras 4 y 5.' },
+    steps('pasos-torre-fantasma', [
+      'En el quinto piso acércate al fantasma junto a la escalera central 6: con el Scope Silph podrás identificarlo y combatirlo. Sube por la escalera 6 al sexto piso.',
+    ], 6),
+    { kind: 'image', id: 'tower-6f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower6-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, quinto piso: escalera 5 y escalera central 6.', caption: 'Quinto piso: escalera 5 y escalera central 6.' },
+    steps('pasos-torre-fuji', [
+      'En el sexto piso avanza por el pasillo, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
+    ], 7),
+    { kind: 'image', id: 'tower-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower7-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, sexto piso: escalera central 6 y pasillo hacia el fondo.', caption: 'Sexto piso: escalera 6 y pasillo hacia el fondo.' },
+    steps('pasos-torre-fucsia', [
+      'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
+    ], 8),
   ]),
   section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
     steps('pasos-fucsia', [
       'Entra en el gimnasio de Ciudad Fucsia y sigue la línea del 1 al 7. El 7 te deja frente a Koga. Derrótalo para habilitar Surf fuera de combate.',
-      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari. En Centro bordea el estanque por el lado de la caseta y cruza a Este por 1. Allí rodea el seto por la franja inferior, cruza los peldaños de los dos terraplenes y rodea el superior por su extremo hasta la salida 2.',
-      'En Norte, cruza las lomas por los peldaños y sigue la franja de hierba por encima de los estanques; bordéalos por la arena de su lado izquierdo hasta el paso 3. En Oeste, recoge los dientes de oro en 4 si te falta Fuerza; si te falta Surf, usa la franja abierta sobre el terraplén hasta la casa secreta 5 y habla con el hombre dentro para recibirlo. Si recogiste los dientes, entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia.',
-      'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
     ]),
-    { kind: 'image', id: 'safari-centro', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-center-plano.webp', width: 816, height: 576, layout: 'wide', alt: 'Plano completo del Centro de Safari con salida 1 hacia Este.', caption: 'Centro: bordea el estanque por el lado de la caseta y cruza por 1.' },
-    { kind: 'image', id: 'safari-este', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-east-plano.webp', width: 864, height: 560, layout: 'wide', alt: 'Plano completo de Safari Este con entrada 1 y salida 2 hacia Norte.', caption: 'Este: desde 1 rodea el seto por debajo y usa los peldaños para alcanzar 2.' },
-    { kind: 'image', id: 'safari-norte', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-north-plano.webp', width: 912, height: 640, layout: 'wide', alt: 'Plano completo de Safari Norte con entrada 2 y paso izquierdo 3 hacia Oeste.', caption: 'Norte: desde 2 cruza las lomas y rodea los estanques por fuera hasta el paso izquierdo 3.' },
-    { kind: 'image', id: 'safari-oeste', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-west-plano.webp', width: 768, height: 576, layout: 'wide', alt: 'Plano completo de Safari Oeste con entrada 3, dientes de oro 4 y puerta de la casa secreta 5.', caption: 'Oeste: recoge 4 si necesitas Fuerza y entra en 5 si necesitas Surf.' },
-    { kind: 'image', id: 'gimnasio-fucsia', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-fuchsia-plano.webp', width: 240, height: 356, layout: 'wide', alt: 'Plano completo del gimnasio de Fucsia con la línea de entrada y giros numerados del 1 al 7.', caption: 'Desde la entrada, sigue la línea por 1–7 hasta quedar frente a Koga.' },
+    { kind: 'image', id: 'gimnasio-fucsia', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-fuchsia-plano.webp', width: 240, height: 356, layout: 'wide', alt: 'Plano completo del gimnasio de Fucsia con la línea de entrada y giros numerados del 1 al 7.', caption: 'Gimnasio de Fucsia: recorrido marcado del 1 al 7.' },
+    steps('pasos-safari-centro', [
+      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari. En Centro bordea el estanque por el lado de la caseta y cruza a Este por 1.',
+    ], 2),
+    { kind: 'image', id: 'safari-centro', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-center-plano.webp', width: 816, height: 576, layout: 'wide', alt: 'Plano completo del Centro de Safari con salida 1 hacia Este.', caption: 'Centro: salida 1 hacia Este.' },
+    steps('pasos-safari-este', [
+      'En Este rodea el seto por la franja inferior, cruza los peldaños de los dos terraplenes y rodea el superior por su extremo hasta la salida 2.',
+    ], 3),
+    { kind: 'image', id: 'safari-este', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-east-plano.webp', width: 864, height: 560, layout: 'wide', alt: 'Plano completo de Safari Este con entrada 1 y salida 2 hacia Norte.', caption: 'Este: entrada 1 y salida 2 hacia Norte.' },
+    steps('pasos-safari-norte', [
+      'En Norte, cruza las lomas por los peldaños y sigue la franja de hierba por encima de los estanques; bordéalos por la arena de su lado izquierdo hasta el paso 3.',
+    ], 4),
+    { kind: 'image', id: 'safari-norte', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-north-plano.webp', width: 912, height: 640, layout: 'wide', alt: 'Plano completo de Safari Norte con entrada 2 y paso izquierdo 3 hacia Oeste.', caption: 'Norte: entrada 2 y paso izquierdo 3 hacia Oeste.' },
+    steps('pasos-safari-oeste', [
+      'En Oeste, recoge los dientes de oro en 4 si te falta Fuerza; si te falta Surf, usa la franja abierta sobre el terraplén hasta la casa secreta 5 y habla con el hombre dentro para recibirlo. Si recogiste los dientes, entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia.',
+    ], 5),
+    { kind: 'image', id: 'safari-oeste', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-west-plano.webp', width: 768, height: 576, layout: 'wide', alt: 'Plano completo de Safari Oeste con entrada 3, dientes de oro 4 y puerta de la casa secreta 5.', caption: 'Oeste: dientes de oro 4 y casa secreta 5.' },
+    steps('pasos-safari-alternativa', [
+      'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
+    ], 6),
   ]),
   section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
     steps('pasos-silph', [
       'Con el té, pasa por una de las casetas que llevan a Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
-      'Toma el ascensor al quinto piso. Pisa el portal 1 para llegar al noveno piso y vuelve a pisar el portal 1 para regresar. Recoge la tarjeta magnética en 2.',
-      'Regresa al ascensor y baja al **tercer piso**. Abre la puerta 3 con la tarjeta y pisa el portal 4 para llegar al séptimo piso.',
-      'Después de combatir contra tu rival, pisa el portal 5 para llegar al piso 11.',
-      'Avanza hasta Giovanni, derrótalo y habla con el presidente de Silph. Sal del edificio y entra en el gimnasio de Sabrina.',
-      'En el gimnasio de Sabrina, pisa los teletransportadores 1, 2, 3 y 4. Aparecerás sobre el 5: sal de esa baldosa y vuelve a pisarla. Después pisa 6 y derrota a Sabrina para conseguir su medalla.',
+      'Toma el ascensor al quinto piso. Pisa el portal 1 para llegar al noveno piso.',
     ]),
-    { kind: 'image', id: 'silph-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph5-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 5F: portal 1 y ubicación de la tarjeta 2 en el corredor inferior.', caption: '5F: pisa 1, vuelve desde 9F por 1 y recoge la tarjeta en 2.' },
-    { kind: 'image', id: 'silph-9f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph9-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 9F con el portal 1 en el borde inferior, junto a la mesa.', caption: '9F: vuelve a pisar el portal 1 para regresar a 5F.' },
-    { kind: 'image', id: 'silph-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph3-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 3F con puerta 3 a la derecha de la sala central y portal 4 junto a la mesa.', caption: '3F: abre la puerta 3 y pisa el portal 4.' },
-    { kind: 'image', id: 'silph-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph7-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 7F: portal de llegada 4 y portal de salida 5 en la sala superior izquierda.', caption: '7F: llegas por 4; tras el combate, pisa 5.' },
-    { kind: 'image', id: 'silph-11f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph11-plano.webp', width: 272, height: 320, layout: 'wide', alt: 'Plano completo de Silph 11F con portal de llegada 5 a la izquierda del despacho.', caption: '11F: llegas por 5; continúa al despacho.' },
-    { kind: 'image', id: 'gimnasio-azafran', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-saffron-plano.webp', width: 464, height: 388, layout: 'wide', alt: 'Plano completo del gimnasio de Azafrán con seis teletransportadores numerados: el 5 es la llegada del 4.', caption: 'Pisa 1–4; sal del 5 y vuelve a pisarlo, y después pisa 6.' },
+    { kind: 'image', id: 'silph-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph5-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 5F: portal 1 y ubicación de la tarjeta 2 en el corredor inferior.', caption: 'Quinto piso de Silph: portal 1 y tarjeta 2.' },
+    steps('pasos-silph-noveno', [
+      'En el noveno piso vuelve a pisar el mismo portal 1 para regresar al quinto piso. Recoge la tarjeta magnética en 2.',
+    ], 3),
+    { kind: 'image', id: 'silph-9f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph9-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 9F con el portal 1 en el borde inferior, junto a la mesa.', caption: 'Noveno piso de Silph: portal 1 junto a la mesa.' },
+    steps('pasos-silph-tercero', [
+      'Regresa al ascensor y baja al **tercer piso**. Abre la puerta 3 con la tarjeta y pisa el portal 4 para llegar al séptimo piso.',
+    ], 4),
+    { kind: 'image', id: 'silph-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph3-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 3F con puerta 3 a la derecha de la sala central y portal 4 junto a la mesa.', caption: 'Tercer piso de Silph: puerta 3 y portal 4.' },
+    steps('pasos-silph-septimo', [
+      'En el séptimo piso, después de combatir contra tu rival, pisa el portal 5 para llegar al piso 11.',
+    ], 5),
+    { kind: 'image', id: 'silph-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph7-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 7F: portal de llegada 4 y portal de salida 5 en la sala superior izquierda.', caption: 'Séptimo piso de Silph: llegada 4 y portal 5.' },
+    steps('pasos-silph-presidente', [
+      'En el piso 11 avanza hasta Giovanni, derrótalo y habla con el presidente de Silph.',
+    ], 6),
+    { kind: 'image', id: 'silph-11f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph11-plano.webp', width: 272, height: 320, layout: 'wide', alt: 'Plano completo de Silph 11F con portal de llegada 5 a la izquierda del despacho.', caption: 'Piso 11 de Silph: llegada 5 y despacho.' },
+    steps('pasos-silph-sabrina', [
+      'Sal del edificio y entra en el gimnasio de Sabrina.',
+      'En el gimnasio de Sabrina, pisa los teletransportadores 1, 2, 3 y 4. Aparecerás sobre el 5: sal de esa baldosa y vuelve a pisarla. Después pisa 6 y derrota a Sabrina para conseguir su medalla.',
+    ], 7),
+    { kind: 'image', id: 'gimnasio-azafran', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-saffron-plano.webp', width: 464, height: 388, layout: 'wide', alt: 'Plano completo del gimnasio de Azafrán con seis teletransportadores numerados: el 5 es la llegada del 4.', caption: 'Gimnasio de Azafrán: teletransportadores 1 a 6.' },
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
