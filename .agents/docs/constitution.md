@@ -12,7 +12,7 @@ Content scope was established before visual design. Do not turn possible layouts
 
 ## Environment boundaries
 
-Skills and the Angular MCP were deliberately configured locally to this project. OpenPencil is not to be installed or tried for this setup. Preserve upstream skill files and their provenance; see [Local skill sources](../skills/SOURCES.md).
+Skills and the Angular MCP were deliberately configured locally to this project. Preserve upstream skill files and their provenance; see [Local skill sources](../skills/SOURCES.md).
 
 Existing Spanish documentation remains in its original language. The agent guidance introduced with this constitution is in English; communication with the user is in Spanish.
 

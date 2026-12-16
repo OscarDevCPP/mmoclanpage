@@ -4,7 +4,7 @@
 
 Read [the constitution](.agents/docs/constitution.md) before project work. Before any authorized project modification, first load and follow [mmoclanpage-workflow](.agents/skills/mmoclanpage-workflow/SKILL.md), then load the skill matching the task. This file is an index; procedures live in skills. Preserve existing Spanish documents in their original language.
 
-Keep environment changes project-local. Do not install or trial OpenPencil. Generic upstream skill suggestions do not authorize global installations, scaffolding, or additional dependencies.
+Keep environment changes project-local. Generic upstream skill suggestions do not authorize global installations, scaffolding, or additional dependencies.
 
 ## Skills
 
