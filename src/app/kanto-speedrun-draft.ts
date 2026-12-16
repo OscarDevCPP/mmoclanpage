@@ -36,14 +36,20 @@ export const kantoFirstSections: readonly GuideSection[] = [
   ]),
   section('monte-moon', 'Monte Moon', [
     steps('pasos-moon', [
-      'Entra en el **Monte Moon** junto al Centro Pokémon. En 1F baja por la escalera 1 a B1F.',
-      'En B1F sigue el pasaje hasta la escalera 2 y baja a B2F.',
-      'En B2F llega a los fósiles 3, derrota al científico y elige uno. Sube por la escalera 4 a B1F.',
-      'En B1F sigue el pasaje hasta la salida 5 y sal a la Ruta 4.',
+      'Entra en el **Monte Moon** junto al Centro Pokémon. Desde la planta baja, baja por la escalera 1 al primer sótano.',
     ]),
-    { kind: 'image', id: 'moon-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moon1-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon 1F, con la entrada abajo y la escalera 1 arriba a la izquierda.', caption: 'Entra por abajo y baja por la escalera 1.' },
-    { kind: 'image', id: 'moon-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb1-plano.webp', width: 784, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon B1F con la llegada 1, la bajada 2, la llegada 4 y la salida 5.', caption: 'Desde 1 sigue el pasaje hasta 2. Al volver por 4, sigue hasta la salida 5.' },
-    { kind: 'image', id: 'moon-b2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb2-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de Monte Moon B2F, con la llegada 2, la zona de fósiles 3 y la subida 4.', caption: 'Desde 2 llega a los fósiles 3 y después sube por 4.' },
+    { kind: 'image', id: 'moon-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moon1-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de la planta baja de Monte Moon, con la entrada abajo y la escalera 1 arriba a la izquierda.', caption: 'Planta baja: entrada inferior y escalera 1.' },
+    steps('pasos-moon-sotano', [
+      'En el primer sótano sigue el pasaje hasta la escalera 2 y baja al segundo sótano.',
+    ], 2),
+    { kind: 'image', id: 'moon-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb1-plano.webp', width: 784, height: 640, layout: 'wide', alt: 'Mapa completo del primer sótano de Monte Moon con la llegada 1, la bajada 2, la llegada 4 y la salida 5.', caption: 'Primer sótano: conexiones 1, 2 y 4 y salida 5.' },
+    steps('pasos-moon-fosiles', [
+      'En el segundo sótano llega a los fósiles 3, derrota al científico y elige uno. Sube por la escalera 4 al primer sótano.',
+    ], 3),
+    { kind: 'image', id: 'moon-b2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/moonb2-plano.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo del segundo sótano de Monte Moon, con la llegada 2, la zona de fósiles 3 y la subida 4.', caption: 'Segundo sótano: llegada 2, fósiles 3 y subida 4.' },
+    steps('pasos-moon-salida', [
+      'En el primer sótano sigue el pasaje hasta la salida 5 y sal a la Ruta 4.',
+    ], 4),
   ]),
   section('celeste', 'Ciudad Celeste y la casa de Bill', [
     steps('pasos-celeste', [
@@ -57,14 +63,21 @@ export const kantoFirstSections: readonly GuideSection[] = [
   section('carmin', 'De Ciudad Celeste a Ciudad Carmín', [
     steps('pasos-carmin', [
       'En la Ruta 5 utiliza el paso subterráneo y continúa al sur por la Ruta 6 hasta Ciudad Carmín.',
-      'Si necesitas la MO Corte, entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre 1F hasta la escalera 1 y sube a 2F; atraviesa el corredor hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
+      'Si necesitas la MO Corte, entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre la planta baja hasta la escalera 1 y sube al primer piso.',
+    ]),
+    { kind: 'image', id: 'anne-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne1-plano.webp', width: 576, height: 576, layout: 'wide', alt: 'Plano completo de la planta baja del S. S. Anne con la escalera 1 en el extremo izquierdo del corredor.', caption: 'Planta baja: corredor y escalera 1.' },
+    steps('pasos-carmin-capitan', [
+      'Si subiste al barco por Corte, atraviesa el corredor del primer piso hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
+    ], 3),
+    { kind: 'image', id: 'anne-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne2-plano.webp', width: 544, height: 256, layout: 'wide', alt: 'Plano completo del primer piso del S. S. Anne con llegada 1 y acceso 2 al camarote del capitán.', caption: 'Primer piso: llegada 1 y acceso 2 al camarote.' },
+    steps('pasos-carmin-gimnasio', [
       'Si un Pokémon transferido ya conoce Corte, no necesitas recoger la MO. Usa Corte para retirar el árbol que bloquea el acceso al gimnasio.',
       'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua: comprueba las papeleras vecinas.',
+    ], 4),
+    { kind: 'image', id: 'carmin-gimnasio', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/carmin-gimnasio-plano.webp', width: 176, height: 324, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Carmín: entrada inferior, filas de papeleras y barrera antes de la plataforma superior.', caption: 'Papeleras y barrera del gimnasio de Ciudad Carmín.' },
+    steps('pasos-carmin-medalla', [
       'Cuando se abra el paso, derrota a Lt. Surge para conseguir la tercera medalla.',
-    ]),
-    { kind: 'image', id: 'anne-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne1-plano.webp', width: 576, height: 576, layout: 'wide', alt: 'Plano completo del S. S. Anne 1F con la escalera 1 en el extremo izquierdo del corredor.', caption: '1F: desde la entrada, recorre el corredor y sube por 1.' },
-    { kind: 'image', id: 'anne-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne2-plano.webp', width: 544, height: 256, layout: 'wide', alt: 'Plano completo del S. S. Anne 2F con llegada 1 y acceso 2 al camarote del capitán.', caption: '2F: desde 1 atraviesa el corredor y entra al camarote por 2.' },
-    { kind: 'image', id: 'carmin-gimnasio', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/carmin-gimnasio-plano.webp', width: 176, height: 324, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Carmín: entrada inferior, filas de papeleras y barrera antes de la plataforma superior.', caption: 'Busca el primer interruptor en las papeleras y comprueba las contiguas; después cruza la barrera.' },
+    ], 6),
   ]),
 ];
 

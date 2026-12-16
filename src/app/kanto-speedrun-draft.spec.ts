@@ -42,9 +42,10 @@ describe('Borrador de capítulos de Kanto', () => {
     const images = moon?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['moon-1f', 'moon-b1f', 'moon-b2f']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
-    const list = moon?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-moon');
-    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de Monte Moon');
-    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = moon?.blocks.filter(block => block.kind === 'list') ?? [];
+    expect(lists.map(list => list.start)).toEqual([undefined, 2, 3, 4]);
+    expect(moon?.blocks.slice(1).map(block => block.id)).toEqual(['pasos-moon', 'moon-1f', 'pasos-moon-sotano', 'moon-b1f', 'pasos-moon-fosiles', 'moon-b2f', 'pasos-moon-salida']);
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const expected of ['escalera 1', 'escalera 2', 'fósiles 3', 'escalera 4', 'salida 5', 'Ruta 4']) expect(text).toContain(expected);
     expect(text).not.toContain('dos escaleras');
   });
@@ -102,9 +103,10 @@ describe('Borrador de capítulos de Kanto', () => {
   it('presenta dos corredores del S. S. Anne sin eliminar la alternativa de Corte', () => {
     const section = kantoFirstSections.find(item => item.id === 'carmin');
     expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['anne-1f', 'anne-2f', 'carmin-gimnasio']);
-    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin');
-    if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
-    const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
+    expect(lists.map(list => list.start)).toEqual([undefined, 3, 4, 6]);
+    expect(section?.blocks.slice(1).map(block => block.id)).toEqual(['pasos-carmin', 'anne-1f', 'pasos-carmin-capitan', 'anne-2f', 'pasos-carmin-gimnasio', 'carmin-gimnasio', 'pasos-carmin-medalla']);
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const part of ['Si necesitas la MO Corte', 'escalera 1', 'acceso 2', 'tu rival', 'ya conoce Corte']) expect(text).toContain(part);
   });
 
@@ -113,8 +115,8 @@ describe('Borrador de capítulos de Kanto', () => {
     const image = section?.blocks.find(block => block.kind === 'image' && block.id === 'carmin-gimnasio');
     if (!image || image.kind !== 'image') throw new Error('Falta el plano de Carmín');
     expect(image.alt).toContain('papeleras');
-    expect(image.caption).toContain('contiguas');
-    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin');
+    expect(image.caption).toContain('Papeleras');
+    const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin-gimnasio');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
     expect(text).toContain('comprueba las papeleras vecinas');
