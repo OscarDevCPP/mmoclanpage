@@ -34,6 +34,28 @@ describe('Guía Speedrun de Kanto', () => {
     expect(lists[1].textContent).toContain('derrota a Brock');
     expect((fixture.nativeElement as HTMLElement).querySelector('#paleta-verde ol')?.hasAttribute('start')).toBe(false);
   });
+  it('intercala los planos del capítulo 2 y mantiene la continuidad de cada lista', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(GuidePage);
+    fixture.componentRef.setInput('guide', new KantoChapterTwo().guide);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const expected: Record<string, string[]> = {
+      'tunel-roca': ['ol', 'tunel-mapa-1f.webp', 'ol', 'tunel-mapa-b1f.webp', 'ol'],
+      'azulona-rocket': ['ol', 'rocket-b1-plano.webp', 'ol', 'rocket-b2-plano.webp', 'ol', 'rocket-b3-plano.webp', 'ol', 'rocket-b4-plano.webp', 'ol'],
+    };
+    for (const [id, sequence] of Object.entries(expected)) {
+      const section = root.querySelector(`#${id}`)!;
+      const elements = Array.from(section.querySelectorAll('ol, img'));
+      expect(elements.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual(sequence);
+      let next = 1;
+      for (const list of Array.from(section.querySelectorAll('ol'))) {
+        expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
+        next += list.querySelectorAll(':scope > li').length;
+      }
+      expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
+    }
+  });
   it('mantiene secciones y anclas coherentes en cada capítulo', () => {
     const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour()];
     chapters.forEach((chapter, index) => {
