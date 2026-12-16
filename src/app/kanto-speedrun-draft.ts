@@ -5,8 +5,8 @@ const plain = (text: string) => [{ text, marks: [] }];
 const marked = (text: string) => text.split('**').map((part, index) => ({
   text: part, marks: index % 2 ? [{ kind: 'strong' as const }] : [],
 }));
-const steps = (id: string, values: readonly string[]): GuideBlock => ({
-  kind: 'list', id, ordered: true,
+const steps = (id: string, values: readonly string[], start?: number): GuideBlock => ({
+  kind: 'list', id, ordered: true, ...(start === undefined ? {} : { start }),
   items: values.map((value, index) => ({ id: `${id}-${index + 1}`, runs: marked(value) })),
 });
 const section = (id: string, title: string, blocks: readonly GuideBlock[]): GuideSection => ({
@@ -27,10 +27,12 @@ export const kantoFirstSections: readonly GuideSection[] = [
   section('bosque-plateada', 'Bosque Verde y Ciudad Plateada', [
     steps('pasos-plateada', [
       'Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.',
+    ]),
+    { kind: 'image', id: 'bosque-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/bosque-verde-plano.webp', width: 864, height: 1104, layout: 'wide', alt: 'Plano completo del Bosque Verde con la entrada 1, los giros 2 y 3 y la salida 4.', caption: 'Entrada 1, giros 2 y 3, salida 4.' },
+    steps('pasos-plateada-continuacion', [
       'Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.',
       'Sal hacia el este y habla con el ayudante del profesor en la salida hacia la Ruta 3 para recibir las zapatillas. Continúa por la ruta hasta el Centro Pokémon junto al Monte Moon.',
-    ]),
-    { kind: 'image', id: 'bosque-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/bosque-verde-plano.webp', width: 864, height: 1104, layout: 'wide', alt: 'Plano completo del Bosque Verde con la entrada 1, los giros 2 y 3 y la salida 4.', caption: 'Sigue la línea desde la entrada 1 hasta la salida 4.' },
+    ], 2),
   ]),
   section('monte-moon', 'Monte Moon', [
     steps('pasos-moon', [
