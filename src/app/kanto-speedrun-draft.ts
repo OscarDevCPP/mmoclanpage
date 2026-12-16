@@ -217,30 +217,52 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
       'Vuelve a Pueblo Paleta y usa Surf al sur por la Ruta 21 hasta Isla Canela. Entra en la Mansión Pokémon, al oeste del gimnasio.',
-      'En 1F acciona la estatua 1. Sube por la escalera 2 a 2F y por la escalera 3 a 3F.',
-      'Baja por la escalera 4 a 2F, acciona la estatua 5 y regresa a 3F por la escalera 4.',
-      'Acciona la estatua 6 y déjate caer por el hueco ancho de la izquierda, marcado con 7. En 1F baja al sótano por la escalera 8.',
-      'En B1F acciona la estatua 9 y después la estatua 10. Recoge la llave secreta en 11.',
-      'Para salir, vuelve a accionar 10 y luego 9; sube por la escalera 8 y sal de la mansión por 12.',
-      'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
+      'En la planta baja acciona la estatua 1 y sube por la escalera 2 al primer piso. El mismo número señala los dos extremos de cada escalera.',
     ]),
-    { kind: 'image', id: 'mansion-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion1-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo de la Mansión 1F: estatua 1, escalera 2, llegada de la caída 7, escalera 8 y salida 12.', caption: '1F: acciona 1 y sube por 2. Tras caer por 7, baja por 8; al volver, sal por 12.' },
-    { kind: 'image', id: 'mansion-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion2-plano.webp', width: 608, height: 608, layout: 'wide', alt: 'Plano completo de la Mansión 2F con escaleras 2, 3 y 4 y estatua 5.', caption: '2F: sube de 2 a 3. Después baja por 4, acciona 5 y vuelve a subir por 4.' },
-    { kind: 'image', id: 'mansion-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion3-plano.webp', width: 608, height: 400, layout: 'wide', alt: 'Plano completo de la Mansión 3F con escaleras 3 y 4, estatua 6 y hueco ancho 7.', caption: '3F: usa 4, regresa, acciona 6 y cae por el hueco ancho 7.' },
-    { kind: 'image', id: 'mansion-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansionb-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo del sótano de la Mansión: escalera 8, estatuas 9 y 10 y ubicación de la llave secreta 11.', caption: 'B1F: desde 8 acciona 9 y 10, recoge 11 y vuelve a accionar 10 y 9 antes de regresar por 8.' },
+    { kind: 'image', id: 'mansion-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion1-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo de la Mansión 1F: estatua 1, escalera 2, llegada de la caída 7, escalera 8 y salida 12.', caption: 'Planta baja: estatua 1, escalera 2, llegada 7, escalera 8 y salida 12.' },
+    steps('pasos-canela-primer-piso', [
+      'En el primer piso sube por la escalera 3 al segundo piso.',
+    ], 3),
+    { kind: 'image', id: 'mansion-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion2-plano.webp', width: 608, height: 608, layout: 'wide', alt: 'Plano completo de la Mansión 2F con escaleras 2, 3 y 4 y estatua 5.', caption: 'Primer piso: escaleras 2, 3 y 4 y estatua 5.' },
+    steps('pasos-canela-segundo-piso', [
+      'En el segundo piso baja por la escalera 4 al primer piso.',
+    ], 4),
+    { kind: 'image', id: 'mansion-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion3-plano.webp', width: 608, height: 400, layout: 'wide', alt: 'Plano completo de la Mansión 3F con escaleras 3 y 4, estatua 6 y hueco ancho 7.', caption: 'Segundo piso: escaleras 3 y 4, estatua 6 y hueco 7.' },
+    steps('pasos-canela-caida', [
+      'En el primer piso acciona la estatua 5 y regresa al segundo piso por la misma escalera 4.',
+      'Acciona la estatua 6 y déjate caer por el hueco ancho de la izquierda, marcado con 7. En la planta baja baja al sótano por la escalera 8.',
+      'En el sótano acciona la estatua 9 y después la estatua 10. Recoge la llave secreta en 11.',
+    ], 5),
+    { kind: 'image', id: 'mansion-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansionb-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo del sótano de la Mansión: escalera 8, estatuas 9 y 10 y ubicación de la llave secreta 11.', caption: 'Sótano: escalera 8, estatuas 9 y 10 y llave 11.' },
+    steps('pasos-canela-salida', [
+      'Para salir, vuelve a accionar la estatua 10 y luego la 9; sube por la escalera 8 y sal de la mansión por la salida 12.',
+      'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
+    ], 8),
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
-      'Vuelve a Ciudad Verde y entra en el gimnasio. Pisa los paneles 1 y 2; rodea el tabique para llegar a 3 y pisa después 4. Sigue el corredor azul hasta 5 y desde su parada continúa por el corredor hasta Giovanni. Derrótalo para conseguir la octava medalla.',
+      'Vuelve a Ciudad Verde y entra en el gimnasio. Pisa los paneles 1 y 2; rodea el tabique para llegar al panel 3 y pisa después el panel 4. Sigue el corredor azul hasta el panel 5 y desde su parada continúa por el corredor hasta Giovanni. Derrótalo para conseguir la octava medalla.',
+    ]),
+    { kind: 'image', id: 'gimnasio-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-viridian-plano.webp', width: 320, height: 372, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Verde con paneles 1–5, paradas en rombos y corredores azules.', caption: 'Gimnasio de Ciudad Verde: rombos de parada y corredores azules a pie.' },
+    steps('pasos-victoria-planta-baja', [
       'Sal por el oeste a la Ruta 22, combate contra tu rival y continúa hacia el control de medallas. Avanza por la Ruta 23 y usa Surf donde el camino cruza el agua.',
       'Entra en Calle Victoria y usa Fuerza. En los planos, las flechas amarillas indican solo el recorrido de cada roca hasta el rombo blanco; colócate detrás de ella para empujarla en el sentido de cada tramo.',
-      'En 1F lleva la roca 1 al pulsador siguiendo las flechas. Sube a la pasarela, cruza el paso abierto 2 y toma la escalera 2 a 2F.',
-      'En 2F lleva la roca 3 al pulsador de la izquierda siguiendo las flechas. Sube a la plataforma, cruza el paso abierto 4 y toma la escalera 4 a 3F.',
-      'En 3F lleva la roca 5 al pulsador siguiendo las flechas. Vuelve hacia la zona donde estaba la roca, sube a la plataforma y cruza el paso 6. Baja por los peldaños del terreno sin cambiar de planta.',
-      'Empuja la roca 7 al agujero y cae detrás. En 2F lleva esa roca, marcada con 8, al pulsador; sube a la plataforma y cruza el paso abierto hacia la escalera 9.',
-      'Sube por 9 a 3F y, en el mismo recinto, baja por la escalera 10 a 2F. Sigue el corredor hasta la salida 11.',
+      'En la planta baja lleva la roca 1 al pulsador siguiendo las flechas. Sube a la pasarela, cruza el paso abierto 2 y toma la escalera 2 al primer piso. El mismo número señala ambos extremos de cada escalera.',
+    ], 2),
+    { kind: 'image', id: 'victoria-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria1-plano.webp', width: 768, height: 352, layout: 'wide', alt: 'Plano completo de Calle Victoria 1F: recorrido de la roca 1 al pulsador y paso y escalera 2.', caption: 'Planta baja: roca 1, pulsador y paso y escalera 2.' },
+    steps('pasos-victoria-primer-piso', [
+      'En el primer piso lleva la roca 3 al pulsador de la izquierda siguiendo las flechas. Sube a la plataforma, cruza el paso abierto 4 y toma la escalera 4 al segundo piso.',
+    ], 5),
+    { kind: 'image', id: 'victoria-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria2-plano.webp', width: 848, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 2F: escaleras 2, 4, 9 y 10; roca 3, llegada 7, roca 8, pulsadores y salida 11.', caption: 'Primer piso: el 7 indica dónde caes, no la posición de la roca 8.' },
+    steps('pasos-victoria-segundo-piso', [
+      'En el segundo piso lleva la roca 5 al pulsador siguiendo las flechas. Vuelve hacia la zona donde estaba la roca, sube a la plataforma y cruza el paso 6. Baja por los peldaños del terreno sin cambiar de planta.',
+    ], 6),
+    { kind: 'image', id: 'victoria-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria3-plano.webp', width: 736, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 3F: escaleras 4, 9 y 10, roca 5 y su pulsador, paso 6 y roca y agujero 7.', caption: 'Segundo piso: las flechas representan solo el recorrido de las rocas.' },
+    steps('pasos-victoria-salida', [
+      'Empuja la roca 7 al agujero y cae detrás. En el primer piso lleva esa roca, marcada con 8, al pulsador; sube a la plataforma y cruza el paso abierto hacia la escalera 9.',
+      'Sube por la escalera 9 al segundo piso y, en el mismo recinto, baja por la escalera 10 al primer piso. Sigue el corredor hasta la salida 11.',
       'Continúa al norte hasta la Meseta Añil y entra en la Liga Pokémon.',
-    ]),
+    ], 7),
     { kind: 'disclosure', id: 'victoria-empujes-texto', title: 'Ver los empujes de las rocas en texto', blocks: [
       steps('victoria-empujes-detalle', [
         'Roca 1: una casilla abajo, cinco a la derecha, dos arriba, siete a la derecha, dos arriba, una a la derecha y una abajo.',
@@ -249,10 +271,6 @@ export const kantoLaterSections: readonly GuideSection[] = [
         'Roca 7: empújala una casilla a la derecha para que caiga por el agujero. Cae detrás y empuja la roca 8 en línea recta hacia la izquierda hasta el pulsador.',
       ]),
     ] },
-    { kind: 'image', id: 'victoria-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria1-plano.webp', width: 768, height: 352, layout: 'wide', alt: 'Plano completo de Calle Victoria 1F: recorrido de la roca 1 al pulsador y paso y escalera 2.', caption: '1F: la flecha amarilla muestra el recorrido de la roca 1 hasta el pulsador, marcado con un rombo; cruza el paso y toma la escalera 2.' },
-    { kind: 'image', id: 'victoria-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria2-plano.webp', width: 848, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 2F: escaleras 2, 4, 9 y 10; roca 3, llegada 7, roca 8, pulsadores y salida 11.', caption: '2F: lleva las rocas 3 y 8 a sus respectivos pulsadores; 7 indica dónde caes, no la posición de la roca. Las flechas representan solo rocas.' },
-    { kind: 'image', id: 'victoria-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/victoria3-plano.webp', width: 736, height: 368, layout: 'wide', alt: 'Plano completo de Calle Victoria 3F: escaleras 4, 9 y 10, roca 5 y su pulsador, paso 6 y roca y agujero 7.', caption: '3F: empuja 5 hasta el pulsador, cruza 6 y empuja 7 al agujero. Las flechas representan solo rocas.' },
-    { kind: 'image', id: 'gimnasio-verde', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-viridian-plano.webp', width: 320, height: 372, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Verde con paneles 1–5, paradas en rombos y corredores azules.', caption: 'Pisa los paneles 1–5; los rombos señalan paradas y las líneas azules, corredores a pie.' },
   ]),
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [

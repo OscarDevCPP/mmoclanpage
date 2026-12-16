@@ -95,6 +95,28 @@ describe('Guía Speedrun de Kanto', () => {
     expect(section.textContent).toContain('sal de esa baldosa y vuelve a pisarla');
     expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
   });
+  it('intercala los mapas de Mansión y Calle Victoria con pasos consecutivos', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(GuidePage);
+    fixture.componentRef.setInput('guide', new KantoChapterFour().guide);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const expected: Record<string, string[]> = {
+      'canela-mansion': ['mansion1-plano.webp', 'mansion2-plano.webp', 'mansion3-plano.webp', 'mansionb-plano.webp'],
+      'verde-victoria': ['gimnasio-viridian-plano.webp', 'victoria1-plano.webp', 'victoria2-plano.webp', 'victoria3-plano.webp'],
+    };
+    for (const [id, images] of Object.entries(expected)) {
+      const section = root.querySelector(`#${id}`)!;
+      const sequence = Array.from(section.querySelectorAll('ol, img')).filter(el => !el.closest('details'));
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), 'ol']);
+      let next = 1;
+      for (const list of Array.from(section.querySelectorAll('ol')).filter(el => !el.closest('details'))) {
+        expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
+        next += list.querySelectorAll(':scope > li').length;
+      }
+    }
+    expect(root.querySelector('#verde-victoria details')?.hasAttribute('open')).toBe(false);
+  });
   it('mantiene secciones y anclas coherentes en cada capítulo', () => {
     const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour()];
     chapters.forEach((chapter, index) => {

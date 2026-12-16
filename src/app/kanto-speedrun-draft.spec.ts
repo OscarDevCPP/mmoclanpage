@@ -61,17 +61,15 @@ describe('Borrador de capítulos de Kanto', () => {
     const mansion = kantoLaterSections.find(section => section.id === 'canela-mansion');
     const images = mansion?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['mansion-1f', 'mansion-2f', 'mansion-3f', 'mansion-b1f']);
-    const list = mansion?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-canela');
-    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de la Mansión');
-    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
-    for (const label of ['hueco ancho de la izquierda', 'estatua 9', 'estatua 10', 'llave secreta en 11', '10 y luego 9', 'sal de la mansión por 12']) expect(text).toContain(label);
+    const lists = mansion?.blocks.filter(block => block.kind === 'list') ?? [];
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
+    for (const label of ['hueco ancho de la izquierda', 'estatua 9', 'estatua 10', 'llave secreta en 11', 'estatua 10 y luego la 9', 'salida 12']) expect(text).toContain(label);
   });
 
   it('conserva Fuerza y el primer empuje de la roca de Calle Victoria', () => {
     const section = kantoLaterSections.find(item => item.id === 'verde-victoria');
-    const list = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-victoria');
-    if (!list || list.kind !== 'list') throw new Error('Faltan pasos de Calle Victoria');
-    const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
+    const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     expect(text).toContain('usa Fuerza');
     const detail = section?.blocks.find(block => block.kind === 'disclosure' && block.id === 'victoria-empujes-texto');
     if (!detail || detail.kind !== 'disclosure') throw new Error('Faltan empujes en texto');
@@ -83,7 +81,7 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(text).not.toContain('veintidós a la izquierda');
     for (const value of ['roca 3', 'roca 5', 'paso 6', 'roca 7', 'escalera 9', 'escalera 10', 'salida 11', 'solo el recorrido de cada roca']) expect(text).toContain(value);
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(image => image.id)).toEqual(['victoria-1f', 'victoria-2f', 'victoria-3f', 'gimnasio-verde']);
+    expect(images.map(image => image.id)).toEqual(['gimnasio-verde', 'victoria-1f', 'victoria-2f', 'victoria-3f']);
     expect(images.every(image => image.alt && image.caption)).toBe(true);
   });
   it('conserva los paneles y conexiones del escondite Rocket', () => {
