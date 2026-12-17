@@ -29,22 +29,6 @@
       "children": [
         {
           "type": "frame",
-          "id": "n13",
-          "name": "Frame",
-          "x": 0.0,
-          "y": 0.0,
-          "width": 1200.0,
-          "height": 800.0,
-          "fill": [
-            {
-              "type": "solid",
-              "color": "#FFFFFF"
-            }
-          ],
-          "children": []
-        },
-        {
-          "type": "frame",
           "id": "n14",
           "name": "Escritorio · en curso",
           "x": 0.0,
@@ -1096,6 +1080,344 @@
             {
               "type": "solid",
               "color": "#291d1b"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n69",
+          "name": "Escritorio · siguiente hito · ejemplo 30 %",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1360.0,
+          "height": 1050.0,
+          "layout": "none",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n70",
+              "name": "Guía",
+              "x": 24.0,
+              "y": 15.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Compendio  /  Speedrun Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n71",
+              "name": "Porcentaje ejemplo",
+              "x": 24.0,
+              "y": 45.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Progreso de lectura · 30 % (ejemplo)",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n72",
+              "name": "Barra de avance 30 %",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 393.6,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n73",
+              "name": "Barra completa",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 1312.0,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a98c82"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n74",
+              "name": "Cabecera",
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1360.0,
+              "height": 112.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n75",
+              "name": "Fase posterior",
+              "x": 180.0,
+              "y": 150.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Siguiente tramo · ejemplo",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8b1a18"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n76",
+              "name": "Título del tramo",
+              "x": 180.0,
+              "y": 190.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 34.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n77",
+              "name": "Paso",
+              "x": 180.0,
+              "y": 255.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Continúa por la Ruta 2 hacia Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n78",
+              "name": "Secuencia ilustrativa",
+              "x": 180.0,
+              "y": 315.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Ejemplo visual: avanzar desde Bosque Verde actualiza\nel indicador del 24 % al 30 %. Los valores no son definitivos.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 18.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n79",
+              "name": "Índice",
+              "x": 1010.0,
+              "y": 165.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Índice de la guía",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 20.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n80",
+              "name": "Hitos",
+              "x": 1010.0,
+              "y": 205.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Preparación\nBosque Verde\nCiudad Plateada · actual\nSiguiente tramo",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n81",
+              "name": "Anterior",
+              "x": 200.0,
+              "y": 500.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "←  Anterior",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n82",
+              "name": "Fondo anterior",
+              "x": 180.0,
+              "y": 490.0,
+              "width": 150.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n83",
+              "name": "Siguiente",
+              "x": 370.0,
+              "y": 500.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Siguiente  →",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fff8f2"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n84",
+              "name": "Fondo siguiente",
+              "x": 350.0,
+              "y": 490.0,
+              "width": 165.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n85",
+              "name": "Atajos",
+              "x": 180.0,
+              "y": 560.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Atajo: teclas ← / →",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n86",
+              "name": "Aclaración",
+              "x": 180.0,
+              "y": 610.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Progreso de lectura, no avance dentro de PokeMMO.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
             }
           ]
         }
