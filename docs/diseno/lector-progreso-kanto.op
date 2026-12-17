@@ -1,0 +1,1110 @@
+{
+  "version": "0.9.3",
+  "pages": [
+    {
+      "id": "n11",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "n10",
+          "name": "Frame",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 800.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "name": "Boceto · Lector de Kanto",
+      "children": [
+        {
+          "type": "frame",
+          "id": "n13",
+          "name": "Frame",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 800.0,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#FFFFFF"
+            }
+          ],
+          "children": []
+        },
+        {
+          "type": "frame",
+          "id": "n14",
+          "name": "Escritorio · en curso",
+          "x": 0.0,
+          "y": 120.0,
+          "width": 1360.0,
+          "height": 1050.0,
+          "layout": "none",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n33",
+              "name": "Siguiente",
+              "x": 840.0,
+              "y": 680.0,
+              "width": 140.0,
+              "height": "fit_content",
+              "content": "Siguiente  →",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fff8f2"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n32",
+              "name": "Siguiente fondo",
+              "x": 819.0,
+              "y": 670.0,
+              "width": 164.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n30",
+              "name": "Anterior",
+              "x": 670.0,
+              "y": 680.0,
+              "width": 130.0,
+              "height": "fit_content",
+              "content": "←  Anterior",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n26",
+              "name": "Aviso mapa",
+              "x": 204.0,
+              "y": 580.0,
+              "width": 360.0,
+              "height": "fit_content",
+              "content": "Mapa local pendiente de incorporar",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n19",
+              "name": "Barra avance",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 314.88,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n18",
+              "name": "Barra fondo",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 1312.0,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a98c82"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n17",
+              "name": "Progreso",
+              "x": 24.0,
+              "y": 45.0,
+              "width": 1312.0,
+              "height": "fit_content",
+              "content": "Progreso de lectura · 24 %",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n16",
+              "name": "Guía",
+              "x": 24.0,
+              "y": 15.0,
+              "width": 1312.0,
+              "height": "fit_content",
+              "content": "Compendio  /  Speedrun Kanto",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n15",
+              "name": "Cabecera fija",
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1360.0,
+              "height": 112.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n20",
+              "name": "Fase",
+              "x": 180.0,
+              "y": 150.0,
+              "width": 600.0,
+              "height": "fit_content",
+              "content": "Tramo actual  ·  Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8b1a18"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n21",
+              "name": "Título",
+              "x": 180.0,
+              "y": 186.0,
+              "width": 760.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 34.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n22",
+              "name": "Paso",
+              "x": 180.0,
+              "y": 248.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Cruza el bosque siguiendo los puntos del 1 al 4.",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n23",
+              "name": "Mapa pendiente",
+              "x": 180.0,
+              "y": 304.0,
+              "width": 420.0,
+              "height": "fit_content",
+              "content": "Mapa de Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n24",
+              "name": "Descripción mapa",
+              "x": 180.0,
+              "y": 333.0,
+              "width": 420.0,
+              "height": "fit_content",
+              "content": "Entrada 1 · giros 2 y 3 · salida 4",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n25",
+              "name": "Panel de mapa",
+              "x": 180.0,
+              "y": 370.0,
+              "width": 420.0,
+              "height": 515.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n27",
+              "name": "Índice",
+              "x": 1010.0,
+              "y": 165.0,
+              "width": 280.0,
+              "height": "fit_content",
+              "content": "Índice de la guía",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 20.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n28",
+              "name": "Hitos",
+              "x": 1010.0,
+              "y": 205.0,
+              "width": 300.0,
+              "height": "fit_content",
+              "content": "Preparación\nBosque Verde  ·  actual\nCiudad Plateada\nSiguiente tramo",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n29",
+              "name": "Anterior fondo",
+              "x": 650.0,
+              "y": 670.0,
+              "width": 150.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n31",
+              "name": "Siguiente foco",
+              "x": 815.0,
+              "y": 666.0,
+              "width": 172.0,
+              "height": 56.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#781410"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n34",
+              "name": "Teclado",
+              "x": 650.0,
+              "y": 742.0,
+              "width": 300.0,
+              "height": "fit_content",
+              "content": "Atajo: teclas ← / →",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n35",
+              "name": "Alcance",
+              "x": 650.0,
+              "y": 790.0,
+              "width": 500.0,
+              "height": "fit_content",
+              "content": "Lectura orientativa: no refleja el avance en PokeMMO.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n36",
+          "name": "Móvil · en curso",
+          "x": 1450.0,
+          "y": 120.0,
+          "width": 390.0,
+          "height": 1050.0,
+          "layout": "none",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n51",
+              "name": "Siguiente móvil",
+              "x": 216.0,
+              "y": 818.0,
+              "width": 140.0,
+              "height": "fit_content",
+              "content": "Siguiente  →",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fff8f2"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n49",
+              "name": "Anterior móvil",
+              "x": 43.0,
+              "y": 818.0,
+              "width": 130.0,
+              "height": "fit_content",
+              "content": "←  Anterior",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n47",
+              "name": "Aviso mapa móvil",
+              "x": 52.0,
+              "y": 560.0,
+              "width": 280.0,
+              "height": "fit_content",
+              "content": "Mapa local pendiente",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n41",
+              "name": "Barra avance",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 82.08,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n40",
+              "name": "Barra fondo",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 342.0,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#a98c82"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n39",
+              "name": "Progreso",
+              "x": 24.0,
+              "y": 45.0,
+              "width": 342.0,
+              "height": "fit_content",
+              "content": "Progreso de lectura · 24 %",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n38",
+              "name": "Guía",
+              "x": 24.0,
+              "y": 15.0,
+              "width": 342.0,
+              "height": "fit_content",
+              "content": "Compendio  /  Speedrun Kanto",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n37",
+              "name": "Cabecera fija",
+              "x": 0.0,
+              "y": 0.0,
+              "width": 390.0,
+              "height": 112.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n42",
+              "name": "Fase móvil",
+              "x": 24.0,
+              "y": 140.0,
+              "width": 340.0,
+              "height": "fit_content",
+              "content": "Tramo actual  ·  Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8b1a18"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n43",
+              "name": "Título móvil",
+              "x": 24.0,
+              "y": 174.0,
+              "width": 340.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y\nCiudad Plateada",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 27.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n44",
+              "name": "Paso móvil",
+              "x": 24.0,
+              "y": 260.0,
+              "width": 340.0,
+              "height": "fit_content",
+              "content": "Cruza el bosque siguiendo\nlos puntos del 1 al 4.",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 18.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n45",
+              "name": "Mapa móvil",
+              "x": 24.0,
+              "y": 345.0,
+              "width": 340.0,
+              "height": "fit_content",
+              "content": "Mapa de Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n46",
+              "name": "Panel mapa móvil",
+              "x": 24.0,
+              "y": 380.0,
+              "width": 342.0,
+              "height": 400.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n48",
+              "name": "Anterior móvil fondo",
+              "x": 24.0,
+              "y": 806.0,
+              "width": 150.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#e9ddd6"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n50",
+              "name": "Siguiente móvil fondo",
+              "x": 190.0,
+              "y": 806.0,
+              "width": 176.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n52",
+              "name": "Atajo móvil",
+              "x": 24.0,
+              "y": 875.0,
+              "width": 340.0,
+              "height": "fit_content",
+              "content": "Desliza fuera del mapa para cambiar de paso.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#58413c"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n53",
+              "name": "Índice móvil",
+              "x": 24.0,
+              "y": 935.0,
+              "width": 300.0,
+              "height": "fit_content",
+              "content": "Índice de la guía",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#8b1a18"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n54",
+          "name": "Reanudación · oscuro",
+          "x": 1930.0,
+          "y": 120.0,
+          "width": 1360.0,
+          "height": 1050.0,
+          "layout": "none",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#171515"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n65",
+              "name": "Continuar",
+              "x": 200.0,
+              "y": 380.0,
+              "width": 330.0,
+              "height": "fit_content",
+              "content": "Continuar en Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fff8f2"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n64",
+              "name": "Continuar fondo",
+              "x": 180.0,
+              "y": 369.0,
+              "width": 362.0,
+              "height": 48.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n59",
+              "name": "Barra avance",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 314.88,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961e1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n58",
+              "name": "Barra fondo",
+              "x": 24.0,
+              "y": 79.0,
+              "width": 1312.0,
+              "height": 8.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#79534d"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n57",
+              "name": "Progreso",
+              "x": 24.0,
+              "y": 45.0,
+              "width": 1312.0,
+              "height": "fit_content",
+              "content": "Progreso de lectura · 24 %",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eaded4"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n56",
+              "name": "Guía",
+              "x": 24.0,
+              "y": 15.0,
+              "width": 1312.0,
+              "height": "fit_content",
+              "content": "Compendio  /  Speedrun Kanto",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eaded4"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n55",
+              "name": "Cabecera fija",
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1360.0,
+              "height": 112.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#262120"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n60",
+              "name": "Recuperado",
+              "x": 180.0,
+              "y": 165.0,
+              "width": 700.0,
+              "height": "fit_content",
+              "content": "Lectura guardada en este navegador",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#c8b6a8"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n61",
+              "name": "Reanudar",
+              "x": 180.0,
+              "y": 208.0,
+              "width": 850.0,
+              "height": "fit_content",
+              "content": "Continúa en Bosque Verde",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 34.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eaded4"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n62",
+              "name": "Explicación",
+              "x": 180.0,
+              "y": 270.0,
+              "width": 760.0,
+              "height": "fit_content",
+              "content": "Retoma el tramo guardado o consulta el índice.\nEsto no verifica tu avance en el juego.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eaded4"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n63",
+              "name": "Continuar foco",
+              "x": 176.0,
+              "y": 365.0,
+              "width": 370.0,
+              "height": 56.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffd18f"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n66",
+              "name": "Consulta",
+              "x": 180.0,
+              "y": 455.0,
+              "width": 300.0,
+              "height": "fit_content",
+              "content": "Consultar índice",
+              "fontFamily": "Bricolage Grotesque",
+              "fontSize": 18.0,
+              "fontWeight": 700,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eea6a0"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n67",
+              "name": "Estado avance",
+              "x": 180.0,
+              "y": 535.0,
+              "width": 900.0,
+              "height": "fit_content",
+              "content": "Ejemplo: al avanzar al siguiente hito 24 % → 30 %.\nVolver o consultar el índice no reduce el máximo.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 18.0,
+              "fontWeight": 400,
+              "lineHeight": 1.5,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eaded4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "n68",
+          "name": "Notas de diseño",
+          "x": 0.0,
+          "y": 1220.0,
+          "width": 1250.0,
+          "height": "fit_content",
+          "content": "NOTAS DEL BOCETO · no funcional\nReutilizable: id de guía + hitos ordenados con id y peso.\nPropuesta futura: guardar ancla estable y máximo alcanzado / porcentaje previsto por guía en localStorage.\nEl índice y el retroceso no marcan ni reducen progreso; los saltos y pesos quedan por decidir.\nLa portada actual no cambia. Sin sincronización ni inferencia sobre el juego.",
+          "fontFamily": "Atkinson Hyperlegible Next",
+          "fontSize": 18.0,
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "textGrowth": "fixed-width",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#291d1b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "children": [],
+  "editorMeta": {
+    "activePageIndex": 1,
+    "preserveAuthoredGeometry": false
+  }
+}
