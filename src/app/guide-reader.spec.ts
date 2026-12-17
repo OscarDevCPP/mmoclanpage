@@ -28,7 +28,7 @@ class ReaderFixture {
 
 @Component({
   imports: [GuideReader, GuidePage],
-  template: '<app-guide-page #page="guidePage" [guide]="guide" hidden /> @if (page.blockRenderer(); as renderer) { <app-guide-reader [guide]="readerGuide" [blockTemplate]="renderer" /> }',
+  template: '<app-guide-page #page="guidePage" [guide]="guide" [rendererOnly]="true" /> @if (page.blockRenderer(); as renderer) { <app-guide-reader [guide]="readerGuide" [blockTemplate]="renderer" /> }',
 })
 class SharedRendererFixture {
   readonly reader = viewChild(GuideReader);
@@ -54,6 +54,7 @@ describe('Lector de guía', () => {
     fixture.componentInstance.reader()!.start();
     fixture.detectChanges();
     const reader = fixture.nativeElement.querySelector('app-guide-reader') as HTMLElement;
+    expect(fixture.nativeElement.querySelector('app-guide-page article')).toBeNull();
     expect(reader.querySelector('a')?.getAttribute('href')).toBe('/ejemplo#destino');
     expect(reader.querySelector('details summary')?.textContent).toContain('Detalle');
     expect(reader.querySelector('details')?.textContent).toContain('Texto conservado');
@@ -85,6 +86,34 @@ describe('Lector de guía', () => {
     fixture.destroy();
   });
 
+  it('restaura directamente el punto guardado sin escribir ni mostrar el capítulo inicial', async () => {
+    localStorage.setItem(readerStorageKey(definition), 'three');
+    const set = vi.spyOn(Storage.prototype, 'setItem');
+    const fixture = TestBed.createComponent(ReaderFixture);
+    fixture.detectChanges(); await fixture.whenStable(); fixture.detectChanges();
+    expect(fixture.componentInstance.ready).toBe('three');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.reader-content')?.textContent).toContain('Capítulo B');
+    expect(root.querySelector('.reader-content')?.textContent).not.toContain('Capítulo A');
+    expect(root.querySelectorAll('.reader-points > li')).toHaveLength(1);
+    expect(set).not.toHaveBeenCalled();
+    fixture.destroy(); set.mockRestore();
+  });
+
+  it('cierra el índice con Escape y devuelve el foco al botón', async () => {
+    const fixture = TestBed.createComponent(ReaderFixture);
+    fixture.detectChanges(); await fixture.whenStable();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const button = root.querySelector<HTMLButtonElement>('[aria-label="Índice de capítulos"]')!;
+    button.click(); fixture.detectChanges();
+    const option = root.querySelector<HTMLButtonElement>('.reader-menu button')!;
+    option.focus(); option.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); fixture.detectChanges();
+    expect(root.querySelector('.reader-menu')).toBeNull();
+    expect(document.activeElement).toBe(button);
+    fixture.destroy();
+  });
+
   it('solo desplaza cuando el punto está fuera y respeta movimiento reducido', async () => {
     const callbacks: FrameRequestCallback[] = [];
     const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callbacks.push(callback); return callbacks.length; });
@@ -104,6 +133,12 @@ describe('Lector de guía', () => {
     expect(scroll).not.toHaveBeenCalled();
     fixture.componentInstance.reader().start(); fixture.detectChanges();
     vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 700, bottom: 900 } as DOMRect);
+    callbacks.pop()!(0);
+    expect(scroll).toHaveBeenCalledWith({ block: 'start', behavior: 'instant' });
+    scroll.mockClear();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    vi.spyOn(rail, 'getBoundingClientRect').mockReturnValue({ top: window.innerHeight + 100 } as DOMRect);
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: window.innerHeight + 10, bottom: window.innerHeight + 200 } as DOMRect);
     callbacks.pop()!(0);
     expect(scroll).toHaveBeenCalledWith({ block: 'start', behavior: 'instant' });
     fixture.destroy(); window.matchMedia = previousMatchMedia; cancel.mockRestore(); frame.mockRestore();

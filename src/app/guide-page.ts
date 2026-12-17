@@ -41,6 +41,8 @@ export class GuidePage {
   }
   /** The same renderer can be placed in a reader without copying blocks or markup. */
   readonly blockRenderer = viewChild<TemplateRef<{ $implicit: readonly GuideBlock[] }>>('readerBlocks');
+  /** Keep only the block templates mounted, without creating the ordinary article. */
+  readonly rendererOnly = input(false);
   readonly guide = input.required<GuideDefinition>();
   readonly chapterContents = input<readonly GuideDefinition[]>([]);
   protected readonly chapterPresentation = inject(ActivatedRoute).snapshot.data['chapterPresentation'] as { readonly guideTitle: string; readonly title: string; readonly index: number } | undefined;

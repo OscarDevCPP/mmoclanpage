@@ -1,5 +1,5 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, input, output, signal, TemplateRef } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, input, output, signal, TemplateRef, viewChild } from '@angular/core';
 import { readReaderPosition, readerPercent, readerPositions, resolveReaderPosition, saveReaderPosition, type GuideReaderDefinition, type GuideReaderPosition } from './guide-reader-state';
 import type { GuideBlock } from './guide-content';
 
@@ -32,6 +32,8 @@ export class GuideReader {
   private readonly destroy = inject(DestroyRef);
   private readonly view = this.document.defaultView;
   private frame = 0;
+  private observer: ResizeObserver | null = null;
+  private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
   constructor() {
     afterNextRender(() => {
@@ -43,7 +45,7 @@ export class GuideReader {
       this.ready.emit(selected?.point.id ?? null);
       if (selected) this.arrange(false);
     });
-    this.destroy.onDestroy(() => { if (this.frame) this.view?.cancelAnimationFrame(this.frame); });
+    this.destroy.onDestroy(() => { if (this.frame) this.view?.cancelAnimationFrame(this.frame); this.observer?.disconnect(); });
   }
 
   /** Start is an explicit reader action, separate from passive restoration. */
@@ -68,6 +70,9 @@ export class GuideReader {
     this.arrange(true);
   }
   protected keyboard(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.menuOpen() && !event.defaultPrevented) {
+      event.preventDefault(); this.menuOpen.set(false); this.menuButton()?.nativeElement.focus(); return;
+    }
     if (!this.current() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (target instanceof Element && target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
@@ -84,10 +89,18 @@ export class GuideReader {
       this.frame = 0;
       const target = this.host.querySelector<HTMLElement>('[data-reader-active="true"]');
       if (!target) return;
+      this.measure();
+      this.observer?.disconnect();
+      if (typeof ResizeObserver !== 'undefined') {
+        this.observer = new ResizeObserver(() => this.measure());
+        this.observer.observe(target);
+      }
       const rect = target.getBoundingClientRect();
       const rail = this.host.querySelector<HTMLElement>('.reader-rail')?.getBoundingClientRect();
-      const availableBottom = rail?.top ?? this.view!.innerHeight;
-      if (rect.bottom <= this.headerBottom() || rect.top >= availableBottom) {
+      const availableBottom = rail && rail.top > 0 && rail.top < this.view!.innerHeight ? rail.top : this.view!.innerHeight;
+      const progress = this.host.querySelector<HTMLElement>('.reader-progress')?.getBoundingClientRect();
+      const topLimit = Math.max(this.headerBottom(), progress?.bottom ?? 0);
+      if (rect.bottom <= topLimit || rect.top >= availableBottom) {
         target.scrollIntoView({ block: 'start', behavior: this.view!.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
       if (focus) target.focus({ preventScroll: true });
