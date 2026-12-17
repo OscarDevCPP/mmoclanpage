@@ -1,4 +1,4 @@
-import type { GuideBlock, GuideSection } from './guide-content';
+import type { GuideBlock, GuideSection, InlineRun } from './guide-content';
 import type { GuideReaderChapter, GuideReaderDefinition, GuideReaderPoint } from './guide-reader-state';
 import { kantoChapterDrafts, kantoFirstSources } from './kanto-speedrun-draft';
 import { kantoPointIds } from './kanto-reader-ids';
@@ -10,8 +10,13 @@ function fingerprint(text: string): string {
   return (hash >>> 0).toString(36);
 }
 
+/** Registry lookup key, not the persisted ID. */
+export function kantoPointKey(sectionId: string, runs: readonly InlineRun[]): string {
+  return `${sectionId}-${fingerprint(runs.map(run => run.text).join(''))}`;
+}
+
 /** Associate real figures/disclosures with the immediately preceding action, never as synthetic points. */
-export function kantoReaderPoints(sections: readonly GuideSection[]): readonly GuideReaderPoint[] {
+export function kantoReaderPoints(sections: readonly GuideSection[], registry: Readonly<Record<string, string>> = kantoPointIds): readonly GuideReaderPoint[] {
   const points: { id: string; blocks: GuideBlock[] }[] = [];
   const ids = new Set<string>();
   for (const section of sections) {
@@ -20,8 +25,8 @@ export function kantoReaderPoints(sections: readonly GuideSection[]): readonly G
     for (const block of section.blocks) {
       if (block.kind === 'list' && block.ordered) {
         block.items.forEach((item, index) => {
-          const key = `${section.id}-${fingerprint(item.runs.map(run => run.text).join(''))}`;
-          const id = kantoPointIds[key];
+          const key = kantoPointKey(section.id, item.runs);
+          const id = registry[key];
           if (!id) throw new Error(`Missing stable Kanto point ID for ${key}`);
           if (ids.has(id)) throw new Error(`Duplicate Kanto reader point: ${id}`);
           ids.add(id);
