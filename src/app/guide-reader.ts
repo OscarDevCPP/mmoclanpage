@@ -53,7 +53,7 @@ export class GuideReader {
     if (p.index === p.total - 1) { this.finished.emit(p.point.id); return; }
     this.select(this.positions()[p.index + 1]);
   }
-  protected chapter(id: string): void {
+  protected selectChapter(id: string): void {
     const p = this.positions().find(position => position.chapter.id === id);
     if (p) this.select(p);
     this.menuOpen.set(false);

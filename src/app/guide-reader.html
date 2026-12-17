@@ -27,7 +27,7 @@
       @if (menuOpen()) {
         <div id="reader-chapters" class="reader-menu" aria-label="Capítulos">
           <ol>@for (chapter of guide().chapters; track chapter.id) {
-            <li><button type="button" (click)="chapter(chapter.id)" [attr.aria-current]="chapter.id === active.chapter.id ? 'step' : null">{{ chapter.title }}@if (chapter.id === active.chapter.id) { <span> (actual)</span> }</button></li>
+            <li><button type="button" (click)="selectChapter(chapter.id)" [attr.aria-current]="chapter.id === active.chapter.id ? 'step' : null">{{ chapter.title }}@if (chapter.id === active.chapter.id) { <span> (actual)</span> }</button></li>
           }</ol>
         </div>
       }
