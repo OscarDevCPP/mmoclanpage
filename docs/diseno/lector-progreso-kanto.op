@@ -57,6 +57,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n862",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n863",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n712",
               "name": "Porcentaje de avance guardado",
@@ -74,25 +115,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n713",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -509,6 +534,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n864",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n865",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n717",
               "name": "Porcentaje de avance guardado",
@@ -526,25 +592,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n718",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -961,6 +1011,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n866",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n867",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n722",
               "name": "Porcentaje de avance guardado",
@@ -978,25 +1069,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n723",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -1413,6 +1488,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n868",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n869",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n727",
               "name": "Porcentaje de avance guardado",
@@ -1430,25 +1546,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n728",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -1821,7 +1921,7 @@
           "y": 1840.0,
           "width": 880.0,
           "height": "fit_content",
-          "content": "Propuesta estática: capítulos ordenan entradas con referencia estable, texto y 0..N imágenes relacionadas; sin avance extra entre imágenes. Avance guardado ilustrativo ≠ punto actual: retroceder no reduce el valor. Pesos, cálculo, persistencia y efecto de Finalizar pendientes.\nFlechas: entrada anterior/siguiente, también entre capítulos; lista: capítulos con actual señalado. El velo no intercepta controles ni foco. Móvil: áreas 44 × 44 px, área segura y reserva inferior; escritorio: grupo acotado, reserva inferior y paso a flujo en ventanas bajas o zoom si tapa contenido. Una entrada alta o con varias imágenes se desplaza/amplía sin cambiar de punto.\nEjemplos y controles son maquetas, no interacción ni guardado probado; verificar teclado, contraste, 0/16/50/100 %, ampliación y pruebas con usuarios.",
+          "content": "Propuesta estática: capítulos ordenan entradas con referencia estable, texto y 0..N imágenes relacionadas; sin avance extra entre imágenes. Avance guardado ilustrativo ≠ punto actual: retroceder no reduce el valor. Pesos, cálculo, persistencia y efecto de Finalizar pendientes.\nEl porcentaje centrado no tiene fondo propio: dos textos idénticos, oscuro sobre pista y claro recortado al ancho del relleno; sincronizar valores y anchuras es comportamiento propuesto, no implementado.\nFlechas: entrada anterior/siguiente, también entre capítulos; lista: capítulos con actual señalado. El velo no intercepta controles ni foco. Móvil: áreas 44 × 44 px, área segura y reserva inferior; escritorio: grupo acotado, reserva inferior y paso a flujo en ventanas bajas o zoom si tapa contenido. Una entrada alta o con varias imágenes se desplaza/amplía sin cambiar de punto.\nEjemplos y controles son maquetas, no interacción ni guardado probado; verificar teclado, contraste, 0/16/50/100 %, ampliación y pruebas con usuarios.",
           "fontFamily": "Atkinson Hyperlegible Next",
           "fontSize": 16.0,
           "lineHeight": 1.5,
@@ -1885,6 +1985,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n870",
+              "name": "Recorte del texto sobre relleno",
+              "x": 350.0,
+              "y": 73.0,
+              "width": 133.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n871",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 393.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n732",
               "name": "Porcentaje de avance guardado",
@@ -1902,25 +2043,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n733",
-              "name": "Contraste interior porcentaje",
-              "x": 743.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "text",
@@ -2341,6 +2466,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n872",
+              "name": "Recorte del texto sobre relleno",
+              "x": 350.0,
+              "y": 73.0,
+              "width": 133.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n873",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 393.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n737",
               "name": "Porcentaje de avance guardado",
@@ -2358,25 +2524,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n738",
-              "name": "Contraste interior porcentaje",
-              "x": 743.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "text",
@@ -2797,6 +2947,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n874",
+              "name": "Recorte del texto sobre relleno",
+              "x": 350.0,
+              "y": 73.0,
+              "width": 133.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n875",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 393.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n742",
               "name": "Porcentaje de avance guardado",
@@ -2814,25 +3005,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n743",
-              "name": "Contraste interior porcentaje",
-              "x": 743.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "text",
@@ -3253,6 +3428,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n876",
+              "name": "Recorte del texto sobre relleno",
+              "x": 350.0,
+              "y": 73.0,
+              "width": 133.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n877",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 393.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n747",
               "name": "Porcentaje de avance guardado",
@@ -3270,25 +3486,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n748",
-              "name": "Contraste interior porcentaje",
-              "x": 743.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "text",
@@ -3783,6 +3983,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n878",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n879",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n755",
               "name": "Porcentaje de avance guardado",
@@ -3800,25 +4041,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n756",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -4235,6 +4460,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n880",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n881",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n781",
               "name": "Porcentaje de avance guardado",
@@ -4252,25 +4518,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n782",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "text",
@@ -4674,6 +4924,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n882",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n883",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n811",
               "name": "Porcentaje de avance guardado",
@@ -4691,25 +4982,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n812",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
@@ -5147,6 +5422,47 @@
               "children": []
             },
             {
+              "type": "frame",
+              "id": "n884",
+              "name": "Recorte del texto sobre relleno",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "layout": "none",
+              "clipContent": true,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n885",
+                  "name": "Porcentaje claro sobre relleno",
+                  "x": 80.0,
+                  "y": 1.0,
+                  "width": 44.0,
+                  "height": "fit_content",
+                  "content": "16 %",
+                  "fontFamily": "Atkinson Hyperlegible Next",
+                  "fontSize": 14.0,
+                  "fontWeight": 700,
+                  "lineHeight": 1.35,
+                  "textAlign": "center",
+                  "textGrowth": "fixed-width",
+                  "fill": [
+                    {
+                      "type": "solid",
+                      "color": "#ffffff"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "type": "text",
               "id": "n838",
               "name": "Porcentaje de avance guardado",
@@ -5164,25 +5480,9 @@
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#ffffff"
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "id": "n839",
-              "name": "Contraste interior porcentaje",
-              "x": 250.0,
-              "y": 73.0,
-              "width": 44.0,
-              "height": 24.0,
-              "fill": [
-                {
-                  "type": "solid",
                   "color": "#291d1b"
                 }
-              ],
-              "children": []
+              ]
             },
             {
               "type": "image",
