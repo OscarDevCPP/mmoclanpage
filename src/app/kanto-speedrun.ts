@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
@@ -37,6 +38,7 @@ export class KantoChapterOne {
   readonly guide = this.chapters[0];
   readonly readerGuide = kantoReader;
   readonly reading = signal(false);
+  private readonly document = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
   readonly explicitFragment = signal(Boolean(this.route.snapshot.fragment));
   private readonly reader = viewChild(GuideReader);
@@ -46,7 +48,10 @@ export class KantoChapterOne {
       if (fragment && this.guide.sections.some(section => section.id === fragment)) this.reading.set(false);
     });
   }
-  restore(id: string | null): void { if (id && !this.explicitFragment()) this.reading.set(true); }
+  restore(id: string | null): void {
+    if (id && !this.explicitFragment()) this.reading.set(true);
+    this.document.defaultView?.requestAnimationFrame(() => this.document.documentElement.removeAttribute('data-kanto-resuming'));
+  }
   start(): void { this.reader()?.start(); this.reading.set(true); }
   finish(): void { this.reading.set(false); }
 }
