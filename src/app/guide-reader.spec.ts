@@ -1,5 +1,8 @@
 import { Component, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { GuidePage } from './guide-page';
+import type { GuideDefinition } from './guide-content';
 import { GuideReader } from './guide-reader';
 import { readerStorageKey, type GuideReaderDefinition } from './guide-reader-state';
 
@@ -20,9 +23,41 @@ class ReaderFixture {
   finished = '';
 }
 
+@Component({
+  imports: [GuideReader, GuidePage],
+  template: '<app-guide-page #page="guidePage" [guide]="guide" hidden /> @if (page.blockRenderer(); as renderer) { <app-guide-reader [guide]="readerGuide" [blockTemplate]="renderer" /> }',
+})
+class SharedRendererFixture {
+  readonly reader = viewChild(GuideReader);
+  readonly guide: GuideDefinition = { title: 'Ejemplo', category: 'PvE', path: '/ejemplo', subtitle: '', contents: [], sections: [] };
+  readonly readerGuide: GuideReaderDefinition = { guideId: 'renderer-test', modeId: 'test', progressLabel: 'Avance', chapters: [{ id: 'capitulo', title: 'Capítulo', points: [{ id: 'punto', blocks: [
+    { kind: 'paragraph', id: 'p', runs: [{ text: 'Enlace', marks: [{ kind: 'link', href: '/ejemplo', fragment: 'destino' }] }] },
+    { kind: 'disclosure', id: 'detalle', title: 'Detalle', blocks: [{ kind: 'paragraph', id: 'd', runs: [{ text: 'Texto conservado', marks: [] }] }] },
+    { kind: 'image', id: 'mapa', src: 'mapa.webp', alt: 'Mapa de ejemplo', caption: 'Leyenda', width: 100, height: 100, layout: 'wide', winter: { kind: 'pine', placement: 'top-left' } },
+  ] }] }] };
+}
+
 describe('Lector de guía', () => {
   beforeEach(() => localStorage.removeItem(readerStorageKey(definition)));
   afterEach(() => localStorage.removeItem(readerStorageKey(definition)));
+
+  it('reutiliza la plantilla real con enlaces, detalles e imágenes', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    localStorage.removeItem(readerStorageKey({ guideId: 'renderer-test', modeId: 'test' }));
+    const fixture = TestBed.createComponent(SharedRendererFixture);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    fixture.componentInstance.reader()!.start();
+    fixture.detectChanges();
+    const reader = fixture.nativeElement.querySelector('app-guide-reader') as HTMLElement;
+    expect(reader.querySelector('a')?.getAttribute('href')).toBe('/ejemplo#destino');
+    expect(reader.querySelector('details summary')?.textContent).toContain('Detalle');
+    expect(reader.querySelector('details')?.textContent).toContain('Texto conservado');
+    expect(reader.querySelector('img')?.getAttribute('alt')).toBe('Mapa de ejemplo');
+    fixture.destroy();
+    localStorage.removeItem(readerStorageKey({ guideId: 'renderer-test', modeId: 'test' }));
+  });
 
   it('avanza y retrocede entre capítulos, guarda ID y finaliza sin borrarlo', async () => {
     const fixture = TestBed.createComponent(ReaderFixture);

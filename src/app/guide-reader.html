@@ -17,7 +17,7 @@
   <nav class="reader-rail" aria-label="Navegación de lectura">
     <div class="reader-controls">
       <div class="reader-progress" role="progressbar" [attr.aria-label]="guide().progressLabel" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
-        <div class="reader-progress-fill" [style.width.%]="percent()"></div><span>{{ percent() }}%</span>
+        <div class="reader-progress-fill" [style.width.%]="percent()"></div><span>{{ percent() }}%</span><span class="reader-progress-on-fill" aria-hidden="true" [style.clip-path]="'inset(0 ' + (100 - percent()) + '% 0 0)'">{{ percent() }}%</span>
       </div>
       <div class="reader-buttons">
         <button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="reader-chapters" aria-label="Índice de capítulos"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
