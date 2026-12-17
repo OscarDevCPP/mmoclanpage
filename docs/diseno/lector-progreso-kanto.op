@@ -5174,7 +5174,7 @@
         {
           "type": "frame",
           "id": "n383",
-          "name": "Lector · primer tramo · escritorio",
+          "name": "Comparación anterior · primer tramo escritorio",
           "x": 0.0,
           "y": 3450.0,
           "width": 1360.0,
@@ -5521,7 +5521,7 @@
         {
           "type": "frame",
           "id": "n402",
-          "name": "Lector · primer tramo · móvil",
+          "name": "Comparación anterior · primer tramo móvil",
           "x": 1450.0,
           "y": 3450.0,
           "width": 390.0,
@@ -5864,7 +5864,7 @@
         {
           "type": "frame",
           "id": "n421",
-          "name": "Lector · Bosque Verde · escritorio",
+          "name": "Comparación anterior · Bosque Verde escritorio",
           "x": 1950.0,
           "y": 3450.0,
           "width": 1360.0,
@@ -6199,7 +6199,7 @@
         {
           "type": "frame",
           "id": "n438",
-          "name": "Lector · índice abierto · móvil",
+          "name": "Referencia vigente · menú de capítulos móvil",
           "x": 2450.0,
           "y": 2500.0,
           "width": 390.0,
@@ -6649,7 +6649,7 @@
         {
           "type": "text",
           "id": "n463",
-          "name": "Notas del boceto",
+          "name": "Notas de la iteración anterior",
           "x": 0.0,
           "y": 4600.0,
           "width": 1300.0,
@@ -6670,7 +6670,7 @@
         {
           "type": "frame",
           "id": "n471",
-          "name": "Lector · último capítulo · escritorio",
+          "name": "Referencia de extremos · último capítulo",
           "x": 20.0,
           "y": 5550.0,
           "width": 1360.0,
@@ -6986,6 +6986,1186 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n491",
+          "name": "Vigente · Bosque Verde · punto 1 · móvil",
+          "x": 3500.0,
+          "y": 2500.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f3ebe7"
+            }
+          ],
+          "children": [
+            {
+              "type": "image",
+              "id": "n531",
+              "name": "Mapa real asociado al punto 1",
+              "x": 34.0,
+              "y": 350.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 240.0,
+              "height": 307.0
+            },
+            {
+              "type": "text",
+              "id": "n492",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n493",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n494",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n495",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n496",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n497",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 84.0,
+              "width": 33.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n498",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 84.0,
+              "width": 204.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n499",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 23.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n500",
+              "name": "Punto anterior",
+              "x": 34.0,
+              "y": 188.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "4. Regresa a Ciudad Verde y continúa al norte por la Ruta 2 hasta el Bosque Verde.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n501",
+              "name": "Punto activo",
+              "x": 34.0,
+              "y": 270.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n502",
+              "name": "Indicador de punto activo",
+              "x": 16.0,
+              "y": 259.0,
+              "width": 4.0,
+              "height": 411.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n503",
+              "name": "Área punto activo",
+              "x": 20.0,
+              "y": 259.0,
+              "width": 354.0,
+              "height": 411.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n504",
+              "name": "Punto siguiente",
+              "x": 34.0,
+              "y": 688.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "2. Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n505",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n506",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n507",
+              "name": "Siguiente punto",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n508",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n509",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n510",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n533",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n511",
+          "name": "Vigente · Bosque Verde · punto 2 · móvil",
+          "x": 4000.0,
+          "y": 2500.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f3ebe7"
+            }
+          ],
+          "children": [
+            {
+              "type": "image",
+              "id": "n532",
+              "name": "Mapa del punto anterior",
+              "x": 34.0,
+              "y": 257.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 200.0,
+              "height": 256.0
+            },
+            {
+              "type": "text",
+              "id": "n512",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n513",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n514",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n515",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n516",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n517",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 84.0,
+              "width": 33.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n518",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 84.0,
+              "width": 204.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n519",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 23.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n520",
+              "name": "Punto anterior con imagen",
+              "x": 34.0,
+              "y": 185.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n521",
+              "name": "Punto activo",
+              "x": 34.0,
+              "y": 544.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "2. Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n522",
+              "name": "Indicador de punto activo",
+              "x": 16.0,
+              "y": 533.0,
+              "width": 4.0,
+              "height": 101.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n523",
+              "name": "Área punto activo",
+              "x": 20.0,
+              "y": 533.0,
+              "width": 354.0,
+              "height": 101.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n524",
+              "name": "Punto siguiente",
+              "x": 34.0,
+              "y": 654.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "3. Sal hacia el este y habla con el ayudante del profesor en la salida hacia la Ruta 3 para recibir las zapatillas. Continúa por la ruta hasta el Centro Pokémon junto al Monte Moon.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n525",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n526",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n527",
+              "name": "Siguiente punto",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n528",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n529",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n530",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n534",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n535",
+          "name": "Vigente · Bosque Verde · punto 1 · escritorio",
+          "x": 3500.0,
+          "y": 3500.0,
+          "width": 1360.0,
+          "height": 900.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f3ebe7"
+            }
+          ],
+          "children": [
+            {
+              "type": "image",
+              "id": "n555",
+              "name": "Mapa real asociado al punto",
+              "x": 205.0,
+              "y": 320.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 280.0,
+              "height": 358.0
+            },
+            {
+              "type": "text",
+              "id": "n536",
+              "name": "Marca",
+              "x": 220.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n537",
+              "name": "Navegación web",
+              "x": 690.0,
+              "y": 15.0,
+              "width": 400.0,
+              "height": "fit_content",
+              "content": "Actividades     El Compendio     Recuerdos",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 18.0,
+              "fontWeight": 400,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n538",
+              "name": "Búsqueda",
+              "x": 1104.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n539",
+              "name": "Tema",
+              "x": 1160.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n540",
+              "name": "Barra editorial",
+              "x": 180.0,
+              "y": 73.0,
+              "width": 155.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 16.0,
+              "fontWeight": 700,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n541",
+              "name": "Avance",
+              "x": 350.0,
+              "y": 84.0,
+              "width": 133.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n542",
+              "name": "Pista",
+              "x": 350.0,
+              "y": 84.0,
+              "width": 830.0,
+              "height": 5.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n543",
+              "name": "Capítulo",
+              "x": 180.0,
+              "y": 118.0,
+              "width": 760.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 30.0,
+              "fontWeight": 700,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n544",
+              "name": "Punto anterior",
+              "x": 205.0,
+              "y": 180.0,
+              "width": 740.0,
+              "height": "fit_content",
+              "content": "4. Regresa a Ciudad Verde y continúa al norte por la Ruta 2 hasta el Bosque Verde.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n545",
+              "name": "Punto activo",
+              "x": 205.0,
+              "y": 249.0,
+              "width": 740.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 20.0,
+              "fontWeight": 700,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n546",
+              "name": "Indicador activo",
+              "x": 180.0,
+              "y": 235.0,
+              "width": 4.0,
+              "height": 465.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#961b1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n547",
+              "name": "Área punto activo",
+              "x": 184.0,
+              "y": 235.0,
+              "width": 760.0,
+              "height": 465.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n548",
+              "name": "Punto siguiente",
+              "x": 205.0,
+              "y": 726.0,
+              "width": 740.0,
+              "height": "fit_content",
+              "content": "2. Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#6d5954"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n549",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 848.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n550",
+              "name": "Menú de capítulos",
+              "x": 668.0,
+              "y": 848.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n551",
+              "name": "Siguiente punto",
+              "x": 1310.0,
+              "y": 848.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n552",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 834.0,
+              "width": 1360.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n553",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 835.0,
+              "width": 1360.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n554",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 1360.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n556",
+              "name": "Emblema Black Talon",
+              "x": 180.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "n557",
+          "name": "Vigente · esquema de navegación por punto",
+          "x": 3500.0,
+          "y": 4500.0,
+          "width": 1300.0,
+          "height": "fit_content",
+          "content": "PROPUESTA · LECTOR POR PUNTOS (maqueta estática)\nCada capítulo contiene entradas ordenadas: referencia estable, texto real y bloque opcional de 1..N imágenes vinculadas al mismo punto. Sin imagen también es válido (punto 2); punto 1 muestra una imagen. Varias imágenes por punto están admitidas en orden de lectura dentro del mismo foco, sin exigir otro avance; no se ha inventado un caso real para ilustrarlas. Alt y fuentes son datos, no leyendas visibles redundantes.\nLas flechas recorren entradas: al terminar un capítulo pasan a la primera entrada del siguiente; el menú propio lista capítulos. Retroceso solo ausente en el primer punto global; en el último punto global, Finalizar sustituye a siguiente, sin efecto decidido. El borde y contraste distinguen el foco; anterior y siguiente siguen legibles. Objetivos táctiles de al menos 44 × 44 px, nombres accesibles y foco visible son especificaciones, no comportamiento probado.\n«Progreso de Kanto» es etiqueta editorial configurable; IDs, barra y persistencia no fijan algoritmo ni semántica. Mapa auténtico local sin rótulos descriptivos incrustados; mantiene 1–4 y trazado. Marcos anteriores quedan como comparación o referencia aislada de portada, menú y extremos.",
+          "fontFamily": "Atkinson Hyperlegible Next",
+          "fontSize": 17.0,
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "textGrowth": "fixed-width",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#58413c"
             }
           ]
         }
