@@ -26,7 +26,7 @@ describe('Lector en servidor', () => {
         url: 'http://localhost/', allowedHosts: ['localhost'],
       });
       expect(html).not.toContain('Primer punto del lector');
-      expect(html).not.toContain('reader-point');
+      expect(html).not.toContain('data-reader-active=');
       expect(get).not.toHaveBeenCalled();
       expect(set).not.toHaveBeenCalled();
     } finally { get.mockRestore(); set.mockRestore(); }
