@@ -51,7 +51,7 @@
               "y": 680.0,
               "width": 140.0,
               "height": "fit_content",
-              "content": "Siguiente  →",
+              "content": "→",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 17.0,
               "fontWeight": 700,
@@ -88,7 +88,7 @@
               "y": 680.0,
               "width": 130.0,
               "height": "fit_content",
-              "content": "←  Anterior",
+              "content": "←",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 17.0,
               "fontWeight": 700,
@@ -475,7 +475,7 @@
               "y": 818.0,
               "width": 140.0,
               "height": "fit_content",
-              "content": "Siguiente  →",
+              "content": "→",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 16.0,
               "fontWeight": 700,
@@ -496,7 +496,7 @@
               "y": 818.0,
               "width": 130.0,
               "height": "fit_content",
-              "content": "←  Anterior",
+              "content": "←",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 16.0,
               "fontWeight": 700,
@@ -781,7 +781,7 @@
               "y": 935.0,
               "width": 300.0,
               "height": "fit_content",
-              "content": "Índice de la guía",
+              "content": "☰",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 17.0,
               "fontWeight": 700,
@@ -820,7 +820,7 @@
               "y": 380.0,
               "width": 330.0,
               "height": "fit_content",
-              "content": "Continuar en Bosque Verde",
+              "content": "▶",
               "fontFamily": "Bricolage Grotesque",
               "fontSize": 17.0,
               "fontWeight": 700,
@@ -1315,7 +1315,7 @@
               "y": 500.0,
               "width": 700.0,
               "height": "fit_content",
-              "content": "←  Anterior",
+              "content": "←",
               "fontFamily": "Atkinson Hyperlegible Next",
               "fontSize": 17.0,
               "lineHeight": 1.5,
@@ -1351,7 +1351,7 @@
               "y": 500.0,
               "width": 700.0,
               "height": "fit_content",
-              "content": "Siguiente  →",
+              "content": "→",
               "fontFamily": "Atkinson Hyperlegible Next",
               "fontSize": 17.0,
               "lineHeight": 1.5,
@@ -1418,6 +1418,26 @@
                   "color": "#58413c"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "n87",
+          "name": "Accesibilidad de controles propuestos",
+          "x": 0.0,
+          "y": 1410.0,
+          "width": 1200.0,
+          "height": "fit_content",
+          "content": "Controles icónicos propuestos: ← Anterior; → Siguiente; ☰ Índice; ▶ Continuar.\nCada botón necesita nombre accesible y tooltip, área mínima de 44 × 44 px y foco visible.\nLa composición y cabecera real del Compendio están pendientes de replicar.",
+          "fontFamily": "Atkinson Hyperlegible Next",
+          "fontSize": 17.0,
+          "lineHeight": 1.5,
+          "textGrowth": "fixed-width",
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#291d1b"
             }
           ]
         }
