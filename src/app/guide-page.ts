@@ -40,7 +40,7 @@ export class GuidePage {
     return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
   }
   /** The same renderer can be placed in a reader without copying blocks or markup. */
-  readonly blockRenderer = viewChild<TemplateRef<{ $implicit: readonly GuideBlock[] }>>('renderBlocks');
+  readonly blockRenderer = viewChild<TemplateRef<{ $implicit: readonly GuideBlock[] }>>('readerBlocks');
   readonly guide = input.required<GuideDefinition>();
   readonly chapterContents = input<readonly GuideDefinition[]>([]);
   protected readonly chapterPresentation = inject(ActivatedRoute).snapshot.data['chapterPresentation'] as { readonly guideTitle: string; readonly title: string; readonly index: number } | undefined;

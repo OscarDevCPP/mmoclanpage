@@ -24,6 +24,7 @@ export class GuideReader {
   protected readonly percent = computed(() => readerPercent(this.current()));
   protected readonly menuOpen = signal(false);
   protected readonly transition = signal<'entry' | 'point' | 'chapter'>('entry');
+  protected readonly headerBottom = signal(0);
   protected readonly veilTop = signal(0);
   protected readonly veilBottom = signal(0);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -86,7 +87,7 @@ export class GuideReader {
       const rect = target.getBoundingClientRect();
       const rail = this.host.querySelector<HTMLElement>('.reader-rail')?.getBoundingClientRect();
       const availableBottom = rail?.top ?? this.view!.innerHeight;
-      if (rect.top < 0 || rect.top >= availableBottom) {
+      if (rect.bottom <= this.headerBottom() || rect.top >= availableBottom) {
         target.scrollIntoView({ block: 'start', behavior: this.view!.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
       if (focus) target.focus({ preventScroll: true });
@@ -94,6 +95,8 @@ export class GuideReader {
     });
   }
   protected measure(): void {
+    const header = this.document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect();
+    this.headerBottom.set(header && header.top <= 0 && header.bottom > 0 ? header.bottom : 0);
     const target = this.host.querySelector<HTMLElement>('[data-reader-active="true"]');
     if (!target || !this.view) return;
     const rect = target.getBoundingClientRect();

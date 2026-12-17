@@ -31,9 +31,9 @@ class ReaderFixture {
 })
 class SharedRendererFixture {
   readonly reader = viewChild(GuideReader);
-  readonly guide: GuideDefinition = { title: 'Ejemplo', category: 'PvE', path: '/ejemplo', subtitle: '', contents: [], sections: [] };
+  readonly guide: GuideDefinition = { title: 'Ejemplo', category: 'PvE', path: '/ejemplo', subtitle: '', contents: [], sections: [], glossary: { termino: 'Definición de prueba' } };
   readonly readerGuide: GuideReaderDefinition = { guideId: 'renderer-test', modeId: 'test', progressLabel: 'Avance', chapters: [{ id: 'capitulo', title: 'Capítulo', points: [{ id: 'punto', blocks: [
-    { kind: 'paragraph', id: 'p', runs: [{ text: 'Enlace', marks: [{ kind: 'link', href: '/ejemplo', fragment: 'destino' }] }] },
+    { kind: 'paragraph', id: 'p', runs: [{ text: 'Enlace', marks: [{ kind: 'link', href: '/ejemplo', fragment: 'destino' }] }, { text: 'Término', marks: [{ kind: 'glossary', term: 'termino' }] }] },
     { kind: 'disclosure', id: 'detalle', title: 'Detalle', blocks: [{ kind: 'paragraph', id: 'd', runs: [{ text: 'Texto conservado', marks: [] }] }] },
     { kind: 'image', id: 'mapa', src: 'mapa.webp', alt: 'Mapa de ejemplo', caption: 'Leyenda', width: 100, height: 100, layout: 'wide', winter: { kind: 'pine', placement: 'top-left' } },
   ] }] }] };
@@ -57,6 +57,12 @@ describe('Lector de guía', () => {
     expect(reader.querySelector('details summary')?.textContent).toContain('Detalle');
     expect(reader.querySelector('details')?.textContent).toContain('Texto conservado');
     expect(reader.querySelector('img')?.getAttribute('alt')).toBe('Mapa de ejemplo');
+    const trigger = reader.querySelector<HTMLButtonElement>('.glossary-trigger')!;
+    trigger.focus(); trigger.click(); fixture.detectChanges();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(reader.querySelector('.glossary-definition')?.textContent).toContain('Definición de prueba');
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); fixture.detectChanges();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
     fixture.destroy();
     localStorage.removeItem(readerStorageKey({ guideId: 'renderer-test', modeId: 'test' }));
   });
@@ -85,12 +91,17 @@ describe('Lector de guía', () => {
     fixture.componentInstance.reader().start();
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    const next = () => [...root.querySelectorAll('button')].find(button => /^(Siguiente|Finalizar)$/.test(button.textContent!.trim()))!;
+    const next = () => root.querySelector<HTMLButtonElement>('[aria-label="Punto siguiente"], [aria-label="Finalizar"]')!;
     expect(root.querySelector('[aria-label="Punto anterior"]')).toBeNull();
+    expect([...root.querySelectorAll('.reader-buttons button')].map(button => button.getAttribute('aria-label'))).toEqual(['Índice de capítulos', 'Punto siguiente']);
+    expect(root.querySelectorAll('.reader-points > li')).toHaveLength(2);
     expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('33');
     next().click(); next().click(); fixture.detectChanges();
     expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('100');
     expect(localStorage.getItem(readerStorageKey(definition))).toBe('three');
+    expect(root.querySelectorAll('.reader-points > li')).toHaveLength(1);
+    expect(root.querySelector('.reader-content')?.textContent).not.toContain('Capítulo A');
+    expect([...root.querySelectorAll('.reader-buttons button')].map(button => button.getAttribute('aria-label'))).toEqual(['Punto anterior', 'Índice de capítulos', 'Finalizar']);
     root.querySelector<HTMLButtonElement>('[aria-label="Punto anterior"]')!.click(); fixture.detectChanges();
     expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('67');
     next().click(); fixture.detectChanges(); next().click();

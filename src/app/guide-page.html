@@ -45,6 +45,7 @@
   }
   <p class="guide-return"><a routerLink="/compendio" aria-label="Volver al Compendio">Volver</a></p>
 </article>
+<ng-template #readerBlocks let-blocks><div class="guide"><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: blocks }" /></div></ng-template>
 <ng-template #renderBlocks let-blocks>
   @for (block of blocks; track block.id) {
         @switch (block.kind) {

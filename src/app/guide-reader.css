@@ -1,25 +1,32 @@
 :host { display: block; }
-.reader-content { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
-.reader-point:focus { position: relative; z-index: 21; outline: 2px solid currentColor; outline-offset: 4px; }
+.reader-content { max-width: 66ch; padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+.reader-points { list-style: none; padding: 0; margin: 0; }
+.reader-point { scroll-margin-top: 7rem; }
+.reader-point:focus { outline: none; }
+.reader-point:focus-visible { position: relative; z-index: 21; outline: 2px solid var(--focus); outline-offset: 4px; }
 .reader-veil { position: fixed; left: 0; right: 0; z-index: 20; background: rgba(40, 42, 48, .18); pointer-events: none; transition: height 180ms ease; }
 .reader-veil-top { top: 0; }
 .reader-veil-bottom { bottom: 0; }
 :host([data-transition='entry']) .reader-veil { transition-duration: 240ms; }
 :host([data-transition='chapter']) .reader-veil { transition-duration: 300ms; }
-.reader-rail { position: fixed; bottom: 0; left: 0; right: 0; padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--surface, #fff); color: var(--text, #222); }
-.reader-controls { max-width: 48rem; margin: auto; position: relative; }
-.reader-progress { height: 1.6rem; position: relative; background: #ddd; color: #111; text-align: center; border-radius: .5rem; overflow: hidden; }
-.reader-progress-fill { height: 100%; background: #185d3b; transition: width 180ms ease; }
+.reader-progress { position: fixed; z-index: 5; left: 0; right: 0; height: 1.6rem; background: var(--surface); color: var(--text); text-align: center; overflow: hidden; }
+.reader-progress-fill { height: 100%; background: var(--accent); transition: width 180ms ease; }
 .reader-progress span { position: absolute; inset: 0; font-weight: 700; }
-.reader-progress .reader-progress-on-fill { color: #fff; transition: clip-path 180ms ease; }
-.reader-buttons { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .35rem; }
+.reader-progress .reader-progress-on-fill { color: var(--on-accent); transition: clip-path 180ms ease; }
+.reader-rail { position: fixed; bottom: 0; left: 0; right: 0; padding: .4rem max(1rem, env(safe-area-inset-right)) calc(.4rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: var(--bg); color: var(--text); }
+.reader-controls { max-width: 66ch; margin: auto; position: relative; }
+.reader-buttons { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .reader-buttons button, .reader-menu button { font: inherit; cursor: pointer; }
-.reader-buttons button { min-height: 2.75rem; padding: .25rem .8rem; }
+.reader-buttons button, .reader-button-space { box-sizing: border-box; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.reader-buttons button { color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: .3rem; }
+.reader-buttons svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .reader-buttons button:focus-visible { position: relative; z-index: 21; }
 .reader-menu:focus-within { z-index: 21; }
-.reader-menu { position: absolute; bottom: 100%; right: 0; max-height: min(50vh, 20rem); overflow: auto; background: var(--surface, #fff); color: var(--text, #222); padding: .5rem 1rem; border: 1px solid currentColor; }
-.reader-menu ol { margin: 0; padding-left: 1.5rem; }
+.reader-menu { position: absolute; bottom: 100%; right: 0; max-height: min(50vh, 20rem); overflow: auto; background: var(--surface); color: var(--text); padding: .5rem 1rem; border: 1px solid var(--border); }
+.reader-menu ol { margin: 0; padding-left: 1.5em; }
 .reader-menu button { text-align: left; }
 .reader-menu [aria-current] { font-weight: 700; text-decoration: underline; }
 .reader-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 48rem) { .reader-rail { background: transparent; pointer-events: none; } .reader-controls { display: flex; justify-content: flex-end; } .reader-buttons, .reader-menu { pointer-events: auto; } .reader-buttons { justify-content: flex-end; } }
+@media (max-height: 28rem) { .reader-rail { position: sticky; } }
 @media (prefers-reduced-motion: reduce) { .reader-veil, .reader-progress-fill, .reader-progress .reader-progress-on-fill { transition: none; } }

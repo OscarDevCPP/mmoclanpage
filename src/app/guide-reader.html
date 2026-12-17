@@ -2,28 +2,23 @@
   <div class="reader-veil reader-veil-top" [style.height.px]="veilTop()" aria-hidden="true"></div>
   <div class="reader-veil reader-veil-bottom" [style.height.px]="veilBottom()" aria-hidden="true"></div>
   <div class="reader-announcement" aria-live="polite" aria-atomic="true">{{ active.chapter.title }}, punto {{ active.index + 1 }} de {{ active.total }}</div>
+  <div class="reader-progress" [style.top.px]="headerBottom()" role="progressbar" [attr.aria-label]="guide().progressLabel" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+    <div class="reader-progress-fill" [style.width.%]="percent()"></div><span>{{ percent() }}%</span><span class="reader-progress-on-fill" aria-hidden="true" [style.clip-path]="'inset(0 ' + (100 - percent()) + '% 0 0)'">{{ percent() }}%</span>
+  </div>
   <div class="reader-content">
-    @for (chapter of guide().chapters; track chapter.id) {
-      <section [attr.aria-label]="chapter.title">
-        <h2>{{ chapter.title }}</h2>
-        @for (point of chapter.points; track point.id) {
-          <div class="reader-point" [attr.data-reader-active]="point.id === active.point.id" tabindex="-1">
+    <section [attr.aria-label]="active.chapter.title">
+      <h2>{{ active.chapter.title }}</h2>
+      <ol class="reader-points">
+        @for (point of active.chapter.points; track point.id) {
+          <li class="reader-point" [attr.data-reader-active]="point.id === active.point.id" tabindex="-1">
             <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.blocks }" />
-          </div>
+          </li>
         }
-      </section>
-    }
+      </ol>
+    </section>
   </div>
   <nav class="reader-rail" aria-label="Navegación de lectura">
     <div class="reader-controls">
-      <div class="reader-progress" role="progressbar" [attr.aria-label]="guide().progressLabel" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
-        <div class="reader-progress-fill" [style.width.%]="percent()"></div><span>{{ percent() }}%</span><span class="reader-progress-on-fill" aria-hidden="true" [style.clip-path]="'inset(0 ' + (100 - percent()) + '% 0 0)'">{{ percent() }}%</span>
-      </div>
-      <div class="reader-buttons">
-        <button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="reader-chapters" aria-label="Índice de capítulos"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-        @if (active.index > 0) { <button type="button" (click)="previous()" aria-label="Punto anterior">←</button> }
-        <button type="button" (click)="next()">{{ active.index === active.total - 1 ? 'Finalizar' : 'Siguiente' }}</button>
-      </div>
       @if (menuOpen()) {
         <div id="reader-chapters" class="reader-menu" aria-label="Capítulos">
           <ol>@for (chapter of guide().chapters; track chapter.id) {
@@ -31,6 +26,13 @@
           }</ol>
         </div>
       }
+      <div class="reader-buttons">
+        @if (active.index > 0) {
+          <button type="button" (click)="previous()" aria-label="Punto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h12"/></svg></button>
+        } @else { <span class="reader-button-space" aria-hidden="true"></span> }
+        <button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" [attr.aria-controls]="menuOpen() ? 'reader-chapters' : null" aria-label="Índice de capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg></button>
+        <button type="button" (click)="next()" [attr.aria-label]="active.index === active.total - 1 ? 'Finalizar' : 'Punto siguiente'"><svg viewBox="0 0 24 24" aria-hidden="true">@if (active.index === active.total - 1) { <path d="M5 12l5 5L20 7"/> } @else { <path d="m10 5 7 7-7 7M17 12H5"/> }</svg></button>
+      </div>
     </div>
   </nav>
 }
