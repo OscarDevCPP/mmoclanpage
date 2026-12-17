@@ -57,6 +57,44 @@
               "children": []
             },
             {
+              "type": "text",
+              "id": "n712",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n713",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ],
+              "children": []
+            },
+            {
               "type": "image",
               "id": "n531",
               "name": "Mapa real asociado al punto 1",
@@ -167,13 +205,13 @@
               "id": "n497",
               "name": "Avance ilustrativo",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 33.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961b1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -183,13 +221,13 @@
               "id": "n498",
               "name": "Pista",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 204.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#b29a92"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -280,7 +318,7 @@
               "name": "Menú de capítulos",
               "x": 183.0,
               "y": 792.0,
-              "iconFontName": "menu",
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -368,6 +406,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n714",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n715",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n716",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -418,6 +504,44 @@
                 {
                   "type": "solid",
                   "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n717",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n718",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -533,13 +657,13 @@
               "id": "n565",
               "name": "Avance ilustrativo",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 33.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961b1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -549,13 +673,13 @@
               "id": "n566",
               "name": "Pista",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 204.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#b29a92"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -646,7 +770,7 @@
               "name": "Menú de capítulos",
               "x": 183.0,
               "y": 792.0,
-              "iconFontName": "menu",
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -734,6 +858,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n719",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n720",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n721",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -784,6 +956,44 @@
                 {
                   "type": "solid",
                   "color": "#777777"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n722",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n723",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -899,13 +1109,13 @@
               "id": "n584",
               "name": "Avance ilustrativo",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 33.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961b1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -915,13 +1125,13 @@
               "id": "n585",
               "name": "Pista",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 204.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#715c55"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -1012,7 +1222,7 @@
               "name": "Menú de capítulos",
               "x": 183.0,
               "y": 792.0,
-              "iconFontName": "menu",
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -1100,6 +1310,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n724",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n725",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n726",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -1150,6 +1408,44 @@
                 {
                   "type": "solid",
                   "color": "#777777"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n727",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n728",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -1265,13 +1561,13 @@
               "id": "n603",
               "name": "Avance ilustrativo",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 33.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961b1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -1281,13 +1577,13 @@
               "id": "n604",
               "name": "Pista",
               "x": 170.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 204.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#715c55"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -1378,7 +1674,7 @@
               "name": "Menú de capítulos",
               "x": 183.0,
               "y": 792.0,
-              "iconFontName": "menu",
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -1466,6 +1762,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n729",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n730",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n731",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -1477,7 +1821,7 @@
           "y": 1840.0,
           "width": 880.0,
           "height": "fit_content",
-          "content": "Propuesta estática: cada región es una entrada ordenada con referencia estable, texto y 0..N imágenes relacionadas, juntas y sin pies redundantes. La barra lleva etiqueta editorial configurable; pesos y persistencia no están decididos.\nLas flechas podrían recorrer entradas y pasar entre capítulos; el menú es por capítulos. Si caben, solo cambia el velo; si no, podría llevarse la siguiente a la vista. Primer punto global sin retroceso; último con «Finalizar», efecto pendiente. Objetivos de 44 × 44 px y nombres accesibles son requisitos de una futura implementación, no funcionalidades probadas. El velo no debe interceptar controles.",
+          "content": "Propuesta estática: capítulos ordenan entradas con referencia estable, texto y 0..N imágenes relacionadas; sin avance extra entre imágenes. Avance guardado ilustrativo ≠ punto actual: retroceder no reduce el valor. Pesos, cálculo, persistencia y efecto de Finalizar pendientes.\nFlechas: entrada anterior/siguiente, también entre capítulos; lista: capítulos con actual señalado. El velo no intercepta controles ni foco. Móvil: áreas 44 × 44 px, área segura y reserva inferior; escritorio: grupo acotado, reserva inferior y paso a flujo en ventanas bajas o zoom si tapa contenido. Una entrada alta o con varias imágenes se desplaza/amplía sin cambiar de punto.\nEjemplos y controles son maquetas, no interacción ni guardado probado; verificar teclado, contraste, 0/16/50/100 %, ampliación y pruebas con usuarios.",
           "fontFamily": "Atkinson Hyperlegible Next",
           "fontSize": 16.0,
           "lineHeight": 1.5,
@@ -1536,6 +1880,44 @@
                 {
                   "type": "solid",
                   "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n732",
+              "name": "Porcentaje de avance guardado",
+              "x": 743.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n733",
+              "name": "Contraste interior porcentaje",
+              "x": 743.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -1642,13 +2024,13 @@
               "id": "n636",
               "name": "Avance",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 133.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961e1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -1658,13 +2040,13 @@
               "id": "n637",
               "name": "Pista",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 830.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#b29a92"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -1736,8 +2118,8 @@
               "type": "icon_font",
               "id": "n641",
               "name": "Retroceder punto",
-              "x": 26.0,
-              "y": 848.0,
+              "x": 190.0,
+              "y": 780.0,
               "iconFontName": "arrow-left",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -1753,9 +2135,9 @@
               "type": "icon_font",
               "id": "n642",
               "name": "Menú capítulos",
-              "x": 668.0,
-              "y": 848.0,
-              "iconFontName": "menu",
+              "x": 246.0,
+              "y": 780.0,
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -1770,8 +2152,8 @@
               "type": "icon_font",
               "id": "n643",
               "name": "Siguiente punto",
-              "x": 1310.0,
-              "y": 848.0,
+              "x": 302.0,
+              "y": 780.0,
               "iconFontName": "arrow-right",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -1787,9 +2169,9 @@
               "type": "rectangle",
               "id": "n644",
               "name": "Borde rail",
-              "x": 0.0,
-              "y": 834.0,
-              "width": 1360.0,
+              "x": 180.0,
+              "y": 767.0,
+              "width": 168.0,
               "height": 1.0,
               "fill": [
                 {
@@ -1803,10 +2185,10 @@
               "type": "rectangle",
               "id": "n645",
               "name": "Rail inferior",
-              "x": 0.0,
-              "y": 835.0,
-              "width": 1360.0,
-              "height": 65.0,
+              "x": 180.0,
+              "y": 768.0,
+              "width": 168.0,
+              "height": 52.0,
               "fill": [
                 {
                   "type": "solid",
@@ -1856,6 +2238,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n734",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 180.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n735",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 236.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n736",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 292.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -1906,6 +2336,44 @@
                 {
                   "type": "solid",
                   "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n737",
+              "name": "Porcentaje de avance guardado",
+              "x": 743.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n738",
+              "name": "Contraste interior porcentaje",
+              "x": 743.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -2012,13 +2480,13 @@
               "id": "n655",
               "name": "Avance",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 133.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961e1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -2028,13 +2496,13 @@
               "id": "n656",
               "name": "Pista",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 830.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#b29a92"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -2106,8 +2574,8 @@
               "type": "icon_font",
               "id": "n660",
               "name": "Retroceder punto",
-              "x": 26.0,
-              "y": 848.0,
+              "x": 190.0,
+              "y": 780.0,
               "iconFontName": "arrow-left",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2123,9 +2591,9 @@
               "type": "icon_font",
               "id": "n661",
               "name": "Menú capítulos",
-              "x": 668.0,
-              "y": 848.0,
-              "iconFontName": "menu",
+              "x": 246.0,
+              "y": 780.0,
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -2140,8 +2608,8 @@
               "type": "icon_font",
               "id": "n662",
               "name": "Siguiente punto",
-              "x": 1310.0,
-              "y": 848.0,
+              "x": 302.0,
+              "y": 780.0,
               "iconFontName": "arrow-right",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2157,9 +2625,9 @@
               "type": "rectangle",
               "id": "n663",
               "name": "Borde rail",
-              "x": 0.0,
-              "y": 834.0,
-              "width": 1360.0,
+              "x": 180.0,
+              "y": 767.0,
+              "width": 168.0,
               "height": 1.0,
               "fill": [
                 {
@@ -2173,10 +2641,10 @@
               "type": "rectangle",
               "id": "n664",
               "name": "Rail inferior",
-              "x": 0.0,
-              "y": 835.0,
-              "width": 1360.0,
-              "height": 65.0,
+              "x": 180.0,
+              "y": 768.0,
+              "width": 168.0,
+              "height": 52.0,
               "fill": [
                 {
                   "type": "solid",
@@ -2226,6 +2694,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n739",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 180.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n740",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 236.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n741",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 292.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -2276,6 +2792,44 @@
                 {
                   "type": "solid",
                   "color": "#777777"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n742",
+              "name": "Porcentaje de avance guardado",
+              "x": 743.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n743",
+              "name": "Contraste interior porcentaje",
+              "x": 743.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -2382,13 +2936,13 @@
               "id": "n674",
               "name": "Avance",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 133.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961e1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -2398,13 +2952,13 @@
               "id": "n675",
               "name": "Pista",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 830.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#594943"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -2476,8 +3030,8 @@
               "type": "icon_font",
               "id": "n679",
               "name": "Retroceder punto",
-              "x": 26.0,
-              "y": 848.0,
+              "x": 190.0,
+              "y": 780.0,
               "iconFontName": "arrow-left",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2493,9 +3047,9 @@
               "type": "icon_font",
               "id": "n680",
               "name": "Menú capítulos",
-              "x": 668.0,
-              "y": 848.0,
-              "iconFontName": "menu",
+              "x": 246.0,
+              "y": 780.0,
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -2510,8 +3064,8 @@
               "type": "icon_font",
               "id": "n681",
               "name": "Siguiente punto",
-              "x": 1310.0,
-              "y": 848.0,
+              "x": 302.0,
+              "y": 780.0,
               "iconFontName": "arrow-right",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2527,9 +3081,9 @@
               "type": "rectangle",
               "id": "n682",
               "name": "Borde rail",
-              "x": 0.0,
-              "y": 834.0,
-              "width": 1360.0,
+              "x": 180.0,
+              "y": 767.0,
+              "width": 168.0,
               "height": 1.0,
               "fill": [
                 {
@@ -2543,10 +3097,10 @@
               "type": "rectangle",
               "id": "n683",
               "name": "Rail inferior",
-              "x": 0.0,
-              "y": 835.0,
-              "width": 1360.0,
-              "height": 65.0,
+              "x": 180.0,
+              "y": 768.0,
+              "width": 168.0,
+              "height": 52.0,
               "fill": [
                 {
                   "type": "solid",
@@ -2596,6 +3150,54 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n744",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 180.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n745",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 236.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n746",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 292.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
             }
           ]
         },
@@ -2646,6 +3248,44 @@
                 {
                   "type": "solid",
                   "color": "#777777"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n747",
+              "name": "Porcentaje de avance guardado",
+              "x": 743.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n748",
+              "name": "Contraste interior porcentaje",
+              "x": 743.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
                 }
               ],
               "children": []
@@ -2752,13 +3392,13 @@
               "id": "n693",
               "name": "Avance",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 133.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#961e1b"
+                  "color": "#5c1614"
                 }
               ],
               "children": []
@@ -2768,13 +3408,13 @@
               "id": "n694",
               "name": "Pista",
               "x": 350.0,
-              "y": 84.0,
+              "y": 73.0,
               "width": 830.0,
-              "height": 5.0,
+              "height": 24.0,
               "fill": [
                 {
                   "type": "solid",
-                  "color": "#594943"
+                  "color": "#fffaf7"
                 }
               ],
               "children": []
@@ -2846,8 +3486,8 @@
               "type": "icon_font",
               "id": "n698",
               "name": "Retroceder punto",
-              "x": 26.0,
-              "y": 848.0,
+              "x": 190.0,
+              "y": 780.0,
               "iconFontName": "arrow-left",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2863,9 +3503,9 @@
               "type": "icon_font",
               "id": "n699",
               "name": "Menú capítulos",
-              "x": 668.0,
-              "y": 848.0,
-              "iconFontName": "menu",
+              "x": 246.0,
+              "y": 780.0,
+              "iconFontName": "list-ordered",
               "iconFontFamily": "lucide",
               "width": 24.0,
               "height": 24.0,
@@ -2880,8 +3520,8 @@
               "type": "icon_font",
               "id": "n700",
               "name": "Siguiente punto",
-              "x": 1310.0,
-              "y": 848.0,
+              "x": 302.0,
+              "y": 780.0,
               "iconFontName": "arrow-right",
               "iconFontFamily": "lucide",
               "width": 24.0,
@@ -2897,9 +3537,9 @@
               "type": "rectangle",
               "id": "n701",
               "name": "Borde rail",
-              "x": 0.0,
-              "y": 834.0,
-              "width": 1360.0,
+              "x": 180.0,
+              "y": 767.0,
+              "width": 168.0,
               "height": 1.0,
               "fill": [
                 {
@@ -2913,10 +3553,10 @@
               "type": "rectangle",
               "id": "n702",
               "name": "Rail inferior",
-              "x": 0.0,
-              "y": 835.0,
-              "width": 1360.0,
-              "height": 65.0,
+              "x": 180.0,
+              "y": 768.0,
+              "width": 168.0,
+              "height": 52.0,
               "fill": [
                 {
                   "type": "solid",
@@ -2966,6 +3606,1965 @@
               "src": "op-image:8324113ccfe63668",
               "width": 32.0,
               "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n749",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 180.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n750",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 236.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n751",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 292.0,
+              "y": 770.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n752",
+          "name": "Menú de capítulos · móvil",
+          "x": 0.0,
+          "y": 2300.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "n804",
+              "name": "Título menú de capítulos",
+              "x": 24.0,
+              "y": 400.0,
+              "width": 290.0,
+              "height": "fit_content",
+              "content": "Capítulos",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n805",
+              "name": "Cerrar capítulos",
+              "x": 342.0,
+              "y": 402.0,
+              "iconFontName": "x",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n806",
+              "name": "Capítulos con actual",
+              "x": 24.0,
+              "y": 453.0,
+              "width": 342.0,
+              "height": "fit_content",
+              "content": "De Pueblo Paleta a Ciudad Verde\n\nBosque Verde y Ciudad Plateada  · ACTUAL\n\nMonte Moon\n\nCiudad Celeste y la casa de Bill\n\nDe Ciudad Celeste a Ciudad Carmín",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "lineHeight": 1.4,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n807",
+              "name": "Panel de capítulos",
+              "x": 0.0,
+              "y": 385.0,
+              "width": 390.0,
+              "height": 394.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#f5eeea"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n753",
+              "name": "Velo global inferior",
+              "x": 0.0,
+              "y": 587.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 257.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n754",
+              "name": "Velo global superior",
+              "x": 0.0,
+              "y": 0.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 190.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n755",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n756",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n757",
+              "name": "Mapa real asociado al punto 1",
+              "x": 34.0,
+              "y": 280.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 240.0,
+              "height": 307.0
+            },
+            {
+              "type": "text",
+              "id": "n758",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n759",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n760",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n761",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n762",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n763",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#5c1614"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n764",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 204.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n765",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 23.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n766",
+              "name": "Punto 1",
+              "x": 34.0,
+              "y": 190.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n767",
+              "name": "Punto 2",
+              "x": 34.0,
+              "y": 625.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "2. Entra en el gimnasio y derrota a Brock para conseguir la primera medalla.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n768",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n769",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "list-ordered",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n770",
+              "name": "Siguiente punto",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n771",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n772",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n773",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n774",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n775",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n776",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n777",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n778",
+          "name": "Último punto · Liga · móvil",
+          "x": 470.0,
+          "y": 2300.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "n779",
+              "name": "Velo global inferior",
+              "x": 0.0,
+              "y": 370.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 474.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n780",
+              "name": "Velo global superior",
+              "x": 0.0,
+              "y": 0.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 300.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n781",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n782",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n784",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n785",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n786",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n787",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n788",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n789",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#5c1614"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n790",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 204.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n791",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "La Liga Pokémon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 23.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n792",
+              "name": "Punto 1",
+              "x": 34.0,
+              "y": 190.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Entra en la Liga y vence sucesivamente a Lorelei, Bruno, Agatha y Lance.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n793",
+              "name": "Punto 2",
+              "x": 34.0,
+              "y": 300.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "2. Enfréntate a tu rival y derrótalo como campeón para completar el recorrido.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n794",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n795",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "list-ordered",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n796",
+              "name": "Finalizar",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "flag",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n797",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n798",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n799",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n800",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n801",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n802",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n803",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n808",
+          "name": "Cruce · fin de Pueblo Paleta",
+          "x": 940.0,
+          "y": 2300.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "n809",
+              "name": "Velo global inferior",
+              "x": 0.0,
+              "y": 240.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 604.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n810",
+              "name": "Velo global superior",
+              "x": 0.0,
+              "y": 0.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 165.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n811",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n812",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n813",
+              "name": "Mapa real asociado al punto 1",
+              "x": 34.0,
+              "y": 400.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 240.0,
+              "height": 307.0
+            },
+            {
+              "type": "text",
+              "id": "n814",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n815",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n816",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n817",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n818",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n819",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#5c1614"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n820",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 204.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n821",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "De Pueblo Paleta a Ciudad Verde",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n822",
+              "name": "Punto 1",
+              "x": 34.0,
+              "y": 300.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n823",
+              "name": "Punto 2",
+              "x": 34.0,
+              "y": 165.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "4. Regresa a Ciudad Verde y continúa al norte por la Ruta 2 hasta el Bosque Verde.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n824",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n825",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "list-ordered",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n826",
+              "name": "Siguiente punto",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n827",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n828",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n829",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n830",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n831",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n832",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n833",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n834",
+              "name": "Capítulo siguiente",
+              "x": 16.0,
+              "y": 255.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "n835",
+          "name": "Cruce · inicio de Bosque Verde",
+          "x": 1410.0,
+          "y": 2300.0,
+          "width": 390.0,
+          "height": 844.0,
+          "layout": "none",
+          "clipContent": true,
+          "fill": [
+            {
+              "type": "solid",
+              "color": "#f5eeea"
+            }
+          ],
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "n836",
+              "name": "Velo global inferior",
+              "x": 0.0,
+              "y": 707.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 137.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n837",
+              "name": "Velo global superior",
+              "x": 0.0,
+              "y": 0.0,
+              "opacity": 0.3,
+              "width": 390.0,
+              "height": 300.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b0b0b0"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n838",
+              "name": "Porcentaje de avance guardado",
+              "x": 250.0,
+              "y": 74.0,
+              "width": 44.0,
+              "height": "fit_content",
+              "content": "16 %",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 14.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#ffffff"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n839",
+              "name": "Contraste interior porcentaje",
+              "x": 250.0,
+              "y": 73.0,
+              "width": 44.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n840",
+              "name": "Mapa real asociado al punto 1",
+              "x": 34.0,
+              "y": 400.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:b95360c111287d3c",
+              "width": 240.0,
+              "height": 307.0
+            },
+            {
+              "type": "text",
+              "id": "n841",
+              "name": "Marca",
+              "x": 56.0,
+              "y": 14.0,
+              "width": 160.0,
+              "height": "fit_content",
+              "content": "Black Talon",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 19.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n842",
+              "name": "Búsqueda",
+              "x": 240.0,
+              "y": 18.0,
+              "iconFontName": "search",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n843",
+              "name": "Tema",
+              "x": 290.0,
+              "y": 18.0,
+              "iconFontName": "moon",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n844",
+              "name": "Menú web",
+              "x": 340.0,
+              "y": 18.0,
+              "iconFontName": "menu",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n845",
+              "name": "Barra editorial",
+              "x": 16.0,
+              "y": 73.0,
+              "width": 145.0,
+              "height": "fit_content",
+              "content": "Progreso de Kanto",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 15.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n846",
+              "name": "Avance ilustrativo",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 33.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#5c1614"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n847",
+              "name": "Pista",
+              "x": 170.0,
+              "y": 73.0,
+              "width": 204.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#fffaf7"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n848",
+              "name": "Capítulo",
+              "x": 16.0,
+              "y": 116.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "De Pueblo Paleta a Ciudad Verde",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n849",
+              "name": "Punto 1",
+              "x": 34.0,
+              "y": 300.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "1. Atraviesa el Bosque Verde siguiendo la línea del 1 al 4. Al salir, sigue la Ruta 2 hasta Ciudad Plateada.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n850",
+              "name": "Punto 2",
+              "x": 34.0,
+              "y": 165.0,
+              "width": 320.0,
+              "height": "fit_content",
+              "content": "4. Regresa a Ciudad Verde y continúa al norte por la Ruta 2 hasta el Bosque Verde.",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 17.0,
+              "fontWeight": 400,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n851",
+              "name": "Retroceder punto",
+              "x": 26.0,
+              "y": 792.0,
+              "iconFontName": "arrow-left",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n852",
+              "name": "Menú de capítulos",
+              "x": 183.0,
+              "y": 792.0,
+              "iconFontName": "list-ordered",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "icon_font",
+              "id": "n853",
+              "name": "Siguiente punto",
+              "x": 340.0,
+              "y": 792.0,
+              "iconFontName": "arrow-right",
+              "iconFontFamily": "lucide",
+              "width": 24.0,
+              "height": 24.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "n854",
+              "name": "Borde rail",
+              "x": 0.0,
+              "y": 778.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n855",
+              "name": "Rail inferior",
+              "x": 0.0,
+              "y": 779.0,
+              "width": 390.0,
+              "height": 65.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#eadbd5"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n856",
+              "name": "Separador cabecera",
+              "x": 0.0,
+              "y": 59.0,
+              "width": 390.0,
+              "height": 1.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#b29a92"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "image",
+              "id": "n857",
+              "name": "Emblema Black Talon",
+              "x": 16.0,
+              "y": 14.0,
+              "theme": {
+                "__op_html_margin": "0,0,0,0,0,0,1,0"
+              },
+              "src": "op-image:8324113ccfe63668",
+              "width": 32.0,
+              "height": 32.0
+            },
+            {
+              "type": "rectangle",
+              "id": "n858",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 16.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n859",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 173.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "rectangle",
+              "id": "n860",
+              "name": "Área táctil 44 × 44 (propuesta)",
+              "x": 330.0,
+              "y": 782.0,
+              "width": 44.0,
+              "height": 44.0,
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#00000000"
+                }
+              ],
+              "children": []
+            },
+            {
+              "type": "text",
+              "id": "n861",
+              "name": "Capítulo siguiente",
+              "x": 16.0,
+              "y": 255.0,
+              "width": 358.0,
+              "height": "fit_content",
+              "content": "Bosque Verde y Ciudad Plateada",
+              "fontFamily": "Atkinson Hyperlegible Next",
+              "fontSize": 21.0,
+              "fontWeight": 700,
+              "lineHeight": 1.35,
+              "textGrowth": "fixed-width",
+              "fill": [
+                {
+                  "type": "solid",
+                  "color": "#291d1b"
+                }
+              ]
             }
           ]
         }
