@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Build a website for the user's PokeMMO clan using Angular. The agreed content is recorded in [Alcance de contenidos de la web](../../docs/alcance-de-contenidos.md), in Spanish.
+Build a website for the user's PokeMMO clan. The agreed content is recorded in [Alcance de contenidos de la web](../../docs/alcance-de-contenidos.md), in Spanish.
 
 ## Content and priorities
 
@@ -12,16 +12,10 @@ Content scope was established before visual design. Do not turn possible layouts
 
 ## Environment boundaries
 
-Skills and the Angular MCP were deliberately configured locally to this project. Preserve upstream skill files and their provenance; see [Local skill sources](../skills/SOURCES.md).
+Preserve upstream skill files and their provenance; see [Local skill sources](../skills/SOURCES.md).
 
 Existing Spanish documentation remains in its original language. The agent guidance introduced with this constitution is in English; communication with the user is in Spanish.
 
 ## Visual and accessibility principles
 
 The website presents the clan community rather than a promotional landing page. Its agreed visual direction uses retro and pixel-art accents while keeping text readable. Preserve accessible, visible keyboard focus on interactive controls and respect reduced-motion preferences. Particular fonts, icons, focus effects and page compositions are implementations of these principles, not additional permanent design requirements.
-
-## Current state and unresolved decisions
-
-The repository contains an Angular application presenting Black Talon [URSS], a growing Latin American PokeMMO clan. Its local routes include the four activities Misiones, Sorteos, Eventos Semanales and Red Wings Academy, as well as Compendio and Recuerdos. Local development, test, and build commands are documented in the README. Resources and memories can grow over time.
-
-The repository documents and configures manual GitHub Pages publication from a verified tag; see [the README](../../README.md#publicación-manual-en-github-pages) and [release workflow](../skills/mmoclanpage-release/SKILL.md). This does not establish that a remote deployment has occurred. Content storage and recurring publication beyond that manual flow remain unresolved.
