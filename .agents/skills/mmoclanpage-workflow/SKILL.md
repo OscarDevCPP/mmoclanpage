@@ -8,7 +8,7 @@ metadata:
 
 # PokeMMO Clan Website Workflow
 
-1. Read [the constitution](../../docs/constitution.md) for purpose, boundaries, current baseline, and unresolved decisions. For content or UI tasks, also read [the agreed content scope](../../../docs/alcance-de-contenidos.md); preserve its Spanish text.
+1. Read [the constitution](../../docs/constitution.md) for purpose, scope, boundaries, priorities, and durable principles. For content or UI tasks, also read [the agreed content scope](../../../docs/alcance-de-contenidos.md); preserve its Spanish text.
 2. Before changes affecting the delivered application, prepare the official local production preview as described below. This includes UI, behavior, published content, assets, and build or serving configuration affecting the site; mixed changes that include any of these also require preview. Documentation, instructions, and skills that do not change the application require static checks instead, not starting a preview. Read-only consultations do not start containers; an explicitly requested preview check may inspect their state without silently starting them.
 3. Inspect current files before changing them. Confirm the requested outcome and preserve unrelated work.
 4. Load the matching local skill: `angular-new-app` for authorized scaffolding, `angular-developer` for Angular work, `frontend-design` for visual design, or `web-design-guidelines` for UI review. Use the global `write-docs-github` skill for documentation if available. Consult [skill provenance](../SOURCES.md) when updating vendored skills.
