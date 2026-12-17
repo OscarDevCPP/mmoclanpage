@@ -32,5 +32,6 @@ describe('Lector en servidor', () => {
       expect(get).not.toHaveBeenCalled();
       expect(set).not.toHaveBeenCalled();
     } finally { setAngularDocument(originalDocument); get.mockRestore(); set.mockRestore(); }
+    expect(getAngularDocument()).toBe(originalDocument);
   });
 });
