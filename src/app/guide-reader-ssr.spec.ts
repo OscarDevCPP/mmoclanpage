@@ -23,7 +23,7 @@ describe('Lector en servidor', () => {
     try {
       const html = await renderApplication(() => bootstrapApplication(ReaderSsrFixture, { providers: [provideServerRendering()] }), {
         document: '<!doctype html><html><head></head><body><reader-ssr-fixture></reader-ssr-fixture></body></html>',
-        url: 'http://localhost/',
+        url: 'http://localhost/', allowedHosts: ['localhost'],
       });
       expect(html).not.toContain('Primer punto del lector');
       expect(html).not.toContain('reader-point');
