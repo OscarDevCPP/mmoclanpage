@@ -21,7 +21,7 @@ describe('Lector en servidor', () => {
     const get = vi.spyOn(Storage.prototype, 'getItem');
     const set = vi.spyOn(Storage.prototype, 'setItem');
     try {
-      const html = await renderApplication(() => bootstrapApplication(ReaderSsrFixture, { providers: [provideServerRendering()] }), {
+      const html = await renderApplication(context => bootstrapApplication(ReaderSsrFixture, { providers: [provideServerRendering()] }, context), {
         document: '<!doctype html><html><head></head><body><reader-ssr-fixture></reader-ssr-fixture></body></html>',
         url: 'http://localhost/', allowedHosts: ['localhost'],
       });
