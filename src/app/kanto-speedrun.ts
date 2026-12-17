@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { GuideReader } from './guide-reader';
+import { kantoReader } from './kanto-reader-content';
 import { GuidePage } from './guide-page';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { kantoChapterDrafts, kantoFirstSources } from './kanto-speedrun-draft';
@@ -15,8 +18,30 @@ const guide = (index: number): GuideDefinition => {
   };
 };
 
-@Component({ selector: 'app-kanto-chapter-one', imports: [GuidePage], template: '<app-guide-page [guide]="guide" [chapterContents]="chapters" />' })
-export class KantoChapterOne { readonly chapters = [0, 1, 2, 3].map(guide); readonly guide = this.chapters[0]; }
+@Component({
+  selector: 'app-kanto-chapter-one', imports: [GuidePage, GuideReader],
+  template: `
+    @if (!reading()) {
+      <button class="reader-play" type="button" aria-label="Iniciar lectura guiada" (click)="start()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg></button>
+    }
+    <app-guide-page #page="guidePage" [guide]="guide" [chapterContents]="chapters" [rendererOnly]="reading()" />
+    @if (page.blockRenderer(); as renderer) {
+      <div [hidden]="!reading()"><app-guide-reader [guide]="readerGuide" [blockTemplate]="renderer" [destinationId]="explicitFragment ? '' : null" (ready)="restore($event)" (finished)="finish()" /></div>
+    }
+  `,
+  styles: `.reader-play { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--on-accent); background: var(--accent); border: 0; border-radius: .3rem; cursor: pointer; } .reader-play svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }`,
+})
+export class KantoChapterOne {
+  readonly chapters = [0, 1, 2, 3].map(guide);
+  readonly guide = this.chapters[0];
+  readonly readerGuide = kantoReader;
+  readonly reading = signal(false);
+  readonly explicitFragment = Boolean(inject(ActivatedRoute).snapshot.fragment);
+  private readonly reader = viewChild(GuideReader);
+  restore(id: string | null): void { if (id && !this.explicitFragment) this.reading.set(true); }
+  start(): void { this.reader()?.start(); this.reading.set(true); }
+  finish(): void { this.reading.set(false); }
+}
 @Component({ selector: 'app-kanto-chapter-two', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
 export class KantoChapterTwo { readonly guide = guide(1); }
 @Component({ selector: 'app-kanto-chapter-three', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })

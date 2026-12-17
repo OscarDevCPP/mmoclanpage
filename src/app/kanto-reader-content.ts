@@ -1,6 +1,6 @@
 import type { GuideBlock, GuideSection } from './guide-content';
 import type { GuideReaderChapter, GuideReaderDefinition, GuideReaderPoint } from './guide-reader-state';
-import { kantoChapterDrafts } from './kanto-speedrun-draft';
+import { kantoChapterDrafts, kantoFirstSources } from './kanto-speedrun-draft';
 import { kantoPointIds } from './kanto-reader-ids';
 
 /** Content fingerprint: insertion and reordering of other list items do not renumber this ID. */
@@ -40,9 +40,12 @@ export function kantoReaderPoints(sections: readonly GuideSection[]): readonly G
   return points;
 }
 
-const chapters: readonly GuideReaderChapter[] = kantoChapterDrafts.map(chapter => ({
-  id: chapter.slug, title: chapter.title, points: kantoReaderPoints(chapter.sections),
-}));
+const chapters: readonly GuideReaderChapter[] = kantoChapterDrafts.map((chapter, index) => {
+  const points = kantoReaderPoints(chapter.sections);
+  if (index !== kantoChapterDrafts.length - 1 || !points.length) return { id: chapter.slug, title: chapter.title, points };
+  const last = points[points.length - 1];
+  return { id: chapter.slug, title: chapter.title, points: [...points.slice(0, -1), { ...last, blocks: [...last.blocks, { kind: 'sources', id: 'fuentes-kanto', sources: kantoFirstSources }] }] };
+});
 
 export const kantoReader: GuideReaderDefinition = {
   guideId: 'speedrun-kanto', modeId: 'speedrun', progressLabel: 'Progreso de Speedrun de Kanto', chapters,
