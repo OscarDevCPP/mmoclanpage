@@ -1,0 +1,36 @@
+@if (current(); as active) {
+  <div class="reader-veil reader-veil-top" [style.height.px]="veilTop()" aria-hidden="true"></div>
+  <div class="reader-veil reader-veil-bottom" [style.height.px]="veilBottom()" aria-hidden="true"></div>
+  <div class="reader-announcement" aria-live="polite" aria-atomic="true">{{ active.chapter.title }}, punto {{ active.index + 1 }} de {{ active.total }}</div>
+  <div class="reader-content">
+    @for (chapter of guide().chapters; track chapter.id) {
+      <section [attr.aria-label]="chapter.title">
+        <h2>{{ chapter.title }}</h2>
+        @for (point of chapter.points; track point.id) {
+          <div class="reader-point" [attr.data-reader-active]="point.id === active.point.id" tabindex="-1">
+            <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.blocks }" />
+          </div>
+        }
+      </section>
+    }
+  </div>
+  <nav class="reader-rail" aria-label="Navegación de lectura">
+    <div class="reader-controls">
+      <div class="reader-progress" role="progressbar" [attr.aria-label]="guide().progressLabel" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+        <div class="reader-progress-fill" [style.width.%]="percent()"></div><span>{{ percent() }}%</span>
+      </div>
+      <div class="reader-buttons">
+        <button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="reader-chapters" aria-label="Índice de capítulos"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        @if (active.index > 0) { <button type="button" (click)="previous()" aria-label="Punto anterior">←</button> }
+        <button type="button" (click)="next()">{{ active.index === active.total - 1 ? 'Finalizar' : 'Siguiente' }}</button>
+      </div>
+      @if (menuOpen()) {
+        <div id="reader-chapters" class="reader-menu" aria-label="Capítulos">
+          <ol>@for (chapter of guide().chapters; track chapter.id) {
+            <li><button type="button" (click)="chapter(chapter.id)" [attr.aria-current]="chapter.id === active.chapter.id ? 'step' : null">{{ chapter.title }}@if (chapter.id === active.chapter.id) { <span> (actual)</span> }</button></li>
+          }</ol>
+        </div>
+      }
+    </div>
+  </nav>
+}
