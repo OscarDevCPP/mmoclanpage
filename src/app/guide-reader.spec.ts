@@ -15,12 +15,14 @@ const definition: GuideReaderDefinition = {
 
 @Component({
   imports: [GuideReader],
-  template: '<ng-template #blocks let-items><p>Bloques: {{ items.length }}</p></ng-template><app-guide-reader [guide]="guide" [blockTemplate]="blocks" (finished)="finished = $event" />',
+  template: '<ng-template #blocks let-items><p>Bloques: {{ items.length }}</p></ng-template><app-guide-reader [guide]="guide" [blockTemplate]="blocks" [destinationId]="destination" (ready)="ready = $event" (finished)="finished = $event" />',
 })
 class ReaderFixture {
   readonly guide = definition;
   readonly reader = viewChild.required(GuideReader);
   finished = '';
+  destination: string | null = null;
+  ready: string | null | undefined = undefined;
 }
 
 @Component({
@@ -57,6 +59,23 @@ describe('Lector de guía', () => {
     expect(reader.querySelector('img')?.getAttribute('alt')).toBe('Mapa de ejemplo');
     fixture.destroy();
     localStorage.removeItem(readerStorageKey({ guideId: 'renderer-test', modeId: 'test' }));
+  });
+
+  it('prioriza destino explícito frente al guardado sin escribir al restaurar', async () => {
+    localStorage.setItem(readerStorageKey(definition), 'three');
+    const fixture = TestBed.createComponent(ReaderFixture);
+    fixture.componentInstance.destination = 'two';
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.ready).toBe('two');
+    expect(localStorage.getItem(readerStorageKey(definition))).toBe('three');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('67');
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    fixture.detectChanges();
+    expect(localStorage.getItem(readerStorageKey(definition))).toBe('one');
+    fixture.destroy();
   });
 
   it('avanza y retrocede entre capítulos, guarda ID y finaliza sin borrarlo', async () => {

@@ -9,7 +9,7 @@ import type { GuideBlock } from './guide-content';
   imports: [NgTemplateOutlet],
   templateUrl: './guide-reader.html',
   styleUrl: './guide-reader.css',
-  host: { '(window:scroll)': 'measure()', '(window:resize)': 'measure()' },
+  host: { '(window:scroll)': 'measure()', '(window:resize)': 'measure()', '(document:keydown)': 'keyboard($event)', '[attr.data-transition]': 'transition()' },
 })
 export class GuideReader {
   readonly guide = input.required<GuideReaderDefinition>();
@@ -23,6 +23,7 @@ export class GuideReader {
   protected readonly current = computed(() => this.positions().find(p => p.point.id === this.selectedId()) ?? null);
   protected readonly percent = computed(() => readerPercent(this.current()));
   protected readonly menuOpen = signal(false);
+  protected readonly transition = signal<'entry' | 'point' | 'chapter'>('entry');
   protected readonly veilTop = signal(0);
   protected readonly veilBottom = signal(0);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -59,9 +60,18 @@ export class GuideReader {
     this.menuOpen.set(false);
   }
   private select(position: GuideReaderPosition): void {
+    const previous = this.current();
+    this.transition.set(!previous ? 'entry' : previous.chapter.id === position.chapter.id ? 'point' : 'chapter');
     this.selectedId.set(position.point.id);
     saveReaderPosition(this.storage(), this.guide(), position);
     this.arrange(true);
+  }
+  protected keyboard(event: KeyboardEvent): void {
+    if (!this.current() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); this.previous(); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); this.next(); }
   }
   private storage(): Storage | null {
     try { return this.view?.localStorage ?? null; } catch { return null; }
