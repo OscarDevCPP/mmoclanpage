@@ -1,4 +1,5 @@
 import { Component, viewChild } from '@angular/core';
+import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { GuidePage } from './guide-page';
@@ -82,6 +83,30 @@ describe('Lector de guía', () => {
     fixture.detectChanges();
     expect(localStorage.getItem(readerStorageKey(definition))).toBe('one');
     fixture.destroy();
+  });
+
+  it('solo desplaza cuando el punto está fuera y respeta movimiento reducido', async () => {
+    const callbacks: FrameRequestCallback[] = [];
+    const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callbacks.push(callback); return callbacks.length; });
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    const previousMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true });
+    const fixture = TestBed.createComponent(ReaderFixture);
+    fixture.detectChanges(); await fixture.whenStable();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const target = root.querySelector<HTMLElement>('[data-reader-active="true"]')!;
+    const scroll = vi.fn(); target.scrollIntoView = scroll;
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 20, bottom: 900 } as DOMRect);
+    const rail = root.querySelector<HTMLElement>('.reader-rail')!;
+    vi.spyOn(rail, 'getBoundingClientRect').mockReturnValue({ top: 500 } as DOMRect);
+    callbacks.pop()!(0);
+    expect(scroll).not.toHaveBeenCalled();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 700, bottom: 900 } as DOMRect);
+    callbacks.pop()!(0);
+    expect(scroll).toHaveBeenCalledWith({ block: 'start', behavior: 'instant' });
+    fixture.destroy(); window.matchMedia = previousMatchMedia; cancel.mockRestore(); frame.mockRestore();
   });
 
   it('avanza y retrocede entre capítulos, guarda ID y finaliza sin borrarlo', async () => {
