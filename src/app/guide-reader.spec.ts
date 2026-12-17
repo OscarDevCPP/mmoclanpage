@@ -114,6 +114,50 @@ describe('Lector de guía', () => {
     fixture.destroy();
   });
 
+  it('selecciona un capítulo y enfoca su región activa', async () => {
+    const callbacks: FrameRequestCallback[] = [];
+    const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callbacks.push(callback); return callbacks.length; });
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    const fixture = TestBed.createComponent(ReaderFixture);
+    fixture.detectChanges(); await fixture.whenStable();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    root.querySelector<HTMLButtonElement>('[aria-label="Índice de capítulos"]')!.click(); fixture.detectChanges();
+    [...root.querySelectorAll<HTMLButtonElement>('.reader-menu button')][1].click(); fixture.detectChanges();
+    const target = root.querySelector<HTMLElement>('[data-reader-active="true"]')!;
+    vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 20, bottom: 200 } as DOMRect);
+    vi.spyOn(root.querySelector<HTMLElement>('.reader-rail')!, 'getBoundingClientRect').mockReturnValue({ top: 500 } as DOMRect);
+    callbacks.pop()!(0);
+    expect(root.querySelector('.reader-menu')).toBeNull();
+    expect(root.querySelector('.reader-content')?.textContent).toContain('Capítulo B');
+    expect(document.activeElement).toBe(target);
+    fixture.destroy(); cancel.mockRestore(); frame.mockRestore();
+  });
+
+  it('vuelve a medir el velo al cambiar el tamaño de la región activa', async () => {
+    const callbacks: FrameRequestCallback[] = [];
+    const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callbacks.push(callback); return callbacks.length; });
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    let resize!: ResizeObserverCallback;
+    const observe = vi.fn(); const disconnect = vi.fn();
+    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { resize = callback; } observe = observe; disconnect = disconnect; });
+    try {
+      const fixture = TestBed.createComponent(ReaderFixture);
+      fixture.detectChanges(); await fixture.whenStable();
+      fixture.componentInstance.reader().start(); fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      const target = root.querySelector<HTMLElement>('[data-reader-active="true"]')!;
+      const rect = vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({ top: 20, bottom: 200 } as DOMRect);
+      vi.spyOn(root.querySelector<HTMLElement>('.reader-rail')!, 'getBoundingClientRect').mockReturnValue({ top: 500 } as DOMRect);
+      callbacks.pop()!(0); fixture.detectChanges();
+      expect(observe).toHaveBeenCalledWith(target);
+      rect.mockReturnValue({ top: 20, bottom: 400 } as DOMRect);
+      resize([], {} as ResizeObserver); fixture.detectChanges();
+      expect(root.querySelector<HTMLElement>('.reader-veil-bottom')!.style.height).toBe(`${Math.max(0, window.innerHeight - 400)}px`);
+      fixture.destroy(); expect(disconnect).toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); cancel.mockRestore(); frame.mockRestore(); }
+  });
+
   it('solo desplaza cuando el punto está fuera y respeta movimiento reducido', async () => {
     const callbacks: FrameRequestCallback[] = [];
     const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callbacks.push(callback); return callbacks.length; });
