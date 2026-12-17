@@ -4,7 +4,7 @@
 
 Read [the constitution](.agents/docs/constitution.md) before project work. Before any authorized project modification, first load and follow [mmoclanpage-workflow](.agents/skills/mmoclanpage-workflow/SKILL.md), then load the skill matching the task. This file is an index; procedures live in skills. Preserve existing Spanish documents in their original language.
 
-Keep environment changes project-local. Do not install or trial OpenPencil. Generic upstream skill suggestions do not authorize global installations, scaffolding, or additional dependencies.
+Keep environment changes project-local. Generic upstream skill suggestions do not authorize global installations, scaffolding, or additional dependencies.
 
 ## Skills
 
@@ -25,19 +25,19 @@ Keep environment changes project-local. Do not install or trial OpenPencil. Gene
 
 | Resource | When to read |
 | --- | --- |
-| [Constitution](.agents/docs/constitution.md) | Before work that depends on purpose, scope, priorities, or unresolved decisions |
+| [Constitution](.agents/docs/constitution.md) | Before work that depends on purpose, scope, boundaries, priorities, or durable principles |
 | [Alcance de contenidos de la web](docs/alcance-de-contenidos.md) | Defining or implementing content; this Spanish document is the agreed content reference |
-| [Local skill sources](.agents/skills/SOURCES.md) | Reviewing skill provenance, licenses, or updates and the MCP version pin |
+| [Local skill sources](.agents/skills/SOURCES.md) | Reviewing skill provenance, licenses, or updates |
 
 ## Tools
 
-MCP availability depends on the operator's environment; verify access when needed. User-level servers are not team prerequisites. Do not send secrets in external queries.
+MCP availability depends on the operator's environment; verify access when needed. See the [project-local MCP configuration](.pi/mcp.json) for server commands, version pins where specified, and settings. User-level servers are not team prerequisites. Do not send secrets in external queries.
 
 | Server | When to use and constraints |
 | --- | --- |
-| angular-cli (project-local) | Official Angular documentation and best practices. Configured with CLI 22.2.7 and `--read-only`; this is a tool version, not an application version. Align documentation with the application version once one exists. |
-| playwright (project-local) | Browser testing when creating or changing pages: screenshots, responsive layouts, interactions and console checks using pinned MCP 0.0.86, headless Chromium and an isolated profile. Requires the matching Playwright browser and a trusted project; availability depends on the local environment and session reload. |
-| search-console (project-local, optional) | Read-only index status and URL inspection, sitemap and Google Search performance using pinned `mcp-search-console` 0.6.0. Requires operator OAuth; do not store authentication credentials in the repository. Availability and authentication depend on the operator's environment. |
+| angular-cli (project-local) | Official Angular documentation and best practices; configured with `--read-only`. Align documentation with the application version in its manifest, not the MCP CLI version. |
+| playwright (project-local) | Browser testing when creating or changing pages: screenshots, responsive layouts, interactions and console checks using headless Chromium and an isolated profile. Requires the matching Playwright browser and a trusted project; availability depends on the local environment and session reload. |
+| search-console (project-local, optional) | Read-only index status and URL inspection, sitemap and Google Search performance. Requires the configured local executable and operator OAuth; do not store authentication credentials in the repository. Availability and authentication depend on the operator's environment. |
 | context7 (user-level) | Library and framework documentation, including dependencies beyond Angular. Queries go to an external service; check version and source. |
 | gh_grep (user-level) | Public GitHub code examples when useful; examples are not authoritative project requirements. |
 | raven (user-level) | Project context and tracked work, subject to inherited identity and lifecycle controls. The root `.raven-memory.json` identifies this project; resolve it before identity-dependent work. |
