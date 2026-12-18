@@ -104,15 +104,20 @@ export const GUIDE_CATALOG = {
       { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterSix) },
     ],
   }),
-  speedrun: chapteredGuide({
+  speedrun: {
     topicsId: 'speedrun-general-topics', title: 'Guía de Speedrun', category: 'PvE',
-    path: '/compendio/pve/speedrun', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
-    chapters: [
-      { slug: 'preparacion', title: 'Capítulo 1: Prepara el secundario', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation) },
-      { slug: 'equipo', title: 'Capítulo 2: Elige y prepara el equipo', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunTeam) },
-      { slug: 'regiones', title: 'Capítulo 3: Ideas para cada región', loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunRegions) },
+    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
+    loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation),
+    contents: [
+      { id: 'punto-de-partida', title: 'Una historia con recursos previos' },
+      { id: 'desbloqueos', title: 'El progreso pertenece al personaje' },
+      { id: 'nivel', title: 'Respeta el límite de nivel' },
+      { id: 'atacante', title: 'Un atacante para avanzar' },
+      { id: 'apoyo', title: 'Un apoyo que puedes reutilizar' },
+      { id: 'kanto', title: 'Kanto: empieza con un plan' },
+      { id: 'otras-regiones', title: 'Alternativas y precedentes' },
     ],
-  }),
+  },
   pve: {
     topicsId: 'pve-pillars-topics', loadComponent: () => import('./pve-pilares').then(m => m.PvePilares),
     title: 'LOS SEIS PILARES, FARMEO DE GYMS (AVANZADO)', category: 'PvE', path: '/compendio/pve/seis-pilares',

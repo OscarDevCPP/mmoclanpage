@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { guideRoutes } from './guide-routing';
-import { SpeedrunPreparation, SpeedrunTeam, SpeedrunRegions } from './speedrun-guide';
 import { KantoChapterOne, KantoChapterTwo, KantoChapterThree, KantoChapterFour, KantoChapterFive, KantoChapterSix } from './kanto-speedrun';
 
 describe('Presentación de guías por capítulos', () => {
@@ -11,7 +10,6 @@ describe('Presentación de guías por capítulos', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(guideRoutes([GUIDE_CATALOG.speedrun, GUIDE_CATALOG.speedrunKanto, GUIDE_CATALOG.breeding]))] });
     const harness = await RouterTestingHarness.create();
     const cases = [
-      { title: 'Guía de Speedrun', chapters: [new SpeedrunPreparation().guide, new SpeedrunTeam().guide, new SpeedrunRegions().guide] },
       { title: 'Guía de Speedrun - Kanto', chapters: [new KantoChapterOne().guide, new KantoChapterTwo().guide, new KantoChapterThree().guide, new KantoChapterFour().guide, new KantoChapterFive().guide, new KantoChapterSix().guide] },
     ];
     for (const item of cases) {

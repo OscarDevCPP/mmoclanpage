@@ -29,7 +29,7 @@ const starmie: PokemonBuild = {
   note: 'Inicio: conserva Rayo Burbuja aprendido por Staryu al 18. Los demás movimientos dependen de la preparación disponible.',
 };
 const makeGuide = (slug: string, title: string, sections: readonly GuideSection[], footer: readonly GuideBlock[]): GuideDefinition => ({
-  title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: `/compendio/pve/speedrun/${slug}`, subtitle: GUIDE_CATALOG.speedrun.chapters?.find(chapter => chapter.slug === slug)?.title ?? title,
+  title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: `/compendio/pve/speedrun/${slug}`, subtitle: title,
   contents: sections.map(({ id, blocks }) => ({ id, title: blocks[0].kind === 'heading' ? blocks[0].runs[0].text : id })), sections, footer,
 });
 
@@ -95,16 +95,17 @@ const regions = makeGuide('regiones', 'Ideas para cada región', [
   { title: 'Team to beat all 5 regions', href: 'https://www.reddit.com/r/pokemmo/comments/1smsyav/whats_the_best_team_to_beat_all_5_regions_asap/', contribution: 'Propuesta comunitaria de Gyarados con Intimidación y Danza Dragón.' },
 ])]);
 
-// Las fuentes pertenecen a la guía completa, no se repiten por capítulo.
-const allSources = [preparation, team, regions].flatMap(guide => guide.footer ?? [])
+// Una sola página conserva el orden y los fragmentos originales de las secciones.
+const parts = [preparation, team, regions];
+const allSources = parts.flatMap(guide => guide.footer ?? [])
   .flatMap(block => block.kind === 'sources' ? block.sources : []);
-const chapters = [preparation, team, regions].map((guide, index) => ({
-  ...guide, footer: index === 2 ? [sources('fuentes-speedrun', allSources)] : undefined,
-}));
+const guide: GuideDefinition = {
+  title: GUIDE_CATALOG.speedrun.title, category: 'PvE', path: GUIDE_CATALOG.speedrun.path,
+  subtitle: GUIDE_CATALOG.speedrun.subtitle,
+  contents: GUIDE_CATALOG.speedrun.contents,
+  sections: parts.flatMap(part => part.sections),
+  footer: [sources('fuentes-speedrun', allSources)],
+};
 
-@Component({ selector: 'app-speedrun-preparation', imports: [GuidePage], template: '<app-guide-page [guide]="guide" [chapterContents]="chapters" />' })
-export class SpeedrunPreparation { readonly guide = chapters[0]; readonly chapters = chapters; }
-@Component({ selector: 'app-speedrun-team', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
-export class SpeedrunTeam { readonly guide = chapters[1]; }
-@Component({ selector: 'app-speedrun-regions', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
-export class SpeedrunRegions { readonly guide = chapters[2]; }
+@Component({ selector: 'app-speedrun-preparation', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' })
+export class SpeedrunPreparation { readonly guide = guide; }

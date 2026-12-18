@@ -75,7 +75,7 @@ describe('Migración de fuentes del Compendio', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     for (const paths of [
-      ['/compendio/pve/speedrun/preparacion', '/compendio/pve/speedrun/equipo', '/compendio/pve/speedrun/regiones'],
+      ['/compendio/pve/speedrun/preparacion'],
       ['/compendio/pve/speedrun-kanto', '/compendio/pve/speedrun-kanto/lavanda-azulona', '/compendio/pve/speedrun-kanto/fucsia-azafran', '/compendio/pve/speedrun-kanto/canela-liga', '/compendio/pve/speedrun-kanto/siete-islas', '/compendio/pve/speedrun-kanto/zafiro-team-rocket'],
     ]) {
       for (const [index, path] of paths.entries()) {
