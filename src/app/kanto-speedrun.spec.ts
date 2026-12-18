@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { GuidePage } from './guide-page';
 import { GUIDE_CATALOG, GUIDES } from './guide-catalog';
 import { guideRoutes } from './guide-routing';
-import { kantoGuide, KantoChapterTwo, KantoChapterThree, KantoChapterFour } from './kanto-speedrun';
+import { KantoChapterOne, KantoChapterTwo, KantoChapterThree, KantoChapterFour } from './kanto-speedrun';
 
 describe('Guía Speedrun de Kanto', () => {
   it('tiene una sola entrada y cuatro destinos ordenados', () => {
@@ -16,7 +16,7 @@ describe('Guía Speedrun de Kanto', () => {
   it('intercala el plano del bosque y continúa la numeración sin alterar el inicio predeterminado', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(GuidePage);
-    fixture.componentRef.setInput('guide', kantoGuide(0));
+    fixture.componentRef.setInput('guide', new KantoChapterOne().guide);
     await fixture.whenStable();
     const section = (fixture.nativeElement as HTMLElement).querySelector('#bosque-plateada')!;
     const lists = section.querySelectorAll('ol');
@@ -118,7 +118,7 @@ describe('Guía Speedrun de Kanto', () => {
     expect(root.querySelector('#verde-victoria details')?.hasAttribute('open')).toBe(false);
   });
   it('mantiene secciones y anclas coherentes en cada capítulo', () => {
-    const chapters = [0, 1, 2, 3].map(index => ({ guide: kantoGuide(index) }));
+    const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour()];
     chapters.forEach((chapter, index) => {
       expect(chapter.guide.path).toBe(GUIDE_CATALOG.speedrunKanto.contents[index].path);
       expect(chapter.guide.contents.map(section => section.id)).toEqual(chapter.guide.sections.map(section => section.id));

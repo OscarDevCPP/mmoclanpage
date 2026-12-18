@@ -30,7 +30,6 @@
 .guide figure { max-width: min(100%, var(--image-width)); margin: 1.2rem 0; }
 .guide figure img { display: block; width: 100%; height: auto; }
 .guide figcaption { margin-top: .35rem; color: var(--muted); font-size: .85em; line-height: 1.4; }
-.guide.reader-blocks figcaption { display: none; }
 @media (min-width: 48rem) {
   .guide figure.figure-aside { float: right; width: min(40%, var(--image-width)); margin: .25rem 0 1rem 1.5rem; clear: right; }
 }

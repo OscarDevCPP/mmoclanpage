@@ -14,13 +14,11 @@
         const presentation = presentations[location.pathname.replace(/\/$/, '').split('/').pop()];
         if (presentation && localStorage.getItem('black-talon.' + presentation + '.presentation.v1') === 'seen') document.documentElement.dataset.presentationSeen = presentation;
         if (localStorage.getItem('black-talon.compendio.presentation.v1') === 'seen') document.documentElement.dataset.compendioSeen = 'true';
-        if (/\/compendio\/pve\/speedrun-kanto\/?$/.test(location.pathname) && !location.hash && localStorage.getItem('black-talon.guide-reader.v1.speedrun-kanto.speedrun')) document.documentElement.dataset.kantoResuming = 'true';
       } catch { /* Storage can be unavailable. CSS follows the system preference. */ }
     </script>
     <!-- Critical: presentation isolation must work before deferred styles or Angular load. -->
     <style>
       :root:not([data-js]) :is(app-missions, app-sorteos, app-academy, app-events, app-memories) :is(.cinematic, .replay) { display: none; }
-      :root[data-kanto-resuming] app-kanto-chapter-one { visibility: hidden; }
       /* The scene and page are siblings: scene presence keeps the page isolated through hydration. */
       :root[data-js] :is(app-missions, app-sorteos, app-academy, app-events, app-memories) .cinema-page:where(.cinema-active),
       :root[data-js] :is(app-missions, app-sorteos, app-academy, app-events, app-memories) > :where(.cinematic) ~ .cinema-page { display: none; }
