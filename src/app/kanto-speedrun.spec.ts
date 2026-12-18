@@ -64,20 +64,20 @@ describe('Guía Speedrun de Kanto', () => {
       expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
     }
   });
-  it('intercala los planos de Torre y Fucsia con numeración continua', async () => {
+  it('mantiene la Torre sin planos y el plano de Fucsia junto a sus pasos', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(GuidePage);
     fixture.componentRef.setInput('guide', new KantoChapterThree().guide);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     const expected: Record<string, string[]> = {
-      'torre-flauta': ['tower1-plano.webp', 'tower2-plano.webp', 'tower3-plano.webp', 'tower4-plano.webp', 'tower5-plano.webp', 'tower6-plano.webp', 'tower7-plano.webp'],
+      'torre-flauta': [],
       'fucsia-safari': ['gimnasio-fuchsia-plano.webp'],
     };
     for (const [id, images] of Object.entries(expected)) {
       const section = root.querySelector(`#${id}`)!;
       const sequence = Array.from(section.querySelectorAll('ol, img'));
-      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), ...(id === 'torre-flauta' ? ['ol'] : [])]);
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual(images.length ? images.flatMap(image => ['ol', image]) : ['ol']);
       let next = 1;
       for (const list of Array.from(section.querySelectorAll('ol'))) {
         expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
@@ -133,8 +133,10 @@ describe('Guía Speedrun de Kanto', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('#canela-mansion')?.textContent).toContain('acepta la invitación de Bill');
     expect(root.querySelector('#canela-mansion')?.textContent).toContain('regresa a Isla Canela antes de continuar');
-    expect(root.querySelector('#fuentes a')?.getAttribute('href')).toContain('zafiro-team-rocket#fuentes');
-    expect(root.querySelector('#fuentes ul')).toBeNull();
+    expect(root.querySelector('#fuentes')?.classList.contains('anchor-alias')).toBe(true);
+    expect(root.querySelector('#fuentes')?.getAttribute('aria-hidden')).toBe('true');
+    expect(root.querySelector('#fuentes')?.closest('section')?.id).toBe('liga');
+    expect(root.textContent).not.toContain('Fuentes');
     fixture.componentRef.setInput('guide', new KantoChapterSix().guide);
     await fixture.whenStable();
     expect(root.querySelectorAll('#fuentes')).toHaveLength(1);

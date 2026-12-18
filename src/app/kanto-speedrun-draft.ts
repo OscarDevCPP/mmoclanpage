@@ -130,36 +130,11 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('torre-flauta', 'Torre Pokémon y Poké Flauta', [
     steps('pasos-torre', [
-      'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon. Desde la planta baja sube por la escalera 1 al primer piso. El mismo número indica ambos extremos de cada escalera.',
-    ]),
-    { kind: 'image', id: 'tower-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower1-plano.webp', width: 304, height: 312, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, planta baja: escalera 1.' },
-    steps('pasos-torre-piso-1', [
-      'En el primer piso, vence a tu rival y sube por la escalera 2 al segundo piso.',
-    ], 2),
-    { kind: 'image', id: 'tower-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower2-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, primer piso: escaleras 1 y 2.' },
-    steps('pasos-torre-piso-2', [
-      'En el segundo piso, sube por la escalera 3 al tercer piso.',
-    ], 3),
-    { kind: 'image', id: 'tower-3f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower3-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, segundo piso: escaleras 2 y 3.' },
-    steps('pasos-torre-piso-3', [
-      'En el tercer piso, sube por la escalera 4 al cuarto piso.',
-    ], 4),
-    { kind: 'image', id: 'tower-4f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower4-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, tercer piso: escaleras 3 y 4.' },
-    steps('pasos-torre-piso-4', [
-      'En el cuarto piso, sube por la escalera 5 al quinto piso.',
-    ], 5),
-    { kind: 'image', id: 'tower-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower5-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, cuarto piso: escaleras 4 y 5.' },
-    steps('pasos-torre-fantasma', [
-      'En el quinto piso acércate al fantasma junto a la escalera central 6: con el Scope Silph podrás identificarlo y combatirlo. Sube por la escalera 6 al sexto piso.',
-    ], 6),
-    { kind: 'image', id: 'tower-6f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower6-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, quinto piso: escalera 5 y escalera central 6.' },
-    steps('pasos-torre-fuji', [
-      'En el sexto piso avanza por el pasillo, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
-    ], 7),
-    { kind: 'image', id: 'tower-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower7-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, sexto piso: escalera central 6 y pasillo hacia el fondo.' },
-    steps('pasos-torre-fucsia', [
+      'Regresa a Pueblo Lavanda y entra en la Torre Pokémon, al este del Centro Pokémon. Sube al primer piso y vence a tu rival.',
+      'Continúa subiendo hasta el quinto piso. Acércate al fantasma junto a la escalera central: con el Scope Silph podrás identificarlo y combatirlo. Sube al sexto piso.',
+      'Avanza por el pasillo, derrota a los miembros del Team Rocket y habla con el señor Fuji. En su casa, habla de nuevo con él para recibir la Poké Flauta.',
       'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta y supera el encuentro para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
-    ], 8),
+    ]),
   ]),
   section('fucsia-safari', 'Gimnasio de Ciudad Fucsia', [
     steps('pasos-fucsia', [
