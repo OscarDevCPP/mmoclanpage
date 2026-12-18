@@ -147,12 +147,12 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(source?.contribution).toContain('Jaromaru');
   });
 
-  it('representa las siete plantas de la Torre y la escalera central', () => {
+  it('conserva el recorrido de la Torre sin mapas', () => {
     const section = kantoLaterSections.find(item => item.id === 'torre-flauta');
-    expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['tower-1f', 'tower-2f', 'tower-3f', 'tower-4f', 'tower-5f', 'tower-6f', 'tower-7f']);
+    expect(section?.blocks.filter(block => block.kind === 'image')).toEqual([]);
     const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
-    for (const part of ['escalera central 6', 'Scope Silph', 'señor Fuji', 'Poké Flauta']) expect(text).toContain(part);
+    for (const part of ['primer piso', 'rival', 'quinto piso', 'escalera central', 'Scope Silph', 'sexto piso', 'señor Fuji', 'Poké Flauta', 'Ruta 12']) expect(text).toContain(part);
   });
 
   it('mantiene el gimnasio de Fucsia sin exigir la recogida de MO', () => {
