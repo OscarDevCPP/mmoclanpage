@@ -271,19 +271,17 @@ export const kantoIslandSections: readonly GuideSection[] = [
     ]),
     { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: roca 1 junto al personaje, dos casillas a la derecha; roca 2 abajo a la derecha, una a la derecha; roca 3 arriba a la derecha, una arriba.' },
     steps('pasos-rubi-continuacion', [
-      'Resuelve el segundo puzle de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
+      'En el siguiente sector, colócate a la izquierda de la roca sola y empújala una casilla a la derecha, no más. Rodéala por arriba y empújala una o dos casillas hacia abajo, hasta despejar el camino. Avanza hacia la derecha; en la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
       'Vuelve al Centro Pokémon de Isla 1 y entrega el Rubí a Celio. Mejorará el pase para viajar a las siete islas ordinarias.',
     ], 3),
   ]),
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
-      'Prepara Surf, Cascada y Corte. Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf en la cueva y resuelve los puzles de las dos zonas de hielo (3 y 4).',
+      'Prepara Surf, Cascada y Corte. Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf hasta la cascada 2 y súbela con Cascada, si ya puedes usarla fuera de combate.',
     ]),
-    { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de Cueva Cascada: entrada inferior 1 y cascada 2.' },
-    { kind: 'image', id: 'cascada-hielo-1', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-2.webp', width: 320, height: 320, layout: 'wide', alt: 'Plano de la primera zona de hielo 3, con superficies agrietadas y escaleras.' },
-    { kind: 'image', id: 'cascada-hielo-2', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-3.webp', width: 288, height: 320, layout: 'wide', alt: 'Plano de la zona inferior de hielo 4, con escaleras.' },
+    { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de Cueva Cascada: entrada inferior 1, cascada 2 y escalera 3 en la orilla superior izquierda.' },
     steps('pasos-lorelei-continuacion', [
-      'Regresa a la sala inicial, usa Cascada para subir por la cascada (2) y avanza hasta Lorelei. Ayúdala a derrotar a los Rocket.',
+      'Arriba, sal del agua por la izquierda y baja por la escalera 3. En la sala siguiente, entra por la abertura del norte para llegar al sector de Lorelei. Ayúdala a derrotar a los Rocket.',
     ], 2),
   ]),
   section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
@@ -322,7 +320,8 @@ export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['source
   { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín. Planos de Cueva Cascada y Almacén Rocket de Jaromaru, capturados el 18 de diciembre de 2026: referencia geométrica de Rojo Fuego y Verde Hoja, con marcas numéricas añadidas; personajes y eventos pueden diferir en PokeMMO. El recorrido de PokeMMO se documenta en las fuentes comunitarias.', consulted: '2026-12-18' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
-  { title: 'El Rubí en Monte Ascuas', href: 'https://guidestrats.com/pokemon-frlg-ruby/', contribution: 'Guía y captura de ReOcelot en Guide Strats, con sus marcas originales para el primer grupo de rocas; Rojo Fuego y Verde Hoja se usan como referencia geométrica.', consulted: '2026-12-18' },
+  { title: 'El Rubí en Monte Ascuas', href: 'https://guidestrats.com/pokemon-frlg-ruby/', contribution: 'Guía y captura de ReOcelot en Guide Strats, con sus marcas originales para el primer grupo de rocas y la solución del segundo; Rojo Fuego y Verde Hoja se usan como referencia geométrica.', consulted: '2026-12-18' },
+  { title: 'El Zafiro en las islas', href: 'https://guidestrats.com/pokemon-frlg-sapphire/', contribution: 'Guía ilustrada de ReOcelot para contrastar la ruta geométrica de Cueva Cascada en Rojo Fuego y Verde Hoja; no acredita eventos ni permisos actuales de PokeMMO.', consulted: '2026-12-18' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
   { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
   { title: 'Silph Co.: portal, tarjeta y puerta', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/', contribution: 'Capturas del recorrido de Rojo Fuego de Guide Strats, por ReOcelot, obtenidas el 14 de diciembre de 2026; incluye marcas de la fuente y añadidas.', consulted: '2026-12-14' },

@@ -1,6 +1,22 @@
 import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources, kantoIslandSections } from './kanto-speedrun-draft';
 
 describe('Borrador de capítulos de Kanto', () => {
+  it('explica la roca aislada y el acceso directo a la cascada sin exigir el hielo', () => {
+    const rubi = kantoIslandSections.find(section => section.id === 'rubi-celio')!;
+    const rock = rubi.blocks.filter(block => block.kind === 'list').flatMap(block => block.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
+    for (const phrase of ['una casilla a la derecha, no más', 'Rodéala por arriba', 'una o dos casillas hacia abajo', 'camino izquierdo']) expect(rock).toContain(phrase);
+    const cave = kantoIslandSections.find(section => section.id === 'cueva-lorelei')!;
+    const images = cave.blocks.filter(block => block.kind === 'image');
+    expect(images.map(image => image.id)).toEqual(['cascada-entrada']);
+    expect(images[0].alt).toContain('escalera 3');
+    const lists = cave.blocks.filter(block => block.kind === 'list');
+    expect(lists.map(list => list.start)).toEqual([undefined, 2]);
+    const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
+    for (const phrase of ['barco a Isla 4', 'cascada 2', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
+    expect(text).not.toContain('zonas de hielo');
+    expect(kantoFirstSources.some(source => source.href === 'https://guidestrats.com/pokemon-frlg-sapphire/')).toBe(true);
+  });
+
   it('agrupa el recorrido en orden sin duplicar ni perder secciones', () => {
     expect(kantoChapterDrafts.map(chapter => chapter.slug)).toEqual([
       'paleta-carmin', 'lavanda-azulona', 'fucsia-azafran', 'canela-liga', 'siete-islas', 'zafiro-team-rocket',
