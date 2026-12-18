@@ -64,7 +64,7 @@ describe('Guía Speedrun de Kanto', () => {
       expect(Array.from(section.querySelectorAll('img')).every(img => img.getAttribute('alt'))).toBe(true);
     }
   });
-  it('intercala los planos de Torre y Safari con numeración continua', async () => {
+  it('intercala los planos de Torre y Fucsia con numeración continua', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(GuidePage);
     fixture.componentRef.setInput('guide', new KantoChapterThree().guide);
@@ -72,12 +72,12 @@ describe('Guía Speedrun de Kanto', () => {
     const root = fixture.nativeElement as HTMLElement;
     const expected: Record<string, string[]> = {
       'torre-flauta': ['tower1-plano.webp', 'tower2-plano.webp', 'tower3-plano.webp', 'tower4-plano.webp', 'tower5-plano.webp', 'tower6-plano.webp', 'tower7-plano.webp'],
-      'fucsia-safari': ['gimnasio-fuchsia-plano.webp', 'safari-center-plano.webp', 'safari-east-plano.webp', 'safari-north-plano.webp', 'safari-west-plano.webp'],
+      'fucsia-safari': ['gimnasio-fuchsia-plano.webp'],
     };
     for (const [id, images] of Object.entries(expected)) {
       const section = root.querySelector(`#${id}`)!;
       const sequence = Array.from(section.querySelectorAll('ol, img'));
-      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), 'ol']);
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), ...(id === 'torre-flauta' ? ['ol'] : [])]);
       let next = 1;
       for (const list of Array.from(section.querySelectorAll('ol'))) {
         expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
@@ -116,7 +116,7 @@ describe('Guía Speedrun de Kanto', () => {
     for (const [id, images] of Object.entries(expected)) {
       const section = root.querySelector(`#${id}`)!;
       const sequence = Array.from(section.querySelectorAll('ol, img')).filter(el => !el.closest('details'));
-      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), 'ol']);
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), ...(id === 'torre-flauta' ? ['ol'] : [])]);
       let next = 1;
       for (const list of Array.from(section.querySelectorAll('ol')).filter(el => !el.closest('details'))) {
         expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);

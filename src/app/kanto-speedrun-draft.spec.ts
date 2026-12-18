@@ -93,14 +93,14 @@ describe('Borrador de capítulos de Kanto', () => {
     for (const label of ['panel 6', 'panel 2', 'paneles 4 y 5', 'misma escalera E', 'llave del ascensor', 'sótano 4', 'Scope Silph']) expect(text).toContain(label);
     expect(kantoFirstSources.filter(source => source.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
   });
-  it('presenta dos corredores del S. S. Anne sin eliminar la alternativa de Corte', () => {
+  it('conserva los dos corredores del S. S. Anne sin asumir que el barco se puede omitir', () => {
     const section = kantoFirstSections.find(item => item.id === 'carmin');
     expect(section?.blocks.filter(block => block.kind === 'image').map(block => block.id)).toEqual(['anne-1f', 'anne-2f', 'carmin-gimnasio']);
     const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
     expect(lists.map(list => list.start)).toEqual([undefined, 3, 4, 6]);
     expect(section?.blocks.slice(1).map(block => block.id)).toEqual(['pasos-carmin', 'anne-1f', 'pasos-carmin-capitan', 'anne-2f', 'pasos-carmin-gimnasio', 'carmin-gimnasio', 'pasos-carmin-medalla']);
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
-    for (const part of ['Si necesitas la MO Corte', 'escalera 1', 'acceso 2', 'tu rival', 'ya conoce Corte']) expect(text).toContain(part);
+    for (const part of ['S. S. Anne', 'escalera 1', 'acceso 2', 'tu rival', 'Usa Corte']) expect(text).toContain(part);
   });
 
   it('muestra las papeleras de Carmín sin imponer una pareja fija', () => {
@@ -112,7 +112,9 @@ describe('Borrador de capítulos de Kanto', () => {
     const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin-gimnasio');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
-    expect(text).toContain('comprueba las papeleras vecinas');
+    expect(text).toContain('papelera inmediatamente contigua');
+    expect(text).toContain('se reinician ambos interruptores');
+    expect(text).toContain('busca de nuevo el primero');
     const source = kantoFirstSources.find(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm');
     expect(source?.contribution).toContain('Lord RM');
     expect(source?.contribution).toContain('Jaromaru');
@@ -126,15 +128,14 @@ describe('Borrador de capítulos de Kanto', () => {
     for (const part of ['escalera central 6', 'Scope Silph', 'señor Fuji', 'Poké Flauta']) expect(text).toContain(part);
   });
 
-  it('conserva las tres transiciones y los dos objetivos de Safari', () => {
+  it('mantiene el gimnasio de Fucsia sin exigir la recogida de MO', () => {
     const section = kantoLaterSections.find(item => item.id === 'fucsia-safari');
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
-    expect(images.map(block => block.id)).toEqual(['gimnasio-fucsia', 'safari-centro', 'safari-este', 'safari-norte', 'safari-oeste']);
-    expect(images.every(block => block.alt)).toBe(true);
+    expect(images.map(block => block.id)).toEqual(['gimnasio-fucsia']);
     const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
-    for (const part of ['paso 3', 'dientes de oro en 4', 'casa secreta 5', 'ya conocen Surf o Fuerza']) expect(text).toContain(part);
-    expect(kantoFirstSources.filter(source => source.href === 'https://www.poketools.com/firered/kanto-safari-zone')).toHaveLength(1);
+    expect(text).toContain('quinta medalla');
+    expect(text).not.toContain('Zona Safari');
   });
   it('identifica los gimnasios sin mezclar rutas ni eliminar el retorno de Sabrina', () => {
     const textFor = (id: string, listId: string) => {
@@ -148,14 +149,14 @@ describe('Borrador de capítulos de Kanto', () => {
     expect(textFor('verde-victoria', 'pasos-victoria')).toContain('Pisa los paneles 1 y 2');
     expect(kantoFirstSources.filter(item => item.href === 'https://www.vgmaps.com/Atlas/GBA/index.htm')).toHaveLength(1);
   });
-  it('ilustra Bosque Verde y explica el túnel opcional de Diglett', () => {
+  it('ilustra Bosque Verde y usa Destello sin desvío de recogida', () => {
     const forest = kantoFirstSections.find(section => section.id === 'bosque-plateada');
     expect(forest?.blocks.some(block => block.kind === 'image' && block.id === 'bosque-verde')).toBe(true);
     const tunnel = kantoLaterSections.find(section => section.id === 'tunel-roca');
     const list = tunnel?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-tunel');
     if (!list || list.kind !== 'list') throw new Error('Faltan pasos del túnel');
     const text = list.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
-    expect(text).toContain('sigue el único túnel');
-    expect(text).toContain('Si necesitas la MO Destello');
+    expect(text).toContain('Usa Destello');
+    expect(text).not.toContain('MO Destello');
   });
 });
