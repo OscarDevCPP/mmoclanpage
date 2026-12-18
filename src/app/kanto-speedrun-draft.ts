@@ -286,9 +286,13 @@ export const kantoIslandSections: readonly GuideSection[] = [
     { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, toma el barco desde Ciudad Carmín; si no hiciste la primera excursión, busca a Bill en el Centro Pokémon de Isla Canela.') },
     steps('pasos-rubi', [
       'Lleva Surf y Fuerza y ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
-      'Resuelve los dos primeros puzles de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
-      'Vuelve al Centro Pokémon de Isla 1 y entrega el Rubí a Celio. Mejorará el pase para viajar a las siete islas ordinarias.',
+      'En el primer grupo de tres rocas, empuja en este orden: 1 a la derecha, 2 a la derecha y 3 hacia arriba.',
     ]),
+    { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: la marca 1 indica derecha, la 2 derecha y la 3 arriba.' },
+    steps('pasos-rubi-continuacion', [
+      'Resuelve el segundo puzle de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
+      'Vuelve al Centro Pokémon de Isla 1 y entrega el Rubí a Celio. Mejorará el pase para viajar a las siete islas ordinarias.',
+    ], 3),
   ]),
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
@@ -337,6 +341,7 @@ export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['source
   { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín. Planos de Cueva Cascada y Almacén Rocket de Jaromaru, capturados el 18 de diciembre de 2026: referencia geométrica de Rojo Fuego y Verde Hoja, con marcas numéricas añadidas; personajes y eventos pueden diferir en PokeMMO. El recorrido de PokeMMO se documenta en las fuentes comunitarias.', consulted: '2026-12-18' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
+  { title: 'El Rubí en Monte Ascuas', href: 'https://guidestrats.com/pokemon-frlg-ruby/', contribution: 'Guía y captura de ReOcelot en Guide Strats, con sus marcas originales para el primer grupo de rocas; Rojo Fuego y Verde Hoja se usan como referencia geométrica.', consulted: '2026-12-18' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
   { title: 'Victory Road: Inside Victory Road', href: 'https://game8.co/games/Pokemon-FireRed-LeafGreen/archives/582573#hm_102', contribution: 'Referencia de Rojo Fuego para los pulsadores y plataformas de Calle Victoria.', consulted: '2026-12-14' },
   { title: 'Silph Co.: portal, tarjeta y puerta', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/', contribution: 'Capturas del recorrido de Rojo Fuego de Guide Strats, por ReOcelot, obtenidas el 14 de diciembre de 2026; incluye marcas de la fuente y añadidas.', consulted: '2026-12-14' },
