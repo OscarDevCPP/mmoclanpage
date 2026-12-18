@@ -18,7 +18,7 @@ export type GuideNoteTone = 'info' | 'recommendation' | 'trick' | 'warning';
 export type GuideHeadingRole = 'section' | 'subsection' | 'sources';
 export type HeadingAdornment = 'pennant' | 'pennant-strip';
 export type GuideBlock =
-  | { readonly kind: 'sources'; readonly id: string; readonly sources: readonly GuideSource[] }
+  | { readonly kind: 'sources'; readonly id: string; readonly sources: readonly GuideSource[]; readonly groupTitle?: string }
   | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'note-title'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }

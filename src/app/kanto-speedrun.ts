@@ -14,13 +14,7 @@ const guide = (index: number): GuideDefinition => {
     contents: sections.map(section => ({ id: section.id, title: section.blocks[0].kind === 'heading' ? section.blocks[0].runs[0].text : section.id })),
     footer: index === kantoChapterDrafts.length - 1 ? [
       { kind: 'sources', id: 'fuentes-kanto', sources: kantoFirstSources },
-      { kind: 'heading', id: 'fuentes-guide-strats-titulo', level: 3, role: 'subsection', runs: [{ text: 'ReOcelot (Guide Strats)', marks: [] }] },
-      { kind: 'list', id: 'fuentes-guide-strats', ordered: false, items: kantoGuideStratsSources.map((source, i) => ({
-        id: `fuente-guide-strats-${i}`, runs: [
-          { text: source.title, marks: [{ kind: 'link', href: source.href }, { kind: 'italic' }] },
-          { text: `, consultado: ${source.consulted} — ${source.contribution}`, marks: [] },
-        ],
-      })) },
+      { kind: 'sources', id: 'fuentes-guide-strats', groupTitle: 'ReOcelot (Guide Strats)', sources: kantoGuideStratsSources },
     ] : undefined,
   };
 };

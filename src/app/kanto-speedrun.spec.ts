@@ -150,6 +150,11 @@ describe('Guía Speedrun de Kanto', () => {
       'https://guidestrats.com/pokemon-frlg-walkthrough-part-10/',
     ]);
     expect(footer.querySelectorAll('a[href^="https://guidestrats.com/"]')).toHaveLength(4);
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('(se abre en una nueva pestaña)');
+    }
     expect(footer.textContent?.match(/ReOcelot/g)).toHaveLength(1);
     expect(footer.querySelectorAll('a')).toHaveLength(17);
     expect(group?.textContent).toContain('no acredita eventos ni permisos actuales de PokeMMO');

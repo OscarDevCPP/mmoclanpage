@@ -55,6 +55,18 @@ describe('Fuentes', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('ul > li')).toHaveLength(1);
   });
+  it('presenta un grupo con encabezado subordinado sin cambiar sus enlaces', () => {
+    const fixture = TestBed.createComponent(GuideSources);
+    fixture.componentRef.setInput('sources', [{ title: 'Artículo', href: 'https://example.org', contribution: 'Aporte.' }]);
+    fixture.componentRef.setInput('groupTitle', 'Autora (Sitio)');
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h2')).toBeNull();
+    expect(el.querySelector('h3')?.textContent?.trim()).toBe('Autora (Sitio)');
+    expect(el.querySelector('a')?.getAttribute('target')).toBe('_blank');
+    expect(el.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(el.querySelector('a')?.getAttribute('aria-label')).toBe('Artículo (se abre en una nueva pestaña)');
+  });
   it('no muestra contenido para una colección vacía', () => {
     const fixture = TestBed.createComponent(GuideSources);
     fixture.componentRef.setInput('sources', []); fixture.detectChanges();
