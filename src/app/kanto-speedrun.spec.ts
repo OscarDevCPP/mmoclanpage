@@ -116,7 +116,7 @@ describe('Guía Speedrun de Kanto', () => {
     for (const [id, images] of Object.entries(expected)) {
       const section = root.querySelector(`#${id}`)!;
       const sequence = Array.from(section.querySelectorAll('ol, img')).filter(el => !el.closest('details'));
-      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), ...(id === 'torre-flauta' ? ['ol'] : [])]);
+      expect(sequence.map(el => el.tagName === 'OL' ? 'ol' : el.getAttribute('src')!.split('/').at(-1))).toEqual([...images.flatMap(image => ['ol', image]), 'ol']);
       let next = 1;
       for (const list of Array.from(section.querySelectorAll('ol')).filter(el => !el.closest('details'))) {
         expect(list.hasAttribute('start') ? Number(list.getAttribute('start')) : 1).toBe(next);
