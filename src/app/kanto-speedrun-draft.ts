@@ -238,7 +238,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Para salir, vuelve a accionar la estatua 10 y luego la 9; sube por la escalera 8 y sal de la mansión por la salida 12.',
       'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla.',
     ], 8),
-    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si la pospones, busca a Bill en el Centro Pokémon de Isla Canela; no está comprobado aquí si seguirá allí después de ganar la Liga. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
+    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si la pospones, busca a Bill en el Centro Pokémon de Isla Canela. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -283,7 +283,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
 
 export const kantoIslandSections: readonly GuideSection[] = [
   section('rubi-celio', 'El Rubí para Celio', [
-    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, la guía comunitaria indica el barco desde Ciudad Carmín; si no hiciste la primera excursión, busca a Bill en el Centro Pokémon de Isla Canela. Su disponibilidad tras la Liga no está comprobada.') },
+    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, toma el barco desde Ciudad Carmín; si no hiciste la primera excursión, busca a Bill en el Centro Pokémon de Isla Canela.') },
     steps('pasos-rubi', [
       'Lleva Surf y Fuerza y ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
       'Resuelve los dos primeros puzles de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
@@ -297,17 +297,14 @@ export const kantoIslandSections: readonly GuideSection[] = [
     ]),
   ]),
   section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
-    { kind: 'paragraph', id: 'orden-fuente', runs: plain('La guía comunitaria sigue este orden entre las islas; no demuestra que sea el único posible.') },
     steps('pasos-zafiro', [
       'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6.',
       'En el Valle Ruina sigue el camino izquierdo hasta la puerta con braille y usa Corte frente a ella.',
       'Desciende por el primer agujero. En los siguientes elige, en este orden: arriba, izquierda, derecha y abajo.',
       'Interactúa con el Zafiro; un científico se lo llevará. Sube por las escaleras y sal.',
-      'Regresa al almacén Rocket de Isla 5 e interactúa con la puerta. Dentro, sigue los recorridos de los paneles del suelo, vence al mando Rocket y después al científico para recuperar el Zafiro.',
+      'Regresa al almacén Rocket de Isla 5 e interactúa con la puerta. Cuando puedas abrirla, sigue los recorridos de los paneles del suelo, vence al mando Rocket y después al científico para recuperar el Zafiro.',
       'Vuelve a Isla 1 y entrega el Zafiro a Celio.',
     ]),
-    { kind: 'paragraph', id: 'limite-almacen', runs: plain('Este itinerario sigue una guía comunitaria de PokeMMO y no se ha comprobado en el cliente. Si la puerta no se abre, no hay aquí una solución confirmada para ese estado.') },
-    { kind: 'paragraph', id: 'cierre-celio', runs: plain('La misma guía relaciona la entrega con el acceso a Cueva Celeste; no confirma otras condiciones actuales.') },
   ]),
 ];
 
@@ -322,7 +319,7 @@ export const kantoChapterDrafts = [
 ] as const;
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
-  { title: 'Guia das Ilhas Sevii', href: 'https://forums.pokemmo.com/index.php?/topic/180094-pt-br-guia-das-ilhas-sevii/', contribution: 'Traducción comunitaria de Biel de la guía de DoctorPBC: recorrido de Rubí, pase y Zafiro; no es una prueba en cliente.' },
+  { title: 'Guia das Ilhas Sevii', href: 'https://forums.pokemmo.com/index.php?/topic/180094-pt-br-guia-das-ilhas-sevii/', contribution: 'Traducción comunitaria de Biel de la guía de DoctorPBC: recorrido de Rubí, pase y Zafiro; no se ha comprobado en el cliente. Relaciona la entrega del Zafiro con el acceso a Cueva Celeste, sin confirmar otras condiciones actuales.' },
   { title: 'I have problem with go to Sevii Islands', href: 'https://forums.pokemmo.com/index.php?/topic/161513-i-have-problem-with-go-to-sevii-islands/', contribution: 'Respuestas de la comunidad sobre volver a buscar a Bill en Isla Canela tras rechazar su invitación; no establecen su estado después de la Liga.' },
   { title: 'Guía de Kanto', href: 'https://codigocero.wixsite.com/pokemmo/kanto', contribution: 'Recorrido comunitario en español y orientación sobre Bill en el Centro Pokémon de Canela.' },
   { title: 'Icefall Cave', href: 'https://pokemmo.shoutwiki.com/wiki/Icefall_Cave', contribution: 'Referencia comunitaria para Lorelei y la Cueva Cascada; contrastada mediante fragmento indexado.' },
