@@ -131,7 +131,8 @@ describe('Guía Speedrun de Kanto', () => {
     fixture.componentRef.setInput('guide', new KantoChapterFour().guide);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('#canela-mansion')?.textContent).toContain('regresar antes de la Liga');
+    expect(root.querySelector('#canela-mansion')?.textContent).toContain('acepta la invitación de Bill');
+    expect(root.querySelector('#canela-mansion')?.textContent).toContain('regresa a Isla Canela antes de continuar');
     expect(root.querySelector('#fuentes a')?.getAttribute('href')).toContain('zafiro-team-rocket#fuentes');
     expect(root.querySelector('#fuentes ul')).toBeNull();
     fixture.componentRef.setInput('guide', new KantoChapterSix().guide);

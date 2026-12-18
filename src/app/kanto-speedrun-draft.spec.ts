@@ -12,9 +12,19 @@ describe('Borrador de capítulos de Kanto', () => {
     const lists = cave.blocks.filter(block => block.kind === 'list');
     expect(lists.map(list => list.start)).toEqual([undefined, 2]);
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
-    for (const phrase of ['barco a Isla 4', 'cascada 2', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
+    for (const phrase of ['barco a Isla 4', 'Usa Surf hasta la cascada 2 y súbela con Cascada.', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
+    expect(text).not.toContain('si ya puedes');
     expect(text).not.toContain('zonas de hielo');
     expect(kantoGuideStratsSources.some(source => source.href === 'https://guidestrats.com/pokemon-frlg-sapphire/')).toBe(true);
+  });
+
+  it('mantiene instrucciones directas y condiciones materiales en el itinerario', () => {
+    const text = JSON.stringify(kantoChapterDrafts);
+    expect(text).not.toMatch(/presupone|equipo preparado|movimientos de campo ya aprendidos|Lleva Surf y Fuerza|Prepara Surf|Corte preparado|si ya puedes usarla/i);
+    expect(text).toContain('acepta la invitación de Bill');
+    expect(text).toContain('toma el barco desde Ciudad Carmín hasta Isla 1');
+    expect(text).toContain('Si eliges una incorrecta, se reinician ambos interruptores');
+    expect(text).toContain('Cuando puedas abrirla');
   });
 
   it('agrupa el recorrido en orden sin duplicar ni perder secciones', () => {

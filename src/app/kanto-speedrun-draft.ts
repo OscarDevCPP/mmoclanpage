@@ -18,7 +18,6 @@ const section = (id: string, title: string, blocks: readonly GuideBlock[]): Guid
 /** Primer tramo, contrastado con las guías comunitarias citadas abajo. */
 export const kantoFirstSections: readonly GuideSection[] = [
   section('paleta-verde', 'De Pueblo Paleta a Ciudad Verde', [
-    { kind: 'paragraph', id: 'preparacion-campo', runs: plain('Esta ruta presupone un equipo preparado con los movimientos de campo ya aprendidos. Para usarlos fuera de combate, consigue las medallas y cumple las condiciones de historia correspondientes.') },
     steps('pasos-paleta', [
       'Baja de tu habitación, sal de casa y camina hacia la hierba al norte. El profesor Oak te llevará al laboratorio.',
       'Elige tu Pokémon inicial y combate contra tu rival. Después sal del laboratorio y sigue al norte por la Ruta 1 hasta Ciudad Verde.',
@@ -198,7 +197,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
-      'Desde Pueblo Paleta, usa Surf al sur por la Ruta 21 hasta Isla Canela. Entra en la Mansión Pokémon, al oeste del gimnasio.',
+      'Vuelve a Pueblo Paleta y usa Surf al sur por la Ruta 21 hasta Isla Canela. Entra en la Mansión Pokémon, al oeste del gimnasio.',
       'En la planta baja acciona la estatua 1 y sube por la escalera 2 al primer piso. El mismo número señala los dos extremos de cada escalera.',
     ]),
     { kind: 'image', id: 'mansion-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion1-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo de la Mansión 1F: estatua 1, escalera 2, llegada de la caída 7, escalera 8 y salida 12.' },
@@ -220,7 +219,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Para salir, vuelve a accionar la estatua 10 y luego la 9; sube por la escalera 8 y sal de la mansión por la salida 12.',
       'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla.',
     ], 8),
-    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si rechazas la oferta antes de la Liga, puedes volver a buscar a Bill en el Centro Pokémon de Isla Canela. No se ha confirmado dónde encontrarlo después de la Liga si aún no tienes acceso a las islas. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
+    { kind: 'paragraph', id: 'visita-bill', runs: plain('Al salir, acepta la invitación de Bill a las islas y regresa a Isla Canela antes de continuar hacia Ciudad Verde.') },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -265,9 +264,9 @@ export const kantoLaterSections: readonly GuideSection[] = [
 
 export const kantoIslandSections: readonly GuideSection[] = [
   section('rubi-celio', 'El Rubí para Celio', [
-    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, toma el barco desde Ciudad Carmín. Si todavía no tienes acceso después de la Liga, no se ha confirmado dónde encontrar a Bill en ese estado.') },
+    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, toma el barco desde Ciudad Carmín hasta Isla 1 y habla con Celio junto a la máquina del Centro Pokémon.') },
     steps('pasos-rubi', [
-      'Lleva Surf y Fuerza y ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
+      'Ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
       'En el primer grupo de tres rocas, empuja en este orden: la roca 1 junto al personaje, dos casillas a la derecha; la roca 2, abajo a la derecha, una casilla a la derecha; y la roca 3, arriba a la derecha, una casilla hacia arriba.',
     ]),
     { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: roca 1 junto al personaje, dos casillas a la derecha; roca 2 abajo a la derecha, una a la derecha; roca 3 arriba a la derecha, una arriba.' },
@@ -278,7 +277,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
   ]),
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
-      'Prepara Surf, Cascada y Corte. Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf hasta la cascada 2 y súbela con Cascada, si ya puedes usarla fuera de combate.',
+      'Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf hasta la cascada 2 y súbela con Cascada.',
     ]),
     { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de Cueva Cascada: entrada inferior 1, cascada 2 y escalera 3 en la orilla superior izquierda.' },
     steps('pasos-lorelei-continuacion', [
@@ -287,7 +286,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
   ]),
   section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
     steps('pasos-zafiro', [
-      'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6 con Corte preparado.',
+      'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6.',
       'En el Valle Ruina sigue el camino izquierdo hasta la puerta con braille y usa Corte frente a ella.',
       'Desciende por el primer agujero. En los siguientes elige, en este orden: arriba, izquierda, derecha y abajo.',
       'Interactúa con el Zafiro; un científico se lo llevará. Sube por las escaleras y sal.',
