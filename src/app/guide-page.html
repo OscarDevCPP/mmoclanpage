@@ -48,7 +48,7 @@
 <ng-template #renderBlocks let-blocks>
   @for (block of blocks; track block.id) {
         @switch (block.kind) {
-          @case ('sources') { <app-guide-sources [sources]="block.sources" [groupTitle]="block.groupTitle" /> }
+          @case ('sources') { <app-guide-sources [sources]="block.sources" /> }
           @case ('heading') {
             @if (chapterPresentation?.index === 0) {
               @if (block.level === 2) { <h3 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h3> }

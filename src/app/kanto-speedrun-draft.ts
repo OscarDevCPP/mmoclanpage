@@ -1,4 +1,5 @@
 import type { GuideBlock, GuideSection } from './guide-content';
+import type { GuideSingleSource } from './guide-sources/guide-sources';
 
 // Contenido en preparación: no está conectado al catálogo ni a rutas públicas.
 const plain = (text: string) => [{ text, marks: [] }];
@@ -309,7 +310,7 @@ export const kantoChapterDrafts = [
   { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', sections: kantoIslandSections.slice(1) },
 ] as const;
 
-export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
+export const kantoFirstSources: readonly GuideSingleSource[] = [
   { title: 'Guia das Ilhas Sevii', href: 'https://forums.pokemmo.com/index.php?/topic/180094-pt-br-guia-das-ilhas-sevii/', contribution: 'Traducción comunitaria de Biel de la guía de DoctorPBC: recorrido de Rubí, pase y Zafiro; no se ha comprobado en el cliente. Relaciona la entrega del Zafiro con el acceso a Cueva Celeste, sin confirmar otras condiciones actuales.' },
   { title: 'I have problem with go to Sevii Islands', href: 'https://forums.pokemmo.com/index.php?/topic/161513-i-have-problem-with-go-to-sevii-islands/', contribution: 'Respuestas de la comunidad sobre volver a buscar a Bill en Isla Canela tras rechazar su invitación; no establecen su estado después de la Liga.' },
   { title: 'Guía de Kanto', href: 'https://codigocero.wixsite.com/pokemmo/kanto', contribution: 'Recorrido comunitario en español y orientación sobre Bill en el Centro Pokémon de Canela.' },
@@ -325,7 +326,7 @@ export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['source
   { title: 'Kanto Complete Walkthrough', href: 'https://seviichamp.blogspot.com/2022/12/pokemmo-farm-guide-walkthrough-kanto.html', contribution: 'Copia de la guía comunitaria de MightyBoxer: secuencia de la historia y ubicaciones.', consulted: '2026-12-14' },
 ];
 
-export const kantoGuideStratsSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
+export const kantoGuideStratsSources: readonly GuideSingleSource[] = [
   { title: 'El Rubí en Monte Ascuas', href: 'https://guidestrats.com/pokemon-frlg-ruby/', contribution: 'Guía y captura, con sus marcas originales para el primer grupo de rocas y la solución del segundo; Rojo Fuego y Verde Hoja se usan como referencia geométrica.', consulted: '2026-12-18' },
   { title: 'El Zafiro en las islas', href: 'https://guidestrats.com/pokemon-frlg-sapphire/', contribution: 'Guía ilustrada para contrastar la ruta geométrica de Cueva Cascada en Rojo Fuego y Verde Hoja; no acredita eventos ni permisos actuales de PokeMMO.', consulted: '2026-12-18' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego para contrastar las escaleras.', consulted: '2026-12-14' },

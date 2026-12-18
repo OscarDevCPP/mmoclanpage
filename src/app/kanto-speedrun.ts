@@ -3,6 +3,14 @@ import { GuidePage } from './guide-page';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { kantoChapterDrafts, kantoFirstSources, kantoGuideStratsSources } from './kanto-speedrun-draft';
 import type { GuideDefinition } from './guide-content';
+import type { GuideSource } from './guide-sources/guide-sources';
+
+const forum = kantoFirstSources.filter(source => source.href.startsWith('https://forums.pokemmo.com/'));
+const kantoSources: readonly GuideSource[] = [
+  { title: 'Foro oficial de PokeMMO', contribution: 'Guías comunitarias: Biel traduce a DoctorPBC para el Rubí, el pase y el Zafiro; no se ha comprobado en el cliente y la relación con Cueva Celeste no confirma otras condiciones actuales. Respuestas sobre Bill no establecen su estado tras la Liga. Recorrido de Paleta a Carmín consultado el 14 de diciembre de 2026.', resources: forum.map((source, index) => ({ href: source.href, title: ['Islas Sevii', 'Bill e islas', 'Kanto'][index] })) },
+  ...kantoFirstSources.filter(source => !source.href.startsWith('https://forums.pokemmo.com/')),
+  { title: 'Guide Strats — ReOcelot', contribution: 'Guías y capturas de Rojo Fuego y Verde Hoja: rocas de Monte Ascuas, ruta geométrica de Cueva Cascada, escaleras de Túnel Roca y recorrido de Silph Co.; con marcas originales y añadidas. Túnel Roca y Silph consultados o capturados el 14 de diciembre de 2026; Rubí y Zafiro consultados el 18 de diciembre de 2026. La geometría no acredita eventos ni permisos actuales de PokeMMO.', resources: kantoGuideStratsSources.map((source, index) => ({ href: source.href, title: ['Rubí', 'Zafiro', 'Túnel Roca', 'Silph Co.'][index] })) },
+];
 
 const guide = (index: number): GuideDefinition => {
   const chapter = kantoChapterDrafts[index];
@@ -13,8 +21,7 @@ const guide = (index: number): GuideDefinition => {
     sections,
     contents: sections.map(section => ({ id: section.id, title: section.blocks[0].kind === 'heading' ? section.blocks[0].runs[0].text : section.id })),
     footer: index === kantoChapterDrafts.length - 1 ? [
-      { kind: 'sources', id: 'fuentes-kanto', sources: kantoFirstSources },
-      { kind: 'sources', id: 'fuentes-guide-strats', groupTitle: 'ReOcelot (Guide Strats)', sources: kantoGuideStratsSources },
+      { kind: 'sources', id: 'fuentes-kanto', sources: kantoSources },
     ] : undefined,
   };
 };

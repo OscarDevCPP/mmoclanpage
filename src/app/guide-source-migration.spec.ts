@@ -95,6 +95,28 @@ describe('Migración de fuentes del Compendio', () => {
     }
   }, 20000);
 
+  it('agrupa las 17 referencias de Kanto en 12 sitios sin perder destinos', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/compendio/pve/speedrun-kanto/zafiro-team-rocket#fuentes');
+    const footer = harness.routeNativeElement!.querySelector('footer#fuentes')!;
+    expect(footer.querySelectorAll('h2')).toHaveLength(1);
+    expect(footer.querySelectorAll('h3, ul ul')).toHaveLength(0);
+    const entries = Array.from(footer.querySelectorAll('ul > li'));
+    expect(entries).toHaveLength(12);
+    const links = Array.from(footer.querySelectorAll('li a'));
+    expect(links).toHaveLength(17);
+    expect(new Set(links.map(a => a.getAttribute('href'))).size).toBe(17);
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('se abre en una nueva pestaña');
+    }
+    expect(entries.find(e => e.textContent?.includes('Foro oficial'))?.querySelectorAll('a')).toHaveLength(3);
+    expect(entries.find(e => e.textContent?.includes('Guide Strats'))?.querySelectorAll('a')).toHaveLength(4);
+    for (const credit of ['Biel', 'DoctorPBC', 'ReOcelot', 'Jaromaru', 'Lord RM', 'MightyBoxer']) expect(footer.textContent).toContain(credit);
+  });
+
   it('conserva las excepciones de Fundamentos y Diccionario', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
