@@ -10,6 +10,7 @@
 :host-context(body:has(.site-header :focus-visible)) .reader-veil-top { opacity: 0; }
 .reader-veil-bottom { bottom: 0; }
 :host([data-transition='entry']) .reader-veil { transition-duration: 240ms; }
+:host([data-transition='episode']) .reader-veil { transition-duration: 240ms; }
 :host([data-transition='chapter']) .reader-veil { transition-duration: 300ms; }
 .reader-progress { position: fixed; z-index: 22; left: 0; right: 0; height: 1.6rem; background: var(--surface); color: var(--text); text-align: center; overflow: hidden; }
 .reader-progress-fill { height: 100%; background: var(--accent); transition: width 180ms ease; }

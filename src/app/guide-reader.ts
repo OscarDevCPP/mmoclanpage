@@ -21,9 +21,18 @@ export class GuideReader {
   protected readonly positions = computed(() => readerPositions(this.guide()));
   protected readonly selectedId = signal<string | null>(null);
   protected readonly current = computed(() => this.positions().find(p => p.point.id === this.selectedId()) ?? null);
+  protected readonly activeEpisode = computed(() => {
+    const active = this.current();
+    return active?.chapter.episodes?.find(episode => episode.pointIds.includes(active.point.id)) ?? null;
+  });
+  protected readonly visiblePoints = computed(() => {
+    const active = this.current();
+    const episode = this.activeEpisode();
+    return active ? active.chapter.points.filter(point => !episode || episode.pointIds.includes(point.id)) : [];
+  });
   protected readonly percent = computed(() => readerPercent(this.current()));
   protected readonly menuOpen = signal(false);
-  protected readonly transition = signal<'entry' | 'point' | 'chapter'>('entry');
+  protected readonly transition = signal<'entry' | 'point' | 'episode' | 'chapter'>('entry');
   protected readonly headerBottom = signal(0);
   protected readonly veilTop = signal(0);
   protected readonly veilBottom = signal(0);
@@ -62,9 +71,15 @@ export class GuideReader {
     if (p) this.select(p);
     this.menuOpen.set(false);
   }
+  protected selectEpisode(pointId: string): void {
+    const position = this.positions().find(item => item.point.id === pointId);
+    if (position) this.select(position);
+    this.menuOpen.set(false);
+  }
   private select(position: GuideReaderPosition): void {
     const previous = this.current();
-    this.transition.set(!previous ? 'entry' : previous.chapter.id === position.chapter.id ? 'point' : 'chapter');
+    const episode = (p: GuideReaderPosition) => p.chapter.episodes?.find(item => item.pointIds.includes(p.point.id))?.id;
+    this.transition.set(!previous ? 'entry' : previous.chapter.id !== position.chapter.id ? 'chapter' : episode(previous) !== episode(position) ? 'episode' : 'point');
     this.selectedId.set(position.point.id);
     saveReaderPosition(this.storage(), this.guide(), position);
     this.arrange(true);

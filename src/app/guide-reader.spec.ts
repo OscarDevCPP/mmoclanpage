@@ -69,6 +69,26 @@ describe('Lector de guía', () => {
     localStorage.removeItem(readerStorageKey({ guideId: 'renderer-test', modeId: 'test' }));
   });
 
+  it('muestra solo el episodio activo y cruza episodios sin cambiar el progreso global', async () => {
+    const fixture = TestBed.createComponent(ReaderFixture);
+    const chapter = definition.chapters[0];
+    Object.defineProperty(fixture.componentInstance, 'guide', { value: { ...definition, chapters: [
+      { ...chapter, episodes: [{ id: 'e1', pointIds: ['one'] }, { id: 'e2', pointIds: ['two'] }] }, definition.chapters[1],
+    ] } });
+    fixture.detectChanges(); await fixture.whenStable(); fixture.detectChanges();
+    fixture.componentInstance.reader().start(); fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('.reader-points > li')).toHaveLength(1);
+    expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('33');
+    root.querySelector<HTMLButtonElement>('[aria-label="Punto siguiente"]')!.click(); fixture.detectChanges();
+    expect(root.querySelector('app-guide-reader')?.getAttribute('data-transition')).toBe('episode');
+    expect(root.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('67');
+    expect(localStorage.getItem(readerStorageKey(definition))).toBe('two');
+    root.querySelector<HTMLButtonElement>('[aria-label="Punto anterior"]')!.click(); fixture.detectChanges();
+    expect(localStorage.getItem(readerStorageKey(definition))).toBe('one');
+    fixture.destroy();
+  });
+
   it('prioriza destino explícito frente al guardado sin escribir al restaurar', async () => {
     localStorage.setItem(readerStorageKey(definition), 'three');
     const fixture = TestBed.createComponent(ReaderFixture);

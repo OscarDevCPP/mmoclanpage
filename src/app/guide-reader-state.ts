@@ -4,12 +4,21 @@ import type { GuideBlock } from './guide-content';
 export interface GuideReaderPoint {
   readonly id: string;
   readonly blocks: readonly GuideBlock[];
+  readonly before?: readonly GuideBlock[];
+  readonly after?: readonly GuideBlock[];
+  readonly sectionHeading?: GuideBlock;
+}
+
+export interface GuideReaderEpisode {
+  readonly id: string;
+  readonly pointIds: readonly string[];
 }
 
 export interface GuideReaderChapter {
   readonly id: string;
   readonly title: string;
   readonly points: readonly GuideReaderPoint[];
+  readonly episodes?: readonly GuideReaderEpisode[];
 }
 
 export interface GuideReaderDefinition {
@@ -36,6 +45,14 @@ export function readerPositions(guide: GuideReaderDefinition): readonly GuideRea
   for (const chapter of guide.chapters) {
     if (!chapter.id.trim() || chapterIds.has(chapter.id)) throw new Error('Chapter IDs must be nonempty and unique');
     chapterIds.add(chapter.id);
+    if (chapter.episodes) {
+      const flattened = chapter.episodes.flatMap(episode => episode.pointIds);
+      if (chapter.episodes.some(episode => !episode.id || !episode.pointIds.length) ||
+          new Set(chapter.episodes.map(episode => episode.id)).size !== chapter.episodes.length ||
+          flattened.length !== chapter.points.length || flattened.some((id, index) => id !== chapter.points[index].id)) {
+        throw new Error(`Invalid episodes for ${chapter.id}`);
+      }
+    }
     for (const point of chapter.points) {
       if (!point.id.trim() || pointIds.has(point.id)) throw new Error('Point IDs must be nonempty and unique');
       pointIds.add(point.id);

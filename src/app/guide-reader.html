@@ -9,9 +9,16 @@
     <section [attr.aria-label]="active.chapter.title">
       <h2>{{ active.chapter.title }}</h2>
       <ol class="reader-points">
-        @for (point of active.chapter.points; track point.id) {
-          <li class="reader-point" [attr.data-reader-active]="point.id === active.point.id" tabindex="-1">
-            <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.blocks }" />
+        @for (point of visiblePoints(); track point.id; let index = $index) {
+          <li>
+            @if (point.sectionHeading && (index === 0 || visiblePoints()[index - 1].sectionHeading !== point.sectionHeading)) {
+              <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: [point.sectionHeading] }" />
+            }
+            @if (point.before?.length) { <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.before }" /> }
+            <div class="reader-point" [attr.data-reader-active]="point.id === active.point.id" tabindex="-1">
+              <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.blocks }" />
+            </div>
+            @if (point.after?.length) { <ng-container *ngTemplateOutlet="blockTemplate(); context: { $implicit: point.after }" /> }
           </li>
         }
       </ol>
@@ -22,7 +29,14 @@
       @if (menuOpen()) {
         <div id="reader-chapters" class="reader-menu" aria-label="Capítulos">
           <ol>@for (chapter of guide().chapters; track chapter.id) {
-            <li><button type="button" (click)="selectChapter(chapter.id)" [attr.aria-current]="chapter.id === active.chapter.id ? 'step' : null">{{ chapter.title }}@if (chapter.id === active.chapter.id) { <span> (actual)</span> }</button></li>
+            <li>
+              <button type="button" (click)="selectChapter(chapter.id)">{{ chapter.title }}</button>
+              @if (chapter.episodes) {
+                <ol>@for (episode of chapter.episodes; track episode.id; let number = $index) {
+                  <li><button type="button" (click)="selectEpisode(episode.pointIds[0])" [attr.aria-current]="episode.id === activeEpisode()?.id && chapter.id === active.chapter.id ? 'step' : null">Episodio {{ number + 1 }}@if (episode.id === activeEpisode()?.id && chapter.id === active.chapter.id) { <span> (actual)</span> }</button></li>
+                }</ol>
+              }
+            </li>
           }</ol>
         </div>
       }
