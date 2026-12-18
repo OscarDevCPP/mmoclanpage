@@ -103,8 +103,8 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('azulona-rocket', 'Ciudad Azulona y el escondite Rocket', [
     steps('pasos-azulona', [
       'Habla con la anciana de la residencia, al oeste del Centro Pokémon, y recibe el té para los guardias de Ciudad Azafrán.',
-      'Ve al sur de la ciudad, corta el árbol y entra en el gimnasio. Derrota a Erika para conseguir la cuarta medalla.',
-      'Entra en el casino y derrota al Rocket que vigila el cartel. Examina el cartel y baja por la escalera descubierta.',
+      'Ve al sur de la ciudad, usa Corte en el árbol y entra en el gimnasio. Derrota a Erika para conseguir la cuarta medalla.',
+      'Entra en el casino y derrota al Rocket que vigila el cartel. Examínalo y baja por la escalera descubierta.',
       'En el sótano 1 entra por A y baja por la escalera B al sótano 2. La misma letra señala los dos extremos de cada escalera en los planos.',
     ]),
     { kind: 'image', id: 'rocket-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/rocket-b1-plano.webp', width: 448, height: 556, layout: 'wide', alt: 'Plano completo del sótano 1 del escondite Rocket: entrada A y escaleras B y E.' },
@@ -191,7 +191,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
     { kind: 'image', id: 'silph-11f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph11-plano.webp', width: 272, height: 320, layout: 'wide', alt: 'Plano completo de Silph 11F con portal de llegada 5 a la izquierda del despacho.' },
     steps('pasos-silph-sabrina', [
       'Sal del edificio y entra en el gimnasio de Sabrina.',
-      'En el gimnasio de Sabrina, pisa los teletransportadores 1, 2, 3 y 4. Aparecerás sobre el 5: sal de esa baldosa y vuelve a pisarla. Después pisa 6 y derrota a Sabrina para conseguir su medalla.',
+      'Pisa los teletransportadores 1, 2, 3 y 4. Aparecerás sobre el 5: sal de esa baldosa y vuelve a pisarla. Después pisa 6 y derrota a Sabrina para conseguir su medalla.',
     ], 7),
     { kind: 'image', id: 'gimnasio-azafran', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-saffron-plano.webp', width: 464, height: 388, layout: 'wide', alt: 'Plano completo del gimnasio de Azafrán con seis teletransportadores numerados: el 5 es la llegada del 4.' },
   ]),
@@ -267,7 +267,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
     { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, toma el barco desde Ciudad Carmín hasta Isla 1 y habla con Celio junto a la máquina del Centro Pokémon.') },
     steps('pasos-rubi', [
       'Ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
-      'En el primer grupo de tres rocas, empuja en este orden: la roca 1 junto al personaje, dos casillas a la derecha; la roca 2, abajo a la derecha, una casilla a la derecha; y la roca 3, arriba a la derecha, una casilla hacia arriba.',
+      'Usa Fuerza en el primer grupo de tres rocas y empuja en este orden: la roca 1 junto al personaje, dos casillas a la derecha; la roca 2, abajo a la derecha, una casilla a la derecha; y la roca 3, arriba a la derecha, una casilla hacia arriba.',
     ]),
     { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: roca 1 junto al personaje, dos casillas a la derecha; roca 2 abajo a la derecha, una a la derecha; roca 3 arriba a la derecha, una arriba.' },
     steps('pasos-rubi-continuacion', [
@@ -277,7 +277,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
   ]),
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
-      'Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf hasta la cascada 2 y súbela con Cascada.',
+      'Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf hasta el punto 2 y allí usa Cascada.',
     ]),
     { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de Cueva Cascada: entrada inferior 1, cascada 2 y escalera 3 en la orilla superior izquierda.' },
     steps('pasos-lorelei-continuacion', [

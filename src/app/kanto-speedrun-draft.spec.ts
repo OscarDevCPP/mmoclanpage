@@ -12,7 +12,8 @@ describe('Borrador de capítulos de Kanto', () => {
     const lists = cave.blocks.filter(block => block.kind === 'list');
     expect(lists.map(list => list.start)).toEqual([undefined, 2]);
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
-    for (const phrase of ['barco a Isla 4', 'Usa Surf hasta la cascada 2 y súbela con Cascada.', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
+    for (const phrase of ['barco a Isla 4', 'Cueva Cascada (1)', 'Usa Surf', 'punto 2', 'usa Cascada', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
+    expect(rock).toContain('Usa Fuerza');
     expect(text).not.toContain('si ya puedes');
     expect(text).not.toContain('zonas de hielo');
     expect(kantoGuideStratsSources.some(source => source.href === 'https://guidestrats.com/pokemon-frlg-sapphire/')).toBe(true);
