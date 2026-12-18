@@ -3,15 +3,20 @@ import { provideRouter } from '@angular/router';
 import { GuidePage } from './guide-page';
 import { GUIDE_CATALOG, GUIDES } from './guide-catalog';
 import { guideRoutes } from './guide-routing';
-import { KantoChapterOne, KantoChapterTwo, KantoChapterThree, KantoChapterFour } from './kanto-speedrun';
+import { KantoChapterOne, KantoChapterTwo, KantoChapterThree, KantoChapterFour, KantoChapterFive, KantoChapterSix } from './kanto-speedrun';
 
 describe('Guía Speedrun de Kanto', () => {
-  it('tiene una sola entrada y cuatro destinos ordenados', () => {
+  it('tiene una sola entrada y seis destinos ordenados', () => {
     const entry = GUIDE_CATALOG.speedrunKanto;
     expect(GUIDES.filter(item => item.topicsId === entry.topicsId)).toHaveLength(1);
     const paths = entry.contents.map(item => item.path);
-    expect(paths).toEqual(['/compendio/pve/speedrun-kanto', ...['lavanda-azulona', 'fucsia-azafran', 'canela-liga'].map(slug => `/compendio/pve/speedrun-kanto/${slug}`)]);
-    expect(guideRoutes([entry]).map(route => `/${route.path}`)).toEqual(paths);
+    expect(paths).toEqual(['/compendio/pve/speedrun-kanto', ...['lavanda-azulona', 'fucsia-azafran', 'canela-liga', 'siete-islas', 'zafiro-team-rocket'].map(slug => `/compendio/pve/speedrun-kanto/${slug}`)]);
+    const routes = guideRoutes([entry]);
+    expect(routes.map(route => `/${route.path}`)).toEqual(paths);
+    routes.forEach((route, index) => {
+      expect(route.data?.['chapterNavigation'].previous?.path).toBe(paths[index - 1]);
+      expect(route.data?.['chapterNavigation'].next?.path).toBe(paths[index + 1]);
+    });
   });
   it('intercala el plano del bosque y continúa la numeración sin alterar el inicio predeterminado', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
@@ -120,8 +125,24 @@ describe('Guía Speedrun de Kanto', () => {
     }
     expect(root.querySelector('#verde-victoria details')?.hasAttribute('open')).toBe(false);
   });
+  it('conserva fuentes en el destino final y la orientación de la excursión', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(GuidePage);
+    fixture.componentRef.setInput('guide', new KantoChapterFour().guide);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('#canela-mansion')?.textContent).toContain('regresar antes de la Liga');
+    expect(root.querySelector('#fuentes a')?.getAttribute('href')).toContain('zafiro-team-rocket#fuentes');
+    expect(root.querySelector('#fuentes ul')).toBeNull();
+    fixture.componentRef.setInput('guide', new KantoChapterSix().guide);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('#fuentes')).toHaveLength(1);
+    expect(root.querySelector('#fuentes ul')).not.toBeNull();
+    expect(root.textContent).toContain('arriba, izquierda, derecha y abajo');
+    expect(root.textContent).toContain('no se ha comprobado en el cliente');
+  });
   it('mantiene secciones y anclas coherentes en cada capítulo', () => {
-    const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour()];
+    const chapters = [new KantoChapterOne(), new KantoChapterTwo(), new KantoChapterThree(), new KantoChapterFour(), new KantoChapterFive(), new KantoChapterSix()];
     chapters.forEach((chapter, index) => {
       expect(chapter.guide.path).toBe(GUIDE_CATALOG.speedrunKanto.contents[index].path);
       expect(chapter.guide.contents.map(section => section.id)).toEqual(chapter.guide.sections.map(section => section.id));

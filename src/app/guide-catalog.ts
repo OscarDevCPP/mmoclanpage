@@ -100,6 +100,8 @@ export const GUIDE_CATALOG = {
       { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },
       { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterThree) },
       { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFour) },
+      { slug: 'siete-islas', title: 'Capítulo 5: El Rubí y las siete islas', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFive) },
+      { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterSix) },
     ],
   }),
   speedrun: chapteredGuide({

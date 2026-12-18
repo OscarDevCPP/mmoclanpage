@@ -1,15 +1,15 @@
-import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources } from './kanto-speedrun-draft';
+import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources, kantoIslandSections } from './kanto-speedrun-draft';
 
 describe('Borrador de capítulos de Kanto', () => {
   it('agrupa el recorrido en orden sin duplicar ni perder secciones', () => {
     expect(kantoChapterDrafts.map(chapter => chapter.slug)).toEqual([
-      'paleta-carmin', 'lavanda-azulona', 'fucsia-azafran', 'canela-liga',
+      'paleta-carmin', 'lavanda-azulona', 'fucsia-azafran', 'canela-liga', 'siete-islas', 'zafiro-team-rocket',
     ]);
     const ids = kantoChapterDrafts.flatMap(chapter => chapter.sections.map(section => section.id));
-    expect(ids).toEqual([...kantoFirstSections, ...kantoLaterSections].map(section => section.id));
+    expect(ids).toEqual([...kantoFirstSections, ...kantoLaterSections, ...kantoIslandSections].map(section => section.id));
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids[0]).toBe('paleta-verde');
-    expect(ids.at(-1)).toBe('liga');
+    expect(ids.at(-1)).toBe('islas-rocket');
   });
 
   it('presenta los mapas completos por planta con leyenda y procedencia', () => {

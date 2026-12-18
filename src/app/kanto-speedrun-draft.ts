@@ -236,8 +236,9 @@ export const kantoLaterSections: readonly GuideSection[] = [
     { kind: 'image', id: 'mansion-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansionb-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo del sótano de la Mansión: escalera 8, estatuas 9 y 10 y ubicación de la llave secreta 11.' },
     steps('pasos-canela-salida', [
       'Para salir, vuelve a accionar la estatua 10 y luego la 9; sube por la escalera 8 y sal de la mansión por la salida 12.',
-      'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla. Puedes rechazar por el momento la invitación de Bill al salir.',
+      'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla.',
     ], 8),
+    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si la pospones, busca a Bill en el Centro Pokémon de Isla Canela; no está comprobado aquí si seguirá allí después de ganar la Liga. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -275,20 +276,57 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [
       'Entra en la Liga y vence sucesivamente a Lorelei, Bruno, Agatha y Lance.',
-      'Enfréntate a tu rival y derrótalo como campeón para completar el recorrido.',
+      'Enfréntate a tu rival y derrótalo como campeón. Después continúa la historia en las siete islas.',
     ]),
   ]),
 ];
 
-// Índice de trabajo: no registra rutas ni expone secciones pendientes.
+export const kantoIslandSections: readonly GuideSection[] = [
+  section('rubi-celio', 'El Rubí para Celio', [
+    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, la guía comunitaria indica el barco desde Ciudad Carmín; si no hiciste la primera excursión, busca a Bill en el Centro Pokémon de Isla Canela. Su disponibilidad tras la Liga no está comprobada.') },
+    steps('pasos-rubi', [
+      'Lleva Surf y Fuerza y ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
+      'Resuelve los dos primeros puzles de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
+      'Vuelve al Centro Pokémon de Isla 1 y entrega el Rubí a Celio. Mejorará el pase para viajar a las siete islas ordinarias.',
+    ]),
+  ]),
+  section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
+    steps('pasos-lorelei', [
+      'Viaja a Isla 4 con Surf y entra en la Cueva Cascada. Resuelve los puzles de hielo; si necesitas la MO Cascada, recógela allí.',
+      'Regresa a la sala inicial, usa Cascada para subir y avanza hasta Lorelei. Ayúdala a derrotar a los Rocket.',
+    ]),
+  ]),
+  section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
+    { kind: 'paragraph', id: 'orden-fuente', runs: plain('La guía comunitaria sigue este orden entre las islas; no demuestra que sea el único posible.') },
+    steps('pasos-zafiro', [
+      'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6.',
+      'En el Valle Ruina sigue el camino izquierdo hasta la puerta con braille y usa Corte frente a ella.',
+      'Desciende por el primer agujero. En los siguientes elige, en este orden: arriba, izquierda, derecha y abajo.',
+      'Interactúa con el Zafiro; un científico se lo llevará. Sube por las escaleras y sal.',
+      'Regresa al almacén Rocket de Isla 5 e interactúa con la puerta. Dentro, sigue los recorridos de los paneles del suelo, vence al mando Rocket y después al científico para recuperar el Zafiro.',
+      'Vuelve a Isla 1 y entrega el Zafiro a Celio.',
+    ]),
+    { kind: 'paragraph', id: 'limite-almacen', runs: plain('Este itinerario sigue una guía comunitaria de PokeMMO y no se ha comprobado en el cliente. Si la puerta no se abre, no hay aquí una solución confirmada para ese estado.') },
+    { kind: 'paragraph', id: 'cierre-celio', runs: plain('La misma guía relaciona la entrega con el acceso a Cueva Celeste; no confirma otras condiciones actuales.') },
+  ]),
+];
+
+// Capítulos en el mismo orden que el catálogo público.
 export const kantoChapterDrafts = [
   { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', sections: kantoFirstSections },
   { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', sections: kantoLaterSections.slice(0, 2) },
   { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', sections: kantoLaterSections.slice(2, 5) },
   { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', sections: kantoLaterSections.slice(5) },
+  { slug: 'siete-islas', title: 'Capítulo 5: El Rubí y las siete islas', sections: kantoIslandSections.slice(0, 1) },
+  { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', sections: kantoIslandSections.slice(1) },
 ] as const;
 
 export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['sources'] = [
+  { title: 'Guia das Ilhas Sevii', href: 'https://forums.pokemmo.com/index.php?/topic/180094-pt-br-guia-das-ilhas-sevii/', contribution: 'Traducción comunitaria de Biel de la guía de DoctorPBC: recorrido de Rubí, pase y Zafiro; no es una prueba en cliente.' },
+  { title: 'I have problem with go to Sevii Islands', href: 'https://forums.pokemmo.com/index.php?/topic/161513-i-have-problem-with-go-to-sevii-islands/', contribution: 'Respuestas de la comunidad sobre volver a buscar a Bill en Isla Canela tras rechazar su invitación; no establecen su estado después de la Liga.' },
+  { title: 'Guía de Kanto', href: 'https://codigocero.wixsite.com/pokemmo/kanto', contribution: 'Recorrido comunitario en español y orientación sobre Bill en el Centro Pokémon de Canela.' },
+  { title: 'Icefall Cave', href: 'https://pokemmo.shoutwiki.com/wiki/Icefall_Cave', contribution: 'Referencia comunitaria para Lorelei y la Cueva Cascada; contrastada mediante fragmento indexado.' },
+  { title: 'Rocket Warehouse', href: 'https://www.pikammo.fr/Pokemmo/en/locations/rocket-warehouse', contribution: 'Listado comunitario que sitúa el Zafiro después del científico.' },
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín.', consulted: '2026-12-14' },
