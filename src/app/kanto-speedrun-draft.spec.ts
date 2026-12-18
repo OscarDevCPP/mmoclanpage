@@ -21,8 +21,7 @@ describe('Borrador de capítulos de Kanto', () => {
     ]);
     images.forEach(image => {
       expect(image.alt).toContain('numerad');
-      expect(image.caption).not.toContain('Poké Trainer Vault');
-      expect(image.caption).toBeTruthy();
+      expect(image.caption).toBeUndefined();
     });
     expect(tunnel?.blocks.some(block => block.id === 'tunel-mapas-plantas')).toBe(false);
     const sources = kantoFirstSources.filter(source => source.href.startsWith('https://poketrainervault.com/') && source.title.startsWith('Mapas de ubicaciones'));
@@ -39,7 +38,7 @@ describe('Borrador de capítulos de Kanto', () => {
     const moon = kantoFirstSections.find(section => section.id === 'monte-moon');
     const images = moon?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['moon-1f', 'moon-b1f', 'moon-b2f']);
-    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    expect(images.every(image => image.alt)).toBe(true);
     const lists = moon?.blocks.filter(block => block.kind === 'list') ?? [];
     expect(lists.map(list => list.start)).toEqual([undefined, 2, 3, 4]);
     expect(moon?.blocks.slice(1).map(block => block.id)).toEqual(['pasos-moon', 'moon-1f', 'pasos-moon-sotano', 'moon-b1f', 'pasos-moon-fosiles', 'moon-b2f', 'pasos-moon-salida']);
@@ -52,7 +51,7 @@ describe('Borrador de capítulos de Kanto', () => {
     const silph = kantoLaterSections.find(section => section.id === 'azafran-silph');
     const images = silph?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['silph-5f', 'silph-9f', 'silph-3f', 'silph-7f', 'silph-11f', 'gimnasio-azafran']);
-    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    expect(images.every(image => image.alt)).toBe(true);
     const lists = silph?.blocks.filter(block => block.kind === 'list') ?? [];
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const label of ['portal 1', 'tarjeta magnética en 2', 'puerta 3', 'portal 4', 'portal 5', 'piso 11', 'Sabrina']) expect(text).toContain(label);
@@ -82,13 +81,13 @@ describe('Borrador de capítulos de Kanto', () => {
     for (const value of ['roca 3', 'roca 5', 'paso 6', 'roca 7', 'escalera 9', 'escalera 10', 'salida 11', 'solo el recorrido de cada roca']) expect(text).toContain(value);
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['gimnasio-verde', 'victoria-1f', 'victoria-2f', 'victoria-3f']);
-    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    expect(images.every(image => image.alt)).toBe(true);
   });
   it('conserva los paneles y conexiones del escondite Rocket', () => {
     const rocket = kantoLaterSections.find(section => section.id === 'azulona-rocket');
     const images = rocket?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(image => image.id)).toEqual(['rocket-b1f', 'rocket-b2f', 'rocket-b3f', 'rocket-b4f']);
-    expect(images.every(image => image.alt && image.caption)).toBe(true);
+    expect(images.every(image => image.alt)).toBe(true);
     const lists = rocket?.blocks.filter(block => block.kind === 'list') ?? [];
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const label of ['panel 6', 'panel 2', 'paneles 4 y 5', 'misma escalera E', 'llave del ascensor', 'sótano 4', 'Scope Silph']) expect(text).toContain(label);
@@ -109,7 +108,7 @@ describe('Borrador de capítulos de Kanto', () => {
     const image = section?.blocks.find(block => block.kind === 'image' && block.id === 'carmin-gimnasio');
     if (!image || image.kind !== 'image') throw new Error('Falta el plano de Carmín');
     expect(image.alt).toContain('papeleras');
-    expect(image.caption).toContain('Papeleras');
+    expect(image.caption).toBeUndefined();
     const steps = section?.blocks.find(block => block.kind === 'list' && block.id === 'pasos-carmin-gimnasio');
     if (!steps || steps.kind !== 'list') throw new Error('Faltan pasos de Carmín');
     const text = steps.items.flatMap(item => item.runs.map(run => run.text)).join(' ');
@@ -131,7 +130,7 @@ describe('Borrador de capítulos de Kanto', () => {
     const section = kantoLaterSections.find(item => item.id === 'fucsia-safari');
     const images = section?.blocks.filter(block => block.kind === 'image') ?? [];
     expect(images.map(block => block.id)).toEqual(['gimnasio-fucsia', 'safari-centro', 'safari-este', 'safari-norte', 'safari-oeste']);
-    expect(images.every(block => block.alt && block.caption)).toBe(true);
+    expect(images.every(block => block.alt)).toBe(true);
     const lists = section?.blocks.filter(block => block.kind === 'list') ?? [];
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const part of ['paso 3', 'dientes de oro en 4', 'casa secreta 5', 'ya conocen Surf o Fuerza']) expect(text).toContain(part);

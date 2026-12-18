@@ -88,7 +88,7 @@
           @case ('image') {
             <figure [class.figure-aside]="block.layout === 'aside'" [class.figure-wide]="block.layout === 'wide'" [style.--image-width.px]="block.width">
               <div [appWinterImage]="block.winter"><img [src]="block.src" [alt]="block.alt" [width]="block.width" [height]="block.height" loading="lazy" decoding="async"></div>
-              <figcaption>{{ block.caption }}</figcaption>
+              @if (block.caption) { <figcaption>{{ block.caption }}</figcaption> }
             </figure>
           }
           @case ('breeding-simulator') { <app-breeding-simulator [id]="block.id" /> }

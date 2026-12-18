@@ -27,6 +27,9 @@ describe('Guía Speedrun de Kanto', () => {
     expect(lists[0].querySelectorAll('li')).toHaveLength(1);
     expect(image.getAttribute('src')).toContain('bosque-verde-plano.webp');
     expect(image.getAttribute('alt')).toContain('giros 2 y 3');
+    expect(image.closest('figure')?.querySelector('figcaption')?.textContent).toBe('Giros 2 y 3.');
+    const moon = (fixture.nativeElement as HTMLElement).querySelector('img[src$="moon1-plano.webp"]')!;
+    expect(moon.closest('figure')?.querySelector('figcaption')).toBeNull();
     expect(lists[0].compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(image.compareDocumentPosition(lists[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(lists[1].getAttribute('start')).toBe('2');
