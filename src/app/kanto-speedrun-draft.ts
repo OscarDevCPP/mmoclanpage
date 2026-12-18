@@ -293,8 +293,13 @@ export const kantoIslandSections: readonly GuideSection[] = [
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
       'Viaja a Isla 4 con Surf y entra en la Cueva Cascada. Resuelve los puzles de hielo; si necesitas la MO Cascada, recógela allí.',
-      'Regresa a la sala inicial, usa Cascada para subir y avanza hasta Lorelei. Ayúdala a derrotar a los Rocket.',
     ]),
+    { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de la entrada de Cueva Cascada, con agua y la cascada.' },
+    { kind: 'image', id: 'cascada-hielo-1', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-2.webp', width: 320, height: 320, layout: 'wide', alt: 'Plano de una zona de hielo de Cueva Cascada, con superficies agrietadas y escaleras.' },
+    { kind: 'image', id: 'cascada-hielo-2', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-3.webp', width: 288, height: 320, layout: 'wide', alt: 'Plano de la zona inferior de hielo de Cueva Cascada, con escaleras.' },
+    steps('pasos-lorelei-continuacion', [
+      'Regresa a la sala inicial, usa Cascada para subir y avanza hasta Lorelei. Ayúdala a derrotar a los Rocket.',
+    ], 2),
   ]),
   section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
     steps('pasos-zafiro', [
@@ -303,8 +308,11 @@ export const kantoIslandSections: readonly GuideSection[] = [
       'Desciende por el primer agujero. En los siguientes elige, en este orden: arriba, izquierda, derecha y abajo.',
       'Interactúa con el Zafiro; un científico se lo llevará. Sube por las escaleras y sal.',
       'Regresa al almacén Rocket de Isla 5 e interactúa con la puerta. Cuando puedas abrirla, sigue los recorridos de los paneles del suelo, vence al mando Rocket y después al científico para recuperar el Zafiro.',
-      'Vuelve a Isla 1 y entrega el Zafiro a Celio.',
     ]),
+    { kind: 'image', id: 'almacen-rocket', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/almacen-rocket.webp', width: 464, height: 432, layout: 'wide', alt: 'Plano del Almacén Rocket, con la entrada abajo y corredores atravesados por paneles direccionales.' },
+    steps('pasos-zafiro-continuacion', [
+      'Vuelve a Isla 1 y entrega el Zafiro a Celio.',
+    ], 6),
   ]),
 ];
 
@@ -326,7 +334,7 @@ export const kantoFirstSources: Extract<GuideBlock, { kind: 'sources' }>['source
   { title: 'Rocket Warehouse', href: 'https://www.pikammo.fr/Pokemmo/en/locations/rocket-warehouse', contribution: 'Listado comunitario que sitúa el Zafiro después del científico.' },
   { title: 'Le Guide de Kanto', href: 'https://forums.pokemmo.com/index.php?/topic/168301-le-guide-de-kanto-fran%C3%A7ais/', contribution: 'Recorrido comunitario de PokeMMO desde Pueblo Paleta hasta Ciudad Carmín.', consulted: '2026-12-14' },
   { title: 'Zona Safari de Kanto', href: 'https://www.poketools.com/firered/kanto-safari-zone', contribution: 'Planos de Rojo Fuego de las cuatro zonas de Safari de PokeTools; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
-  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín.', consulted: '2026-12-14' },
+  { title: 'Atlas de mapas de Game Boy Advance', href: 'https://www.vgmaps.com/Atlas/GBA/index.htm', contribution: 'Planos de Rojo Fuego para VGMaps: Bosque Verde y escondite Rocket de Jaromaru y gimnasios de Carmín, Fucsia, Azafrán y Ciudad Verde de Lord RM; capturas del 14 de diciembre de 2026, con marcas añadidas salvo en Carmín. Planos de Cueva Cascada y Almacén Rocket de Jaromaru, capturados el 18 de diciembre de 2026: referencia geométrica de Rojo Fuego y Verde Hoja, sin marcas añadidas; personajes y eventos pueden diferir en PokeMMO. El recorrido de PokeMMO se documenta en las fuentes comunitarias.', consulted: '2026-12-18' },
   { title: 'Mapas de ubicaciones de Kanto', href: 'https://poketrainervault.com/fire-red-leaf-green/guides/locations/', contribution: 'Planos de las mazmorras de Rojo Fuego de Poké Trainer Vault; capturas del 14 de diciembre de 2026, con marcas añadidas.', consulted: '2026-12-14' },
   { title: 'Datos de mapas de Rojo Fuego', href: 'https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps', contribution: 'Datos de plantas y conexiones de Rojo Fuego para contrastar las escaleras y los portales.', consulted: '2026-12-14' },
   { title: 'Túnel Roca: recorrido y escaleras', href: 'https://guidestrats.com/pokemon-frlg-walkthrough-part-7/', contribution: 'Recorrido y capturas de Rojo Fuego de Guide Strats, por ReOcelot, para contrastar las escaleras.', consulted: '2026-12-14' },
