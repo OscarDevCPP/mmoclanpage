@@ -6,9 +6,7 @@
 .reader-point:focus-visible { position: relative; z-index: 21; outline: 2px solid var(--focus); outline-offset: 4px; }
 .reader-veil { position: fixed; left: 0; right: 0; z-index: 20; background: rgba(40, 42, 48, .18); pointer-events: none; transition: height 180ms ease; }
 .reader-veil-top { top: 0; }
-/* Do not dim a keyboard focus ring inside the header's lower stacking context. */
-:host-context(body:has(.site-header :focus-visible)) .reader-veil-top { opacity: 0; }
-.reader-veil-bottom { bottom: 0; }
+.reader-veil-bottom, .reader-veil-rail { bottom: 0; }
 :host([data-transition='entry']) .reader-veil { transition-duration: 240ms; }
 :host([data-transition='episode']) .reader-veil { transition-duration: 240ms; }
 :host([data-transition='chapter']) .reader-veil { transition-duration: 300ms; }

@@ -36,6 +36,10 @@ export class GuideReader {
   protected readonly headerBottom = signal(0);
   protected readonly veilTop = signal(0);
   protected readonly veilBottom = signal(0);
+  protected readonly railVeilHeight = signal(0);
+  protected readonly railVeilTop = signal(0);
+  protected readonly railVeilLeft = signal(0);
+  protected readonly railVeilWidth = signal(0);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);
   private readonly destroy = inject(DestroyRef);
@@ -128,7 +132,18 @@ export class GuideReader {
     const target = this.host.querySelector<HTMLElement>('[data-reader-active="true"]');
     if (!target || !this.view) return;
     const rect = target.getBoundingClientRect();
-    this.veilTop.set(Math.max(0, Math.min(this.view.innerHeight, rect.top)));
-    this.veilBottom.set(Math.max(0, Math.min(this.view.innerHeight, this.view.innerHeight - rect.bottom)));
+    const height = this.view.innerHeight;
+    const rail = this.host.querySelector<HTMLElement>('.reader-rail')?.getBoundingClientRect();
+    const buttons = this.host.querySelector<HTMLElement>('.reader-buttons')?.getBoundingClientRect();
+    const railTop = rail && rail.bottom >= height - 1 && rail.top < height ? Math.max(0, rail.top) : height;
+    const overlapTop = Math.max(railTop, rect.top, 0);
+    const overlapBottom = Math.min(height, rect.bottom);
+    this.railVeilTop.set(overlapTop);
+    this.railVeilHeight.set(Math.max(0, overlapBottom - overlapTop));
+    const railArea = this.view.matchMedia?.('(min-width: 48rem)').matches ? buttons : rail;
+    this.railVeilLeft.set(railArea?.left ?? 0);
+    this.railVeilWidth.set(railArea?.width ?? 0);
+    this.veilTop.set(Math.max(0, Math.min(height, Math.max(rect.top, this.headerBottom()))));
+    this.veilBottom.set(Math.max(0, Math.min(height, height - rect.bottom)));
   }
 }
