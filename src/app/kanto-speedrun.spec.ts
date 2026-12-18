@@ -139,9 +139,9 @@ describe('Guía Speedrun de Kanto', () => {
     expect(root.querySelectorAll('#fuentes')).toHaveLength(1);
     expect(root.querySelector('#fuentes ul')).not.toBeNull();
     const footer = root.querySelector('#fuentes')!;
-    const heading = Array.from(footer.querySelectorAll('h3')).find(el => el.textContent?.trim() === 'ReOcelot (Guide Strats)');
-    expect(heading).toBeDefined();
-    const group = heading?.nextElementSibling;
+    const group = Array.from(footer.querySelectorAll('ul > li')).find(el => el.textContent?.includes('Guide Strats — ReOcelot'));
+    expect(group).toBeDefined();
+    expect(footer.querySelector('h3')).toBeNull();
     const links = Array.from(group?.querySelectorAll('a') ?? []);
     expect(links.map(link => link.getAttribute('href'))).toEqual([
       'https://guidestrats.com/pokemon-frlg-ruby/',
@@ -158,8 +158,8 @@ describe('Guía Speedrun de Kanto', () => {
     expect(footer.textContent?.match(/ReOcelot/g)).toHaveLength(1);
     expect(footer.querySelectorAll('a')).toHaveLength(17);
     expect(group?.textContent).toContain('no acredita eventos ni permisos actuales de PokeMMO');
-    expect(group?.textContent).toContain('consultado: 2026-12-14');
-    expect(group?.textContent).toContain('consultado: 2026-12-18');
+    expect(group?.textContent).toContain('14 de diciembre de 2026');
+    expect(group?.textContent).toContain('18 de diciembre de 2026');
     expect(root.textContent).toContain('arriba, izquierda, derecha y abajo');
     expect(root.textContent).toContain('no se ha comprobado en el cliente');
   });
