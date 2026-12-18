@@ -94,7 +94,7 @@ export const GUIDE_CATALOG = {
   },
   speedrunKanto: chapteredGuide({
     topicsId: 'speedrun-kanto-topics', title: 'Guía de Speedrun - Kanto', category: 'PvE',
-    path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto hasta vencer al campeón.',
+    path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto y las siete islas hasta entregar el Zafiro a Celio.',
     chapters: [
       { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
       { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },

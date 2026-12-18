@@ -17,6 +17,7 @@ const section = (id: string, title: string, blocks: readonly GuideBlock[]): Guid
 /** Primer tramo, contrastado con las guías comunitarias citadas abajo. */
 export const kantoFirstSections: readonly GuideSection[] = [
   section('paleta-verde', 'De Pueblo Paleta a Ciudad Verde', [
+    { kind: 'paragraph', id: 'preparacion-campo', runs: plain('Esta ruta presupone un equipo preparado con los movimientos de campo ya aprendidos. Para usarlos fuera de combate, consigue las medallas y cumple las condiciones de historia correspondientes.') },
     steps('pasos-paleta', [
       'Baja de tu habitación, sal de casa y camina hacia la hierba al norte. El profesor Oak te llevará al laboratorio.',
       'Elige tu Pokémon inicial y combate contra tu rival. Después sal del laboratorio y sigue al norte por la Ruta 1 hasta Ciudad Verde.',
@@ -63,16 +64,16 @@ export const kantoFirstSections: readonly GuideSection[] = [
   section('carmin', 'De Ciudad Celeste a Ciudad Carmín', [
     steps('pasos-carmin', [
       'En la Ruta 5 utiliza el paso subterráneo y continúa al sur por la Ruta 6 hasta Ciudad Carmín.',
-      'Si necesitas la MO Corte, entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre la planta baja hasta la escalera 1 y sube al primer piso.',
+      'Entra en el puerto y presenta el ticket para subir al S. S. Anne. Recorre la planta baja hasta la escalera 1 y sube al primer piso.',
     ]),
     { kind: 'image', id: 'anne-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne1-plano.webp', width: 576, height: 576, layout: 'wide', alt: 'Plano completo de la planta baja del S. S. Anne con la escalera 1 en el extremo izquierdo del corredor.' },
     steps('pasos-carmin-capitan', [
-      'Si subiste al barco por Corte, atraviesa el corredor del primer piso hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
+      'Atraviesa el corredor del primer piso hasta el acceso 2 al camarote. Antes combatirás contra tu rival. Entra, habla con el capitán para recibir Corte y sal del barco.',
     ], 3),
     { kind: 'image', id: 'anne-2f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/anne2-plano.webp', width: 544, height: 256, layout: 'wide', alt: 'Plano completo del primer piso del S. S. Anne con llegada 1 y acceso 2 al camarote del capitán.' },
     steps('pasos-carmin-gimnasio', [
-      'Si un Pokémon transferido ya conoce Corte, no necesitas recoger la MO. Usa Corte para retirar el árbol que bloquea el acceso al gimnasio.',
-      'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua: comprueba las papeleras vecinas.',
+      'Usa Corte para retirar el árbol que bloquea el acceso al gimnasio.',
+      'Examina las papeleras hasta encontrar el primer interruptor. El segundo está en una papelera inmediatamente contigua. Si eliges una incorrecta, se reinician ambos interruptores: busca de nuevo el primero antes de probar otra vecina.',
     ], 4),
     { kind: 'image', id: 'carmin-gimnasio', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/carmin-gimnasio-plano.webp', width: 176, height: 324, layout: 'wide', alt: 'Plano completo del gimnasio de Ciudad Carmín: entrada inferior, filas de papeleras y barrera antes de la plataforma superior.' },
     steps('pasos-carmin-medalla', [
@@ -85,20 +86,19 @@ export const kantoFirstSections: readonly GuideSection[] = [
 export const kantoLaterSections: readonly GuideSection[] = [
   section('tunel-roca', 'De Ciudad Carmín a Pueblo Lavanda', [
     steps('pasos-tunel', [
-      'Si necesitas la MO Destello, desde Ciudad Carmín entra en la Cueva Diglett, baja por la escalera, sigue el único túnel y sube por la escalera del otro extremo. Ve al sur por la Ruta 2 hasta el ayudante del profesor; pide diez Pokémon registrados y necesitas Corte para llegar. Si un Pokémon ya conoce Destello, puedes omitir esta recogida.',
       'Vuelve a Ciudad Celeste y sal por la casa del noreste. Usa Corte en la Ruta 9 y avanza hacia el este; en la Ruta 10 sigue hacia el sur y entra al Túnel Roca.',
       'Usa Destello para iluminar la cueva. Desde la entrada norte de la planta baja, baja por la escalera 1 al sótano. El mismo número señala los dos extremos de cada escalera en los planos.',
     ]),
     { kind: 'image', id: 'tunel-mapa-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-mapa-1f.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo de la planta baja del Túnel Roca: entrada al norte, salida al sur y escaleras numeradas del 1 al 4.' },
     steps('pasos-tunel-sotano', [
       'Desde la escalera 1 del sótano sube por la escalera 2 a la planta baja.',
-    ], 4),
+    ], 3),
     { kind: 'image', id: 'tunel-mapa-b1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tunel-mapa-b1f.webp', width: 768, height: 640, layout: 'wide', alt: 'Mapa completo del sótano del Túnel Roca con escaleras numeradas del 1 al 4, conectadas con la planta baja.' },
     steps('pasos-tunel-salida', [
       'Desde la escalera 2 de la planta baja, baja por la escalera 3 al sótano.',
       'Desde la escalera 3 del sótano, sube por la escalera 4 a la planta baja y continúa hasta la salida sur.',
       'Sigue la Ruta 10 al sur hasta Pueblo Lavanda y continúa al oeste por la Ruta 8. Usa el paso subterráneo para llegar a la Ruta 7 y entra en Ciudad Azulona.',
-    ], 5),
+    ], 4),
   ]),
   section('azulona-rocket', 'Ciudad Azulona y el escondite Rocket', [
     steps('pasos-azulona', [
@@ -158,42 +158,23 @@ export const kantoLaterSections: readonly GuideSection[] = [
     ], 7),
     { kind: 'image', id: 'tower-7f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/tower7-plano.webp', width: 304, height: 288, layout: 'wide', alt: 'Plano completo de la Torre Pokémon, sexto piso: escalera central 6 y pasillo hacia el fondo.' },
     steps('pasos-torre-fucsia', [
-      'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
+      'Desde Pueblo Lavanda dirígete al sur a la Ruta 12. Usa la Poké Flauta ante el Snorlax de esa ruta y supera el encuentro para despejar el paso; sigue al sur por la Ruta 12 y después al oeste por las rutas 13, 14 y 15 hasta Ciudad Fucsia.',
     ], 8),
   ]),
-  section('fucsia-safari', 'Ciudad Fucsia y las MO de campo', [
+  section('fucsia-safari', 'Gimnasio de Ciudad Fucsia', [
     steps('pasos-fucsia', [
-      'Entra en el gimnasio de Ciudad Fucsia y sigue la línea del 1 al 7. El 7 te deja frente a Koga. Derrótalo para habilitar Surf fuera de combate.',
+      'Entra en el gimnasio de Ciudad Fucsia y sigue la línea del 1 al 7. El 7 te deja frente a Koga. Derrótalo para conseguir la quinta medalla y habilitar Surf fuera de combate.',
     ]),
     { kind: 'image', id: 'gimnasio-fucsia', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/gimnasio-fuchsia-plano.webp', width: 240, height: 356, layout: 'wide', alt: 'Plano completo del gimnasio de Fucsia con la línea de entrada y giros numerados del 1 al 7.' },
-    steps('pasos-safari-centro', [
-      'Si necesitas recoger Surf o Fuerza, entra en la Zona Safari. En Centro bordea el estanque por el lado de la caseta y cruza a Este por 1.',
-    ], 2),
-    { kind: 'image', id: 'safari-centro', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-center-plano.webp', width: 816, height: 576, layout: 'wide', alt: 'Plano completo del Centro de Safari con salida 1 hacia Este.' },
-    steps('pasos-safari-este', [
-      'En Este rodea el seto por la franja inferior, cruza los peldaños de los dos terraplenes y rodea el superior por su extremo hasta la salida 2.',
-    ], 3),
-    { kind: 'image', id: 'safari-este', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-east-plano.webp', width: 864, height: 560, layout: 'wide', alt: 'Plano completo de Safari Este con entrada 1 y salida 2 hacia Norte.', caption: 'La salida 2 lleva a Norte.' },
-    steps('pasos-safari-norte', [
-      'En Norte, cruza las lomas por los peldaños y sigue la franja de hierba por encima de los estanques; bordéalos por la arena de su lado izquierdo hasta el paso 3.',
-    ], 4),
-    { kind: 'image', id: 'safari-norte', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-north-plano.webp', width: 912, height: 640, layout: 'wide', alt: 'Plano completo de Safari Norte con entrada 2 y paso izquierdo 3 hacia Oeste.', caption: 'El paso 3 lleva a Oeste.' },
-    steps('pasos-safari-oeste', [
-      'En Oeste, recoge los dientes de oro en 4 si te falta Fuerza; si te falta Surf, usa la franja abierta sobre el terraplén hasta la casa secreta 5 y habla con el hombre dentro para recibirlo. Si recogiste los dientes, entrégalos al guardián en la casa al este del Centro Pokémon de Fucsia.',
-    ], 5),
-    { kind: 'image', id: 'safari-oeste', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/safari-west-plano.webp', width: 768, height: 576, layout: 'wide', alt: 'Plano completo de Safari Oeste con entrada 3, dientes de oro 4 y puerta de la casa secreta 5.' },
-    steps('pasos-safari-alternativa', [
-      'Si tus Pokémon transferidos ya conocen Surf o Fuerza, no necesitas recoger la MO correspondiente: usa el movimiento de campo una vez obtenida la medalla necesaria. La MO aprendida no sustituye otros bloqueos de historia.',
-    ], 6),
   ]),
   section('azafran-silph', 'Ciudad Azafrán y Silph S. A.', [
     steps('pasos-silph', [
-      'Con el té, pasa por una de las casetas que llevan a Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
+      'Desde Fucsia vuelve por las rutas 15, 14, 13 y 12 hasta Lavanda. Sigue al oeste por la Ruta 8 y, con el té, cruza la caseta hacia Ciudad Azafrán. Entra en el edificio de Silph S. A., al noreste del Centro Pokémon.',
       'Toma el ascensor al quinto piso. Pisa el portal 1 para llegar al noveno piso.',
     ]),
     { kind: 'image', id: 'silph-5f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph5-plano.webp', width: 576, height: 352, layout: 'wide', alt: 'Plano completo de Silph 5F: portal 1 y ubicación de la tarjeta 2 en el corredor inferior.' },
     steps('pasos-silph-noveno', [
-      'En el noveno piso vuelve a pisar el mismo portal 1 para regresar al quinto piso. Recoge la tarjeta magnética en 2.',
+      'En el noveno piso vuelve a pisar el mismo portal 1 para regresar al quinto piso. Recoge la tarjeta magnética en 2, al este del portal, en el corredor inferior.',
     ], 3),
     { kind: 'image', id: 'silph-9f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/silph9-plano.webp', width: 496, height: 304, layout: 'wide', alt: 'Plano completo de Silph 9F con el portal 1 en el borde inferior, junto a la mesa.', caption: 'Portal 1 junto a la mesa.' },
     steps('pasos-silph-tercero', [
@@ -216,7 +197,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
   ]),
   section('canela-mansion', 'Isla Canela y la llave secreta', [
     steps('pasos-canela', [
-      'Vuelve a Pueblo Paleta y usa Surf al sur por la Ruta 21 hasta Isla Canela. Entra en la Mansión Pokémon, al oeste del gimnasio.',
+      'Desde Pueblo Paleta, usa Surf al sur por la Ruta 21 hasta Isla Canela. Entra en la Mansión Pokémon, al oeste del gimnasio.',
       'En la planta baja acciona la estatua 1 y sube por la escalera 2 al primer piso. El mismo número señala los dos extremos de cada escalera.',
     ]),
     { kind: 'image', id: 'mansion-1f', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/mansion1-plano.webp', width: 608, height: 560, layout: 'wide', alt: 'Plano completo de la Mansión 1F: estatua 1, escalera 2, llegada de la caída 7, escalera 8 y salida 12.' },
@@ -238,7 +219,7 @@ export const kantoLaterSections: readonly GuideSection[] = [
       'Para salir, vuelve a accionar la estatua 10 y luego la 9; sube por la escalera 8 y sal de la mansión por la salida 12.',
       'Abre el gimnasio con la llave y derrota a Blaine para conseguir su medalla.',
     ], 8),
-    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si la pospones, busca a Bill en el Centro Pokémon de Isla Canela. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
+    { kind: 'paragraph', id: 'visita-bill', runs: [{ text: 'Al salir, puedes acompañar a Bill en la primera excursión a las islas y regresar antes de la Liga. Si rechazas la oferta antes de la Liga, puedes volver a buscar a Bill en el Centro Pokémon de Isla Canela. No se ha confirmado dónde encontrarlo después de la Liga si aún no tienes acceso a las islas. La continuación está en ', marks: [] }, { text: 'las siete islas', marks: [{ kind: 'link', href: '/compendio/pve/speedrun-kanto/siete-islas' }] }, { text: '.', marks: [] }] },
   ]),
   section('verde-victoria', 'Ciudad Verde y Calle Victoria', [
     steps('pasos-victoria', [
@@ -276,19 +257,19 @@ export const kantoLaterSections: readonly GuideSection[] = [
   section('liga', 'La Liga Pokémon', [
     steps('pasos-liga', [
       'Entra en la Liga y vence sucesivamente a Lorelei, Bruno, Agatha y Lance.',
-      'Enfréntate a tu rival y derrótalo como campeón. Después continúa la historia en las siete islas.',
+      'Derrota a tu rival, el campeón. Después continúa la historia en las siete islas.',
     ]),
   ]),
 ];
 
 export const kantoIslandSections: readonly GuideSection[] = [
   section('rubi-celio', 'El Rubí para Celio', [
-    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, toma el barco desde Ciudad Carmín; si no hiciste la primera excursión, busca a Bill en el Centro Pokémon de Isla Canela.') },
+    { kind: 'paragraph', id: 'acceso-isla-uno', runs: plain('Después de la Liga, vuelve a Isla 1 y habla con Celio junto a la máquina del Centro Pokémon. Si ya tienes acceso al ferry, toma el barco desde Ciudad Carmín. Si todavía no tienes acceso después de la Liga, no se ha confirmado dónde encontrar a Bill en ese estado.') },
     steps('pasos-rubi', [
       'Lleva Surf y Fuerza y ve al Monte Ascuas en Isla 1. A la derecha de la entrada, vence a los Rocket y entra en la cueva.',
-      'En el primer grupo de tres rocas, empuja en este orden: 1 a la derecha, 2 a la derecha y 3 hacia arriba.',
+      'En el primer grupo de tres rocas, empuja en este orden: la roca 1 junto al personaje, dos casillas a la derecha; la roca 2, abajo a la derecha, una casilla a la derecha; y la roca 3, arriba a la derecha, una casilla hacia arriba.',
     ]),
-    { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: la marca 1 indica derecha, la 2 derecha y la 3 arriba.' },
+    { kind: 'image', id: 'ascuas-tres-rocas', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/monte-ascuas-tres-rocas.webp', width: 750, height: 454, layout: 'wide', alt: 'Primer grupo de tres rocas en Monte Ascuas: roca 1 junto al personaje, dos casillas a la derecha; roca 2 abajo a la derecha, una a la derecha; roca 3 arriba a la derecha, una arriba.' },
     steps('pasos-rubi-continuacion', [
       'Resuelve el segundo puzle de rocas. En la bifurcación sigue el camino izquierdo hasta encontrar el Rubí.',
       'Vuelve al Centro Pokémon de Isla 1 y entrega el Rubí a Celio. Mejorará el pase para viajar a las siete islas ordinarias.',
@@ -296,7 +277,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
   ]),
   section('cueva-lorelei', 'Isla 4: Lorelei y la cascada', [
     steps('pasos-lorelei', [
-      'Viaja a Isla 4 con Surf y entra en la Cueva Cascada (1). Resuelve los puzles de las dos zonas de hielo (3 y 4); si necesitas la MO Cascada, recógela allí.',
+      'Prepara Surf, Cascada y Corte. Viaja en barco a Isla 4 y entra en la Cueva Cascada (1). Usa Surf en la cueva y resuelve los puzles de las dos zonas de hielo (3 y 4).',
     ]),
     { kind: 'image', id: 'cascada-entrada', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-1.webp', width: 480, height: 528, layout: 'wide', alt: 'Plano de Cueva Cascada: entrada inferior 1 y cascada 2.' },
     { kind: 'image', id: 'cascada-hielo-1', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/cueva-cascada-2.webp', width: 320, height: 320, layout: 'wide', alt: 'Plano de la primera zona de hielo 3, con superficies agrietadas y escaleras.' },
@@ -307,7 +288,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
   ]),
   section('islas-rocket', 'Islas 5 y 6: el Zafiro', [
     steps('pasos-zafiro', [
-      'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6.',
+      'Ve a Isla 5 y derrota a los Rocket del exterior del almacén. Después viaja a Isla 6 con Corte preparado.',
       'En el Valle Ruina sigue el camino izquierdo hasta la puerta con braille y usa Corte frente a ella.',
       'Desciende por el primer agujero. En los siguientes elige, en este orden: arriba, izquierda, derecha y abajo.',
       'Interactúa con el Zafiro; un científico se lo llevará. Sube por las escaleras y sal.',
@@ -315,7 +296,7 @@ export const kantoIslandSections: readonly GuideSection[] = [
     ]),
     { kind: 'image', id: 'almacen-rocket', winter: { kind: 'horizontal-log', placement: 'bottom', thickness: 2 }, src: 'compendio/speedrun-kanto/almacen-rocket.webp', width: 464, height: 432, layout: 'wide', alt: 'Plano del Almacén Rocket, con la entrada 1 abajo y corredores atravesados por paneles direccionales.' },
     steps('pasos-zafiro-continuacion', [
-      'Vuelve a Isla 1 y entrega el Zafiro a Celio.',
+      'Vuelve a Isla 1 y entrega el Zafiro a Celio. Aquí termina esta ruta.',
     ], 6),
   ]),
 ];
