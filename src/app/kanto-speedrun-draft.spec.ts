@@ -1,4 +1,4 @@
-import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources, kantoIslandSections } from './kanto-speedrun-draft';
+import { kantoChapterDrafts, kantoFirstSections, kantoLaterSections, kantoFirstSources, kantoGuideStratsSources, kantoIslandSections } from './kanto-speedrun-draft';
 
 describe('Borrador de capítulos de Kanto', () => {
   it('explica la roca aislada y el acceso directo a la cascada sin exigir el hielo', () => {
@@ -14,7 +14,7 @@ describe('Borrador de capítulos de Kanto', () => {
     const text = lists.flatMap(list => list.items.flatMap(item => item.runs.map(run => run.text))).join(' ');
     for (const phrase of ['barco a Isla 4', 'cascada 2', 'escalera 3', 'abertura del norte']) expect(text).toContain(phrase);
     expect(text).not.toContain('zonas de hielo');
-    expect(kantoFirstSources.some(source => source.href === 'https://guidestrats.com/pokemon-frlg-sapphire/')).toBe(true);
+    expect(kantoGuideStratsSources.some(source => source.href === 'https://guidestrats.com/pokemon-frlg-sapphire/')).toBe(true);
   });
 
   it('agrupa el recorrido en orden sin duplicar ni perder secciones', () => {
