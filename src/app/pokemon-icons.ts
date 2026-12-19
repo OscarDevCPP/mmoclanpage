@@ -67,6 +67,7 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
   "Politoed": 186,
   "Poliwrath": 62,
   "Porygon": 137,
+  "Porygon-Z": 474,
   "Raichu": 26,
   "Rampardos": 409,
   "Reuniclus": 579,

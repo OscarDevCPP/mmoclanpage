@@ -35,10 +35,10 @@ describe('Guía general de speedrun', () => {
     expect(cards).toHaveLength(6);
     const expected: Record<string, string[]> = {
       Starmie: ['Modesta', 'Miedosa', 'Cura Natural', 'Surf', 'Rayo', 'Psíquico', 'Rayo Hielo'],
-      Gallade: ['Firme', 'Cortante', 'Hoja Aguda', 'Psicocorte', 'Golpe Aéreo', 'Cuchillada'],
-      Gyarados: ['Intimidación', 'Latigazo', 'Cascada', 'Colmillo Hielo', 'Danza Dragón'],
-      Krookodile: ['Autoestima', 'Terremoto', 'Triturar', 'Avalancha', 'Corte'],
-      Porygon: ['Rayo', 'Rayo Hielo', 'Recuperación', 'Triataque'],
+      Gallade: ['Alegre', 'Firme', 'Cortante', 'Hoja Aguda', 'Psicocorte', 'Golpe Aéreo', 'Cuchillada'],
+      Gyarados: ['Alegre', 'Firme', 'Intimidación', 'Autoestima', 'Latigazo', 'Cascada', 'Colmillo Hielo', 'Danza Dragón'],
+      Krookodile: ['Alegre', 'Firme', 'Autoestima', 'Terremoto', 'Triturar', 'Avalancha', 'Corte'],
+      'Porygon-Z': ['Miedosa', 'Modesta', 'Rayo', 'Rayo Hielo', 'Recuperación', 'Triataque'],
       Geodude: ['Robustez', 'Trampa Rocas'],
     };
     cards.forEach((card, i) => {
@@ -51,7 +51,8 @@ describe('Guía general de speedrun', () => {
       expect(card.querySelector('[aria-label="Sin información"]')).toBeNull();
       expect(card.querySelector('.build-preview')?.textContent ?? '').not.toMatch(/IV:|EV:/);
     });
-    expect(cards[4].querySelector('.loadout')).toBeNull();
+    expect(cards[4].querySelector('img.pokemon-sprite')?.getAttribute('src')).toContain('/black-white/474.png');
+    expect(cards[4].querySelector('.loadout')?.textContent).not.toContain('Habilidad');
     expect(cards[5].querySelector('.loadout')?.textContent).toContain('Robustez');
     for (const word of ['sweeper', 'support']) {
       const button = page.querySelector<HTMLButtonElement>(`button[data-term="${word}"]`)!;

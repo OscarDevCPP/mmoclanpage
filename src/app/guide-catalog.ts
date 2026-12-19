@@ -106,7 +106,7 @@ export const GUIDE_CATALOG = {
   }),
   speedrun: {
     topicsId: 'speedrun-general-topics', title: 'Guía de Speedrun', category: 'PvE',
-    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara tu equipo para recorrer las historias regionales.',
+    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara tu equipo para pasar la historia.',
     loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation),
     contents: [
       { id: 'introduccion', title: 'Introducción' },
