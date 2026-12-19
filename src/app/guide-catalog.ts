@@ -106,16 +106,11 @@ export const GUIDE_CATALOG = {
   }),
   speedrun: {
     topicsId: 'speedrun-general-topics', title: 'Guía de Speedrun', category: 'PvE',
-    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara un secundario y elige herramientas para recorrer las historias.',
+    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara tu equipo para recorrer las historias regionales.',
     loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation),
     contents: [
-      { id: 'punto-de-partida', title: 'Una historia con recursos previos' },
-      { id: 'desbloqueos', title: 'El progreso pertenece al personaje' },
-      { id: 'nivel', title: 'Respeta el límite de nivel' },
-      { id: 'atacante', title: 'Un atacante para avanzar' },
-      { id: 'apoyo', title: 'Un apoyo que puedes reutilizar' },
-      { id: 'kanto', title: 'Kanto: empieza con un plan' },
-      { id: 'otras-regiones', title: 'Alternativas y precedentes' },
+      { id: 'introduccion', title: 'Introducción' },
+      { id: 'preparacion', title: 'Preparación' },
     ],
   },
   pve: {
