@@ -57,8 +57,10 @@ export class PokemonBuildCard {
   private hasDetails(value: NumericRequirement | NatureRequirement | Requirement<string>): boolean {
     return value.kind !== 'unknown' && value.kind !== 'any';
   }
-  protected readonly showIv = computed(() => !this.hideUnspecified() || STATS.some(stat => this.hasDetails(this.build().iv[stat])));
-  protected readonly showEv = computed(() => !this.hideUnspecified() || STATS.some(stat => this.hasDetails(this.build().ev[stat])));
+  protected readonly hasIv = computed(() => STATS.some(stat => this.hasDetails(this.build().iv[stat])));
+  protected readonly hasEv = computed(() => STATS.some(stat => this.hasDetails(this.build().ev[stat])));
+  protected readonly showIv = computed(() => !this.hideUnspecified() || this.hasIv());
+  protected readonly showEv = computed(() => !this.hideUnspecified() || this.hasEv());
   protected readonly showNature = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().nature));
   protected readonly showItem = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().item));
   protected readonly showAbility = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().ability));
@@ -89,8 +91,8 @@ export class PokemonBuildCard {
       spoken.push(`${stat}: ${this.accessible(req)}`);
     }
     return {
-      text: groups.map(group => `${group.stats.length > 1 ? `${group.stats.length}×` : ''}${group.value} ${group.stats.map(stat => this.statLabels[stat]).join('/')}`).join(' / ') || '-',
-      spoken: spoken.join('; ') || 'Sin valores concretos',
+      text: groups.map(group => `${group.stats.length > 1 ? `${group.stats.length}×` : ''}${group.value} ${group.stats.map(stat => this.statLabels[stat]).join('/')}`).join(' / ') || '—',
+      spoken: spoken.join('; ') || 'Sin información',
     };
   }
   compact(value: NumericRequirement, iv = false, explicit = false): string {

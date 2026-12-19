@@ -116,3 +116,5 @@ tbody th { color: var(--muted); }
 .build-note, .build-description { margin: .7rem 0 0; }
 
 .nature-name { white-space: nowrap; }
+
+.stats-missing { margin: 0; display: flex; flex-wrap: wrap; gap: .65rem; }

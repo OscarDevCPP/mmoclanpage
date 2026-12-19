@@ -3,7 +3,7 @@ import { GuidePage } from './guide-page';
 import { GUIDE_CATALOG } from './guide-catalog';
 import { PVP_GLOSSARY } from './pvp-glossary';
 import type { GuideBlock, GuideDefinition, InlineRun } from './guide-content';
-import type { PokemonBuild } from './pokemon-build';
+import type { PokemonBuild, Stat } from './pokemon-build';
 
 const text = (value: string): InlineRun[] => [{ text: value, marks: [] }];
 const term = (value: string): InlineRun => ({ text: value, marks: [{ kind: 'glossary', term: value }] });
@@ -15,15 +15,16 @@ const heading = (id: string, title: string, level: 2 | 3): GuideBlock => ({
 const exact = (value: string) => ({ kind: 'exact' as const, value });
 const unknown = { kind: 'unknown' } as const;
 const unspecified = () => ({ PS: unknown, Ataque: unknown, Defensa: unknown, 'Ataque Especial': unknown, 'Defensa Especial': unknown, Velocidad: unknown });
-const build = (name: string, nature: PokemonBuild['nature'], ability: PokemonBuild['ability'], moves: string[]): PokemonBuild => ({
-  name, iv: unspecified(), ev: unspecified(), nature, ability, item: unknown, moves: moves.map(exact),
+const build = (name: string, nature: PokemonBuild['nature'], ability: PokemonBuild['ability'], moves: string[], attack?: Stat): PokemonBuild => ({
+  name, iv: attack ? { ...unspecified(), [attack]: { kind: 'exact', value: 31, recommended: true }, Velocidad: { kind: 'exact', value: 31, recommended: true } } : unspecified(),
+  ev: attack ? { ...unspecified(), [attack]: { kind: 'exact', value: 252 }, Velocidad: { kind: 'exact', value: 252 } } : unspecified(), nature, ability, item: unknown, moves: moves.map(exact),
 });
 const builds: PokemonBuild[] = [
-  build('Starmie', { kind: 'allowed', values: ['Modesta', 'Miedosa'] }, exact('Cura Natural'), ['Surf', 'Rayo', 'Psíquico', 'Rayo Hielo']),
-  build('Gallade', { kind: 'allowed', values: ['Alegre', 'Firme'] }, exact('Cortante'), ['Hoja Aguda', 'Psicocorte', 'Golpe Aéreo', 'Cuchillada']),
-  build('Gyarados', { kind: 'allowed', values: ['Alegre', 'Firme'] }, { kind: 'allowed', values: ['Intimidación', 'Autoestima'] }, ['Latigazo', 'Cascada', 'Colmillo Hielo', 'Danza Dragón']),
-  build('Krookodile', { kind: 'allowed', values: ['Alegre', 'Firme'] }, exact('Autoestima'), ['Terremoto', 'Triturar', 'Avalancha', 'Corte']),
-  build('Porygon-Z', { kind: 'allowed', values: ['Miedosa', 'Modesta'] }, unknown, ['Rayo', 'Rayo Hielo', 'Recuperación', 'Triataque']),
+  build('Starmie', { kind: 'allowed', values: ['Modesta', 'Miedosa'] }, exact('Cura Natural'), ['Surf', 'Rayo', 'Psíquico', 'Rayo Hielo'], 'Ataque Especial'),
+  build('Gallade', { kind: 'allowed', values: ['Alegre', 'Firme'] }, exact('Cortante'), ['Hoja Aguda', 'Psicocorte', 'Golpe Aéreo', 'Cuchillada'], 'Ataque'),
+  build('Gyarados', { kind: 'allowed', values: ['Alegre', 'Firme'] }, { kind: 'allowed', values: ['Intimidación', 'Autoestima'] }, ['Latigazo', 'Cascada', 'Colmillo Hielo', 'Danza Dragón'], 'Ataque'),
+  build('Krookodile', { kind: 'allowed', values: ['Alegre', 'Firme'] }, exact('Autoestima'), ['Terremoto', 'Triturar', 'Avalancha', 'Corte'], 'Ataque'),
+  build('Porygon-Z', { kind: 'allowed', values: ['Miedosa', 'Modesta'] }, unknown, ['Rayo', 'Rayo Hielo', 'Recuperación', 'Triataque'], 'Ataque Especial'),
   build('Geodude', unknown, exact('Robustez'), ['Trampa Rocas']),
 ];
 

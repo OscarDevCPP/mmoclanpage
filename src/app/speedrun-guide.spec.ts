@@ -46,10 +46,19 @@ describe('Guía general de speedrun', () => {
       expect(card.textContent).toContain(name);
       for (const value of values) expect(card.textContent).toContain(value);
       expect(card.querySelector('img.pokemon-sprite')?.getAttribute('src')).toContain('/black-white/');
-      expect(card.querySelector('table')).toBeNull();
+      expect(!!card.querySelector('table')).toBe(i < 5);
       expect(card.querySelector('.held-item')).toBeNull();
-      expect(card.querySelector('[aria-label="Sin información"]')).toBeNull();
-      expect(card.querySelector('.build-preview')?.textContent ?? '').not.toMatch(/IV:|EV:/);
+      expect(card.querySelector('.build-preview')?.textContent).toContain(i < 5 ? '31 rec.' : 'IV: —');
+      expect(card.querySelector('.build-preview')?.textContent).toContain(i < 5 ? '252' : 'EV: —');
+      if (i < 5) {
+        const rows = [...card.querySelectorAll('tbody tr')];
+        const attack = [0, 4].includes(i) ? 3 : 1;
+        rows.forEach((row, index) => {
+          const cells = row.querySelectorAll('td');
+          expect(cells[0].textContent?.trim()).toBe(index === attack || index === 5 ? '31 (recomendado)' : '-');
+          expect(cells[1].textContent?.trim()).toBe(index === attack || index === 5 ? '252' : '-');
+        });
+      }
     });
     expect(cards[4].querySelector('img.pokemon-sprite')?.getAttribute('src')).toContain('/black-white/474.png');
     expect(cards[4].querySelector('.loadout')?.textContent).not.toContain('Habilidad');
