@@ -102,6 +102,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .build-specs { display: grid; gap: .6rem 1rem; align-items: start; }
 @container (min-width: 26rem) {
   .build-specs { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .build-specs--without-stats { grid-template-columns: minmax(0, 1fr); }
 }
 .moves { min-width: 0; margin: 0; }
 .moves dd { margin-top: .15rem; }

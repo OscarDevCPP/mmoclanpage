@@ -46,7 +46,13 @@ describe('Guía general de speedrun', () => {
       expect(card.textContent).toContain(name);
       for (const value of values) expect(card.textContent).toContain(value);
       expect(card.querySelector('img.pokemon-sprite')?.getAttribute('src')).toContain('/black-white/');
+      expect(card.querySelector('table')).toBeNull();
+      expect(card.querySelector('.held-item')).toBeNull();
+      expect(card.querySelector('[aria-label="Sin información"]')).toBeNull();
+      expect(card.querySelector('.build-preview')?.textContent ?? '').not.toMatch(/IV:|EV:/);
     });
+    expect(cards[4].querySelector('.loadout')).toBeNull();
+    expect(cards[5].querySelector('.loadout')?.textContent).toContain('Robustez');
     for (const word of ['sweeper', 'support']) {
       const button = page.querySelector<HTMLButtonElement>(`button[data-term="${word}"]`)!;
       expect(button.getAttribute('aria-expanded')).toBe('false');

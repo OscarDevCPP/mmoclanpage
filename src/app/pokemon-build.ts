@@ -53,6 +53,15 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
   readonly collapsible = input(true);
+  readonly hideUnspecified = input(false);
+  private hasDetails(value: NumericRequirement | NatureRequirement | Requirement<string>): boolean {
+    return value.kind !== 'unknown' && value.kind !== 'any';
+  }
+  protected readonly showIv = computed(() => !this.hideUnspecified() || STATS.some(stat => this.hasDetails(this.build().iv[stat])));
+  protected readonly showEv = computed(() => !this.hideUnspecified() || STATS.some(stat => this.hasDetails(this.build().ev[stat])));
+  protected readonly showNature = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().nature));
+  protected readonly showItem = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().item));
+  protected readonly showAbility = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().ability));
   private readonly portrait = computed(() => pokemonSprite(this.build().name));
   protected readonly portraitFailed = linkedSignal({ source: this.portrait, computation: () => false });
   protected readonly sprite = computed(() => this.portraitFailed() ? undefined : this.portrait());

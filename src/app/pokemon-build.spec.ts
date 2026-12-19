@@ -98,6 +98,35 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(element.querySelector('.preview-item .visually-hidden')?.textContent).toContain('Objeto: Manto Encubierto');
   });
 
+  it('oculta solo por opt-in los campos y estadísticas sin valores concretos', () => {
+    const unknown = { kind: 'unknown' } as const;
+    const any = { kind: 'any' } as const;
+    const stats = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
+    const build: PokemonBuild = { name: 'Ejemplo', iv: stats, ev: stats, nature: unknown, ability: any, item: unknown, moves: [{ kind: 'exact', value: 'Surf' }] };
+    const fixture = TestBed.createComponent(PokemonBuildCard);
+    fixture.componentRef.setInput('build', build);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelectorAll('.build-preview .preview-field')).toHaveLength(3);
+    expect(element.querySelectorAll('.loadout > div')).toHaveLength(3);
+    expect(element.querySelectorAll('tbody tr')).toHaveLength(6);
+    fixture.componentRef.setInput('hideUnspecified', true);
+    fixture.detectChanges();
+    expect(element.querySelector('.build-preview')).toBeNull();
+    expect(element.querySelector('.loadout')).toBeNull();
+    expect(element.querySelector('table')).toBeNull();
+    expect(element.querySelector('[aria-label="Sin información"]')).toBeNull();
+    expect(element.querySelector('.moves')?.textContent).toContain('Surf');
+    fixture.componentRef.setInput('build', { ...build, nature: { kind: 'exact', value: 'Modesta' }, ability: { kind: 'exact', value: 'Cura Natural' }, iv: { ...stats, Velocidad: { kind: 'exact', value: 31 } } });
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.build-preview .preview-field')).toHaveLength(2);
+    expect(element.querySelector('.build-preview')?.textContent).toContain('31');
+    expect(element.querySelector('.loadout')?.textContent).toContain('Modesta');
+    expect(element.querySelector('.loadout')?.textContent).toContain('Cura Natural');
+    expect(element.querySelector('.held-item')).toBeNull();
+    expect(element.querySelectorAll('tbody tr')).toHaveLength(6);
+  });
+
   it('conserva las formas y usa iconos para equivalentes confirmados, no para objetos ausentes', () => {
     expect(pokemonSprite('Typhlosion ×2')).toBe(pokemonSprite('Typhlosion'));
     expect(pokemonSprite('Mr. Mime')).toMatch(/122\.png$/);

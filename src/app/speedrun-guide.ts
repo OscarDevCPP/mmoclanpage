@@ -35,8 +35,8 @@ const guide: GuideDefinition = {
   sections: [
     { id: 'introduccion', blocks: [
       heading('introduccion-titulo', 'Introducción', 2),
-      paragraph('significado', 'Speedrun significa «carrera rápida» en inglés. En los videojuegos consiste en completar un objetivo lo más rápido posible. En PokeMMO, aplica esta idea para superar las historias regionales en el menor tiempo posible.'),
-      paragraph('motivos', 'Completa historias para aprovechar eventos, farmear o capturar Pokémon alfa con cuentas secundarias y avanzar hacia objetivos como completar la Pokédex en cada cuenta.'),
+      paragraph('significado', 'Speedrun es el término inglés para completar un juego o un objetivo en el menor tiempo posible. En PokeMMO, aplica esta idea para superar las historias regionales lo más rápido posible.'),
+      paragraph('motivos', 'Completa historias para aprovechar eventos y farmear capturando Pokémon alfa con cuentas secundarias. También avanzarás hacia objetivos como completar la Pokédex en cada cuenta.'),
     ] },
     { id: 'preparacion', blocks: [
       heading('preparacion-titulo', 'Preparación', 2),
@@ -51,7 +51,7 @@ const guide: GuideDefinition = {
       { kind: 'subsection', id: 'apoyo', blocks: [
         heading('recomendados-titulo', 'Pokémon recomendados', 3),
         paragraph('sets', 'Elige entre estos cinco sweepers. Para Starmie, prefiere Modesta; Miedosa es una alternativa. Geodude es opcional: prepáralo al nivel 12 con Robustez y Trampa Rocas, sin requisitos especiales de IV o EV.'),
-        { kind: 'builds', id: 'pokemon-recomendados', builds },
+        { kind: 'builds', id: 'pokemon-recomendados', builds, hideUnspecified: true },
       ] },
       { kind: 'subsection', id: 'nivel', blocks: [
         heading('consideraciones-titulo', 'Consideraciones', 3),
