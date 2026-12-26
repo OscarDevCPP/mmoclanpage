@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4` · **Fecha:** 25 de diciembre de 2026 · **Estado:** borrador de revisión editorial y recursos; la vista previa sigue mostrando el v3 aprobado.
+**Versión:** `navidad-2026-v4` · **Fecha:** 25 de diciembre de 2026 · **Estado:** contenido, recursos y revisión visual aprobados para implementación y revisión local; publicación no autorizada.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -201,12 +201,14 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
-**Aprobación editorial (25 de diciembre de 2026):** el responsable respondió «si, pasemos a lo siguiente» a la solicitud explícita de aprobar `navidad-2026-v3` con las tres fichas de farmeo, el selector de raids y la sección de shinies para avanzar al diseño. El texto público aprobado es el de la revisión `ea19d3a`. La aprobación de diseño se registra por separado.
+**Aprobación del v4 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de aplicar el manuscrito `navidad-2026-v4` (`ddaa6ac`), los acentos carmín para cajas, dorado para regalos y verde pino para enjambres, y las notas existentes del Compendio. La aprobación cubre la implementación y la revisión en la vista previa local, no la publicación.
 
-### Correspondencia y recursos propuestos para el v4
+**Aprobación editorial del v3 (25 de diciembre de 2026):** el responsable respondió «si, pasemos a lo siguiente» a la solicitud explícita de aprobar `navidad-2026-v3` con las tres fichas de farmeo, el selector de raids y la sección de shinies para avanzar al diseño. El texto público de esa revisión es el de `ea19d3a`.
+
+### Correspondencia y recursos aprobados para el v4
 
 - Conservar la ruta `/compendio/pve/navidad-2026` y los destinos `#que-es`, `#como-jugar`, `#raids`, `#shiny`, `#fuentes`, `#randoms`, `#regalos` y `#swarms`. Mantener `#bonus` al inicio del bono salvaje y `#primer-paso` en el primer paso de regalos, con sus alias `-titulo`. Retirar el consejo de EO: conservar `#recomendacion-eo` y `#recomendacion-eo-titulo` como alias de compatibilidad hacia las reglas de entrada donde ya se explica cómo verificar si se exige EO. La mención de Starmie no crea una sección nueva.
-- `GuidePage` y el catálogo para título, subtítulo e índice. Mantener los nueve campos y su orden en las tres fichas de farmeo. Para «Consejo», usar el componente de notas que ya tiene el Compendio, sin repetir el consejo en otro párrafo ni esconderlo en un desplegable. Se solicitó dar más color a las fichas; la revisión visual no cambia el orden ni depende del color para distinguir los rótulos.
+- `GuidePage` y el catálogo para título, subtítulo e índice. Mantener los nueve campos y su orden en las tres fichas de farmeo. Para «Consejo», usar la nota de recomendación del Compendio, con el rótulo «Consejo», sin repetir el consejo en otro párrafo ni esconderlo en un desplegable. Aplicar carmín a cajas, dorado a regalos y verde pino a enjambres en la cabecera y el resumen, con texto de alto contraste en claro y oscuro. La revisión no cambia el orden ni depende del color para distinguir los rótulos; comprobar el reflujo a 320 píxeles y con texto ampliado.
 - Enjambres: mantener visibles los requisitos en la ficha de farmeo. Mostrar debajo los ejemplos de cazador y Pokémon para MO con dos `PokemonBuildCard` (`builds`), no como dos fichas de farmeo más. Los datos no prescritos (por ejemplo, EV y objeto de Smeargle) quedan sin requisito, no a cero ni como inversión obligatoria. La última ranura de Smeargle admite Dulce Aroma o una MO a elección. Mostrar «Cazador» y «Pokémon para MO» como roles, sin integrarlos en el nombre que resuelve el sprite.
 - Raids: reutilizar `regional-raids`, conservar sus dos jefes y el orden ubicaciones, mecánicas y consejo. Las dos listas posteriores usan `disclosure` y `builds`, una para los 16 atacantes y otra para los cinco apoyos. Recuperar las fichas como referencias, no la tabla de 19 objetos, los turnos ni el selector histórico. La ficha del Smeargle de apoyo es distinta de la del cazador. Los IV y EV de los atacantes son recomendaciones; conservar los del Bronzong y el Smeargle de apoyo del conjunto anterior. Las advertencias de entrada y el selector no quedan dentro de esos desplegables.
 - Shinies: mantener `#shiny` después de raids. Añadir el encuadre recreativo antes del bono y mantener visible cómo buscar por hordas. Usar las notas de información existentes para las exclusiones y para el bono de las Mysterious Balls. El consejo de regalos conserva su enlace y la entrega de foco al seguirlo.
@@ -214,7 +216,7 @@ Consultadas el 25 de diciembre de 2026.
 
 ### Diseño y contrato aprobados para el v3 · ficha de farmeo
 
-**Aprobación del diseño del v3 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de implementar ese diseño y revisarlo en la vista previa local. Se implementó en `80dc8e5`. Este contrato es la línea base; los recursos v4 y la revisión de color todavía no están aprobados para implementación.
+**Aprobación del diseño del v3 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de implementar ese diseño y revisarlo en la vista previa local. Se implementó en `80dc8e5`. Este contrato queda como línea base histórica; en el v4 prevalecen el contenido y los ajustes visuales aprobados arriba.
 
 - **Patrón elegido: ficha de campo.** Una ficha de ancho completo por farmeo. El encabezado va alineado a la izquierda y el resumen es una sola banda de fondo `--surface` con separadores finos: Inversión, Requisitos, Recompensa y Recomendado para. Dos columnas cuando las etiquetas y los valores caben; una en móvil y al ampliar el texto. Debajo van Objetivo, Cómo hacerlo con pasos numerados, Desventaja, Consejo y Veredicto, en ese orden. Resaltar el cierre con un separador y su rótulo, no con un color semafórico. Una tabla serviría para comparar solo valores cortos, pero rompería los pasos y las advertencias en pantallas estrechas. Una lista plana sería más barata de reutilizar, pero no distingue al escanear qué necesitas de qué debes hacer. No duplicar los datos en una tabla aparte.
 - **Identidad y acceso.** Usar Bricolage Grotesque para el título y Atkinson Hyperlegible Next para rótulos y contenido. Aprovechar los tokens existentes: fondo `--bg` (`#f5eeea`/`#171515`), banda `--surface` (`#e9ddd6`/`#262120`), texto `--text` (`#291d1b`/`#eaded4`), secundarios `--muted` (`#58413c`/`#c8b6a8`), acento `--accent-text` (`#8b1a18`/`#eea6a0`). Las etiquetas se distinguen también por peso y posición. No añadir pestañas, animaciones, iconos que imiten acciones ni controles nuevos a las fichas. Mantener el foco visible de los enlaces y las ayudas de vocabulario. Usar una sección con encabezado, una lista de descripción (`dl`) para los datos y una lista ordenada (`ol`) para los pasos.
