@@ -1,4 +1,5 @@
 import { GUIDE_CATALOG } from './guide-catalog';
+import { NAVIDAD_ATTACKERS, NAVIDAD_SUPPORTS, NAVIDAD_SWARM_HUNTER, NAVIDAD_SWARM_MOBILITY } from './navidad-builds';
 import { NAVIDAD_RAIDS } from './navidad-raids-data';
 import type { FarmingCardBlock, GuideBlock, GuideSection, InlineRun } from './guide-content';
 
@@ -12,6 +13,7 @@ export const NAVIDAD_GLOSSARY = {
 export const NAVIDAD_ALIASES = {
   'primer-paso': 'primer-paso-titulo',
   bonus: 'bonus-titulo',
+  'recomendacion-eo': 'recomendacion-eo-titulo',
 } as const;
 
 const text = (text: string): InlineRun => ({ text, marks: [] });
@@ -27,7 +29,7 @@ const section = (topic: typeof GUIDE_CATALOG.navidad.contents[number], ...blocks
 });
 
 const randoms: FarmingCardBlock = {
-  kind: 'farming-card', id: 'randoms', title: 'Cajas misteriosas de Navidad · Xmas Randoms',
+  kind: 'farming-card', id: 'randoms', title: 'Cajas misteriosas de Navidad · Xmas Randoms', accent: 'carmine',
   investment: runs('nula.'),
   requirements: runs('no necesitas preparar un equipo propio; el modo te asigna uno.'),
   reward: runs('1 Xmas Mystery Box por victoria, 2 en Veterano y 3 en Élite (top 100 de la clasificación).'),
@@ -39,12 +41,15 @@ const randoms: FarmingCardBlock = {
     step('randoms-cajas', 'Gana combates para conseguir cajas. Sube de rango para recibir más por victoria.'),
   ],
   downside: runs('no ganas cajas al perder y el precio de venta cambia con la oferta. A 30k por caja, una victoria vale 30k, 60k o 90k brutos según tu rango. Para calcular cuánto haces en una sesión, cuenta también las derrotas y el tiempo en cola.'),
-  tip: runs('revisa el ', term('gtl', 'GTL'), ' antes de vender. Si las cajas rondan los 50k–70k, es un rango de venta interesante; desde 40k puedes vender si prefieres cobrar ahora. Si el precio cae mucho y no necesitas el dinero, guarda las cajas cerradas. Las de 2026 traen cosméticos propios de esta edición y solo se ganan durante este evento. El año siguiente trae sus propias cajas: a medida que se abren las de 2026 quedan menos en circulación. Guarda solo las que no necesites vender a corto plazo.'),
+  tip: {
+    title: runs('Revisa el ', term('gtl', 'GTL'), ' antes de vender.'),
+    runs: runs('Si las cajas rondan los 50k–70k, es un rango de venta interesante; desde 40k puedes vender si prefieres cobrar ahora. Si el precio cae mucho y no necesitas el dinero, guarda las cajas cerradas. Las de 2026 traen cosméticos propios de esta edición y solo se ganan durante este evento. El año siguiente trae sus propias cajas: a medida que se abren las de 2026 quedan menos en circulación. Guarda solo las que no necesites vender a corto plazo.'),
+  },
   verdict: runs('es un buen farmeo si ya ganas con cierta regularidad en PvP. Si todavía estás aprendiendo, puedes practicar sin perder dinero, pero recoger regalos es una mejor primera opción si buscas avanzar sin depender de victorias.'),
 };
 
 const regalos: FarmingCardBlock = {
-  kind: 'farming-card', id: 'regalos', title: 'Regalos de Navidad y regalos de Santa',
+  kind: 'farming-card', id: 'regalos', title: 'Regalos de Navidad y regalos de Santa', accent: 'gold',
   investment: runs('baja; lleva uno o dos Pokémon con las ', term('mo', 'MO'), ' que uses para moverte por la región.'),
   requirements: runs('acceso a las zonas donde recojas los regalos y a la ciudad donde los entregues.'),
   reward: runs('Regalos de Navidad (Xmas Presents) y Regalos de Santa (Santa’s Presents).'),
@@ -57,16 +62,19 @@ const regalos: FarmingCardBlock = {
     step('regalos-desbloqueo', 'Cuando hayas entregado ', strong('100 regalos perdidos'), ', desbloqueas los regalos perdidos grandes y un encuentro con Delibird alfa. Entrega ', strong('cinco regalos perdidos grandes'), ' para recibir ', strong('cinco Regalos de Santa'), '. Los 100 regalos también desbloquean la búsqueda de Starmie, una actividad aparte.'),
   ],
   downside: runs('el límite por ciclo te obliga a esperar después de recoger tus dos regalos. Para empezar a recoger regalos perdidos grandes, primero tienes que devolver cien regalos.'),
-  tip: runs('cuando llegues al límite del ciclo, aprovecha la espera para capturar un enjambre o ',
-    { text: 'buscar shinies', marks: [{ kind: 'link', href: GUIDE_CATALOG.navidad.path, fragment: 'shiny' }] },
-    ' en vez de cambiar de región.'),
+  tip: {
+    title: 'Alterna actividades entre ciclos.',
+    runs: runs('Cuando llegues al límite del ciclo, aprovecha la espera para capturar un enjambre o ',
+      { text: 'buscar shinies', marks: [{ kind: 'link', href: GUIDE_CATALOG.navidad.path, fragment: 'shiny' }] },
+      ' en vez de cambiar de región.'),
+  },
   verdict: runs('es la opción más sencilla si tienes movilidad en Kanto y prefieres no invertir en capturas ni depender de ganar en PvP.'),
 };
 
 const swarms: FarmingCardBlock = {
-  kind: 'farming-card', id: 'swarms', title: 'Enjambres navideños · Holiday Swarms',
-  investment: runs('media; prepara una reserva de Veloz Balls, otras Poké Balls, un Pokémon cazador y uno o dos Pokémon con MO para desplazarte.'),
-  requirements: runs('acceso a la zona del enjambre y a una ciudad con un Elfbot.'),
+  kind: 'farming-card', id: 'swarms', title: 'Enjambres navideños · Holiday Swarms', accent: 'pine',
+  investment: runs('media; prepara una reserva de Veloz Balls y Poké Balls de respaldo.'),
+  requirements: runs('procura tener las cinco regiones completadas para seguir los avisos de enjambres. Si aún no las has completado, empieza por las zonas a las que ya puedes llegar. Lleva un Pokémon cazador y uno o dos Pokémon con MO para desplazarte, o usa ocarinas para cubrir esas MO.'),
   reward: runs('Mysterious Balls y recompensas de temporada por las entregas.'),
   recommendedFor: runs('jugadores que quieren capturar rápido y alternar con regalos u otra actividad del evento.'),
   objective: runs('capturar Pokémon de los enjambres navideños y entregarlos a un Elfbot.'),
@@ -76,7 +84,10 @@ const swarms: FarmingCardBlock = {
     step('swarms-entrega', 'Lleva los Pokémon al Elfbot de ', strong('Ciudad Carmín'), ' (Kanto), ', strong('Ciudad Olivo'), ' (Johto), ', strong('Ciudad Portual'), ' (Hoenn), ', strong('Ciudad Corazón'), ' (Sinnoh) o ', strong('Ciudad Porcelana'), ' (Teselia). Los Pokémon que aparecen con un disfraz navideño no se pueden entregar.'),
   ],
   downside: runs('gastas Poké Balls durante todo el farmeo. Los encuentros que no se resuelven en el primer turno toman más tiempo y consumen más recursos.'),
-  tip: runs('si vas a alternar enjambres con regalos o con la búsqueda de shinies, lleva suficientes Veloz Balls para varias tandas. Reserva la preparación con tu cazador para los Pokémon que no caigan rápido.'),
+  tip: {
+    title: 'Lleva Veloz Balls para varias tandas.',
+    runs: runs('Si alternas enjambres con regalos o con la búsqueda de shinies, repón tus Veloz Balls antes de salir. Reserva las Poké Balls de respaldo y los movimientos del cazador para los Pokémon que no caigan rápido.'),
+  },
   verdict: runs('conviene si ya tienes Poké Balls y quieres aprovechar el tiempo entre ciclos de regalos. Si vas justo de dinero, empieza con los regalos.'),
 };
 
@@ -86,23 +97,41 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     p('marco', 'Puedes ganar cajas en Xmas Randoms, devolver regalos a Santa o entregar Pokémon de los enjambres a los Elfbots. No tienes que completar raids ni buscar shinies para conseguir esas recompensas.'),
     p('vigencia', 'El evento termina el ', strong('8 de enero de 2027'), ', cuando se agote el temporizador del Holiday Charm. Después tienes ', strong('tres días extra para entregar los regalos perdidos y los Pokémon de enjambres que ya hayas conseguido'), '.'),
   ),
-  section(play, randoms, regalos, swarms),
+  section(play, randoms, regalos, swarms,
+    { kind: 'heading', id: 'equipo-enjambres', level: 4, role: 'subsection', runs: runs('Equipo de ejemplo para enjambres') },
+    p('enjambres-cazador', 'Smeargle es un ejemplo de cazador. ', strong('Experto'), ' potencia Falsotortazo. Usa Anegar antes de Falsotortazo contra un Fantasma, o antes de Espora contra un Planta.'),
+    { kind: 'builds', id: 'enjambres-ficha-cazador', builds: [NAVIDAD_SWARM_HUNTER], hideUnspecified: true, stackWhenNarrow: true },
+    p('enjambres-movilidad', 'Dragonite puede llevar cuatro MO útiles a la vez. Para usarlo solo para desplazarte, no necesitas entrenarlo: te sirve cualquier Dragonite que conozca esos movimientos. Si necesitas más MO, repártelas con un segundo Dragonite o cúbrelas con ocarinas.'),
+    { kind: 'builds', id: 'enjambres-ficha-movilidad', builds: [NAVIDAD_SWARM_MOBILITY], hideUnspecified: true, stackWhenNarrow: true },
+  ),
   section(raids,
     { kind: 'list', id: 'raids-resumen', ordered: false, items: [
       step('raids-dificultad', strong('Dificultad:'), ' media a alta, según el jefe.'),
       step('raids-inversion', strong('Inversión:'), ' alta si tienes que entrenar o equipar un grupo de Pokémon desde cero; baja si ya conservas Pokémon de otras raids que encajen en el combate.'),
       step('raids-recompensa', strong('Recompensa:'), ' un Pokémon alfa y una Wish Tag al vencer al jefe. Reúne las ', strong('12 Wish Tags'), ' y usa la ', strong('Wishing Star'), ' para acceder a Birth Island y enfrentarte a Jirachi.'),
     ] },
-    heading('reglas-entrada', 'Reglas de entrada'),
-    p('entrada', 'Reúne un ', term('link', 'Link'), ' de cuatro jugadores. Antes de organizar el equipo, revisa en la entrada el nivel exigido, cuántos Pokémon debes llevar y cuántos deben tener tu ', term('eo', 'EO'), '. Respeta las restricciones de especies y objetos que indique esa raid. Después, reparte entre el grupo los ataques y los movimientos de apoyo que respondan a lo que hace el jefe.'),
-    { kind: 'tip', id: 'recomendacion-eo', title: 'Revisa tu equipo antes de criar.', runs: runs('Empieza con los Pokémon que ya tienes. Si la entrada exige tu EO, conserva los que necesitas para cumplir la regla aunque cambies de atacante o de apoyo.') },
+    { kind: 'subsection', id: 'recomendacion-eo', blocks: [
+      heading('reglas-entrada', 'Reglas de entrada'),
+      p('entrada', 'Reúne un ', term('link', 'Link'), ' de cuatro jugadores. Antes de organizar el equipo, revisa en la entrada el nivel exigido, cuántos Pokémon debes llevar y cuántos deben tener tu ', term('eo', 'EO'), '. Respeta las restricciones de especies y objetos que indique esa raid. Después, reparte entre el grupo los ataques y los movimientos de apoyo que respondan a lo que hace el jefe.'),
+    ] },
     heading('jefes', 'Jefes disponibles'),
     { kind: 'regional-raids', id: 'selector-jefes', intro: 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.', raids: NAVIDAD_RAIDS },
+    heading('fichas-raids', 'Pokémon de referencia para raids'),
+    p('fichas-intro', 'Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.'),
+    { kind: 'disclosure', id: 'crianza', title: 'Atacantes', blocks: [
+      p('atacantes-intro', 'Como punto de partida, las fichas de atacantes recomiendan ', strong('31 IV y 252 EV en Velocidad y en la estadística ofensiva indicada'), '. La naturaleza, la habilidad y los movimientos son sugerencias.'),
+      { kind: 'builds', id: 'ejemplos', builds: NAVIDAD_ATTACKERS, stackWhenNarrow: true },
+    ] },
+    { kind: 'disclosure', id: 'apoyos', title: 'Apoyos', blocks: [
+      p('apoyos-intro', 'Whimsicott, Sableye y Murkrow no tienen naturaleza, IV ni EV fijos en estas fichas. Si necesitas que aguanten, puedes buscar más de 25 IV en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que tu estrategia no pida otros valores. Los movimientos son opciones.'),
+      { kind: 'builds', id: 'fichas-apoyos', builds: NAVIDAD_SUPPORTS, stackWhenNarrow: true },
+    ] },
   ),
   { ...section(shiny,
+    p('shiny-intro', 'Si coleccionas shinies o quieres buscar tu favorito, aprovecha la temporada para hacerlo. Es una actividad recreativa, no uno de los farmeos recomendados.'),
     { kind: 'subsection', id: 'bonus', blocks: [
-      p('bonus-salvaje', strong('Holiday Magic aumenta un 15 % la probabilidad base de encontrar un shiny salvaje.'), ' No necesitas comprar nada para recibir este bonus.'),
-      p('bonus-exclusiones', strong('El bonus de encuentros salvajes no se aplica a huevos.'), ' Tampoco a Pokémon comprados en tiendas del juego, revividos de fósiles ni a Shedinja obtenido por evolución.'),
+      p('bonus-salvaje', strong('Holiday Magic aumenta un 15 % la probabilidad base de encontrar un shiny salvaje.'), ' No necesitas comprar nada para recibir este bono.'),
+      { kind: 'tip', id: 'bonus-exclusiones', tone: 'info', title: 'El bono salvaje no se aplica a huevos.', runs: runs('Tampoco a Pokémon comprados en tiendas del juego, revividos de fósiles ni a Shedinja obtenido por evolución.') },
     ] },
     heading('hordas', 'Cómo buscar por hordas'),
     { kind: 'list', id: 'hordas-pasos', ordered: true, items: [
@@ -111,8 +140,8 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
       step('hordas-pp', 'Busca cerca de un Centro Pokémon si quieres recuperar los PP de Dulce Aroma sin gastar en bayas.'),
     ] },
     heading('amuleto-donador', 'Amuleto Variocolor y Estado de Donador'),
-    p('shiny-opcionales', 'Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un ', strong('Amuleto Variocolor (Shiny Charm, +10 %)'), ' y un ticket de ', strong('Estado de Donador (Donator Status, +10 %)'), '. Ambos bonus se acumulan entre sí y con Holiday Magic en los encuentros salvajes. El amuleto dura una hora: actívalo cuando ya estés en la zona de búsqueda.'),
-    { kind: 'tip', id: 'bonus-bolas', tone: 'info', title: 'Bonus de las Mysterious Balls.', runs: runs('Si vas a abrir las Xmas Mysterious Balls de 2026 para buscar shinies, hazlo antes de que termine el evento: hasta ese momento tienen un ', strong('15 % adicional sobre su propia tasa base'), '.') },
+    p('shiny-opcionales', 'Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un ', strong('Amuleto Variocolor (Shiny Charm, +10 %)'), ' y un ticket de ', strong('Estado de Donador (Donator Status, +10 %)'), '. Ambos bonos se acumulan entre sí y con Holiday Magic en los encuentros salvajes. El amuleto dura una hora: actívalo cuando ya estés en la zona de búsqueda.'),
+    { kind: 'tip', id: 'bonus-bolas', tone: 'info', title: 'Bono de las Mysterious Balls.', runs: runs('Si vas a abrir las Xmas Mysterious Balls de 2026 para buscar shinies, hazlo antes de que termine el evento: hasta ese momento tienen un ', strong('15 % adicional sobre su propia tasa base'), '.') },
   ), focusOnNavigate: true },
 ];
 
@@ -125,13 +154,25 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'Christmas Raid Strategy Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/', author: 'karlozOB', contribution: 'propuestas comunitarias de combate' },
       { title: 'PokeMMO Shiny Hunting Guide (2026)', href: 'https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/', author: 'Sethsen', contribution: 'búsqueda por hordas con Dulce Aroma' },
       { title: 'Swift Swimming Through the Competition', href: 'https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/', contribution: 'icono de PvP y acceso a Matchmaking Signup en el cliente' },
+      { title: 'Guía general de alfas', href: 'https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/', contribution: 'uso de Anegar y Espora y nombre de la habilidad Experto en español' },
+      { title: 'Pouf’s Smeargles Services', href: 'https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/', contribution: 'movimientos de Smeargle para capturar' },
+      { title: '[Xmas 2025] Articuno Raid Guide', href: 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/', author: 'CALLMESENSEIX', contribution: 'ejemplo histórico de Darmanitan' },
     ] },
     { title: 'Soporte de PokeMMO', format: 'annotated', contribution: 'compatibilidad del Amuleto Variocolor y el Estado de Donador', resources: [
       { title: 'Shiny Rate', href: 'https://support.pokemmo.com/knowledgebase/article/shiny-rate' },
     ] },
-    { title: 'PikaMMO', format: 'annotated', contribution: 'bonus individuales, duración del amuleto y compra en la Tienda de Regalos', resources: [
+    { title: 'PikaMMO', format: 'annotated', resources: [
       { title: 'Shiny Charm (+10 %)', href: 'https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10' },
-      { title: 'Donator Status Ticket', href: 'https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days', joinWith: 'y' },
+      { title: 'Donator Status Ticket', href: 'https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days', joinWith: 'y', contribution: 'bonos individuales, duración del amuleto y compra en la Tienda de Regalos' },
+      { title: 'Dragonite', href: 'https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite', contribution: 'compatibilidad con las cuatro MO del ejemplo' },
+      { title: 'Dive Ocarina', href: 'https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina', contribution: 'ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon' },
+    ] },
+    { title: 'MMOBreeder', format: 'annotated', resources: [
+      { title: 'Smeargle', href: 'https://mmobreeder.com/pokemon/smeargle', contribution: 'habilidad Experto' },
+      { title: 'Pokédex de PokeMMO', href: 'https://mmobreeder.com/pokedex', contribution: 'movimientos y habilidades para consultar las fichas de referencia' },
+    ] },
+    { title: 'caav', format: 'annotated', resources: [
+      { title: '2024 XMas Raid Info', href: 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub', contribution: 'ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026' },
     ] },
     { title: 'PaludaGameplays · YouTube', format: 'annotated', contribution: 'combates de la edición 2026, publicados el 25 de diciembre', resources: [
       { title: 'Glaceon, incursión 1/12', href: 'https://www.youtube.com/watch?v=3YH3pFkk0mY' },

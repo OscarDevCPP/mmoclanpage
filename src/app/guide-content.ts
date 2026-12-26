@@ -15,10 +15,19 @@ export type InlineMark =
   | { readonly kind: 'link'; readonly href: string; readonly fragment?: string };
 export interface InlineRun { readonly text: string; readonly marks: readonly InlineMark[]; }
 export interface InlineRunsContext { readonly $implicit: readonly InlineRun[]; }
+export interface GuideNoteContent {
+  readonly title: string | readonly InlineRun[];
+  readonly runs: readonly InlineRun[];
+}
+export interface GuideNoteContext {
+  readonly $implicit: GuideNoteContent & { readonly id: string; readonly tone?: GuideNoteTone };
+  readonly label?: string;
+}
 export interface FarmingCardBlock {
   readonly kind: 'farming-card';
   readonly id: string;
   readonly title: string;
+  readonly accent?: 'carmine' | 'gold' | 'pine';
   readonly investment: readonly InlineRun[];
   readonly requirements: readonly InlineRun[];
   readonly reward: readonly InlineRun[];
@@ -26,7 +35,7 @@ export interface FarmingCardBlock {
   readonly objective: readonly InlineRun[];
   readonly steps: readonly [FarmingStep, ...FarmingStep[]];
   readonly downside: readonly InlineRun[];
-  readonly tip: readonly InlineRun[];
+  readonly tip: GuideNoteContent;
   readonly verdict: readonly InlineRun[];
 }
 interface FarmingStep { readonly id: string; readonly runs: readonly InlineRun[]; }
@@ -45,8 +54,8 @@ export type GuideBlock =
   | FarmingCardBlock
   | { readonly kind: 'regional-raids'; readonly id: string; readonly intro?: string; readonly raids: readonly RegionalRaid[] }
   | { readonly kind: 'raid-turns'; readonly id: string; readonly turns: readonly RaidTurn[] }
-  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean; readonly grid?: boolean; readonly hideUnspecified?: boolean }
-  | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
+  | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean; readonly grid?: boolean; readonly hideUnspecified?: boolean; readonly stackWhenNarrow?: boolean }
+  | (GuideNoteContext['$implicit'] & { readonly kind: 'tip' })
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }
   | { readonly kind: 'disclosure'; readonly id: string; readonly title: string; readonly blocks: readonly GuideBlock[] };
 export interface GuideSection { readonly id: string; readonly blocks: readonly GuideBlock[]; readonly focusOnNavigate?: true; }

@@ -130,9 +130,9 @@ export const GUIDE_CATALOG = {
     subtitle: 'Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.',
     contents: [
       { id: 'que-es', title: 'Qué es el evento de Navidad' },
-      { id: 'como-jugar', title: 'Farmeos de Navidad' },
-      { id: 'raids', title: 'Raids de Navidad' },
-      { id: 'shiny', title: 'Actividad extra · Búsqueda de shinies' },
+      { id: 'como-jugar', title: 'Farmeos recomendados' },
+      { id: 'raids', title: 'Raids de esta temporada' },
+      { id: 'shiny', title: 'Actividad Extra - Bono shiny' },
     ],
   },
   raidIntro: RAID_INTRO,

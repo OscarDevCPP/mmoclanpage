@@ -1,5 +1,5 @@
 @if (collapsible()) {
-  <details class="build build-disclosure">
+  <details class="build build-disclosure" [class.build--narrow-stack]="stackWhenNarrow()">
     <summary>
       <span class="build-portrait">
         <ng-container *ngTemplateOutlet="portrait" />
@@ -14,7 +14,7 @@
           </span>
         }
       </span>
-      <span class="build-name heading heading--build">{{ build().name }}</span>
+      <span class="build-name heading heading--build">{{ build().name }}@if (build().role; as role) { <small class="build-role"> · {{ role }}</small> }</span>
       <span class="chevron" aria-hidden="true"></span>
       <span class="build-preview">
           <span class="preview-field">
@@ -35,7 +35,7 @@
   </details>
 } @else {
   <article class="build">
-    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name heading heading--build">{{ build().name }}</h3></header>
+    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name heading heading--build">{{ build().name }}@if (build().role; as role) { <small class="build-role"> · {{ role }}</small> }</h3></header>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </article>
 }
@@ -93,7 +93,7 @@
         @for (stat of stats; track stat) {
           <tr>
             <th scope="row"><span [attr.aria-label]="stat">{{ statLabels[stat] }}</span></th>
-            <td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements) }}</td>
+            <td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements, build().fullIvRanges) }}</td>
             <td [attr.aria-label]="accessible(build().ev[stat])">{{ compact(build().ev[stat], false, build().explicitRequirements) }}</td>
           </tr>
         }

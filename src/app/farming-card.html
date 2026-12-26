@@ -1,5 +1,5 @@
 @let data = card();
-<section [id]="data.id" [attr.aria-labelledby]="data.id + '-titulo'">
+<section [id]="data.id" [attr.aria-labelledby]="data.id + '-titulo'" [attr.data-accent]="data.accent">
   <h3 [id]="data.id + '-titulo'">{{ data.title }}</h3>
   <dl>
     <div><dt>Inversión:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.investment }" /></dd></div>
@@ -18,6 +18,6 @@
     }
   </ol>
   <p><strong>Desventaja:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.downside }" /></p>
-  <p><strong>Consejo:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.tip }" /></p>
+  <ng-container *ngTemplateOutlet="renderNote(); context: { $implicit: { id: data.id + '-consejo', title: data.tip.title, runs: data.tip.runs }, label: 'Consejo' }" />
   <p class="verdict"><strong>Veredicto:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.verdict }" /></p>
 </section>

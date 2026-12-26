@@ -30,6 +30,7 @@ const pokemonIds: Readonly<Partial<Record<string, number>>> = {
   "Crawdaunt": 342,
   "Cresselia": 488,
   "Darmanitan": 555,
+  "Dragonite": 149,
   "Dusclops": 356,
   "Electabuzz": 125,
   "Empoleon": 395,

@@ -31,6 +31,7 @@
   row-gap: 0;
   list-style: none;
 }
+.build-role { font: 600 .85em var(--font-body); }
 .build-disclosure > summary::-webkit-details-marker { display: none; }
 .build-disclosure > summary:hover { background: var(--bg); }
 .build-disclosure[open] > summary, .build > header { border-bottom: 1px solid var(--border); }
@@ -116,5 +117,11 @@ tbody th { color: var(--muted); }
 .build-note, .build-description { margin: .7rem 0 0; }
 
 .nature-name { white-space: nowrap; }
+@container (max-width: 16rem) {
+  .build--narrow-stack > summary { --portrait-size: min(4.5rem, 32cqi); }
+  .build--narrow-stack .build-portrait { grid-row: 1; }
+  .build--narrow-stack .build-preview { grid-column: 1 / -1; }
+  .build--narrow-stack .nature-name { white-space: normal; }
+}
 
 .stats-missing { margin: 0; display: flex; flex-wrap: wrap; gap: .65rem; }
