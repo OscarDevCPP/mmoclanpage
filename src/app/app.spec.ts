@@ -26,7 +26,12 @@ describe('Página de Black Talon', () => {
       expect(figures[i].querySelector('img')?.getAttribute('src')).toBe(`admins/${name}.png`);
       expect(figures[i].querySelector('img')?.getAttribute('alt')).toBeTruthy();
     });
-    expect(page.querySelector('time')?.getAttribute('datetime')).toBe('2026-08-07');
+    expect(page.querySelector('.identity time')?.getAttribute('datetime')).toBe('2026-08-07');
+    const seasonal = page.querySelector('.identity + .seasonal-guide')!;
+    expect(seasonal.nextElementSibling?.matches('.about')).toBe(true);
+    expect(seasonal.querySelector('a')?.getAttribute('href')).toBe('/compendio/pve/navidad-2026');
+    expect(seasonal.querySelector('a')?.textContent).toBe('Guía de Navidad 2026 en PokeMMO');
+    expect(seasonal.querySelector('time')?.getAttribute('datetime')).toBe('2027-01-08');
     expect(page.querySelector('.identity img')?.getAttribute('src')).toContain('clan-logo.jpeg');
     const links = Array.from(page.querySelectorAll<HTMLAnchorElement>('.activity-list a'));
     expect(links).toHaveLength(4);

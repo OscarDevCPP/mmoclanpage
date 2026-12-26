@@ -24,6 +24,7 @@ export interface GuideCatalogEntry {
   readonly category: string;
   readonly path: string;
   readonly subtitle: string;
+  readonly seoTitle?: string;
   readonly description?: string;
   readonly contents: readonly GuideTopic[];
   readonly loadComponent: NonNullable<Route['loadComponent']>;
@@ -56,7 +57,7 @@ export function guideRoutes(guides: readonly GuideCatalogEntry[]): Routes {
   return guides.flatMap(guide => {
     const description = guide.description ?? guide.subtitle;
     if (!guide.chapters || !guide.chapterRoot) {
-      return [{ path: guide.path.slice(1), title: `${guide.title} · El Compendio · Black Talon`, data: { description }, loadComponent: guide.loadComponent }];
+      return [{ path: guide.path.slice(1), title: guide.seoTitle ?? `${guide.title} · El Compendio · Black Talon`, data: { description }, loadComponent: guide.loadComponent }];
     }
     const chapters = guide.chapters.map((chapter, index) => ({ title: chapter.title, path: guide.firstChapterAtRoot && index === 0 ? guide.chapterRoot! : `${guide.chapterRoot}/${chapter.slug}` }));
     return guide.chapters.map((chapter, index) => ({
