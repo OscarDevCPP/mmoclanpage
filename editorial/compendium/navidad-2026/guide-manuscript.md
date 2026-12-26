@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v2` · **Fecha:** 25 de diciembre de 2026 · **Estado:** en revisión editorial; no aprobado para implementación.
+**Versión:** `navidad-2026-v3` · **Fecha:** 25 de diciembre de 2026 · **Estado:** en revisión editorial; no aprobado para implementación.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -26,7 +26,7 @@ El evento termina el **8 de enero de 2027**, cuando se agote el temporizador del
 
 **Cómo hacerlo**
 
-1. Abre el menú de PvP y entra en la pantalla de emparejamiento.
+1. Abre el menú de PvP del cliente de PokeMMO (icono de la Master Ball) y entra en la pantalla de emparejamiento.
 2. Elige **Xmas Randoms** y pulsa **Clasificatorio**. No elijas Randoms normal.
 3. Gana combates para conseguir cajas. Sube de rango para recibir más por victoria.
 
@@ -127,7 +127,9 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 ## Actividad extra · Búsqueda de shinies
 
-**Holiday Magic aumenta un 15 % la probabilidad base de encontrar un shiny salvaje.** El bonus se acumula con el Shiny Charm y el Donator Status, pero no necesitas ninguno de los dos para aprovecharlo. No se aplica a huevos ni a Pokémon revividos de fósiles.
+**Holiday Magic aumenta un 15 % la probabilidad base de encontrar un shiny salvaje.** No necesitas comprar nada para recibir este bonus.
+
+**El bonus de encuentros salvajes no se aplica a huevos.** Tampoco a Pokémon comprados en tiendas del juego, revividos de fósiles ni a Shedinja obtenido por evolución.
 
 **Cómo buscar por hordas**
 
@@ -135,13 +137,18 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 2. Usa Dulce Aroma fuera de combate. Prioriza las hordas de cinco: ves más Pokémon en cada encuentro, sin cambiar la probabilidad individual.
 3. Busca cerca de un Centro Pokémon si quieres recuperar los PP de Dulce Aroma sin gastar en bayas.
 
+**Amuleto Variocolor y Estado de Donador**
+
+Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un **Amuleto Variocolor (Shiny Charm, +10 %)** y un ticket de **Estado de Donador (Donator Status, +10 %)**. Ambos bonus se acumulan entre sí y con Holiday Magic en los encuentros salvajes. El amuleto dura una hora: actívalo cuando ya estés en la zona de búsqueda.
+
 **Información: Bonus de las Mysterious Balls.** Si vas a abrir las Xmas Mysterious Balls de 2026 para buscar shinies, hazlo antes de que termine el evento: hasta ese momento tienen un **15 % adicional sobre su propia tasa base**.
 
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente.
+- **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
+- **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonus individuales, duración del amuleto y compra en la Tienda de Regalos.
 - **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
-- **PokeMMO Showdown.** [Getting Started with PokeMMO PvP](https://mmoshowdown.com/resources/getting-started): acceso al emparejamiento desde el menú de PvP.
 
 Consultadas el 25 de diciembre de 2026.
 
@@ -151,15 +158,15 @@ Consultadas el 25 de diciembre de 2026.
 
 - Conservar la ruta `/compendio/pve/navidad-2026`, los fragmentos del índice `#que-es`, `#como-jugar` y `#raids`, y `#fuentes`. Conservar `#bonus` al inicio del contenido sobre el bonus en la nueva sección `#shiny`, `#primer-paso` como enlace al primer paso de regalos y `#recomendacion-eo` para el consejo de raid. Conservar o redirigir los correspondientes fragmentos `-titulo` que el prerender exponía. Los identificadores `randoms`, `regalos`, `swarms` y `starmie` eran identificadores de bloques, no atributos HTML en el prerender; asignar los tres primeros a sus nuevas fichas. La mención de Starmie no crea un capítulo ni una página vacía.
 - `GuidePage` y el catálogo para título, subtítulo e índice. Introducción en párrafos. Una ficha reutilizable para los tres farmeos con los mismos rótulos y orden: permite localizar un dato sin leer toda la actividad ni abrir controles. No se especifica aquí el diseño o contrato de implementación.
-- Búsqueda de shinies: añadir `#shiny` al índice después de raids. Usar un párrafo para el bonus salvaje, una lista ordenada para la búsqueda por hordas y el `tip` informativo existente para las Mysterious Balls. El consejo de regalos enlaza a esa sección.
+- Búsqueda de shinies: añadir `#shiny` al índice después de raids. Usar párrafos para el bonus salvaje, sus exclusiones y los objetos opcionales, una lista ordenada para la búsqueda por hordas y el `tip` informativo existente para las Mysterious Balls. El consejo de regalos enlaza a esa sección.
 - Raids: reutilizar `regional-raids` y su selector; separar ubicaciones, mecánicas y consejo. Quitar del selector la etiqueta obligatoria de 2025 y presentar solo a los jefes con apertura documentada. El nombre de la región y la ruta se muestran aunque no se indique una MO; no sustituir la ausencia de MO por «no requiere». No añadir imágenes de recorridos ni instrucciones de navegación fina sin material suficiente. Usar los sprites de Glaceon y Raichu ya registrados; mantener el nombre sin imagen.
 - Mantener visible la preparación que cambia la decisión del jugador. Los sets y los 19 objetos de preparación genérica de la página anterior no pasan a esta revisión: no son requisitos ni se necesitan para explicar las dos fichas de jefe. Esto no implica borrar recursos compartidos en otras guías.
 - Ayudas en primera aparición: `GTL` — mercado del juego donde compras y vendes objetos y Pokémon; `MO` — Máquina Oculta; enseña movimientos que ayudan a atravesar ciertas zonas; `Link` — grupo que forman los jugadores para jugar juntos; `EO` — Entrenador Original del Pokémon. El diccionario de PvP ya contempla Randoms; la ficha explica en el propio texto que recibes un equipo, sin exigir que el lector abra una definición. Renderizar el listado final con `sources`, agrupado por sitio.
 
 ### Evidencia y cuestiones que no van a la página
 
-- El anuncio de 2026, parte 1, respalda la fecha, los tres días de gracia, los bonus, las cajas por victoria y los cosméticos propios de la edición. El reparto de 1/2/3, el nombre Élite y su relación con el top 100 proceden del responsable del contenido, no del anuncio. No se afirma un umbral de Elo, un reparto particular para el primer puesto ni un número de medallas. La guía de Showdown respalda la ruta general al emparejamiento; no se presenta una traducción del botón intermedio como texto literal del cliente.
-- Búsqueda de shinies: el anuncio confirma el aumento del 15 % en encuentros salvajes, su compatibilidad con Shiny Charm y Donator Status, las exclusiones y el aumento separado para las Xmas Mysterious Balls de esta edición. La guía de Sethsen respalda Dulce Aroma, las hordas y la recarga de PP. No se extrapolan tasas exactas ni se amplía a métodos ajenos al bonus.
+- El anuncio de 2026, parte 1, respalda la fecha, los tres días de gracia, los bonus, las cajas por victoria y los cosméticos propios de la edición. El reparto de 1/2/3, el nombre Élite y su relación con el top 100 proceden del responsable del contenido, no del anuncio. No se afirma un umbral de Elo, un reparto particular para el primer puesto ni un número de medallas. El anuncio navideño respalda el modo de esta edición. El anuncio de torneo en el foro oficial se usa únicamente para ubicar el menú de PvP y la ventana de emparejamiento del cliente; no confirma el rótulo en español ni los detalles de la cola navideña.
+- Búsqueda de shinies: el anuncio confirma el aumento del 15 % en encuentros salvajes, su compatibilidad con Shiny Charm y Donator Status, las exclusiones y el aumento separado para las Xmas Mysterious Balls de esta edición. Soporte confirma que el amuleto y el estado se pueden usar juntos. PikaMMO y Sethsen indican un 10 % para cada uno; las dos fichas de PikaMMO respaldan su compra en la Tienda de Regalos y la duración del amuleto. La guía de Sethsen respalda Dulce Aroma, las hordas y la recarga de PP. No se suman los tres porcentajes como tasa final ni se extiende el bonus salvaje a las Mysterious Balls: su bonificación es propia.
 - La exclusividad temporal como fuente de cajas, los rangos sugeridos de venta y el motivo para guardarlas proceden del responsable del contenido. Son recomendaciones, no una cotización comprobada ni una predicción. No publicar ganancias por diez minutos ni un plazo de repunte.
 - Regalos: la guía comunitaria de 2026 respalda los ciclos de diez minutos, el máximo de dos, las entregas de cinco y el hito de cien. También recoge el canje de cinco grandes por cinco Regalos de Santa. El responsable confirma que el límite es por personaje y que los jugadores concentran los avisos en Kanto y sus islas. Xanarchy documenta la entrega en Ciudad Carmín; se usa como apoyo de ubicación, no para importar su tabla antigua de cantidades por tanda. No se fija una cantidad de Xmas Presents por tanda ordinaria.
 - Enjambres: anuncio oficial y foro comunitario para las entregas, el premio, las cinco ciudades y la excepción de Pokémon disfrazados. Llevar una reserva de Veloz Balls y lanzarlas en el primer turno responde a la experiencia aportada por el responsable. No se promete un 100 % de captura para todas las especies.
