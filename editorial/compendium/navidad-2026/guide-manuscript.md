@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.4` · **Estado:** incorporación de la ficha de Stantler aprobada para implementación y revisión local; publicación no autorizada. Se conservan las fichas de Raichu y Glaceon de `navidad-2026-v4.3` y `navidad-2026-v4.2`, el índice de `navidad-2026-v4.1` y el resto del contenido y los recursos de `navidad-2026-v4`.
+**Versión:** `navidad-2026-v4.5` · **Estado:** retirada de los requisitos particulares de Stantler y uso de iconos de estrellas en los títulos de las fichas, solicitados para implementación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.4`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -112,7 +112,7 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.**
 
-#### Glaceon · 3 estrellas
+#### Glaceon ★★★
 
 **Ubicaciones**
 
@@ -131,7 +131,7 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Consejo de combate:** Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. Repartan entre todo el grupo uno o dos Pokémon con Anticura. Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.
 
-#### Raichu · 3 estrellas
+#### Raichu ★★★
 
 **Ubicaciones**
 
@@ -150,13 +150,7 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Consejo de combate:** Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador, como Krookodile, Garchomp, Golurk o Mamoswine. Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.
 
-#### Stantler · 3 estrellas
-
-**Requisitos de entrada**
-
-- **Nivel mínimo:** 65.
-- **Entrenador Original (EO):** al menos uno de tus Pokémon debe tenerte como EO.
-- **Objetos:** no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.
+#### Stantler ★★★
 
 **Ubicaciones**
 
@@ -254,6 +248,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Solicitud del v4.5:** el responsable pidió retirar el apartado «Requisitos de entrada» de Stantler y sustituir «3 estrellas» en los títulos de las fichas por tantos iconos como indique cada raid, con «Glaceon ***» como ejemplo. Se conservan las reglas generales, el resto de las fichas y la cuadrícula. El grupo de iconos conserva un nombre accesible con la cantidad de estrellas.
 
 **Aprobación del v4.4:** tras revisar el texto completo de la ficha de Stantler, el responsable respondió «ok, aplicalo». La ficha se añade como tercer jefe del selector existente, con requisitos visibles antes de las ubicaciones y una estrategia con párrafos y una lista de puestos. Se conservan las fichas anteriores y no se autoriza la publicación.
 

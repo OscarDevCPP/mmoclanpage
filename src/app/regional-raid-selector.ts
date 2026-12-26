@@ -45,7 +45,18 @@ export interface RegionalRaid {
             <div aria-live="polite">
               @for (card of [raid]; track card.name) {
                 <div class="raid-card" animate.enter="arrive-card" animate.leave="depart">
-                  <h4>{{ card.name }} · {{ card.stars }} estrellas</h4>
+                  <h4>
+                    <span>{{ card.name }}</span>
+                    <span class="raid-stars" role="img" [attr.aria-label]="card.stars + ' estrellas'">
+                      @for (slot of starSlots; track slot) {
+                        @if (slot <= card.stars) {
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                            <path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7.1-6.2-3.5-6.2 3.5 1.4-7.1-5.2-5 7-.9z"/>
+                          </svg>
+                        }
+                      }
+                    </span>
+                  </h4>
                   @if (card.requirements; as requirements) {
                     <h5>Requisitos de entrada</h5>
                     <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [requirements] }" />
@@ -105,7 +116,9 @@ export interface RegionalRaid {
     .boss-rail { display:flex; flex-wrap:wrap; gap:.4rem; min-width:0; padding:.25rem; }
     .boss-rail button { min-width:min(100%, 4.5rem); max-width:100%; font-size:.8em; }
     .details { min-width:0; border-inline-start:.2rem solid var(--accent-text); padding:.4rem clamp(.65rem, 3vw, 1rem); overflow-wrap:anywhere; }
-    h4 { margin:0 0 .85em; padding-inline-end:3rem; }
+    h4 { display:flex; flex-wrap:wrap; align-items:center; gap:.2em .45em; margin:0 0 .85em; padding-inline-end:3rem; }
+    .raid-stars { display:inline-flex; flex:none; gap:.12em; color:var(--accent-text); }
+    .raid-stars svg { width:.75em; height:.75em; }
     h5 { margin:0 0 .35em; font:700 1em/1.4 var(--font-body); }
     ul { margin:0 0 .85em; padding-inline-start:1.3em; }
     li { margin-block:.3em; }
@@ -119,6 +132,7 @@ export class RegionalRaidSelector {
   readonly renderBlocks = input.required<TemplateRef<{ $implicit: readonly RaidTextBlock[] }>>();
   readonly selected = signal<string | null>(null);
   readonly sprite = pokemonSprite;
+  protected readonly starSlots = [1, 2, 3, 4] as const;
   readonly hasOpened = signal(false);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly injector = inject(Injector);

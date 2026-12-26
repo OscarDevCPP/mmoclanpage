@@ -123,8 +123,9 @@ Para generar localmente una compilación con esa base, ejecuta `npm run build --
 La campaña es manual y está activada actualmente. Para apagarla, cambia
 `WINTER_ENABLED` a `false` en `src/app/winter-campaign.ts` y vuelve a compilar.
 No hace falta quitar configuraciones: no se crean efectos ni atributos
-estacionales. Las banderolas de Black Talon permanecen. La nieve dura 7 segundos
-por entrada: los copos siguen cayendo mientras se desvanecen entre los 5,5 y
+estacionales. Las banderolas de Black Talon permanecen. Cada nevada dura 7 segundos
+y genera 30 copos con forma, tamaño, posición y trayectoria aleatorios. Los copos
+caen por delante del contenido sin bloquear clics y se desvanecen entre los 5,5 y
 los 7 segundos.
 
 Para adornar una imagen editorial, elige su variante **a mano** en la plantilla

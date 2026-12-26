@@ -1,8 +1,8 @@
-/* Paint behind the page, not across its text, controls, or focus rings. */
+/* Global decoration above page layers, without intercepting input. */
 .winter {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 2000;
   overflow: hidden;
   pointer-events: none;
   color: color-mix(in srgb, #70b5ce 68%, var(--text));
@@ -13,8 +13,9 @@
 .winter.in-cinema { visibility: hidden; }
 .flake {
   position: absolute;
-  inset-inline-start: clamp(0px, calc(var(--x) - 18px), calc(100% - 36px));
+  inset-inline-start: clamp(0px, calc(var(--x) - var(--size) / 2), calc(100% - var(--size)));
   inset-block-start: var(--start);
+  inline-size: var(--size);
   block-size: auto;
   animation: snow-fall var(--snow-duration) linear both;
 }
