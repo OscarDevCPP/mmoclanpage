@@ -1,0 +1,160 @@
+# Manuscrito: Evento de Navidad 2026
+
+**Versión:** `navidad-2026-v1` · **Fecha:** 25 de diciembre de 2026 · **Estado:** en revisión editorial; no aprobado para implementación.
+
+## PUBLIC — Texto para el Compendio
+
+# Evento de Navidad 2026
+
+Elige qué farmear, prepara lo necesario y encuentra las raids de esta edición.
+
+## Qué es el evento de Navidad
+
+Gana cajas en Xmas Randoms, recoge regalos para Santa o captura Pokémon de los enjambres navideños. Las raids son una actividad aparte: no tienes que hacerlas para participar en los farmeos.
+
+El evento termina el **8 de enero de 2027**, cuando se agote el temporizador del Holiday Charm. Después tienes **tres días extra para entregar los regalos perdidos y los Pokémon de enjambres que ya hayas conseguido**.
+
+**Información: Bonus shiny de Navidad.** Holiday Magic aumenta un 15 % la tasa base de shiny en encuentros salvajes. Mientras dure el evento, las Xmas Mysterious Balls de 2026 también reciben un 15 % adicional sobre su tasa base. El bonus no se aplica a los huevos.
+
+## Farmeos de Navidad
+
+### Cajas misteriosas de Navidad · Xmas Randoms
+
+- **Inversión:** nula.
+- **Requisitos:** no necesitas preparar un equipo propio; el modo te asigna uno.
+- **Recompensa:** 1 Xmas Mystery Box por victoria, 2 en Veterano y 3 en el rango más alto.
+- **Recomendado para:** jugadores con experiencia en PvP y jugadores nuevos que quieran practicar sin gastar en un equipo.
+- **Objetivo:** ganar combates clasificatorios de Xmas Randoms.
+
+**Cómo hacerlo**
+
+1. Abre el menú de PvP y entra en la pantalla de emparejamiento.
+2. Elige **Xmas Randoms** y pulsa **Clasificatorio**. No elijas Randoms normal.
+3. Gana combates para conseguir cajas. Sube de rango para recibir más por victoria.
+
+**Desventaja:** no ganas cajas al perder y el precio de venta cambia con la oferta. A 30k por caja, una victoria vale 30k, 60k o 90k brutos según tu rango. Para calcular cuánto haces en una sesión, cuenta también las derrotas y el tiempo en cola.
+
+**Consejo:** revisa el GTL antes de vender. Si las cajas rondan los 50k–70k, es un rango de venta interesante; desde 40k puedes vender si prefieres cobrar ahora. Si el precio cae mucho y no necesitas el dinero, guarda las cajas cerradas. Las de 2026 traen cosméticos propios de esta edición y solo se ganan durante este evento. El año siguiente trae sus propias cajas: a medida que se abren las de 2026 quedan menos en circulación. Guarda solo las que no necesites vender a corto plazo.
+
+**Veredicto:** es un buen farmeo si ya ganas con cierta regularidad en PvP. Si todavía estás aprendiendo, puedes practicar sin perder dinero, pero recoger regalos es una mejor primera opción si buscas avanzar sin depender de victorias.
+
+### Regalos de Navidad y regalos de Santa
+
+- **Inversión:** baja; lleva uno o dos Pokémon con las MO que uses para moverte por la región.
+- **Requisitos:** acceso a las zonas donde recojas los regalos y a la ciudad donde los entregues.
+- **Recompensa:** Regalos de Navidad (Xmas Presents) y Regalos de Santa (Santa’s Presents).
+- **Recomendado para:** jugadores que prefieren recorrer el mapa y quieren un farmeo con poca inversión.
+- **Objetivo:** recoger regalos perdidos y devolvérselos a Santa.
+
+**Cómo hacerlo**
+
+1. Sigue en el chat normal los avisos de otros jugadores y ve al lugar que indiquen. Hay regalos en las cinco regiones, pero la mayoría de los avisos se concentra en Kanto. Para seguirlos sin dejar fuera las rutas de las islas, usa Kanto completo, incluidas las Islas Sevii.
+2. Recoge hasta **dos regalos por personaje en cada ciclo de diez minutos**. Cambiar de región no aumenta el límite. Cuidado: algunos regalos son Pokémon disfrazados de objeto.
+3. Entrega los regalos perdidos a Santa **de cinco en cinco**. En Kanto, búscalo en **Ciudad Carmín**.
+4. Cuando hayas entregado **100 regalos perdidos**, desbloqueas los regalos perdidos grandes y un encuentro con Delibird alfa. Entrega **cinco regalos perdidos grandes** para recibir **cinco Regalos de Santa**. Los 100 regalos también desbloquean la búsqueda de Starmie, una actividad aparte.
+
+**Desventaja:** el límite por ciclo te obliga a esperar después de recoger tus dos regalos. Para empezar a recoger regalos perdidos grandes, primero tienes que devolver cien regalos.
+
+**Consejo:** cuando llegues al límite del ciclo, aprovecha la espera para capturar un enjambre o buscar shinies en vez de cambiar de región.
+
+**Veredicto:** es la opción más sencilla si tienes movilidad en Kanto y prefieres no invertir en capturas ni depender de ganar en PvP.
+
+### Enjambres navideños · Holiday Swarms
+
+- **Inversión:** media; prepara una reserva de Veloz Balls, otras Poké Balls, un Pokémon cazador y uno o dos Pokémon con MO para desplazarte.
+- **Requisitos:** acceso a la zona del enjambre y a una ciudad con un Elfbot.
+- **Recompensa:** Mysterious Balls y recompensas de temporada por las entregas.
+- **Recomendado para:** jugadores que quieren capturar rápido y alternar con regalos u otra actividad del evento.
+- **Objetivo:** capturar Pokémon de los enjambres navideños y entregarlos a un Elfbot.
+
+**Cómo hacerlo**
+
+1. Ve al lugar del enjambre y entra en combate con el Pokémon que quieras capturar.
+2. Lanza una **Veloz Ball en el primer turno**. En la mayoría de los encuentros basta para capturar al Pokémon. Para los que no caigan así, usa tu cazador para bajarles los PS y lleva Ultra Balls u otras Poké Balls de respaldo.
+3. Lleva los Pokémon al Elfbot de **Ciudad Carmín** (Kanto), **Ciudad Olivo** (Johto), **Ciudad Portual** (Hoenn), **Ciudad Corazón** (Sinnoh) o **Ciudad Porcelana** (Teselia). Los Pokémon que aparecen con un disfraz navideño no se pueden entregar.
+
+**Desventaja:** gastas Poké Balls durante todo el farmeo. Los encuentros que no se resuelven en el primer turno toman más tiempo y consumen más recursos.
+
+**Consejo:** si vas a alternar enjambres con regalos o con la búsqueda de shinies, lleva suficientes Veloz Balls para varias tandas. Reserva la preparación con tu cazador para los Pokémon que no caigan rápido.
+
+**Veredicto:** conviene si ya tienes Poké Balls y quieres aprovechar el tiempo entre ciclos de regalos. Si vas justo de dinero, empieza con los regalos.
+
+## Raids de Navidad
+
+- **Dificultad:** media a alta, según el jefe.
+- **Inversión:** alta si tienes que entrenar o equipar un grupo de Pokémon desde cero; baja si ya conservas Pokémon de otras raids que encajen en el combate.
+- **Recompensa:** un Pokémon alfa y una Wish Tag al vencer al jefe. Reúne las **12 Wish Tags** y usa la **Wishing Star** para acceder a Birth Island y enfrentarte a Jirachi.
+
+### Reglas de entrada
+
+Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la entrada el nivel exigido, cuántos Pokémon debes llevar y cuántos deben tener tu EO. Respeta las restricciones de especies y objetos que indique esa raid. Después, reparte entre el grupo los ataques y los movimientos de apoyo que respondan a lo que hace el jefe.
+
+**Recomendación: Revisa tu equipo antes de criar.** Empieza con los Pokémon que ya tienes. Si la entrada exige tu EO, conserva los que necesitas para cumplir la regla aunque cambies de atacante o de apoyo.
+
+### Jefes disponibles
+
+**Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.**
+
+#### Glaceon · 3 estrellas
+
+**Ubicaciones**
+
+- **Kanto:** Isla 6 — Surf.
+- **Johto:** Ruta 45.
+- **Hoenn:** Ruta 116 — Corte.
+- **Sinnoh:** Ruta 210 — Treparrocas.
+- **Teselia:** Ruta 1 — Surf.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** sus aliados protegen a Glaceon.
+
+**Consejo de combate:** lleva ataques de Fuego que alcancen a varios objetivos y usa Sequía para quitar la nieve. Ten a mano Demolición para retirar Reflejo y ataques de Lucha para seguir haciendo daño si Glaceon se adapta a Fuego. Velo Sagrado protege al grupo de Canto.
+
+#### Raichu · 3 estrellas
+
+**Ubicaciones**
+
+- **Kanto:** Ruta 10.
+- **Johto:** Ruta 32.
+- **Hoenn:** Bosque Petalia.
+- **Sinnoh:** Forja Fuego — Surf.
+- **Teselia:** Ruta 2 — Corte.
+
+**Mecánicas del jefe**
+
+- **Al 100 % de PS:** Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.
+
+**Consejo de combate:** lleva atacantes de Tierra y reserva Gravedad para contrarrestar Levitón. Prepara Demolición para quitar Reflejo y Viento Afín si tu grupo necesita recuperar la ventaja de velocidad.
+
+## Fuentes
+
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate.
+- **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
+- **PokeMMO Showdown.** [Getting Started with PokeMMO PvP](https://mmoshowdown.com/resources/getting-started): acceso al emparejamiento desde el menú de PvP.
+
+Consultadas el 25 de diciembre de 2026.
+
+## NON-PUBLIC — Recursos, evidencia y revisión
+
+### Correspondencia y recursos propuestos
+
+- Conservar la ruta `/compendio/pve/navidad-2026`, los fragmentos del índice `#que-es`, `#como-jugar` y `#raids`, y `#fuentes`. Conservar `#bonus` para el bonus vigente, `#primer-paso` como enlace al primer paso de regalos y `#recomendacion-eo` para el consejo de raid. Conservar o redirigir los correspondientes fragmentos `-titulo` que el prerender exponía. Los identificadores `randoms`, `regalos`, `swarms` y `starmie` eran identificadores de bloques, no atributos HTML en el prerender; asignar los tres primeros a sus nuevas fichas. La mención de Starmie no crea un capítulo ni una página vacía.
+- `GuidePage` y el catálogo para título, subtítulo e índice. Introducción en párrafos y bloque `tip` de información. Proponer un mismo bloque de ficha para tres farmeos, en lugar de una matriz ancha o tres componentes distintos. El resumen, los pasos y las advertencias se leen sin abrir controles. No se especifica aquí el diseño o contrato de implementación.
+- Raids: reutilizar `regional-raids` y su selector; separar ubicaciones, mecánicas y consejo. Quitar del selector la etiqueta obligatoria de 2025 y presentar solo a los jefes con apertura documentada. El nombre de la región y la ruta se muestran aunque no se indique una MO; no sustituir la ausencia de MO por «no requiere». No añadir imágenes de recorridos ni instrucciones de navegación fina sin material suficiente. Usar los sprites de Glaceon y Raichu ya registrados; mantener el nombre sin imagen.
+- Mantener visible la preparación que cambia la decisión del jugador. Los sets y los 19 objetos de preparación genérica de la página anterior no pasan a esta revisión: no son requisitos ni se necesitan para explicar las dos fichas de jefe. Esto no implica borrar recursos compartidos en otras guías.
+- Ayudas en primera aparición: `GTL` — mercado del juego donde compras y vendes objetos y Pokémon; `MO` — Máquina Oculta; enseña movimientos que ayudan a atravesar ciertas zonas; `Link` — grupo que forman los jugadores para jugar juntos; `EO` — Entrenador Original del Pokémon. El diccionario de PvP ya contempla Randoms; la ficha explica en el propio texto que recibes un equipo, sin exigir que el lector abra una definición. Renderizar el listado final con `sources`, agrupado por sitio.
+
+### Evidencia y cuestiones que no van a la página
+
+- El anuncio de 2026, parte 1, respalda la fecha, los tres días de gracia, los bonus, las cajas por victoria y los cosméticos propios de la edición. El reparto de 1/2/3 se recoge de las indicaciones y la confirmación del responsable del contenido, no del anuncio. Falta el nombre exacto del rango superior y cualquier posible requisito de progreso de la cola navideña; no se inventa una sigla, un umbral de Elo ni un número de medallas. La guía de Showdown respalda la ruta general al emparejamiento; no se presenta una traducción del botón intermedio como texto literal del cliente.
+- La exclusividad temporal como fuente de cajas, los rangos sugeridos de venta y el motivo para guardarlas proceden del responsable del contenido. Son recomendaciones, no una cotización comprobada ni una predicción. No publicar ganancias por diez minutos ni un plazo de repunte.
+- Regalos: la guía comunitaria de 2026 respalda los ciclos de diez minutos, el máximo de dos, las entregas de cinco y el hito de cien. También recoge el canje de cinco grandes por cinco Regalos de Santa. El responsable confirma que el límite es por personaje y que los jugadores concentran los avisos en Kanto y sus islas. Xanarchy documenta la entrega en Ciudad Carmín; se usa como apoyo de ubicación, no para importar su tabla antigua de cantidades por tanda. No se fija una cantidad de Xmas Presents por tanda ordinaria.
+- Enjambres: anuncio oficial y foro comunitario para las entregas, el premio, las cinco ciudades y la excepción de Pokémon disfrazados. Llevar una reserva de Veloz Balls y lanzarlas en el primer turno responde a la experiencia aportada por el responsable. No se promete un 100 % de captura para todas las especies.
+- Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, las guías de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), coinciden en 100 % nieve, 65 % Reflejo, 50 % Adaptación y 30 % Canto; falta confirmar que los disparadores exactos son los de 2026. Para Raichu, karlozOB (p. 4) indica 65 % para Levitón y 30 % para Agilidad, mientras que [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) indica 75 % y 20 %. No trasladar esos porcentajes al cuerpo; añadirlos cuando haya evidencia de esta edición. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
+
+### Línea base de la guía anterior
+
+El prerender local del 14 de diciembre y la implementación en `27487d373e11688eb65227e273a6590cad703d97` se cotejaron en título, orden de encabezados, nombres de los recursos interactivos, fragmentos renderizados y enlaces. No se comprobó ejecución en navegador ni equivalencia de cada valor de las fichas. La revisión Git conserva el texto literal y la configuración original: `src/app/guide-catalog.ts` para metadatos e índice, `src/app/navidad-guide-data.ts` para secciones y fuentes, `src/app/navidad-items-data.ts` para los objetos, `src/app/navidad-raids-data.ts` para el conjunto histórico y `src/app/regional-raid-selector.ts` para las etiquetas del selector.
+
+La página empezaba por el marco histórico y seguía con «Cómo jugar el evento»: regalos, enjambres, Starmie, Xmas Randoms y bonus histórico, en ese orden. «Raids de Navidad» incluía reglas de entrada, una recomendación de EO, un desplegable de 16 atacantes, otro de cinco apoyos, otro de 19 objetos y un selector de 12 jefes con ubicaciones de 2025 y consejos de 2024. Sus enlaces de cuerpo apuntaban al anuncio de 2023, una discusión de Starmie de 2025, Articuno 2025, Item Dex y una tabla de placas. Las fuentes del pie cubrían el anuncio y la guía de 2025, las fichas de 2024, PokeMMO Companion y la Pokédex de MMOBreeder. Se registra lo observado como base de comparación, no como aprobación del contenido histórico.
