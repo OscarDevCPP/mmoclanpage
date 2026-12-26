@@ -29,7 +29,7 @@ const section = (topic: typeof GUIDE_CATALOG.navidad.contents[number], ...blocks
 });
 
 const randoms: FarmingCardBlock = {
-  kind: 'farming-card', id: 'randoms', title: 'Cajas misteriosas de Navidad · Xmas Randoms', accent: 'carmine',
+  kind: 'farming-card', id: 'randoms', title: 'Cajas misteriosas de Navidad · Xmas Randoms', accent: 'carmine', focusOnNavigate: true,
   investment: runs('nula.'),
   requirements: runs('no necesitas preparar un equipo propio; el modo te asigna uno.'),
   reward: runs('1 Xmas Mystery Box por victoria, 2 en Veterano y 3 en Élite (top 100 de la clasificación).'),
@@ -49,7 +49,7 @@ const randoms: FarmingCardBlock = {
 };
 
 const regalos: FarmingCardBlock = {
-  kind: 'farming-card', id: 'regalos', title: 'Regalos de Navidad y regalos de Santa', accent: 'gold',
+  kind: 'farming-card', id: 'regalos', title: 'Regalos de Navidad y regalos de Santa', accent: 'gold', focusOnNavigate: true,
   investment: runs('baja; lleva uno o dos Pokémon con las ', term('mo', 'MO'), ' que uses para moverte por la región.'),
   requirements: runs('acceso a las zonas donde recojas los regalos y a la ciudad donde los entregues.'),
   reward: runs('Regalos de Navidad (Xmas Presents) y Regalos de Santa (Santa’s Presents).'),
@@ -72,7 +72,7 @@ const regalos: FarmingCardBlock = {
 };
 
 const swarms: FarmingCardBlock = {
-  kind: 'farming-card', id: 'swarms', title: 'Enjambres navideños · Holiday Swarms', accent: 'pine',
+  kind: 'farming-card', id: 'swarms', title: 'Enjambres navideños · Holiday Swarms', accent: 'pine', focusOnNavigate: true,
   investment: runs('media; prepara una reserva de Veloz Balls y Poké Balls de respaldo.'),
   requirements: runs('procura tener las cinco regiones completadas para seguir los avisos de enjambres. Si aún no las has completado, empieza por las zonas a las que ya puedes llegar. Lleva un Pokémon cazador y uno o dos Pokémon con MO para desplazarte, o usa ocarinas para cubrir esas MO.'),
   reward: runs('Mysterious Balls y recompensas de temporada por las entregas.'),
@@ -93,17 +93,17 @@ const swarms: FarmingCardBlock = {
 
 const [intro, play, raids, shiny] = GUIDE_CATALOG.navidad.contents;
 export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
-  section(intro,
+  { ...section(intro,
     p('marco', 'Puedes ganar cajas en Xmas Randoms, devolver regalos a Santa o entregar Pokémon de los enjambres a los Elfbots. No tienes que completar raids ni buscar shinies para conseguir esas recompensas.'),
     p('vigencia', 'El evento termina el ', strong('8 de enero de 2027'), ', cuando se agote el temporizador del Holiday Charm. Después tienes ', strong('tres días extra para entregar los regalos perdidos y los Pokémon de enjambres que ya hayas conseguido'), '.'),
-  ),
-  section(play, randoms, regalos, swarms,
+  ), focusOnNavigate: true },
+  { ...section(play, randoms, regalos, swarms,
     { kind: 'heading', id: 'equipo-enjambres', level: 4, role: 'subsection', runs: runs('Equipo de ejemplo para enjambres') },
     p('enjambres-cazador', 'Smeargle es un ejemplo de cazador. ', strong('Experto'), ' potencia Falsotortazo. Usa Anegar antes de Falsotortazo contra un Fantasma, o antes de Espora contra un Planta.'),
     { kind: 'builds', id: 'enjambres-ficha-cazador', builds: [NAVIDAD_SWARM_HUNTER], hideUnspecified: true, stackWhenNarrow: true },
     p('enjambres-movilidad', 'Dragonite puede llevar cuatro MO útiles a la vez. Para usarlo solo para desplazarte, no necesitas entrenarlo: te sirve cualquier Dragonite que conozca esos movimientos. Si necesitas más MO, repártelas con un segundo Dragonite o cúbrelas con ocarinas.'),
     { kind: 'builds', id: 'enjambres-ficha-movilidad', builds: [NAVIDAD_SWARM_MOBILITY], hideUnspecified: true, stackWhenNarrow: true },
-  ),
+  ), focusOnNavigate: true },
   section(raids,
     { kind: 'list', id: 'raids-resumen', ordered: false, items: [
       step('raids-dificultad', strong('Dificultad:'), ' media a alta, según el jefe.'),
@@ -114,7 +114,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
       heading('reglas-entrada', 'Reglas de entrada'),
       p('entrada', 'Reúne un ', term('link', 'Link'), ' de cuatro jugadores. Antes de organizar el equipo, revisa en la entrada el nivel exigido, cuántos Pokémon debes llevar y cuántos deben tener tu ', term('eo', 'EO'), '. Respeta las restricciones de especies y objetos que indique esa raid. Después, reparte entre el grupo los ataques y los movimientos de apoyo que respondan a lo que hace el jefe.'),
     ] },
-    heading('jefes', 'Jefes disponibles'),
+    { kind: 'heading', id: 'jefes', level: 3, role: 'subsection', runs: runs('Jefes disponibles'), focusOnNavigate: true },
     { kind: 'regional-raids', id: 'selector-jefes', intro: 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.', raids: NAVIDAD_RAIDS },
     heading('fichas-raids', 'Pokémon de referencia para raids'),
     p('fichas-intro', 'Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.'),

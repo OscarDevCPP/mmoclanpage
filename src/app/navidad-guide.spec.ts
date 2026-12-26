@@ -21,19 +21,12 @@ async function openGuide() {
 }
 
 describe('Evento de Navidad 2026', () => {
-  it('conserva la ruta, el índice PvE y los fragmentos de la guía y de las notas anteriores', async () => {
+  it('conserva la ruta, la entrada en PvE y los fragmentos de la guía y de las notas anteriores', async () => {
     const { page } = await openGuide();
     expect(GUIDE_CATALOG.navidad.path).toBe(path);
     expect(GUIDE_CATEGORIES.find(c => c.name === 'PvE')?.guides).toContain(GUIDE_CATALOG.navidad);
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('Evento de Navidad 2026');
     expect(page.querySelector('article > header > p')?.textContent).toBe('Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.');
-    const contents = [...page.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Contenido de esta guía"] a')];
-    expect(contents.map(a => [a.hash, a.textContent])).toEqual([
-      ['#que-es', 'Qué es el evento de Navidad'],
-      ['#como-jugar', 'Farmeos recomendados'],
-      ['#raids', 'Raids de esta temporada'],
-      ['#shiny', 'Actividad Extra - Bono shiny'],
-    ]);
     for (const id of ['que-es', 'como-jugar', 'raids', 'shiny', 'fuentes', 'randoms', 'regalos', 'swarms', 'primer-paso', 'primer-paso-titulo', 'bonus', 'bonus-titulo', 'recomendacion-eo', 'recomendacion-eo-titulo']) {
       expect(page.querySelectorAll(`#${id}`)).toHaveLength(1);
     }
@@ -47,7 +40,34 @@ describe('Evento de Navidad 2026', () => {
     expect(page.querySelector('#starmie')).toBeNull();
   });
 
-  it.each(['primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s sin enfocar contenido estático', async (id) => {
+  it('indexa los tres farmeos, el selector de jefes y solo la sección principal del bono shiny', async () => {
+    const { page } = await openGuide();
+    const toc = page.querySelector('nav[aria-label="Contenido de esta guía"]')!;
+    expect(toc.querySelector('details, [hidden]')).toBeNull();
+    const groups = [...toc.querySelectorAll(':scope > ol > li')];
+    expect(groups.map(group => [
+      group.querySelector(':scope > :is(a, span)')?.textContent,
+      [...group.querySelectorAll(':scope > ol a')].map(link => link.textContent),
+    ])).toEqual([
+      ['El evento y hasta cuándo dura', []],
+      ['Farmeos recomendados', ['Cajas de Navidad en Xmas Randoms', 'Regalos de Navidad y de Santa', 'Enjambres navideños']],
+      ['Raids de esta temporada', ['Jefes disponibles']],
+      ['Actividad Extra - Bono shiny', []],
+    ]);
+    expect(groups[2].querySelector(':scope > a')).toBeNull();
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    expect(links.map(link => link.getAttribute('href'))).toEqual(
+      ['que-es', 'como-jugar', 'randoms', 'regalos', 'swarms', 'jefes', 'shiny'].map(id => `${path}#${id}`),
+    );
+    for (const link of links) {
+      const targets = page.querySelectorAll(link.hash);
+      expect(targets).toHaveLength(1);
+      expect(targets[0].getAttribute('tabindex')).toBe('-1');
+    }
+    expect(page.querySelector('#jefes')?.nextElementSibling?.matches('app-regional-raid-selector')).toBe(true);
+  });
+
+  it.each(['jefes', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
     const scroll = vi.fn();
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scroll;
@@ -145,7 +165,6 @@ describe('Evento de Navidad 2026', () => {
     expect(link.textContent).toBe('buscar shinies');
     expect(link.getAttribute('href')).toBe(`${path}#shiny`);
     expect(shiny.getAttribute('tabindex')).toBe('-1');
-    expect(page.querySelectorAll('.guide [tabindex]')).toHaveLength(1);
     link.focus();
     expect(document.activeElement).toBe(link);
     link.click();

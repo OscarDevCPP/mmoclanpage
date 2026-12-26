@@ -11,7 +11,7 @@
 .guide .guide-note-body { max-inline-size: var(--reading-measure); }
 .guide li { margin-bottom: .4em; }
 .guide .heading--section { margin-block-start: 1.5em; }
-.guide section { scroll-margin-top: 6rem; }
+.guide :is(section, .heading[id]) { scroll-margin-top: 6rem; }
 .contents { border-left: .25rem solid var(--accent-text); padding-left: 1.2rem; }
 .chapter-heading { margin-block: 2rem 1rem; }
 .chapter-contents { list-style: none; padding-inline-start: 0; }

@@ -3,6 +3,7 @@ import type { WinterImageDecoration } from './winter-image';
 import type { RaidTurn } from './raid-turns';
 import type { PokemonBuild } from './pokemon-build';
 import type { GuideSource } from './guide-sources/guide-sources';
+import type { GuideTopic } from './guide-routing';
 
 export type InlineMark =
   | { readonly kind: 'glossary'; readonly term: string }
@@ -28,6 +29,7 @@ export interface FarmingCardBlock {
   readonly id: string;
   readonly title: string;
   readonly accent?: 'carmine' | 'gold' | 'pine';
+  readonly focusOnNavigate?: true;
   readonly investment: readonly InlineRun[];
   readonly requirements: readonly InlineRun[];
   readonly reward: readonly InlineRun[];
@@ -44,7 +46,7 @@ export type GuideHeadingRole = 'section' | 'subsection' | 'sources';
 export type HeadingAdornment = 'pennant' | 'pennant-strip';
 export type GuideBlock =
   | { readonly kind: 'sources'; readonly id: string; readonly sources: readonly GuideSource[] }
-  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[] }
+  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[]; readonly focusOnNavigate?: true }
   | { readonly kind: 'note-title'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'list'; readonly id: string; readonly ordered: boolean; readonly start?: number; readonly grid?: boolean; readonly itemCards?: boolean; readonly items: readonly { readonly id: string; readonly runs: readonly InlineRun[] }[] }
@@ -62,7 +64,7 @@ export interface GuideSection { readonly id: string; readonly blocks: readonly G
 
 export interface GuideDefinition {
   readonly title: string; readonly category: string; readonly path: string; readonly subtitle: string;
-  readonly contents: readonly { readonly id: string; readonly title: string }[];
+  readonly contents: readonly GuideTopic[];
   readonly sections: readonly GuideSection[]; readonly footer?: readonly GuideBlock[];
   readonly glossary?: Readonly<Record<string, string>>; readonly adviceSection?: string; readonly aliases?: Readonly<Record<string, string>>; readonly description?: string;
 }

@@ -1,12 +1,23 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4` · **Fecha:** 25 de diciembre de 2026 · **Estado:** contenido, recursos y revisión visual aprobados para implementación y revisión local; publicación no autorizada.
+**Versión:** `navidad-2026-v4.1` · **Estado:** índice interior aprobado para implementación y revisión local; publicación no autorizada. El resto de la guía conserva el contenido y los recursos aprobados en `navidad-2026-v4`.
 
 ## PUBLIC — Texto para el Compendio
 
 # Evento de Navidad 2026
 
 Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.
+
+## En esta guía
+
+1. [El evento y hasta cuándo dura](#que-es)
+2. [Farmeos recomendados](#como-jugar)
+   1. [Cajas de Navidad en Xmas Randoms](#randoms)
+   2. [Regalos de Navidad y de Santa](#regalos)
+   3. [Enjambres navideños](#swarms)
+3. Raids de esta temporada
+   1. [Jefes disponibles](#jefes)
+4. [Actividad Extra - Bono shiny](#shiny)
 
 ## Qué es el evento de Navidad
 
@@ -200,6 +211,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.1:** el responsable confirmó aplicar en la vista previa local el índice propuesto tras sus correcciones. No se indexan Fuentes ni Equipo para enjambres; en raids solo se enlaza Jefes disponibles y en Bono shiny solo la sección principal. El índice exterior del Compendio, el cuerpo de la guía y los fragmentos previos no cambian.
 
 **Aprobación del v4 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de aplicar el manuscrito `navidad-2026-v4` (`ddaa6ac`), los acentos carmín para cajas, dorado para regalos y verde pino para enjambres, y las notas existentes del Compendio. La aprobación cubre la implementación y la revisión en la vista previa local, no la publicación.
 

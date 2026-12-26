@@ -26,7 +26,22 @@
     </header>
     <nav class="contents" aria-label="Contenido de esta guía">
       <h2 class="heading heading--toc">En esta guía</h2>
-      <ol>@for (item of guide().contents; track item.id) { <li><a [routerLink]="[guide().path]" [fragment]="item.id">{{ item.title }}</a></li> }</ol>
+      <ol>
+        @for (item of guide().contents; track item.id) {
+          @let label = item.inPage?.title ?? item.title;
+          <li>
+            @if (item.inPage?.groupOnly) { <span>{{ label }}</span> }
+            @else { <a [routerLink]="[guide().path]" [fragment]="item.id">{{ label }}</a> }
+            @if (item.inPage?.children; as children) {
+              <ol>
+                @for (child of children; track child.id) {
+                  <li><a [routerLink]="[guide().path]" [fragment]="child.id">{{ child.title }}</a></li>
+                }
+              </ol>
+            }
+          </li>
+        }
+      </ol>
     </nav>
   }
   @for (section of guide().sections; track section.id) {
@@ -50,14 +65,15 @@
         @switch (block.kind) {
           @case ('sources') { <app-guide-sources [sources]="block.sources" /> }
           @case ('heading') {
-            @if (chapterPresentation?.index === 0) {
-              @if (block.level === 2) { <h3 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h3> }
-              @else if (block.level === 3) { <h4 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h4> }
-              @else { <h5 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h5> }
-            } @else {
-              @if (block.level === 2) { <h2 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h2> }
-              @else if (block.level === 3) { <h3 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h3> }
-              @else { <h4 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h4> }
+            @let level = block.level + (chapterPresentation?.index === 0 ? 1 : 0);
+            @let anchor = block.focusOnNavigate ? block.id : null;
+            @let tabIndex = anchor ? -1 : null;
+            @let classes = headingClasses(block.role, block.adornment);
+            @switch (level) {
+              @case (2) { <h2 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h2> }
+              @case (3) { <h3 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h3> }
+              @case (4) { <h4 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h4> }
+              @case (5) { <h5 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h5> }
             }
           }
           @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }

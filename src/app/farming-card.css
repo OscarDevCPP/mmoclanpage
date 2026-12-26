@@ -1,5 +1,6 @@
 :host { display: block; }
 section { margin-block: 1.7em 2.25em; overflow-wrap: anywhere; }
+section[tabindex] { scroll-margin-top: 6rem; }
 h3 { margin-block: 0 .55em; font-family: var(--font-title); line-height: 1.25; }
 dl {
   --rule: color-mix(in srgb, var(--muted) 35%, var(--surface));

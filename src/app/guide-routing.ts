@@ -1,10 +1,15 @@
 import type { Route, Routes } from '@angular/router';
 
-export interface GuideTopic {
-  readonly id: string;
-  readonly title: string;
+interface GuideTopicLink { readonly id: string; readonly title: string; }
+
+export interface GuideTopic extends GuideTopicLink {
   /** A chapter destination; absent for an anchor in a single-page guide. */
   readonly path?: string;
+  /** Overrides only the table of contents inside a single-page guide. */
+  readonly inPage?: (
+    | { readonly groupOnly?: false; readonly children?: readonly GuideTopicLink[] }
+    | { readonly groupOnly: true; readonly children: readonly [GuideTopicLink, ...GuideTopicLink[]] }
+  ) & { readonly title?: string };
 }
 
 export interface GuideChapter {

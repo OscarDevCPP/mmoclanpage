@@ -1,5 +1,5 @@
 @let data = card();
-<section [id]="data.id" [attr.aria-labelledby]="data.id + '-titulo'" [attr.data-accent]="data.accent">
+<section [id]="data.id" [attr.aria-labelledby]="data.id + '-titulo'" [attr.data-accent]="data.accent" [attr.tabindex]="data.focusOnNavigate ? -1 : null">
   <h3 [id]="data.id + '-titulo'">{{ data.title }}</h3>
   <dl>
     <div><dt>Inversión:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.investment }" /></dd></div>

@@ -129,9 +129,15 @@ export const GUIDE_CATALOG = {
     title: 'Evento de Navidad 2026', category: 'PvE', path: '/compendio/pve/navidad-2026',
     subtitle: 'Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.',
     contents: [
-      { id: 'que-es', title: 'Qué es el evento de Navidad' },
-      { id: 'como-jugar', title: 'Farmeos recomendados' },
-      { id: 'raids', title: 'Raids de esta temporada' },
+      { id: 'que-es', title: 'Qué es el evento de Navidad', inPage: { title: 'El evento y hasta cuándo dura' } },
+      { id: 'como-jugar', title: 'Farmeos recomendados', inPage: { children: [
+        { id: 'randoms', title: 'Cajas de Navidad en Xmas Randoms' },
+        { id: 'regalos', title: 'Regalos de Navidad y de Santa' },
+        { id: 'swarms', title: 'Enjambres navideños' },
+      ] } },
+      { id: 'raids', title: 'Raids de esta temporada', inPage: { groupOnly: true, children: [
+        { id: 'jefes', title: 'Jefes disponibles' },
+      ] } },
       { id: 'shiny', title: 'Actividad Extra - Bono shiny' },
     ],
   },
