@@ -1,20 +1,18 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v1` · **Fecha:** 25 de diciembre de 2026 · **Estado:** en revisión editorial; no aprobado para implementación.
+**Versión:** `navidad-2026-v2` · **Fecha:** 25 de diciembre de 2026 · **Estado:** en revisión editorial; no aprobado para implementación.
 
 ## PUBLIC — Texto para el Compendio
 
 # Evento de Navidad 2026
 
-Elige qué farmear, prepara lo necesario y encuentra las raids de esta edición.
+Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.
 
 ## Qué es el evento de Navidad
 
-Gana cajas en Xmas Randoms, recoge regalos para Santa o captura Pokémon de los enjambres navideños. Las raids son una actividad aparte: no tienes que hacerlas para participar en los farmeos.
+Puedes ganar cajas en Xmas Randoms, devolver regalos a Santa o entregar Pokémon de los enjambres a los Elfbots. No tienes que completar raids ni buscar shinies para conseguir esas recompensas.
 
 El evento termina el **8 de enero de 2027**, cuando se agote el temporizador del Holiday Charm. Después tienes **tres días extra para entregar los regalos perdidos y los Pokémon de enjambres que ya hayas conseguido**.
-
-**Información: Bonus shiny de Navidad.** Holiday Magic aumenta un 15 % la tasa base de shiny en encuentros salvajes. Mientras dure el evento, las Xmas Mysterious Balls de 2026 también reciben un 15 % adicional sobre su tasa base. El bonus no se aplica a los huevos.
 
 ## Farmeos de Navidad
 
@@ -22,7 +20,7 @@ El evento termina el **8 de enero de 2027**, cuando se agote el temporizador del
 
 - **Inversión:** nula.
 - **Requisitos:** no necesitas preparar un equipo propio; el modo te asigna uno.
-- **Recompensa:** 1 Xmas Mystery Box por victoria, 2 en Veterano y 3 en el rango más alto.
+- **Recompensa:** 1 Xmas Mystery Box por victoria, 2 en Veterano y 3 en Élite (top 100 de la clasificación).
 - **Recomendado para:** jugadores con experiencia en PvP y jugadores nuevos que quieran practicar sin gastar en un equipo.
 - **Objetivo:** ganar combates clasificatorios de Xmas Randoms.
 
@@ -55,7 +53,7 @@ El evento termina el **8 de enero de 2027**, cuando se agote el temporizador del
 
 **Desventaja:** el límite por ciclo te obliga a esperar después de recoger tus dos regalos. Para empezar a recoger regalos perdidos grandes, primero tienes que devolver cien regalos.
 
-**Consejo:** cuando llegues al límite del ciclo, aprovecha la espera para capturar un enjambre o buscar shinies en vez de cambiar de región.
+**Consejo:** cuando llegues al límite del ciclo, aprovecha la espera para capturar un enjambre o [buscar shinies](#shiny) en vez de cambiar de región.
 
 **Veredicto:** es la opción más sencilla si tienes movilidad en Kanto y prefieres no invertir en capturas ni depender de ganar en PvP.
 
@@ -127,9 +125,21 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Consejo de combate:** lleva atacantes de Tierra y reserva Gravedad para contrarrestar Levitón. Prepara Demolición para quitar Reflejo y Viento Afín si tu grupo necesita recuperar la ventaja de velocidad.
 
+## Actividad extra · Búsqueda de shinies
+
+**Holiday Magic aumenta un 15 % la probabilidad base de encontrar un shiny salvaje.** El bonus se acumula con el Shiny Charm y el Donator Status, pero no necesitas ninguno de los dos para aprovecharlo. No se aplica a huevos ni a Pokémon revividos de fósiles.
+
+**Cómo buscar por hordas**
+
+1. Elige un Pokémon que aparezca en hordas y ve a una zona donde salga. Lleva un Pokémon con **Dulce Aroma** y Poké Balls para capturar al shiny.
+2. Usa Dulce Aroma fuera de combate. Prioriza las hordas de cinco: ves más Pokémon en cada encuentro, sin cambiar la probabilidad individual.
+3. Busca cerca de un Centro Pokémon si quieres recuperar los PP de Dulce Aroma sin gastar en bayas.
+
+**Información: Bonus de las Mysterious Balls.** Si vas a abrir las Xmas Mysterious Balls de 2026 para buscar shinies, hazlo antes de que termine el evento: hasta ese momento tienen un **15 % adicional sobre su propia tasa base**.
+
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma.
 - **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
 - **PokeMMO Showdown.** [Getting Started with PokeMMO PvP](https://mmoshowdown.com/resources/getting-started): acceso al emparejamiento desde el menú de PvP.
 
@@ -139,15 +149,17 @@ Consultadas el 25 de diciembre de 2026.
 
 ### Correspondencia y recursos propuestos
 
-- Conservar la ruta `/compendio/pve/navidad-2026`, los fragmentos del índice `#que-es`, `#como-jugar` y `#raids`, y `#fuentes`. Conservar `#bonus` para el bonus vigente, `#primer-paso` como enlace al primer paso de regalos y `#recomendacion-eo` para el consejo de raid. Conservar o redirigir los correspondientes fragmentos `-titulo` que el prerender exponía. Los identificadores `randoms`, `regalos`, `swarms` y `starmie` eran identificadores de bloques, no atributos HTML en el prerender; asignar los tres primeros a sus nuevas fichas. La mención de Starmie no crea un capítulo ni una página vacía.
-- `GuidePage` y el catálogo para título, subtítulo e índice. Introducción en párrafos y bloque `tip` de información. Proponer un mismo bloque de ficha para tres farmeos, en lugar de una matriz ancha o tres componentes distintos. El resumen, los pasos y las advertencias se leen sin abrir controles. No se especifica aquí el diseño o contrato de implementación.
+- Conservar la ruta `/compendio/pve/navidad-2026`, los fragmentos del índice `#que-es`, `#como-jugar` y `#raids`, y `#fuentes`. Conservar `#bonus` al inicio del contenido sobre el bonus en la nueva sección `#shiny`, `#primer-paso` como enlace al primer paso de regalos y `#recomendacion-eo` para el consejo de raid. Conservar o redirigir los correspondientes fragmentos `-titulo` que el prerender exponía. Los identificadores `randoms`, `regalos`, `swarms` y `starmie` eran identificadores de bloques, no atributos HTML en el prerender; asignar los tres primeros a sus nuevas fichas. La mención de Starmie no crea un capítulo ni una página vacía.
+- `GuidePage` y el catálogo para título, subtítulo e índice. Introducción en párrafos. Una ficha reutilizable para los tres farmeos con los mismos rótulos y orden: permite localizar un dato sin leer toda la actividad ni abrir controles. No se especifica aquí el diseño o contrato de implementación.
+- Búsqueda de shinies: añadir `#shiny` al índice después de raids. Usar un párrafo para el bonus salvaje, una lista ordenada para la búsqueda por hordas y el `tip` informativo existente para las Mysterious Balls. El consejo de regalos enlaza a esa sección.
 - Raids: reutilizar `regional-raids` y su selector; separar ubicaciones, mecánicas y consejo. Quitar del selector la etiqueta obligatoria de 2025 y presentar solo a los jefes con apertura documentada. El nombre de la región y la ruta se muestran aunque no se indique una MO; no sustituir la ausencia de MO por «no requiere». No añadir imágenes de recorridos ni instrucciones de navegación fina sin material suficiente. Usar los sprites de Glaceon y Raichu ya registrados; mantener el nombre sin imagen.
 - Mantener visible la preparación que cambia la decisión del jugador. Los sets y los 19 objetos de preparación genérica de la página anterior no pasan a esta revisión: no son requisitos ni se necesitan para explicar las dos fichas de jefe. Esto no implica borrar recursos compartidos en otras guías.
 - Ayudas en primera aparición: `GTL` — mercado del juego donde compras y vendes objetos y Pokémon; `MO` — Máquina Oculta; enseña movimientos que ayudan a atravesar ciertas zonas; `Link` — grupo que forman los jugadores para jugar juntos; `EO` — Entrenador Original del Pokémon. El diccionario de PvP ya contempla Randoms; la ficha explica en el propio texto que recibes un equipo, sin exigir que el lector abra una definición. Renderizar el listado final con `sources`, agrupado por sitio.
 
 ### Evidencia y cuestiones que no van a la página
 
-- El anuncio de 2026, parte 1, respalda la fecha, los tres días de gracia, los bonus, las cajas por victoria y los cosméticos propios de la edición. El reparto de 1/2/3 se recoge de las indicaciones y la confirmación del responsable del contenido, no del anuncio. Falta el nombre exacto del rango superior y cualquier posible requisito de progreso de la cola navideña; no se inventa una sigla, un umbral de Elo ni un número de medallas. La guía de Showdown respalda la ruta general al emparejamiento; no se presenta una traducción del botón intermedio como texto literal del cliente.
+- El anuncio de 2026, parte 1, respalda la fecha, los tres días de gracia, los bonus, las cajas por victoria y los cosméticos propios de la edición. El reparto de 1/2/3, el nombre Élite y su relación con el top 100 proceden del responsable del contenido, no del anuncio. No se afirma un umbral de Elo, un reparto particular para el primer puesto ni un número de medallas. La guía de Showdown respalda la ruta general al emparejamiento; no se presenta una traducción del botón intermedio como texto literal del cliente.
+- Búsqueda de shinies: el anuncio confirma el aumento del 15 % en encuentros salvajes, su compatibilidad con Shiny Charm y Donator Status, las exclusiones y el aumento separado para las Xmas Mysterious Balls de esta edición. La guía de Sethsen respalda Dulce Aroma, las hordas y la recarga de PP. No se extrapolan tasas exactas ni se amplía a métodos ajenos al bonus.
 - La exclusividad temporal como fuente de cajas, los rangos sugeridos de venta y el motivo para guardarlas proceden del responsable del contenido. Son recomendaciones, no una cotización comprobada ni una predicción. No publicar ganancias por diez minutos ni un plazo de repunte.
 - Regalos: la guía comunitaria de 2026 respalda los ciclos de diez minutos, el máximo de dos, las entregas de cinco y el hito de cien. También recoge el canje de cinco grandes por cinco Regalos de Santa. El responsable confirma que el límite es por personaje y que los jugadores concentran los avisos en Kanto y sus islas. Xanarchy documenta la entrega en Ciudad Carmín; se usa como apoyo de ubicación, no para importar su tabla antigua de cantidades por tanda. No se fija una cantidad de Xmas Presents por tanda ordinaria.
 - Enjambres: anuncio oficial y foro comunitario para las entregas, el premio, las cinco ciudades y la excepción de Pokémon disfrazados. Llevar una reserva de Veloz Balls y lanzarlas en el primer turno responde a la experiencia aportada por el responsable. No se promete un 100 % de captura para todas las especies.
