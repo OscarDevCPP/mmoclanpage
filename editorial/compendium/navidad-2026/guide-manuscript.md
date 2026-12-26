@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.1` · **Estado:** índice interior aprobado para implementación y revisión local; publicación no autorizada. El resto de la guía conserva el contenido y los recursos aprobados en `navidad-2026-v4`.
+**Versión:** `navidad-2026-v4.2` · **Estado:** corrección de la ficha de Glaceon aprobada para implementación y revisión local; publicación no autorizada. Se conservan el índice de `navidad-2026-v4.1` y el resto del contenido y los recursos de `navidad-2026-v4`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -124,9 +124,12 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Mecánicas del jefe**
 
-- **Al inicio:** sus aliados protegen a Glaceon.
+- **Desde el inicio:** se activa Señuelo automáticamente. Los ataques de un solo objetivo dirigidos a Glaceon se desvían a sus aliados.
+- **Al 80 % de PS:** Glaceon activa la nieve y recupera PS cada turno gracias a Gélido. En esta raid, ningún otro clima puede sustituir la nieve: Sequía no la elimina.
+- **Al 65 % de PS:** Glaceon usa Reflejo.
+- **Al 50 % de PS:** Glaceon usa Paz Mental.
 
-**Consejo de combate:** lleva ataques de Fuego que alcancen a varios objetivos y usa Sequía para quitar la nieve. Ten a mano Demolición para retirar Reflejo y ataques de Lucha para seguir haciendo daño si Glaceon se adapta a Fuego. Velo Sagrado protege al grupo de Canto.
+**Consejo de combate:** Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. Repartan entre todo el grupo uno o dos Pokémon con Anticura. Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.
 
 #### Raichu · 3 estrellas
 
@@ -212,6 +215,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.2:** tras aportar las mecánicas y ajustar los consejos de Glaceon, el responsable respondió «listo corrigle» a la propuesta de aplicar `navidad-2026-v4.2` en `hotfix/1.4.2` y verificarla en la vista previa local, sin publicar. Se conserva el selector y no se modifica la ficha de Raichu. Reflejo queda como mecánica, pero no se recomienda Demolición porque el plan prioriza ataques especiales.
+
 **Aprobación del v4.1:** el responsable confirmó aplicar en la vista previa local el índice propuesto tras sus correcciones. No se indexan Fuentes ni Equipo para enjambres; en raids solo se enlaza Jefes disponibles y en Bono shiny solo la sección principal. El índice exterior del Compendio, el cuerpo de la guía y los fragmentos previos no cambian.
 
 **Aprobación del v4 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de aplicar el manuscrito `navidad-2026-v4` (`ddaa6ac`), los acentos carmín para cajas, dorado para regalos y verde pino para enjambres, y las notas existentes del Compendio. La aprobación cubre la implementación y la revisión en la vista previa local, no la publicación.
@@ -246,7 +251,7 @@ Consultadas el 25 de diciembre de 2026.
 - Enjambres: anuncio oficial y foro comunitario para las entregas, el premio, las cinco ciudades y la excepción de Pokémon disfrazados. Llevar una reserva de Veloz Balls, lanzarlas en el primer turno, preferir las cinco regiones completadas y usar un cazador y uno o dos Pokémon para MO u ocarinas son recomendaciones del responsable. No se promete un 100 % de captura para todas las especies ni se exige completar las cinco regiones para participar.
 - El responsable propuso Firme, 31 IV en Ataque y 27–31 en Velocidad para el Smeargle cazador. La Pokédex de MMOBreeder y la guía de alfas del foro respaldan la habilidad Experto; Pouf documenta Falsotortazo, Anegar, Espora y Dulce Aroma entre las opciones para capturar. La ficha de Dragonite de PikaMMO incluye Surf, Vuelo, Corte y Fuerza. No se afirma que dos Dragonite aprendan todas las MO ni que una ocarina elimine restricciones de progreso. PokéAPI confirma las especies Smeargle (235) y Dragonite (149); ambos sprites se comprobaron en la revisión fijada del registro. Smeargle está registrado; Dragonite todavía no.
 - Las 21 fichas de raids se recuperan de `src/app/navidad-guide-data.ts` en `ea19d3a`. Las de caav y la guía de Articuno de 2025 respaldan ejemplos de uso, no todas las configuraciones ni su rendimiento en 2026. La variante de Darmanitan conserva Alegre de la ficha anterior; el ejemplo de Articuno del foro indica Firme. No se presenta como el mismo set.
-- Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, las guías de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), coinciden en 100 % nieve, 65 % Reflejo, 50 % Adaptación y 30 % Canto; falta confirmar que los disparadores exactos son los de 2026. Para Raichu, karlozOB (p. 4) indica 65 % para Levitón y 30 % para Agilidad, mientras que [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) indica 75 % y 20 %. No trasladar esos porcentajes al cuerpo; añadirlos cuando haya evidencia de esta edición. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
+- Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, el responsable del contenido confirmó el alcance de Señuelo, la nieve y Gélido al 80 %, que Sequía no sustituye la nieve, Reflejo al 65 % y Paz Mental al 50 %. También aportó los consejos de Fuego de área, Anticura, Niebla y las dos composiciones para jugar con desconocidos. Las guías comunitarias de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), recogen otros disparadores; no se trasladan al Glaceon de 2026. Para Raichu, karlozOB (p. 4) indica 65 % para Levitón y 30 % para Agilidad, mientras que [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) indica 75 % y 20 %. No trasladar esos porcentajes al cuerpo; añadirlos cuando haya evidencia de esta edición. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
 
 ### Línea base de la guía anterior
 

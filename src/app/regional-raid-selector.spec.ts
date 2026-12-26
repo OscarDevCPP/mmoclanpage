@@ -42,8 +42,19 @@ describe('Selector regional de raids', () => {
     expect(root.querySelector('.raid-card h4')?.textContent).toBe('Glaceon · 3 estrellas');
     expect([...root.querySelector('.raid-card')!.children].map(el => el.tagName)).toEqual(['H4', 'H5', 'UL', 'H5', 'UL', 'P']);
     expect(locationTexts(root)).toEqual(['Kanto: Isla 6 — Surf.', 'Johto: Ruta 45.', 'Hoenn: Ruta 116 — Corte.', 'Sinnoh: Ruta 210 — Treparrocas.', 'Teselia: Ruta 1 — Surf.']);
-    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al inicio: sus aliados protegen a Glaceon.');
-    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[0].advice);
+    expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Desde el inicio: se activa Señuelo automáticamente. Los ataques de un solo objetivo dirigidos a Glaceon se desvían a sus aliados.',
+      'Al 80 % de PS: Glaceon activa la nieve y recupera PS cada turno gracias a Gélido. En esta raid, ningún otro clima puede sustituir la nieve: Sequía no la elimina.',
+      'Al 65 % de PS: Glaceon usa Reflejo.',
+      'Al 50 % de PS: Glaceon usa Paz Mental.',
+    ]);
+    const advice = root.querySelector('.advice')?.textContent;
+    expect(advice).toContain('Onda Ígnea y Estallido');
+    expect(advice).toContain('uno o dos Pokémon con Anticura');
+    expect(advice).toContain('Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista');
+    expect(advice).toContain('5 con ataques de Fuego de área + 1 con Niebla');
+    expect(advice).toContain('4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura');
+    expect(advice).not.toMatch(/Demolición|Sequía/);
     rail[1].focus();
     rail[1].click();
     await fixture.whenStable();

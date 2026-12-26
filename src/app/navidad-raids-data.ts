@@ -10,8 +10,16 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { region: 'Sinnoh', place: 'Ruta 210', hm: 'Treparrocas' },
       { region: 'Teselia', place: 'Ruta 1', hm: 'Surf' },
     ],
-    mechanics: [{ id: 'proteccion-inicial', trigger: 'Al inicio', description: 'sus aliados protegen a Glaceon.' }],
-    advice: 'lleva ataques de Fuego que alcancen a varios objetivos y usa Sequía para quitar la nieve. Ten a mano Demolición para retirar Reflejo y ataques de Lucha para seguir haciendo daño si Glaceon se adapta a Fuego. Velo Sagrado protege al grupo de Canto.',
+    mechanics: [
+      { id: 'proteccion-inicial', trigger: 'Desde el inicio', description: 'se activa Señuelo automáticamente. Los ataques de un solo objetivo dirigidos a Glaceon se desvían a sus aliados.' },
+      { id: 'nieve', trigger: 'Al 80 % de PS', description: 'Glaceon activa la nieve y recupera PS cada turno gracias a Gélido. En esta raid, ningún otro clima puede sustituir la nieve: Sequía no la elimina.' },
+      { id: 'reflejo', trigger: 'Al 65 % de PS', description: 'Glaceon usa Reflejo.' },
+      { id: 'paz-mental', trigger: 'Al 50 % de PS', description: 'Glaceon usa Paz Mental.' },
+    ],
+    advice: 'Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. '
+      + 'Repartan entre todo el grupo uno o dos Pokémon con Anticura. '
+      + 'Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. '
+      + 'Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.',
   },
   {
     name: 'Raichu', stars: 3,
