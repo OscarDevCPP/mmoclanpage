@@ -14,11 +14,11 @@ async function setup(raids: readonly RegionalRaid[], intro?: string) {
 const locationTexts = (root: HTMLElement) => [...root.querySelectorAll('.locations li')].map(li => li.textContent);
 
 describe('Selector regional de raids', () => {
-  it('renderiza los dos jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
+  it('renderiza los jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { fixture, root } = await setup(NAVIDAD_RAIDS, intro);
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.bosses button')];
-    expect(buttons.map(b => b.dataset['boss'])).toEqual(['Glaceon', 'Raichu']);
+    expect(buttons.map(b => b.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler']);
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
     for (const button of buttons) {
       expect(button.textContent).toContain('Ver ubicaciones');
@@ -42,15 +42,36 @@ describe('Selector regional de raids', () => {
     expect(root.querySelector('.raid-card h4')?.textContent).toBe('Glaceon · 3 estrellas');
     expect([...root.querySelector('.raid-card')!.children].map(el => el.tagName)).toEqual(['H4', 'H5', 'UL', 'H5', 'UL', 'P']);
     expect(locationTexts(root)).toEqual(['Kanto: Isla 6 — Surf.', 'Johto: Ruta 45.', 'Hoenn: Ruta 116 — Corte.', 'Sinnoh: Ruta 210 — Treparrocas.', 'Teselia: Ruta 1 — Surf.']);
-    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al inicio: sus aliados protegen a Glaceon.');
-    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[0].advice);
+    expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Desde el inicio: se activa Señuelo automáticamente. Los ataques de un solo objetivo dirigidos a Glaceon se desvían a sus aliados.',
+      'Al 80 % de PS: Glaceon activa la nieve y recupera PS cada turno gracias a Gélido. En esta raid, ningún otro clima puede sustituir la nieve: Sequía no la elimina.',
+      'Al 65 % de PS: Glaceon usa Reflejo.',
+      'Al 50 % de PS: Glaceon usa Paz Mental.',
+    ]);
+    const advice = root.querySelector('.advice')?.textContent;
+    expect(advice).toContain('Onda Ígnea y Estallido');
+    expect(advice).toContain('uno o dos Pokémon con Anticura');
+    expect(advice).toContain('Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista');
+    expect(advice).toContain('5 con ataques de Fuego de área + 1 con Niebla');
+    expect(advice).toContain('4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura');
+    expect(advice).not.toMatch(/Demolición|Sequía/);
     rail[1].focus();
     rail[1].click();
     await fixture.whenStable();
     expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
     expect(locationTexts(root)).toEqual(['Kanto: Ruta 10.', 'Johto: Ruta 32.', 'Hoenn: Bosque Petalia.', 'Sinnoh: Forja Fuego — Surf.', 'Teselia: Ruta 2 — Corte.']);
-    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al 100 % de PS: Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.');
-    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[1].advice);
+    expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio (100 % de PS): dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.',
+      'Entre el 75 % y el 85 % de PS: Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.',
+      'Alrededor del 60 % de PS: Raichu usa Reflejo.',
+      'Alrededor del 30 % de PS: Raichu usa Maquinación.',
+    ]);
+    const raichuAdvice = root.querySelector('.advice')?.textContent;
+    expect(raichuAdvice).toContain('Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador');
+    expect(raichuAdvice).toContain('en cuanto Raichu active Levitón, normalmente en el turno 2');
+    expect(raichuAdvice).toContain('Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores');
+    expect(raichuAdvice).toContain('pasa a especiales cuando Raichu use Reflejo');
+    expect(raichuAdvice).not.toMatch(/Demolición|Despejar/);
     expect(rail[0].getAttribute('aria-pressed')).toBe('false');
     expect(rail[1].getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(rail[1]);

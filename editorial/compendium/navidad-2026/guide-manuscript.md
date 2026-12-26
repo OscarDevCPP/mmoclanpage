@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.1` · **Estado:** índice interior aprobado para implementación y revisión local; publicación no autorizada. El resto de la guía conserva el contenido y los recursos aprobados en `navidad-2026-v4`.
+**Versión:** `navidad-2026-v4.4` · **Estado:** incorporación de la ficha de Stantler aprobada para implementación y revisión local; publicación no autorizada. Se conservan las fichas de Raichu y Glaceon de `navidad-2026-v4.3` y `navidad-2026-v4.2`, el índice de `navidad-2026-v4.1` y el resto del contenido y los recursos de `navidad-2026-v4`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -124,9 +124,12 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Mecánicas del jefe**
 
-- **Al inicio:** sus aliados protegen a Glaceon.
+- **Desde el inicio:** se activa Señuelo automáticamente. Los ataques de un solo objetivo dirigidos a Glaceon se desvían a sus aliados.
+- **Al 80 % de PS:** Glaceon activa la nieve y recupera PS cada turno gracias a Gélido. En esta raid, ningún otro clima puede sustituir la nieve: Sequía no la elimina.
+- **Al 65 % de PS:** Glaceon usa Reflejo.
+- **Al 50 % de PS:** Glaceon usa Paz Mental.
 
-**Consejo de combate:** lleva ataques de Fuego que alcancen a varios objetivos y usa Sequía para quitar la nieve. Ten a mano Demolición para retirar Reflejo y ataques de Lucha para seguir haciendo daño si Glaceon se adapta a Fuego. Velo Sagrado protege al grupo de Canto.
+**Consejo de combate:** Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. Repartan entre todo el grupo uno o dos Pokémon con Anticura. Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.
 
 #### Raichu · 3 estrellas
 
@@ -140,9 +143,49 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Mecánicas del jefe**
 
-- **Al 100 % de PS:** Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.
+- **Al inicio (100 % de PS):** dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.
+- **Entre el 75 % y el 85 % de PS:** Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.
+- **Alrededor del 60 % de PS:** Raichu usa Reflejo.
+- **Alrededor del 30 % de PS:** Raichu usa Maquinación.
 
-**Consejo de combate:** lleva atacantes de Tierra y reserva Gravedad para contrarrestar Levitón. Prepara Demolición para quitar Reflejo y Viento Afín si tu grupo necesita recuperar la ventaja de velocidad.
+**Consejo de combate:** Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador, como Krookodile, Garchomp, Golurk o Mamoswine. Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.
+
+#### Stantler · 3 estrellas
+
+**Requisitos de entrada**
+
+- **Nivel mínimo:** 65.
+- **Entrenador Original (EO):** al menos uno de tus Pokémon debe tenerte como EO.
+- **Objetos:** no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.
+
+**Ubicaciones**
+
+- **Kanto:** Ruta 11.
+- **Johto:** Ruta 39.
+- **Hoenn:** Ruta 117.
+- **Sinnoh:** Ruta 214.
+- **Teselia:** Ruta 4 — Golpe Roca.
+
+**Mecánicas del jefe**
+
+- **Al inicio (100 % de PS):** Stantler activa Espacio Raro y reduce el daño que recibe de los ataques físicos.
+- **Al 75 % de PS:** activa un escudo que solo se rompe con daño especial.
+- **Al 60 % de PS:** usa Hipnosis.
+- **Al 25 % de PS:** usa Rugido.
+
+**Estrategia**
+
+**Prioriza los ataques especiales de tipo Lucha.** Cada jugador debe llevar al menos **dos Pokémon con Onda Certera** para tener un reemplazo si cae el primero.
+
+**Turno 1: dos apoyos y dos atacantes.** Repártanse estos puestos antes de entrar:
+
+- **Jugador 1: Dulce Aroma.** Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro. Dulce Aroma baja la evasión de Stantler y ayuda a que acierte Onda Certera.
+- **Jugador 2: Espacio Raro.** Usa el movimiento para revertir el Espacio Raro de Stantler. Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.
+- **Jugadores 3 y 4: daño.** Ataquen a Stantler, de preferencia con movimientos especiales de tipo Lucha.
+
+**Al 75 %: los cuatro deben hacer daño especial.** Preparen los cambios para tener cuatro atacantes especiales en el campo cuando aparezca el escudo. Si no aportan daño especial los cuatro, el escudo se reinicia. Si el Pokémon que usó Espacio Raro sigue en campo, cámbialo por un atacante. Si vas a usar Explosión para liberar ese puesto, hazlo antes de que aparezca el escudo.
+
+**Al 60 %: prepárate para Hipnosis.** Puedes equipar una **Baya Atania** a un atacante clave para que despierte de inmediato si se duerme.
 
 ### Pokémon de referencia para raids
 
@@ -212,6 +255,12 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.4:** tras revisar el texto completo de la ficha de Stantler, el responsable respondió «ok, aplicalo». La ficha se añade como tercer jefe del selector existente, con requisitos visibles antes de las ubicaciones y una estrategia con párrafos y una lista de puestos. Se conservan las fichas anteriores y no se autoriza la publicación.
+
+**Aprobación del v4.3:** el responsable confirmó las mecánicas de Raichu para 2026, aclaró que los 4–5 atacantes de Tierra son por jugador y pidió omitir Demolición y Despejar. Respondió «si» a aplicar `navidad-2026-v4.3` con ese ajuste, sin publicar. Se conserva el selector, con las dos opciones en el consejo de combate; no se modifica la ficha de Glaceon.
+
+**Aprobación del v4.2:** tras aportar las mecánicas y ajustar los consejos de Glaceon, el responsable respondió «listo corrigle» a la propuesta de aplicar `navidad-2026-v4.2` en `hotfix/1.4.2` y verificarla en la vista previa local, sin publicar. Se conserva el selector y no se modifica la ficha de Raichu. Reflejo queda como mecánica, pero no se recomienda Demolición porque el plan prioriza ataques especiales.
+
 **Aprobación del v4.1:** el responsable confirmó aplicar en la vista previa local el índice propuesto tras sus correcciones. No se indexan Fuentes ni Equipo para enjambres; en raids solo se enlaza Jefes disponibles y en Bono shiny solo la sección principal. El índice exterior del Compendio, el cuerpo de la guía y los fragmentos previos no cambian.
 
 **Aprobación del v4 (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de aplicar el manuscrito `navidad-2026-v4` (`ddaa6ac`), los acentos carmín para cajas, dorado para regalos y verde pino para enjambres, y las notas existentes del Compendio. La aprobación cubre la implementación y la revisión en la vista previa local, no la publicación.
@@ -246,7 +295,9 @@ Consultadas el 25 de diciembre de 2026.
 - Enjambres: anuncio oficial y foro comunitario para las entregas, el premio, las cinco ciudades y la excepción de Pokémon disfrazados. Llevar una reserva de Veloz Balls, lanzarlas en el primer turno, preferir las cinco regiones completadas y usar un cazador y uno o dos Pokémon para MO u ocarinas son recomendaciones del responsable. No se promete un 100 % de captura para todas las especies ni se exige completar las cinco regiones para participar.
 - El responsable propuso Firme, 31 IV en Ataque y 27–31 en Velocidad para el Smeargle cazador. La Pokédex de MMOBreeder y la guía de alfas del foro respaldan la habilidad Experto; Pouf documenta Falsotortazo, Anegar, Espora y Dulce Aroma entre las opciones para capturar. La ficha de Dragonite de PikaMMO incluye Surf, Vuelo, Corte y Fuerza. No se afirma que dos Dragonite aprendan todas las MO ni que una ocarina elimine restricciones de progreso. PokéAPI confirma las especies Smeargle (235) y Dragonite (149); ambos sprites se comprobaron en la revisión fijada del registro. Smeargle está registrado; Dragonite todavía no.
 - Las 21 fichas de raids se recuperan de `src/app/navidad-guide-data.ts` en `ea19d3a`. Las de caav y la guía de Articuno de 2025 respaldan ejemplos de uso, no todas las configuraciones ni su rendimiento en 2026. La variante de Darmanitan conserva Alegre de la ficha anterior; el ejemplo de Articuno del foro indica Firme. No se presenta como el mismo set.
-- Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, las guías de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), coinciden en 100 % nieve, 65 % Reflejo, 50 % Adaptación y 30 % Canto; falta confirmar que los disparadores exactos son los de 2026. Para Raichu, karlozOB (p. 4) indica 65 % para Levitón y 30 % para Agilidad, mientras que [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) indica 75 % y 20 %. No trasladar esos porcentajes al cuerpo; añadirlos cuando haya evidencia de esta edición. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
+- Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, el responsable del contenido confirmó el alcance de Señuelo, la nieve y Gélido al 80 %, que Sequía no sustituye la nieve, Reflejo al 65 % y Paz Mental al 50 %. También aportó los consejos de Fuego de área, Anticura, Niebla y las dos composiciones para jugar con desconocidos. Las guías comunitarias de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), recogen otros disparadores; no se trasladan al Glaceon de 2026. Para Raichu, el responsable del contenido confirmó los dos Clefairy inmunes al daño con Compiescolta, Levitón entre el 75 % y el 85 %, Reflejo cerca del 60 % y Maquinación cerca del 30 %, además de las opciones de Tierra y Sol. El turno 2 es orientativo: usar Gravedad al activarse Levitón. Los disparadores de karlozOB (p. 4) y de [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) difieren y no se trasladan al cuerpo. Los marcadores numéricos del apunte no venían acompañados de enlaces; no se reproducen ni se atribuyen a las fuentes ya listadas. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
+
+- Stantler: el responsable aportó las ubicaciones, las restricciones y los umbrales, aclaró que el nivel 65 es el mínimo de entrada y confirmó que los apoyos del primer turno son dos jugadores distintos. Bola Férrea se equipa al apoyo de Dulce Aroma para intentar actuar antes bajo Espacio Raro y es opcional para el apoyo rápido que lo revierte. No garantiza que acierte Onda Certera. CALLMESENSEIX respalda las ubicaciones de la edición; los marcadores numéricos del apunte no venían con enlaces y no se trasladan al texto. No se verificó el combate en el cliente.
 
 ### Línea base de la guía anterior
 

@@ -1,13 +1,17 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { afterNextRender, Component, ElementRef, inject, Injector, input, signal } from '@angular/core';
+import { afterNextRender, Component, ElementRef, inject, Injector, input, signal, type TemplateRef } from '@angular/core';
+import type { GuideBlock } from './guide-content';
 import { pokemonSprite } from './pokemon-icons';
+
+type RaidTextBlock = Extract<GuideBlock, { kind: 'paragraph' | 'list' }>;
 
 export interface RegionalRaid {
   readonly name: string;
   readonly stars: 3 | 4;
   readonly locations: readonly { readonly region: string; readonly place: string; readonly hm?: string }[];
   readonly mechanics?: readonly { readonly id: string; readonly trigger: string; readonly description: string }[];
-  readonly advice: string;
+  readonly requirements?: Extract<RaidTextBlock, { kind: 'list' }>;
+  readonly advice: string | readonly [RaidTextBlock, ...RaidTextBlock[]];
 }
 
 @Component({
@@ -42,6 +46,10 @@ export interface RegionalRaid {
               @for (card of [raid]; track card.name) {
                 <div class="raid-card" animate.enter="arrive-card" animate.leave="depart">
                   <h4>{{ card.name }} · {{ card.stars }} estrellas</h4>
+                  @if (card.requirements; as requirements) {
+                    <h5>Requisitos de entrada</h5>
+                    <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [requirements] }" />
+                  }
                   <h5>Ubicaciones</h5>
                   <ul class="locations">@for (location of card.locations; track location.region) {
                     <li><strong>{{ location.region }}:</strong> {{ location.place }}@if (location.hm; as hm) {<span> — {{ hm }}</span>}.</li>
@@ -52,7 +60,14 @@ export interface RegionalRaid {
                       <li><strong>{{ mechanic.trigger }}:</strong> {{ mechanic.description }}</li>
                     }</ul>
                   }
-                  <p class="advice"><strong>Consejo de combate:</strong> {{ card.advice }}</p>
+                  @if (typeof card.advice === 'string') {
+                    <p class="advice"><strong>Consejo de combate:</strong> {{ card.advice }}</p>
+                  } @else {
+                    <div class="advice strategy">
+                      <h5>Estrategia</h5>
+                      <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: card.advice }" />
+                    </div>
+                  }
                 </div>
               }
             </div>
@@ -101,6 +116,7 @@ export interface RegionalRaid {
 export class RegionalRaidSelector {
   readonly raids = input.required<readonly RegionalRaid[]>();
   readonly intro = input<string>();
+  readonly renderBlocks = input.required<TemplateRef<{ $implicit: readonly RaidTextBlock[] }>>();
   readonly selected = signal<string | null>(null);
   readonly sprite = pokemonSprite;
   readonly hasOpened = signal(false);
