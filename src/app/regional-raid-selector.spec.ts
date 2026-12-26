@@ -60,8 +60,18 @@ describe('Selector regional de raids', () => {
     await fixture.whenStable();
     expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
     expect(locationTexts(root)).toEqual(['Kanto: Ruta 10.', 'Johto: Ruta 32.', 'Hoenn: Bosque Petalia.', 'Sinnoh: Forja Fuego — Surf.', 'Teselia: Ruta 2 — Corte.']);
-    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al 100 % de PS: Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.');
-    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[1].advice);
+    expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio (100 % de PS): dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.',
+      'Entre el 75 % y el 85 % de PS: Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.',
+      'Alrededor del 60 % de PS: Raichu usa Reflejo.',
+      'Alrededor del 30 % de PS: Raichu usa Maquinación.',
+    ]);
+    const raichuAdvice = root.querySelector('.advice')?.textContent;
+    expect(raichuAdvice).toContain('Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador');
+    expect(raichuAdvice).toContain('en cuanto Raichu active Levitón, normalmente en el turno 2');
+    expect(raichuAdvice).toContain('Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores');
+    expect(raichuAdvice).toContain('pasa a especiales cuando Raichu use Reflejo');
+    expect(raichuAdvice).not.toMatch(/Demolición|Despejar/);
     expect(rail[0].getAttribute('aria-pressed')).toBe('false');
     expect(rail[1].getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(rail[1]);

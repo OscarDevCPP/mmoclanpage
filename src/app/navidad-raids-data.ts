@@ -30,7 +30,15 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { region: 'Sinnoh', place: 'Forja Fuego', hm: 'Surf' },
       { region: 'Teselia', place: 'Ruta 2', hm: 'Corte' },
     ],
-    mechanics: [{ id: 'barrera-inicial', trigger: 'Al 100 % de PS', description: 'Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.' }],
-    advice: 'lleva atacantes de Tierra y reserva Gravedad para contrarrestar Levitón. Prepara Demolición para quitar Reflejo y Viento Afín si tu grupo necesita recuperar la ventaja de velocidad.',
+    mechanics: [
+      { id: 'barrera-inicial', trigger: 'Al inicio (100 % de PS)', description: 'dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.' },
+      { id: 'leviton', trigger: 'Entre el 75 % y el 85 % de PS', description: 'Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.' },
+      { id: 'reflejo', trigger: 'Alrededor del 60 % de PS', description: 'Raichu usa Reflejo.' },
+      { id: 'maquinacion', trigger: 'Alrededor del 30 % de PS', description: 'Raichu usa Maquinación.' },
+    ],
+    advice: 'Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador, como Krookodile, Garchomp, Golurk o Mamoswine. '
+      + 'Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. '
+      + 'Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. '
+      + 'Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.',
   },
 ];
