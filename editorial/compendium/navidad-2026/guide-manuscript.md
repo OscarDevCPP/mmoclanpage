@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v3` · **Fecha:** 25 de diciembre de 2026 · **Estado:** contenido y recursos aprobados para pasar al diseño; implementación y publicación no autorizadas.
+**Versión:** `navidad-2026-v3` · **Fecha:** 25 de diciembre de 2026 · **Estado:** contenido, recursos y diseño aprobados para implementación y revisión local; publicación no autorizada.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -154,7 +154,7 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
-**Aprobación editorial (25 de diciembre de 2026):** el responsable respondió «si, pasemos a lo siguiente» a la solicitud explícita de aprobar `navidad-2026-v3` con las tres fichas de farmeo, el selector de raids y la sección de shinies para avanzar al diseño. El texto público aprobado es el de la revisión `ea19d3a`. La propuesta técnica siguiente se somete a una aprobación separada.
+**Aprobación editorial (25 de diciembre de 2026):** el responsable respondió «si, pasemos a lo siguiente» a la solicitud explícita de aprobar `navidad-2026-v3` con las tres fichas de farmeo, el selector de raids y la sección de shinies para avanzar al diseño. El texto público aprobado es el de la revisión `ea19d3a`. La aprobación de diseño se registra por separado.
 
 ### Correspondencia y recursos aprobados
 
@@ -167,7 +167,7 @@ Consultadas el 25 de diciembre de 2026.
 
 ### Propuesta de diseño y contrato · ficha de farmeo
 
-**Estado:** pendiente de aprobación del diseño y su alcance técnico. No modifica el texto público v3.
+**Aprobación del diseño (25 de diciembre de 2026):** el responsable respondió «si» a la solicitud explícita de implementar este diseño y revisarlo en la vista previa local. No modifica el texto público v3 ni autoriza la publicación.
 
 - **Patrón elegido: ficha de campo.** Una ficha de ancho completo por farmeo. El encabezado va alineado a la izquierda y el resumen es una sola banda de fondo `--surface` con separadores finos: Inversión, Requisitos, Recompensa y Recomendado para. Dos columnas cuando las etiquetas y los valores caben; una en móvil y al ampliar el texto. Debajo van Objetivo, Cómo hacerlo con pasos numerados, Desventaja, Consejo y Veredicto, en ese orden. Resaltar el cierre con un separador y su rótulo, no con un color semafórico. Una tabla serviría para comparar solo valores cortos, pero rompería los pasos y las advertencias en pantallas estrechas. Una lista plana sería más barata de reutilizar, pero no distingue al escanear qué necesitas de qué debes hacer. No duplicar los datos en una tabla aparte.
 - **Identidad y acceso.** Usar Bricolage Grotesque para el título y Atkinson Hyperlegible Next para rótulos y contenido. Aprovechar los tokens existentes: fondo `--bg` (`#f5eeea`/`#171515`), banda `--surface` (`#e9ddd6`/`#262120`), texto `--text` (`#291d1b`/`#eaded4`), secundarios `--muted` (`#58413c`/`#c8b6a8`), acento `--accent-text` (`#8b1a18`/`#eea6a0`). Las etiquetas se distinguen también por peso y posición. No añadir pestañas, animaciones, iconos que imiten acciones ni controles nuevos a las fichas. Mantener el foco visible de los enlaces y las ayudas de vocabulario. Usar una sección con encabezado, una lista de descripción (`dl`) para los datos y una lista ordenada (`ol`) para los pasos.
