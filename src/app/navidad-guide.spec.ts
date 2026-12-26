@@ -220,9 +220,11 @@ describe('Evento de Navidad 2026', () => {
     const { page, harness } = await openGuide();
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
-    expect([...selector.querySelectorAll('button')].map(button => button.textContent)).toEqual([
-      expect.stringContaining('Glaceon'), expect.stringContaining('Raichu'), expect.stringContaining('Stantler'),
-    ]);
+    const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler']);
+    expect(bosses.map(boss => boss.open)).toEqual([false, false, false]);
+    expect(bosses.map(boss => boss.querySelectorAll('.locations li').length)).toEqual([5, 5, 5]);
+    expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
     expect(selector.compareDocumentPosition(choices[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -246,13 +248,12 @@ describe('Evento de Navidad 2026', () => {
   it('muestra Stantler con tres iconos y conserva su ficha sin requisitos particulares', async () => {
     const { page, harness } = await openGuide();
     const selector = page.querySelector('app-regional-raid-selector')!;
-    selector.querySelector<HTMLButtonElement>('button[data-boss="Stantler"]')!.click();
-    await harness.fixture.whenStable();
-    const card = selector.querySelector('.raid-card')!;
-    const title = card.querySelector('h4')!;
-    expect(title.textContent?.trim()).toBe('Stantler');
-    expect(title.querySelectorAll('[role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
-    expect([...card.querySelectorAll('h5')].map(h => h.textContent)).toEqual([
+    const stantler = selector.querySelector<HTMLDetailsElement>('details[data-boss="Stantler"]')!;
+    expect(stantler.open).toBe(false);
+    const card = stantler.querySelector('.raid-card')!;
+    expect(stantler.querySelector('summary strong')?.textContent).toBe('Stantler');
+    expect(stantler.querySelectorAll('summary [role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
+    expect([...card.querySelectorAll('h4')].map(h => h.textContent)).toEqual([
       'Ubicaciones', 'Mecánicas del jefe', 'Estrategia',
     ]);
     expect(card.textContent).not.toMatch(/Nivel mínimo:|Entrenador Original \(EO\):|no repitas objetos equipados/);
@@ -274,9 +275,13 @@ describe('Evento de Navidad 2026', () => {
     expect(strategy.querySelectorAll('li')[1].textContent).toContain('Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.');
     expect(strategy.textContent).toContain('Si no aportan daño especial los cuatro, el escudo se reinicia.');
     expect(strategy.textContent).toContain('Baya Atania');
-    selector.querySelector<HTMLButtonElement>('.boss-rail button[data-boss="Raichu"]')!.click();
+    stantler.querySelector('summary')!.click();
     await harness.fixture.whenStable();
-    expect(selector.querySelector('.raid-card:not([inert]) .strategy')).toBeNull();
+    expect(stantler.open).toBe(true);
+    stantler.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(stantler.open).toBe(false);
+    expect(stantler.querySelector('.strategy')).toBe(strategy);
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {
