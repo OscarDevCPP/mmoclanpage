@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
 import { GuidePage } from './guide-page';
 import type { GuideDefinition } from './guide-content';
 import { chapteredGuide, guideRoutes } from './guide-routing';
@@ -31,19 +32,38 @@ describe('Guías con capítulos optativos', () => {
       { slug: 'duplicado', title: 'a', loadComponent: async () => One }, { slug: 'duplicado', title: 'b', loadComponent: async () => Two },
     ] })).toThrow();
   });
-  it('presenta una entrada con enlaces a cada capítulo en el índice general', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'compendio', component: Resources }, ...guideRoutes([entry])])] });
+  it('presenta una sola entrada de Kanto con sus seis capítulos en el índice PvE', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     const component = await harness.navigateByUrl('/compendio', Resources);
-    Object.defineProperty(component, 'categories', { value: [{ id: 'pve', name: 'PvE', guides: [entry] }] });
     component.guide.set(true);
-    harness.detectChanges();
+    await harness.fixture.whenStable();
+
     const page = harness.routeNativeElement!;
-    expect(page.querySelectorAll('.chapter')).toHaveLength(1);
-    expect([...page.querySelectorAll('#test-topics a')].map(link => link.getAttribute('href'))).toEqual(['/prueba/uno', '/prueba/dos', '/prueba/tres']);
-    (page.querySelector('.chapter-toggle') as HTMLButtonElement).click();
-    harness.detectChanges();
-    expect(page.querySelector('#test-topics')?.hasAttribute('hidden')).toBe(false);
+    const toggles = page.querySelectorAll<HTMLButtonElement>('#pve .chapter-toggle[aria-controls="speedrun-kanto-topics"]');
+    expect(toggles).toHaveLength(1);
+    const toggle = toggles[0];
+    const topics = toggle.closest('.chapter')!.querySelector<HTMLUListElement>('#speedrun-kanto-topics')!;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(topics.hidden).toBe(true);
+
+    toggle.click();
+    await harness.fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(topics.hidden).toBe(false);
+    expect([...topics.querySelectorAll('a')].map(link => link.getAttribute('href'))).toEqual([
+      '/compendio/pve/speedrun-kanto',
+      '/compendio/pve/speedrun-kanto/lavanda-azulona',
+      '/compendio/pve/speedrun-kanto/fucsia-azafran',
+      '/compendio/pve/speedrun-kanto/canela-liga',
+      '/compendio/pve/speedrun-kanto/siete-islas',
+      '/compendio/pve/speedrun-kanto/zafiro-team-rocket',
+    ]);
+
+    toggle.click();
+    await harness.fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(topics.hidden).toBe(true);
   });
   it('navega por capítulos y conserva anclas con controles solo donde corresponden', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(guideRoutes([entry])), provideLocationMocks()] });
