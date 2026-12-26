@@ -21,6 +21,14 @@ async function openGuide() {
 }
 
 describe('Evento de Navidad 2026', () => {
+  it('usa metadatos de búsqueda propios sin cambiar el título de la guía', async () => {
+    const { page } = await openGuide();
+    const route = TestBed.inject(Router).routerState.snapshot.root.firstChild!;
+    expect(route.title).toBe('Navidad 2026 en PokeMMO: guía de farmeo y raids');
+    expect(route.data['description']).toBe('Cómo conseguir regalos y cajas, elegir un farmeo y encontrar las raids del evento de Navidad 2026 en PokeMMO.');
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Evento de Navidad 2026');
+  });
+
   it('conserva la ruta, la entrada en PvE y los fragmentos de la guía y de las notas anteriores', async () => {
     const { page } = await openGuide();
     expect(GUIDE_CATALOG.navidad.path).toBe(path);

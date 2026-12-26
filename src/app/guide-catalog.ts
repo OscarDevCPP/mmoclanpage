@@ -127,6 +127,8 @@ export const GUIDE_CATALOG = {
   navidad: {
     topicsId: 'navidad-2026-topics', loadComponent: () => import('./navidad-guide').then(m => m.NavidadGuide),
     title: 'Evento de Navidad 2026', category: 'PvE', path: '/compendio/pve/navidad-2026',
+    seoTitle: 'Navidad 2026 en PokeMMO: guía de farmeo y raids',
+    description: 'Cómo conseguir regalos y cajas, elegir un farmeo y encontrar las raids del evento de Navidad 2026 en PokeMMO.',
     subtitle: 'Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.',
     contents: [
       { id: 'que-es', title: 'Qué es el evento de Navidad', inPage: { title: 'El evento y hasta cuándo dura' } },
