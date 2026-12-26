@@ -11,8 +11,11 @@
 .guide .guide-note-body { max-inline-size: var(--reading-measure); }
 .guide li { margin-bottom: .4em; }
 .guide .heading--section { margin-block-start: 1.5em; }
-.guide section { scroll-margin-top: 6rem; }
+.guide :is(section, .heading[id]) { scroll-margin-top: 6rem; }
 .contents { border-left: .25rem solid var(--accent-text); padding-left: 1.2rem; }
+.chapter-heading { margin-block: 2rem 1rem; }
+.chapter-contents { list-style: none; padding-inline-start: 0; }
+.contents ol ol { padding-inline-start: 1.5em; }
 .diagram-frame { display: block; width: min(100%, 25rem); margin: 1.5rem auto; }
 .diagram { display: block; width: 100%; height: auto; fill: none; stroke: var(--accent-text); stroke-width: 2; }
 .diagram rect { fill: var(--surface); }
@@ -83,3 +86,8 @@
 .guide .item-cards .inline-item-icon:not([hidden]) { width: clamp(40px, 4vw, 48px); height: clamp(40px, 4vw, 48px); }
 .item-card-name { font-size: .95rem; font-weight: 700; line-height: 1.25; }
 .item-card-effect { font-size: .875rem; line-height: 1.35; }
+
+.chapter-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-block-start: 1px solid var(--muted); margin-block: 2rem; padding-block-start: 1rem; }
+.chapter-navigation a { display: flex; flex-direction: column; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.chapter-navigation .chapter-next { margin-inline-start: auto; text-align: end; }
+.chapter-navigation span { font-size: .85em; }

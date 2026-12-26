@@ -52,7 +52,7 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(element.querySelector('summary .pokemon-sprite')?.getAttribute('src')).toBe('pokemon-generic.svg');
     expect(element.querySelector('summary .pokemon-api-sprite')).toBeNull();
     expect([...element.querySelectorAll('.build-preview [aria-hidden="true"]')].map(node => node.textContent?.trim()))
-      .toEqual(['IV: -', 'EV: -', 'Nat.: -']);
+      .toEqual(['IV: —', 'EV: —', 'Nat.: -']);
     element.querySelector('summary')!.click();
     expect(element.querySelector('details')?.open).toBe(true);
     const icon = element.querySelector<HTMLImageElement>('.held-item .item-sprite')!;
@@ -96,6 +96,64 @@ describe('Ficha Pokémon reutilizable', () => {
     expect(element.querySelector('.build-portrait .preview-item .item-sprite')?.getAttribute('src')).toMatch(/covert-cloak\.png$/);
     expect(element.querySelector('.build-portrait .preview-item [aria-hidden="true"]')).toBeNull();
     expect(element.querySelector('.preview-item .visually-hidden')?.textContent).toContain('Objeto: Manto Encubierto');
+  });
+
+  it('oculta solo por opt-in los campos y estadísticas sin valores concretos', () => {
+    const unknown = { kind: 'unknown' } as const;
+    const any = { kind: 'any' } as const;
+    const stats = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
+    const build: PokemonBuild = { name: 'Ejemplo', iv: stats, ev: stats, nature: unknown, ability: any, item: unknown, moves: [{ kind: 'exact', value: 'Surf' }] };
+    const fixture = TestBed.createComponent(PokemonBuildCard);
+    fixture.componentRef.setInput('build', build);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelectorAll('.build-preview .preview-field')).toHaveLength(3);
+    expect(element.querySelectorAll('.loadout > div')).toHaveLength(3);
+    expect(element.querySelectorAll('tbody tr')).toHaveLength(6);
+    fixture.componentRef.setInput('hideUnspecified', true);
+    fixture.detectChanges();
+    expect(element.querySelector('.build-preview')?.textContent).toContain('IV: —');
+    expect(element.querySelector('.build-preview')?.textContent).toContain('EV: —');
+    expect(element.querySelector('.loadout')).toBeNull();
+    expect(element.querySelector('table')).toBeNull();
+    expect(element.querySelector('[aria-label="IV: Sin información"]')).toBeTruthy();
+    expect(element.querySelector('[aria-label="EV: Sin información"]')).toBeTruthy();
+    expect(element.querySelector('.moves')?.textContent).toContain('Surf');
+    fixture.componentRef.setInput('build', { ...build, nature: { kind: 'exact', value: 'Modesta' }, ability: { kind: 'exact', value: 'Cura Natural' }, iv: { ...stats, Velocidad: { kind: 'exact', value: 31 } } });
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.build-preview .preview-field')).toHaveLength(3);
+    expect(element.querySelector('.build-preview')?.textContent).toContain('31');
+    expect(element.querySelector('.loadout')?.textContent).toContain('Modesta');
+    expect(element.querySelector('.loadout')?.textContent).toContain('Cura Natural');
+    expect(element.querySelector('.held-item')).toBeNull();
+    expect(element.querySelectorAll('tbody tr')).toHaveLength(6);
+  });
+
+  it('mantiene ambas familias y los ceros con y sin modo compacto o desplegable', () => {
+    const unknown = { kind: 'unknown' } as const;
+    const empty = Object.fromEntries(STATS.map(stat => [stat, unknown])) as PokemonBuild['iv'];
+    const real = { ...empty, Velocidad: { kind: 'exact' as const, value: 0 } };
+    for (const hide of [false, true]) for (const collapsible of [false, true]) {
+      for (const [iv, ev, missingIv, missingEv] of [[empty, empty, true, true], [empty, real, true, false], [real, empty, false, true], [real, real, false, false]] as const) {
+        const fixture = TestBed.createComponent(PokemonBuildCard);
+        fixture.componentRef.setInput('build', { name: 'Ejemplo', iv, ev, nature: unknown, ability: unknown, item: unknown, moves: [] });
+        fixture.componentRef.setInput('hideUnspecified', hide);
+        fixture.componentRef.setInput('collapsible', collapsible);
+        fixture.detectChanges();
+        const element = fixture.nativeElement as HTMLElement;
+        if (collapsible) {
+          const preview = element.querySelector('.build-preview')!;
+          expect(preview.textContent).toContain(missingIv ? 'IV: —' : '0 Vel.');
+          expect(preview.textContent).toContain(missingEv ? 'EV: —' : '0 Vel.');
+          element.querySelector('summary')!.click();
+          expect(element.querySelector('details')?.open).toBe(true);
+        }
+        expect(!!element.querySelector('[aria-label="IV: Sin información"]')).toBe(missingIv);
+        expect(!!element.querySelector('[aria-label="EV: Sin información"]')).toBe(missingEv);
+        if (!missingIv || !missingEv) expect(element.querySelector('table')?.textContent).toContain('0');
+        fixture.destroy();
+      }
+    }
   });
 
   it('conserva las formas y usa iconos para equivalentes confirmados, no para objetos ausentes', () => {

@@ -1,21 +1,63 @@
 <article class="guide">
   <nav aria-label="Ruta de navegación"><a routerLink="/compendio">El Compendio</a> / {{ guide().category }}</nav>
-  <header>
-    <h1 class="heading heading--page pennant"><span>{{ guide().title }}</span></h1>
-    <p>{{ guide().subtitle }}</p>
-  </header>
-  <nav class="contents" aria-label="Contenido de esta guía">
-    <h2 class="heading heading--toc">En esta guía</h2>
-    <ol>@for (item of guide().contents; track item.id) { <li><a [routerLink]="[guide().path]" [fragment]="item.id">{{ item.title }}</a></li> }</ol>
-  </nav>
+  @if (chapterPresentation; as chapter) {
+    <header>
+      @if (chapter.index === 0) {
+        <h1 class="heading heading--page pennant"><span>{{ chapter.guideTitle }}</span></h1>
+      } @else {
+        <h1 class="heading heading--identity">{{ chapter.title }}</h1>
+      }
+    </header>
+    @if (chapter.index === 0) {
+      <nav class="contents" aria-label="Contenido de esta guía">
+        <h2 class="heading heading--toc">En esta guía</h2>
+        <ol class="chapter-contents">@for (item of chapterContents(); track item.path) {
+          <li><a [routerLink]="item.path">{{ item.subtitle }}</a>
+            <ol>@for (topic of item.contents; track topic.id) { <li><a [routerLink]="item.path" [fragment]="topic.id">{{ topic.title }}</a></li> }</ol>
+          </li>
+        }</ol>
+      </nav>
+      <h2 class="heading heading--identity chapter-heading">{{ chapter.title }}</h2>
+    }
+  } @else {
+    <header>
+      <h1 class="heading heading--page pennant"><span>{{ guide().title }}</span></h1>
+      <p>{{ guide().subtitle }}</p>
+    </header>
+    <nav class="contents" aria-label="Contenido de esta guía">
+      <h2 class="heading heading--toc">En esta guía</h2>
+      <ol>
+        @for (item of guide().contents; track item.id) {
+          @let label = item.inPage?.title ?? item.title;
+          <li>
+            @if (item.inPage?.groupOnly) { <span>{{ label }}</span> }
+            @else { <a [routerLink]="[guide().path]" [fragment]="item.id">{{ label }}</a> }
+            @if (item.inPage?.children; as children) {
+              <ol>
+                @for (child of children; track child.id) {
+                  <li><a [routerLink]="[guide().path]" [fragment]="child.id">{{ child.title }}</a></li>
+                }
+              </ol>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+  }
   @for (section of guide().sections; track section.id) {
-    <section [id]="section.id" [class.guide-advice]="section.id === guide().adviceSection" [attr.role]="section.id === guide().adviceSection ? 'note' : null">
+    <section [id]="section.id" [attr.tabindex]="section.focusOnNavigate ? -1 : null" [class.guide-advice]="section.id === guide().adviceSection" [attr.role]="section.id === guide().adviceSection ? 'note' : null">
       @if (section.id === guide().adviceSection) { <span class="advice-label">Recuerda</span> }
       @if (guide().aliases?.[section.id]; as alias) { <span [id]="alias" class="anchor-alias" aria-hidden="true"></span> }
       <ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: section.blocks }" />
     </section>
   }
   @if (guide().footer; as footer) { <footer id="fuentes"><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: footer }" /></footer> }
+  @if (chapterNavigation; as navigation) {
+    <nav class="chapter-navigation" aria-label="Navegación entre capítulos">
+      @if (navigation.previous; as previous) { <a [routerLink]="previous.path"><span>Anterior</span><strong>{{ previous.title }}</strong></a> }
+      @if (navigation.next; as next) { <a class="chapter-next" [routerLink]="next.path"><span>Siguiente</span><strong>{{ next.title }}</strong></a> }
+    </nav>
+  }
   <p class="guide-return"><a routerLink="/compendio" aria-label="Volver al Compendio">Volver</a></p>
 </article>
 <ng-template #renderBlocks let-blocks>
@@ -23,39 +65,36 @@
         @switch (block.kind) {
           @case ('sources') { <app-guide-sources [sources]="block.sources" /> }
           @case ('heading') {
-            @if (block.level === 2) { <h2 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h2> }
-            @else if (block.level === 3) { <h3 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h3> }
-            @else { <h4 class="heading" [class]="headingClasses(block.role, block.adornment)"><span><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></span></h4> }
+            @let level = block.level + (chapterPresentation?.index === 0 ? 1 : 0);
+            @let anchor = block.focusOnNavigate ? block.id : null;
+            @let tabIndex = anchor ? -1 : null;
+            @let classes = headingClasses(block.role, block.adornment);
+            @switch (level) {
+              @case (2) { <h2 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h2> }
+              @case (3) { <h3 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h3> }
+              @case (4) { <h4 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h4> }
+              @case (5) { <h5 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h5> }
+            }
           }
-          @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></p> }
-          @case ('paragraph') { <p><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></p> }
-          @case ('list') { @if (block.ordered) { <ol>@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /></li> }</ol> } @else { <ul [class.guide-list-grid]="block.grid" [class.item-cards]="block.itemCards">@for (item of block.items; track item.id) { <li>@if (block.itemCards) { <span class="item-card-name"><ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs.slice(0, 1) }" /></span><span class="item-card-effect">{{ item.runs[1].text }}</span> } @else { <ng-container *ngTemplateOutlet="runs; context: { $implicit: item.runs }" /> }</li> }</ul> } }
-          @case ('builds') { <div class="pillar-cards" [class.pillar-cards-list]="block.collapsible !== false && !block.grid" [class.build-grid]="block.grid">@for (pillar of block.builds; track pillar.name) { <app-pokemon-build [build]="pillar" [collapsible]="block.collapsible ?? true" /> }</div> }
-          @case ('regional-raids') { <app-regional-raid-selector [raids]="block.raids" /> }
+          @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }
+          @case ('paragraph') { <p><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }
+          @case ('list') { @if (block.ordered) { <ol [attr.start]="block.start ?? null">@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs }" /></li> }</ol> } @else { <ul [class.guide-list-grid]="block.grid" [class.item-cards]="block.itemCards">@for (item of block.items; track item.id) { <li>@if (block.itemCards) { <span class="item-card-name"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs.slice(0, 1) }" /></span><span class="item-card-effect">{{ item.runs[1].text }}</span> } @else { <ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs }" /> }</li> }</ul> } }
+          @case ('builds') { <div class="pillar-cards" [class.pillar-cards-list]="block.collapsible !== false && !block.grid" [class.build-grid]="block.grid">@for (pillar of block.builds; track pillar.name) { <app-pokemon-build [build]="pillar" [collapsible]="block.collapsible ?? true" [hideUnspecified]="block.hideUnspecified ?? false" [stackWhenNarrow]="block.stackWhenNarrow ?? false" /> }</div> }
+          @case ('farming-card') { <app-farming-card [card]="block" [renderRuns]="runs.template" [renderNote]="renderNote" [aliases]="guide().aliases" /> }
+          @case ('regional-raids') { <app-regional-raid-selector [raids]="block.raids" [intro]="block.intro" /> }
           @case ('raid-turns') { <app-raid-turns [turns]="block.turns" /> }
-          @case ('subsection') { <section [id]="block.id"><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: block.blocks }" /></section> }
-          @case ('disclosure') { <details class="route-disclosure"><summary>{{ block.title }}</summary><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: block.blocks }" /></details> }
-          @case ('tip') {
-            @let tone = block.tone ?? 'recommendation';
-            <aside class="guide-note" [id]="block.id" [attr.data-tone]="tone" [attr.aria-labelledby]="block.id + '-titulo'">
-              <p class="heading heading--note guide-note-title" [id]="block.id + '-titulo'">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  @switch (tone) {
-                    @case ('info') { <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/> }
-                    @case ('trick') { <path d="m12 2-8 12h7l1 8 8-12h-7l-1-8Z"/> }
-                    @case ('warning') { <path d="M10.3 4.5a2 2 0 0 1 3.4 0l8.1 13.8A1.8 1.8 0 0 1 20.2 21H3.8a1.8 1.8 0 0 1-1.6-2.7Z M12 9v4m0 4h.01"/> }
-                    @default { <path d="M9 18h6m-5 3h4m-5-6v-1a6 6 0 1 1 6 0v1"/> }
-                  }
-                </svg>
-                <span><strong class="guide-note-label">{{ noteLabel(tone) }}:</strong> {{ block.title }}</span>
-              </p>
-              <p class="guide-note-body"><ng-container *ngTemplateOutlet="runs; context: { $implicit: block.runs }" /></p>
-            </aside>
+          @case ('subsection') {
+            <section [id]="block.id">
+              @if (guide().aliases?.[block.id]; as alias) { <span [id]="alias" class="anchor-alias" aria-hidden="true"></span> }
+              <ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: block.blocks }" />
+            </section>
           }
+          @case ('disclosure') { <details class="route-disclosure"><summary>{{ block.title }}</summary><ng-container *ngTemplateOutlet="renderBlocks; context: { $implicit: block.blocks }" /></details> }
+          @case ('tip') { <ng-container *ngTemplateOutlet="renderNote; context: { $implicit: block }" /> }
           @case ('image') {
             <figure [class.figure-aside]="block.layout === 'aside'" [class.figure-wide]="block.layout === 'wide'" [style.--image-width.px]="block.width">
               <div [appWinterImage]="block.winter"><img [src]="block.src" [alt]="block.alt" [width]="block.width" [height]="block.height" loading="lazy" decoding="async"></div>
-              <figcaption>{{ block.caption }}</figcaption>
+              @if (block.caption) { <figcaption>{{ block.caption }}</figcaption> }
             </figure>
           }
           @case ('breeding-simulator') { <app-breeding-simulator [id]="block.id" /> }
@@ -71,7 +110,24 @@
         }
       }
 </ng-template>
-<ng-template #runs let-items>
+<ng-template #renderNote let-note let-label="label">
+  @let tone = note.tone ?? 'recommendation';
+  <aside class="guide-note" [id]="note.id" [attr.data-tone]="tone" [attr.aria-labelledby]="note.id + '-titulo'">
+    <p class="heading heading--note guide-note-title" [id]="note.id + '-titulo'">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        @switch (tone) {
+          @case ('info') { <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/> }
+          @case ('trick') { <path d="m12 2-8 12h7l1 8 8-12h-7l-1-8Z"/> }
+          @case ('warning') { <path d="M10.3 4.5a2 2 0 0 1 3.4 0l8.1 13.8A1.8 1.8 0 0 1 20.2 21H3.8a1.8 1.8 0 0 1-1.6-2.7Z M12 9v4m0 4h.01"/> }
+          @default { <path d="M9 18h6m-5 3h4m-5-6v-1a6 6 0 1 1 6 0v1"/> }
+        }
+      </svg>
+      <span><strong class="guide-note-label">{{ label ?? noteLabel(tone) }}:</strong>&ngsp;@if (typeof note.title === 'string') {{{ note.title }}} @else {<ng-container *ngTemplateOutlet="runs.template; context: { $implicit: note.title }" />}</span>
+    </p>
+    <p class="guide-note-body"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: note.runs }" /></p>
+  </aside>
+</ng-template>
+<ng-template appGuideInlineRuns #runs="appGuideInlineRuns" let-items>
   @for (run of items; track $index) {
     @if (itemIcon(run); as icon) { <img class="inline-item-icon" [src]="icon" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" (error)="$any($event.target).hidden = true"> }
     @if (term(run); as name) {

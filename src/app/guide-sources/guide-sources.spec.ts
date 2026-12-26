@@ -55,6 +55,21 @@ describe('Fuentes', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('ul > li')).toHaveLength(1);
   });
+  it('presenta recursos agrupados en una sola entrada accesible', () => {
+    const fixture = TestBed.createComponent(GuideSources);
+    fixture.componentRef.setInput('sources', [{ title: 'Sitio', contribution: 'Aporte.', resources: [{ title: 'Uno', href: 'https://example.org/1' }, { title: 'Dos', href: 'https://example.org/2' }] }]);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('ul > li')).toHaveLength(1);
+    expect(el.querySelector('h3')).toBeNull();
+    const links = el.querySelectorAll('li a');
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('se abre en una nueva pestaña');
+    }
+  });
   it('no muestra contenido para una colección vacía', () => {
     const fixture = TestBed.createComponent(GuideSources);
     fixture.componentRef.setInput('sources', []); fixture.detectChanges();

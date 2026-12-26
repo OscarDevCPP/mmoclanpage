@@ -1,0 +1,31 @@
+name: Fallo técnico
+description: Informar de un problema de funcionamiento de la web.
+body:
+  - type: markdown
+    attributes:
+      value: Busca issues existentes antes de enviar este informe. No incluyas datos sensibles.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página o URL afectada
+      placeholder: Indica la página o escribe desconocida
+    validations:
+      required: true
+  - type: textarea
+    id: comportamiento
+    attributes:
+      label: ¿Qué ocurrió y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      description: Indica también si no sabes reproducirlo.
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto y evidencia
+      description: Navegador, dispositivo, capturas sin datos sensibles o detalles adicionales, si ayudan.

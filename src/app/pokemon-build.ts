@@ -17,6 +17,7 @@ export type Stat = 'PS' | 'Ataque' | 'Defensa' | 'Ataque Especial' | 'Defensa Es
 export type NatureRequirement = Requirement<string> | { kind: 'stat-rule'; increases: Stat; doesNotDecrease?: Stat; optional?: boolean; recommended?: boolean };
 export interface PokemonBuild {
   name: string;
+  role?: string;
   iv: Record<Stat, NumericRequirement>;
   ev: Record<Stat, NumericRequirement>;
   nature: NatureRequirement;
@@ -25,6 +26,7 @@ export interface PokemonBuild {
   moves: readonly Requirement<string>[];
   note?: string;
   explicitRequirements?: boolean;
+  fullIvRanges?: boolean;
 }
 export const STATS: readonly Stat[] = ['PS', 'Ataque', 'Defensa', 'Ataque Especial', 'Defensa Especial', 'Velocidad'];
 export function describeRequirement(value: NumericRequirement | NatureRequirement | Requirement<string>, separator = ' o '): string {
@@ -53,6 +55,18 @@ export function describeRequirement(value: NumericRequirement | NatureRequiremen
 export class PokemonBuildCard {
   readonly build = input.required<PokemonBuild>();
   readonly collapsible = input(true);
+  readonly hideUnspecified = input(false);
+  readonly stackWhenNarrow = input(false);
+  private hasDetails(value: NumericRequirement | NatureRequirement | Requirement<string>): boolean {
+    return value.kind !== 'unknown' && value.kind !== 'any';
+  }
+  protected readonly hasIv = computed(() => STATS.some(stat => this.hasDetails(this.build().iv[stat])));
+  protected readonly hasEv = computed(() => STATS.some(stat => this.hasDetails(this.build().ev[stat])));
+  protected readonly showIv = computed(() => !this.hideUnspecified() || this.hasIv());
+  protected readonly showEv = computed(() => !this.hideUnspecified() || this.hasEv());
+  protected readonly showNature = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().nature));
+  protected readonly showItem = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().item));
+  protected readonly showAbility = computed(() => !this.hideUnspecified() || this.hasDetails(this.build().ability));
   private readonly portrait = computed(() => pokemonSprite(this.build().name));
   protected readonly portraitFailed = linkedSignal({ source: this.portrait, computation: () => false });
   protected readonly sprite = computed(() => this.portraitFailed() ? undefined : this.portrait());
@@ -72,7 +86,7 @@ export class PokemonBuildCard {
     const spoken: string[] = [];
     for (const stat of STATS) {
       const req = values[stat];
-      const value = this.compact(req, iv, true).replace(' (recomendado)', ' rec.');
+      const value = this.compact(req, iv, true, this.build().fullIvRanges).replace(' (recomendado)', ' rec.');
       if (value === '-') continue;
       const match = iv && req.kind === 'exact' ? groups.find(group => group.exact && group.value === value) : undefined;
       if (match) match.stats.push(stat);
@@ -80,14 +94,18 @@ export class PokemonBuildCard {
       spoken.push(`${stat}: ${this.accessible(req)}`);
     }
     return {
-      text: groups.map(group => `${group.stats.length > 1 ? `${group.stats.length}×` : ''}${group.value} ${group.stats.map(stat => this.statLabels[stat]).join('/')}`).join(' / ') || '-',
-      spoken: spoken.join('; ') || 'Sin valores concretos',
+      text: groups.map(group => `${group.stats.length > 1 ? `${group.stats.length}×` : ''}${group.value} ${group.stats.map(stat => this.statLabels[stat]).join('/')}`).join(' / ') || '—',
+      spoken: spoken.join('; ') || 'Sin información',
     };
   }
-  compact(value: NumericRequirement, iv = false, explicit = false): string {
+  compact(value: NumericRequirement, iv = false, explicit = false, fullIvRanges = false): string {
     if (value.kind === 'unknown' || value.kind === 'any') return this.display(value);
     if (explicit && value.kind === 'exact' && value.recommended) return `${value.value} rec.`;
-    if (iv && value.kind === 'range') {
+    if (iv && value.kind === 'range' && fullIvRanges) {
+      if (value.min?.inclusive && value.max?.inclusive) {
+        return `${value.min.value}–${value.max.value}${value.optional ? ' *' : ''}${value.recommended ? ' (recomendado)' : ''}`;
+      }
+    } else if (iv && value.kind === 'range') {
       const min = value.min?.inclusive && value.min.value === 0 ? undefined : value.min;
       const max = value.max?.inclusive && value.max.value === 31 ? undefined : value.max;
       if (!min && !max) return !explicit && value.optional ? '- *' : '-';

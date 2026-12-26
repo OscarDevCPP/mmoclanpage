@@ -1,64 +1,85 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
-import { routes } from './app.routes';
-import { GUIDE_CATALOG, GUIDE_CATEGORIES } from './guide-catalog';
-import { NavidadGuide } from './navidad-guide';
 import { NAVIDAD_RAIDS } from './navidad-raids-data';
-import { RegionalRaidSelector } from './regional-raid-selector';
+import { RegionalRaidSelector, type RegionalRaid } from './regional-raid-selector';
 import { pokemonSprite } from './pokemon-icons';
 
-describe('Selector de raids históricas', () => {
-  it('presenta doce jefes, cinco regiones y permite seleccionar o cerrar sin depender de imágenes', async () => {
-    expect(NAVIDAD_RAIDS).toHaveLength(12);
-    expect(NAVIDAD_RAIDS.every(r => r.locations.length === 5 && !!pokemonSprite(r.name))).toBe(true);
-    for (const name of ['Sawsbuck', 'Togekiss']) {
-      const hoenn = NAVIDAD_RAIDS.find(r => r.name === name)!.locations.find(l => l.region === 'Hoenn')!;
-      expect(hoenn.hm).toContain('MO por confirmar');
-      expect(hoenn.hm).toContain('bici');
+async function setup(raids: readonly RegionalRaid[], intro?: string) {
+  const fixture = TestBed.createComponent(RegionalRaidSelector);
+  fixture.componentRef.setInput('raids', raids);
+  fixture.componentRef.setInput('intro', intro);
+  await fixture.whenStable();
+  return { fixture, root: fixture.nativeElement as HTMLElement };
+}
+
+const locationTexts = (root: HTMLElement) => [...root.querySelectorAll('.locations li')].map(li => li.textContent);
+
+describe('Selector regional de raids', () => {
+  it('renderiza los dos jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
+    const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
+    const { fixture, root } = await setup(NAVIDAD_RAIDS, intro);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.bosses button')];
+    expect(buttons.map(b => b.dataset['boss'])).toEqual(['Glaceon', 'Raichu']);
+    expect(root.querySelector('p > strong')?.textContent).toBe(intro);
+    for (const button of buttons) {
+      expect(button.textContent).toContain('Ver ubicaciones');
+      expect(button.querySelector('img')?.getAttribute('src')).toBe(pokemonSprite(button.dataset['boss']!));
     }
-    const fixture = TestBed.createComponent(RegionalRaidSelector);
-    fixture.componentRef.setInput('raids', NAVIDAD_RAIDS);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    document.body.appendChild(root);
-    const buttons = root.querySelectorAll<HTMLButtonElement>('button');
-    expect(buttons).toHaveLength(12);
-    expect(root.textContent).toContain('Referencia histórica: Navidad 2025');
+    const image = buttons[0].querySelector('img')!;
+    image.dispatchEvent(new Event('error'));
+    expect(image.hidden).toBe(true);
+    expect(image.nextElementSibling?.getAttribute('aria-hidden')).toBe('true');
     expect(buttons[0].textContent).toContain('Glaceon');
-    buttons[0].querySelector('img')?.dispatchEvent(new Event('error'));
+    expect(root.querySelector('.details')).toBeNull();
     buttons[0].focus();
-    buttons[0].click(); await fixture.whenStable();
+    expect(document.activeElement).toBe(buttons[0]);
+    buttons[0].click();
+    await fixture.whenStable();
     expect(root.querySelector('.bosses')).toBeNull();
-    expect(root.querySelector('.details')?.querySelectorAll('li')).toHaveLength(5);
-    expect(root.querySelector('.details')?.textContent).toContain('MO por confirmar');
     const rail = root.querySelectorAll<HTMLButtonElement>('.boss-rail button');
-    expect(rail).toHaveLength(12);
     expect(root.querySelector('.boss-rail')?.nextElementSibling?.classList.contains('details')).toBe(true);
     expect(rail[0].getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(rail[0]);
+    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Glaceon · 3 estrellas');
+    expect([...root.querySelector('.raid-card')!.children].map(el => el.tagName)).toEqual(['H4', 'H5', 'UL', 'H5', 'UL', 'P']);
+    expect(locationTexts(root)).toEqual(['Kanto: Isla 6 — Surf.', 'Johto: Ruta 45.', 'Hoenn: Ruta 116 — Corte.', 'Sinnoh: Ruta 210 — Treparrocas.', 'Teselia: Ruta 1 — Surf.']);
+    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al inicio: sus aliados protegen a Glaceon.');
+    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[0].advice);
     rail[1].focus();
-    rail[1].click(); await fixture.whenStable();
-    expect(root.querySelector('.details')?.textContent).toContain('Raichu');
+    rail[1].click();
+    await fixture.whenStable();
+    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
+    expect(locationTexts(root)).toEqual(['Kanto: Ruta 10.', 'Johto: Ruta 32.', 'Hoenn: Bosque Petalia.', 'Sinnoh: Forja Fuego — Surf.', 'Teselia: Ruta 2 — Corte.']);
+    expect(root.querySelector('.mechanics li')?.textContent).toBe('Al 100 % de PS: Raichu hace que sus aliados sean inmunes a los ataques. Concentra el daño en el jefe.');
+    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: ' + NAVIDAD_RAIDS[1].advice);
+    expect(rail[0].getAttribute('aria-pressed')).toBe('false');
     expect(rail[1].getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(rail[1]);
     expect(root.querySelector('.boss-rail button')).toBe(rail[0]);
-    root.querySelector<HTMLButtonElement>('.close')!.click(); await fixture.whenStable();
+    root.querySelector<HTMLButtonElement>('button[aria-label="Volver a la cuadrícula"]')!.click();
+    await fixture.whenStable();
     expect(root.querySelector('.details')).toBeNull();
     expect(document.activeElement?.getAttribute('data-boss')).toBe('Raichu');
-    (document.activeElement as HTMLButtonElement).click(); await fixture.whenStable();
-    expect(root.querySelector('.details')?.textContent).toContain('Raichu');
+    (document.activeElement as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Raichu');
   });
-  it('integra ruta, índice de tres secciones y catálogo PvE', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
-    const page = harness.routeNativeElement!;
-    expect(page.textContent).not.toContain('Selecciona un Pokémon de la raid para consultar dónde apareció');
-    expect(page.querySelector('h1')?.textContent).toContain(GUIDE_CATALOG.navidad.title);
-    expect([...page.querySelectorAll('.contents a')].map(a => a.textContent)).toEqual(GUIDE_CATALOG.navidad.contents.map(x => x.title));
-    for (const item of GUIDE_CATALOG.navidad.contents) expect(page.querySelector(`#${item.id}`)).toBeTruthy();
-    expect(GUIDE_CATEGORIES.find(c => c.name === 'PvE')?.guides).toContain(GUIDE_CATALOG.navidad);
+
+  it.each([undefined, []])('admite un encabezado externo y datos sin sprite, MO o mecánicas (%p)', async mechanics => {
+    const { fixture, root } = await setup([{
+      name: 'Jefe de prueba', stars: 4, advice: 'coordina con el grupo.', mechanics,
+      locations: [{ region: 'Región de prueba', place: 'Ruta de prueba' }],
+    }]);
+    expect(root.querySelector('.selector > p')).toBeNull();
+    const button = root.querySelector('button')!;
+    expect(button.textContent).toContain('Jefe de prueba');
+    expect(button.querySelector('img')).toBeNull();
+    expect(button.querySelector('svg')).toBeTruthy();
+    button.click();
+    await fixture.whenStable();
+    expect(locationTexts(root)).toEqual(['Región de prueba: Ruta de prueba.']);
+    expect(root.querySelector('.mechanics')).toBeNull();
+    expect([...root.querySelectorAll('h5')].map(h => h.textContent)).toEqual(['Ubicaciones']);
+    expect(root.querySelector('.advice')?.textContent).toBe('Consejo de combate: coordina con el grupo.');
   });
 });

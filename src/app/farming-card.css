@@ -1,0 +1,40 @@
+:host { display: block; }
+section { margin-block: 1.7em 2.25em; overflow-wrap: anywhere; }
+section[tabindex] { scroll-margin-top: 6rem; }
+h3 { margin-block: 0 .55em; font-family: var(--font-title); line-height: 1.25; }
+dl {
+  --rule: color-mix(in srgb, var(--muted) 35%, var(--surface));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16em, calc(50% - .5px))), 1fr));
+  gap: 1px;
+  margin: 0 0 1em;
+  padding: 1px;
+  background: var(--rule);
+  font-family: var(--font-body);
+}
+dl > div { min-inline-size: 0; padding: .55em .8em; background: var(--surface); }
+dt { color: var(--muted); font-weight: 700; }
+dd { margin: 0; }
+p, ol { margin: 0 0 .85em; }
+h4 { margin: 0 0 .3em; font: 700 1em/1.4 var(--font-body); }
+ol { padding-inline-start: 1.5em; }
+li + li { margin-block-start: .45em; }
+.verdict { border-block-start: 1px solid var(--muted); padding-block-start: .65em; }
+
+@supports (color: light-dark(#000, #fff)) {
+  [data-accent='carmine'] { --card-ink: light-dark(#8a2440, #efa5b6); }
+  [data-accent='gold'] { --card-ink: light-dark(#755014, #ecc477); }
+  [data-accent='pine'] { --card-ink: light-dark(#245441, #94ceae); }
+  [data-accent] h3 {
+    margin-block-end: 0;
+    padding: .5em .65em;
+    background: var(--card-ink);
+    color: var(--bg);
+  }
+  [data-accent] dl {
+    --rule: color-mix(in srgb, var(--card-ink) 53%, var(--surface));
+  }
+  [data-accent] dl > div { background: color-mix(in srgb, var(--card-ink) 17%, var(--surface)); }
+  [data-accent] dt { color: var(--text); }
+  [data-accent] .verdict { border-block-start: 2px solid var(--card-ink); }
+}

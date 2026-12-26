@@ -1,4 +1,6 @@
 import { RAID_INTRO, raidCatalogEntry } from './raid-catalog';
+import { chapteredGuide } from './guide-routing';
+import type { GuideCatalogEntry } from './guide-routing';
 
 /** Public guide destinations and the table of contents shared by both indexes. */
 export const GUIDE_CATALOG = {
@@ -90,6 +92,27 @@ export const GUIDE_CATALOG = {
       { id: 'ruta', title: 'Ruta por regiones' },
     ],
   },
+  speedrunKanto: chapteredGuide({
+    topicsId: 'speedrun-kanto-topics', title: 'Guía de Speedrun - Kanto', category: 'PvE',
+    path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto y las siete islas hasta entregar el Zafiro a Celio.',
+    chapters: [
+      { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
+      { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },
+      { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterThree) },
+      { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFour) },
+      { slug: 'siete-islas', title: 'Capítulo 5: El Rubí y las siete islas', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFive) },
+      { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterSix) },
+    ],
+  }),
+  speedrun: {
+    topicsId: 'speedrun-general-topics', title: 'Guía de Speedrun', category: 'PvE',
+    path: '/compendio/pve/speedrun/preparacion', subtitle: 'Prepara tu equipo para pasar la historia.',
+    loadComponent: () => import('./speedrun-guide').then(m => m.SpeedrunPreparation),
+    contents: [
+      { id: 'introduccion', title: 'Introducción' },
+      { id: 'preparacion', title: 'Preparación' },
+    ],
+  },
   pve: {
     topicsId: 'pve-pillars-topics', loadComponent: () => import('./pve-pilares').then(m => m.PvePilares),
     title: 'LOS SEIS PILARES, FARMEO DE GYMS (AVANZADO)', category: 'PvE', path: '/compendio/pve/seis-pilares',
@@ -104,11 +127,18 @@ export const GUIDE_CATALOG = {
   navidad: {
     topicsId: 'navidad-2026-topics', loadComponent: () => import('./navidad-guide').then(m => m.NavidadGuide),
     title: 'Evento de Navidad 2026', category: 'PvE', path: '/compendio/pve/navidad-2026',
-    subtitle: 'Prepárate para el evento con los antecedentes de 2023 a 2025.',
+    subtitle: 'Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.',
     contents: [
-      { id: 'que-es', title: 'Qué es el evento de Navidad' },
-      { id: 'como-jugar', title: 'Cómo jugar el evento' },
-      { id: 'raids', title: 'Raids de Navidad' },
+      { id: 'que-es', title: 'Qué es el evento de Navidad', inPage: { title: 'El evento y hasta cuándo dura' } },
+      { id: 'como-jugar', title: 'Farmeos recomendados', inPage: { children: [
+        { id: 'randoms', title: 'Cajas de Navidad en Xmas Randoms' },
+        { id: 'regalos', title: 'Regalos de Navidad y de Santa' },
+        { id: 'swarms', title: 'Enjambres navideños' },
+      ] } },
+      { id: 'raids', title: 'Raids de esta temporada', inPage: { groupOnly: true, children: [
+        { id: 'jefes', title: 'Jefes disponibles' },
+      ] } },
+      { id: 'shiny', title: 'Actividad Extra - Bono shiny' },
     ],
   },
   raidIntro: RAID_INTRO,
@@ -120,7 +150,7 @@ export const GUIDE_CATALOG = {
   virizion: raidCatalogEntry('virizion'),
 } as const;
 
-export const GUIDES = Object.values(GUIDE_CATALOG);
+export const GUIDES: readonly GuideCatalogEntry[] = Object.values(GUIDE_CATALOG);
 export const GUIDE_CATEGORIES = [...new Set(GUIDES.map(guide => guide.category))].map(category => ({
   id: category.toLowerCase(), name: category, guides: GUIDES.filter(guide => guide.category === category),
 }));

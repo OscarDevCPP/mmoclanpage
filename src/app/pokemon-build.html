@@ -1,5 +1,5 @@
 @if (collapsible()) {
-  <details class="build build-disclosure">
+  <details class="build build-disclosure" [class.build--narrow-stack]="stackWhenNarrow()">
     <summary>
       <span class="build-portrait">
         <ng-container *ngTemplateOutlet="portrait" />
@@ -14,28 +14,28 @@
           </span>
         }
       </span>
-      <span class="build-name heading heading--build">{{ build().name }}</span>
+      <span class="build-name heading heading--build">{{ build().name }}@if (build().role; as role) { <small class="build-role"> · {{ role }}</small> }</span>
       <span class="chevron" aria-hidden="true"></span>
       <span class="build-preview">
-        <span class="preview-field">
-          <span class="visually-hidden">IV: {{ preview().iv.spoken }}.</span>
-          <span aria-hidden="true"><b>IV:</b> {{ preview().iv.text }}</span>
-        </span>
-        <span class="preview-field">
-          <span class="visually-hidden">EV: {{ preview().ev.spoken }}.</span>
-          <span aria-hidden="true"><b>EV:</b> {{ preview().ev.text }}</span>
-        </span>
-        <span class="preview-field">
-          <span class="visually-hidden">Naturaleza: {{ natureAccessible(build().nature) }}.</span>
-          <span aria-hidden="true"><b>Nat.:</b>{{ ' ' }}<ng-container *ngTemplateOutlet="nature" /></span>
-        </span>
+          <span class="preview-field">
+            <span class="visually-hidden">IV: {{ preview().iv.spoken }}.</span>
+            <span aria-hidden="true"><b>IV:</b> {{ preview().iv.text }}</span>
+          </span>
+          <span class="preview-field">
+            <span class="visually-hidden">EV: {{ preview().ev.spoken }}.</span>
+            <span aria-hidden="true"><b>EV:</b> {{ preview().ev.text }}</span>
+          </span>
+          @if (showNature()) { <span class="preview-field">
+            <span class="visually-hidden">Naturaleza: {{ natureAccessible(build().nature) }}.</span>
+            <span aria-hidden="true"><b>Nat.:</b>{{ ' ' }}<ng-container *ngTemplateOutlet="nature" /></span>
+          </span> }
       </span>
     </summary>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </details>
 } @else {
   <article class="build">
-    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name heading heading--build">{{ build().name }}</h3></header>
+    <header><ng-container *ngTemplateOutlet="portrait" /><h3 class="build-name heading heading--build">{{ build().name }}@if (build().role; as role) { <small class="build-role"> · {{ role }}</small> }</h3></header>
     <div class="build-body"><ng-container *ngTemplateOutlet="requirements" /></div>
   </article>
 }
@@ -59,18 +59,20 @@
 </ng-template>
 
 <ng-template #requirements>
-  <dl class="loadout">
-    <div class="held-item">
-      <dt>Objeto</dt>
-      <dd [attr.aria-label]="accessible(build().item)">
-        <ng-container *ngTemplateOutlet="itemSprite" />
-        {{ display(build().item) }}
-      </dd>
-    </div>
-    <div><dt>Naturaleza</dt><dd [attr.aria-label]="natureAccessible(build().nature)"><ng-container *ngTemplateOutlet="nature" /></dd></div>
-    <div><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd></div>
-  </dl>
-  <div class="build-specs">
+  @if (showItem() || showNature() || showAbility()) {
+    <dl class="loadout">
+      @if (showItem()) { <div class="held-item">
+        <dt>Objeto</dt>
+        <dd [attr.aria-label]="accessible(build().item)">
+          <ng-container *ngTemplateOutlet="itemSprite" />
+          {{ display(build().item) }}
+        </dd>
+      </div> }
+      @if (showNature()) { <div><dt>Naturaleza</dt><dd [attr.aria-label]="natureAccessible(build().nature)"><ng-container *ngTemplateOutlet="nature" /></dd></div> }
+      @if (showAbility()) { <div><dt>Habilidad</dt><dd [attr.aria-label]="accessible(build().ability)">{{ display(build().ability) }}</dd></div> }
+    </dl>
+  }
+  <div class="build-specs" [class.build-specs--without-stats]="!showIv() && !showEv()">
     <dl class="moves">
       <dt>Movimientos</dt>
       <dd><ul>
@@ -78,19 +80,25 @@
         @empty { <li aria-label="Sin información">-</li> }
       </ul></dd>
     </dl>
-    <table>
+    @if (!hasIv() || !hasEv()) {
+      <p class="stats-missing">
+        @if (!hasIv()) { <span aria-label="IV: Sin información">IV: <span aria-hidden="true">—</span></span> }
+        @if (!hasEv()) { <span aria-label="EV: Sin información">EV: <span aria-hidden="true">—</span></span> }
+      </p>
+    }
+    @if (showIv() || showEv()) { <table>
       <caption class="visually-hidden">Valores por estadística</caption>
       <thead><tr><th scope="col">Estadística</th><th scope="col">IV</th><th scope="col">EV</th></tr></thead>
       <tbody>
         @for (stat of stats; track stat) {
           <tr>
             <th scope="row"><span [attr.aria-label]="stat">{{ statLabels[stat] }}</span></th>
-            <td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements) }}</td>
+            <td [attr.aria-label]="accessible(build().iv[stat])">{{ compact(build().iv[stat], true, build().explicitRequirements, build().fullIvRanges) }}</td>
             <td [attr.aria-label]="accessible(build().ev[stat])">{{ compact(build().ev[stat], false, build().explicitRequirements) }}</td>
           </tr>
         }
       </tbody>
-    </table>
+    </table> }
   </div>
   @if (build().note?.trim()) {
     @if (build().explicitRequirements) { <p class="build-note">{{ build().note }}</p> }

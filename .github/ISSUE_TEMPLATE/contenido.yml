@@ -1,0 +1,24 @@
+name: Corrección o sugerencia de contenido
+description: Proponer una mejora o informar de un error en el contenido.
+body:
+  - type: markdown
+    attributes:
+      value: Busca issues existentes antes de enviar tu propuesta. No incluyas datos sensibles.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página o tema
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Problema o sugerencia
+      description: Explica qué debería cambiar y por qué.
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Fuentes, evidencia o dudas
+      description: Comparte referencias disponibles y distingue lo que aún no sabes.

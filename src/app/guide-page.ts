@@ -6,10 +6,13 @@ import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, sign
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BreedingSimulator } from './breeding-simulator';
 import { RegionalRaidSelector } from './regional-raid-selector';
+import { FarmingCard } from './farming-card';
+import { GuideInlineRuns } from './guide-inline-runs';
 import { RaidTurns } from './raid-turns';
 import { PokemonBuildCard } from './pokemon-build';
 import type { GuideDefinition, GuideHeadingRole, GuideNoteTone, HeadingAdornment } from './guide-content';
 import type { InlineRun } from './guide-content';
+import type { ChapterNavigation } from './guide-routing';
 
 export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, height: number, headerBottom: number) {
   const gap = 8;
@@ -24,7 +27,7 @@ export function popupPosition(anchor: DOMRect, popup: DOMRect, width: number, he
 
 @Component({
   selector: 'app-guide-page',
-  imports: [GuideSources, WinterImage, NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns, RegionalRaidSelector],
+  imports: [GuideSources, WinterImage, NgTemplateOutlet, RouterLink, PokemonBuildCard, BreedingSimulator, RaidTurns, RegionalRaidSelector, FarmingCard, GuideInlineRuns],
   host: { '(document:click)': 'outside($event)', '(document:focusin)': 'focusChanged($event)', '(document:keydown.escape)': 'escape()', '(window:scroll)': 'reposition()', '(window:resize)': 'reposition()' },
   templateUrl: './guide-page.html',
   styleUrl: './guide-page.css',
@@ -38,6 +41,9 @@ export class GuidePage {
     return adornment ? `heading--${role} ${adornment}` : `heading--${role}`;
   }
   readonly guide = input.required<GuideDefinition>();
+  readonly chapterContents = input<readonly GuideDefinition[]>([]);
+  protected readonly chapterPresentation = inject(ActivatedRoute).snapshot.data['chapterPresentation'] as { readonly guideTitle: string; readonly title: string; readonly index: number } | undefined;
+  protected readonly chapterNavigation = inject(ActivatedRoute).snapshot.data['chapterNavigation'] as ChapterNavigation | undefined;
   readonly openTerm = signal<string | null>(null);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
@@ -110,7 +116,7 @@ export class GuidePage {
     afterNextRender(() => {
       if (!initialFragment || destroyRef.destroyed || route.snapshot.fragment !== initialFragment) return;
       const target = document.getElementById(initialFragment);
-      if (target?.matches('section, .anchor-alias') && this.hostElement.contains(target)) {
+      if (target && this.hostElement.contains(target)) {
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     });

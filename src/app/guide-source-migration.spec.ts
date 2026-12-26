@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 
@@ -9,7 +9,6 @@ const expected: readonly [string, number | null][] = [
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
-  ['/compendio/pve/navidad-2026', null],
   ['/compendio/pvp/pokemmo-showdown', 8],
   ['/compendio/pvp/construccion-de-equipos', 11],
   ['/compendio/pve/incursiones-legendarias', 5],
@@ -46,14 +45,6 @@ describe('Migración de fuentes del Compendio', () => {
           'https://mmobreeder.com/es/items/everstone',
         ]));
       }
-      if (path === '/compendio/pve/navidad-2026') {
-        const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
-        expect(entries.every(entry => entry.textContent?.includes(' — '))).toBe(true);
-        expect(footer.textContent).toContain('Actividades y novedades de la edición de 2025');
-        expect(footer.textContent).toContain('Ubicaciones y MO de las raids de 2025');
-        expect(footer.textContent).toContain('Movimientos y habilidades para las fichas');
-        expect(footer.textContent).toContain('no confirma las reglas de Navidad 2026');
-      }
       expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);
       {
         const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
@@ -70,6 +61,103 @@ describe('Migración de fuentes del Compendio', () => {
       }
     }
   }, 20000);
+
+  it('agrupa las fuentes de Navidad 2026 por sitio sin perder enlaces, créditos ni aportes', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create('/compendio/pve/navidad-2026');
+    await harness.fixture.whenStable();
+    const page = harness.routeNativeElement!;
+    expect(page.querySelectorAll('#fuentes')).toHaveLength(1);
+    const footer = page.querySelector('footer#fuentes')!;
+    expect(footer.querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
+    expect(footer.querySelectorAll('app-guide-sources')).toHaveLength(1);
+    const entries = [...footer.querySelectorAll('app-guide-sources ul > li')];
+    expect(entries.map(entry => entry.querySelectorAll('a').length)).toEqual([9, 1, 4, 2, 1, 2]);
+    expect(entries.map(entry => entry.textContent?.trim())).toEqual([
+      'Foro de PokeMMO. Changelog: Xmas 2026, parte 1 (Kyu): vigencia, actividades, recompensas y bonus; [Xmas 2026] The Ultimate Christmas Event Guide (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; The Complete Lost Present Hunt Guide (Xanarchy): punto de entrega en Kanto; Christmas Raid Strategy Guide (karlozOB): propuestas comunitarias de combate; PokeMMO Shiny Hunting Guide (2026) (Sethsen): búsqueda por hordas con Dulce Aroma; Swift Swimming Through the Competition: icono de PvP y acceso a Matchmaking Signup en el cliente; Guía general de alfas: uso de Anegar y Espora y nombre de la habilidad Experto en español; Pouf’s Smeargles Services: movimientos de Smeargle para capturar; [Xmas 2025] Articuno Raid Guide (CALLMESENSEIX): ejemplo histórico de Darmanitan.',
+      'Soporte de PokeMMO. Shiny Rate: compatibilidad del Amuleto Variocolor y el Estado de Donador.',
+      'PikaMMO. Shiny Charm (+10 %) y Donator Status Ticket: bonos individuales, duración del amuleto y compra en la Tienda de Regalos; Dragonite: compatibilidad con las cuatro MO del ejemplo; Dive Ocarina: ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.',
+      'MMOBreeder. Smeargle: habilidad Experto; Pokédex de PokeMMO: movimientos y habilidades para consultar las fichas de referencia.',
+      'caav. 2024 XMas Raid Info: ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.',
+      'PaludaGameplays · YouTube. Glaceon, incursión 1/12 y Raichu, incursión 2/12: combates de la edición 2026, publicados el 25 de diciembre.',
+    ]);
+    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026.');
+    const links = entries.flatMap(entry => [...entry.querySelectorAll('a')]);
+    expect(links.map(a => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Changelog: Xmas 2026, parte 1', 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/'],
+      ['[Xmas 2026] The Ultimate Christmas Event Guide', 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/'],
+      ['The Complete Lost Present Hunt Guide', 'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/'],
+      ['Christmas Raid Strategy Guide', 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/'],
+      ['PokeMMO Shiny Hunting Guide (2026)', 'https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/'],
+      ['Swift Swimming Through the Competition', 'https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/'],
+      ['Guía general de alfas', 'https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/'],
+      ['Pouf’s Smeargles Services', 'https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/'],
+      ['[Xmas 2025] Articuno Raid Guide', 'https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/'],
+      ['Shiny Rate', 'https://support.pokemmo.com/knowledgebase/article/shiny-rate'],
+      ['Shiny Charm (+10 %)', 'https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10'],
+      ['Donator Status Ticket', 'https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days'],
+      ['Dragonite', 'https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite'],
+      ['Dive Ocarina', 'https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina'],
+      ['Smeargle', 'https://mmobreeder.com/pokemon/smeargle'],
+      ['Pokédex de PokeMMO', 'https://mmobreeder.com/pokedex'],
+      ['2024 XMas Raid Info', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'],
+      ['Glaceon, incursión 1/12', 'https://www.youtube.com/watch?v=3YH3pFkk0mY'],
+      ['Raichu, incursión 2/12', 'https://www.youtube.com/watch?v=H4XRNAbXJ5Q'],
+    ]);
+    for (const link of links) {
+      expect(link.textContent?.trim()).toBeTruthy();
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('se abre en una nueva pestaña');
+      expect(link.querySelector('.source-contribution')).toBeNull();
+    }
+  });
+
+  it('presenta una única sección de fuentes al final de cada guía Speedrun', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    for (const paths of [
+      ['/compendio/pve/speedrun/preparacion'],
+      ['/compendio/pve/speedrun-kanto', '/compendio/pve/speedrun-kanto/lavanda-azulona', '/compendio/pve/speedrun-kanto/fucsia-azafran', '/compendio/pve/speedrun-kanto/canela-liga', '/compendio/pve/speedrun-kanto/siete-islas', '/compendio/pve/speedrun-kanto/zafiro-team-rocket'],
+    ]) {
+      for (const [index, path] of paths.entries()) {
+        await harness.navigateByUrl(path + (index === paths.length - 1 ? '#fuentes' : ''));
+        const page = harness.routeNativeElement!;
+        const footers = page.querySelectorAll('footer#fuentes');
+        expect(footers).toHaveLength(index === paths.length - 1 ? 1 : 0);
+        if (footers.length) {
+          expect(footers[0].querySelectorAll('h2')).toHaveLength(1);
+          expect(footers[0].querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
+          const links = Array.from(footers[0].querySelectorAll('li > a')).map(a => a.getAttribute('href'));
+          expect(links.length).toBeGreaterThan(0);
+          expect(new Set(links).size).toBe(links.length);
+          expect(TestBed.inject(Router).url).toBe(path + '#fuentes');
+        }
+      }
+    }
+  }, 20000);
+
+  it('agrupa las 17 referencias de Kanto en 12 sitios sin perder destinos', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/compendio/pve/speedrun-kanto/zafiro-team-rocket#fuentes');
+    const footer = harness.routeNativeElement!.querySelector('footer#fuentes')!;
+    expect(footer.querySelectorAll('h2')).toHaveLength(1);
+    expect(footer.querySelectorAll('h3, ul ul')).toHaveLength(0);
+    const entries = Array.from(footer.querySelectorAll('ul > li'));
+    expect(entries).toHaveLength(12);
+    const links = Array.from(footer.querySelectorAll('li a'));
+    expect(links).toHaveLength(17);
+    expect(new Set(links.map(a => a.getAttribute('href'))).size).toBe(17);
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('se abre en una nueva pestaña');
+    }
+    expect(entries.find(e => e.textContent?.includes('Foro oficial'))?.querySelectorAll('a')).toHaveLength(3);
+    expect(entries.find(e => e.textContent?.includes('Guide Strats'))?.querySelectorAll('a')).toHaveLength(4);
+    for (const credit of ['Biel', 'DoctorPBC', 'ReOcelot', 'Jaromaru', 'Lord RM', 'MightyBoxer']) expect(footer.textContent).toContain(credit);
+  });
 
   it('conserva las excepciones de Fundamentos y Diccionario', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });

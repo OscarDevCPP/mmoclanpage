@@ -1,216 +1,259 @@
+import { ViewportScroller } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { NavigationEnd, provideRouter, Router, Scroll } from '@angular/router';
+import type { Subject } from 'rxjs';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { App } from './app';
 import { routes } from './app.routes';
-import { GUIDE_CATALOG } from './guide-catalog';
+import { GUIDE_CATALOG, GUIDE_CATEGORIES } from './guide-catalog';
+import type { InlineRun } from './guide-content';
 import { NavidadGuide } from './navidad-guide';
-import { NAVIDAD_SECTIONS } from './navidad-guide-data';
+import { NAVIDAD_GLOSSARY, NAVIDAD_SECTIONS } from './navidad-guide-data';
 
-describe('Consejos de preparación de Navidad', () => {
-  it('renderiza preparación, recomendaciones e interacciones', async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl(GUIDE_CATALOG.navidad.path, NavidadGuide);
-    const page = harness.routeNativeElement!;
-    expect(GUIDE_CATALOG.navidad.title).toBe('Evento de Navidad 2026');
-    expect(GUIDE_CATALOG.navidad.path).toBe('/compendio/pve/navidad-2026');
-    expect(page.querySelector('h1')?.textContent).toContain('Evento de Navidad 2026');
+const path = '/compendio/pve/navidad-2026';
+const plain = (runs: readonly InlineRun[]) => runs.map(run => run.text).join('');
+
+async function openGuide() {
+  TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  const harness = await RouterTestingHarness.create(path);
+  await harness.fixture.whenStable();
+  return { page: harness.routeNativeElement!, harness };
+}
+
+describe('Evento de Navidad 2026', () => {
+  it('conserva la ruta, la entrada en PvE y los fragmentos de la guía y de las notas anteriores', async () => {
+    const { page } = await openGuide();
+    expect(GUIDE_CATALOG.navidad.path).toBe(path);
+    expect(GUIDE_CATEGORIES.find(c => c.name === 'PvE')?.guides).toContain(GUIDE_CATALOG.navidad);
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Evento de Navidad 2026');
+    expect(page.querySelector('article > header > p')?.textContent).toBe('Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.');
+    for (const id of ['que-es', 'como-jugar', 'raids', 'shiny', 'fuentes', 'randoms', 'regalos', 'swarms', 'primer-paso', 'primer-paso-titulo', 'bonus', 'bonus-titulo', 'recomendacion-eo', 'recomendacion-eo-titulo']) {
+      expect(page.querySelectorAll(`#${id}`)).toHaveLength(1);
+    }
+    expect(page.querySelector('#regalos ol > li:first-child')?.id).toBe('primer-paso');
+    expect(page.querySelector('#primer-paso > #primer-paso-titulo')).toBeTruthy();
+    expect(page.querySelector('#shiny #bonus > p:first-of-type')?.textContent).toContain('Holiday Magic aumenta un 15 %');
+    expect(page.querySelector('#bonus > #bonus-titulo')).toBeTruthy();
+    expect(page.querySelector('#recomendacion-eo > #recomendacion-eo-titulo + h3')?.textContent).toBe('Reglas de entrada');
+    const ids = [...page.querySelectorAll('[id]')].map(element => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(page.querySelector('#starmie')).toBeNull();
+  });
+
+  it('indexa los tres farmeos, el selector de jefes y solo la sección principal del bono shiny', async () => {
+    const { page } = await openGuide();
+    const toc = page.querySelector('nav[aria-label="Contenido de esta guía"]')!;
+    expect(toc.querySelector('details, [hidden]')).toBeNull();
+    const groups = [...toc.querySelectorAll(':scope > ol > li')];
+    expect(groups.map(group => [
+      group.querySelector(':scope > :is(a, span)')?.textContent,
+      [...group.querySelectorAll(':scope > ol a')].map(link => link.textContent),
+    ])).toEqual([
+      ['El evento y hasta cuándo dura', []],
+      ['Farmeos recomendados', ['Cajas de Navidad en Xmas Randoms', 'Regalos de Navidad y de Santa', 'Enjambres navideños']],
+      ['Raids de esta temporada', ['Jefes disponibles']],
+      ['Actividad Extra - Bono shiny', []],
+    ]);
+    expect(groups[2].querySelector(':scope > a')).toBeNull();
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    expect(links.map(link => link.getAttribute('href'))).toEqual(
+      ['que-es', 'como-jugar', 'randoms', 'regalos', 'swarms', 'jefes', 'shiny'].map(id => `${path}#${id}`),
+    );
+    for (const link of links) {
+      const targets = page.querySelectorAll(link.hash);
+      expect(targets).toHaveLength(1);
+      expect(targets[0].getAttribute('tabindex')).toBe('-1');
+    }
+    expect(page.querySelector('#jefes')?.nextElementSibling?.matches('app-regional-raid-selector')).toBe(true);
+  });
+
+  it.each(['jefes', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
+    const scroll = vi.fn();
+    const original = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scroll;
+    try {
+      TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(`${path}#${id}`, NavidadGuide);
+      await harness.fixture.whenStable();
+      const target = harness.routeNativeElement!.querySelector(`#${id}`);
+      expect(scroll).toHaveBeenCalledWith({ block: 'start', behavior: 'instant' });
+      expect(scroll.mock.contexts).toContain(target);
+      expect(document.activeElement).not.toBe(target);
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original;
+    }
+  });
+
+  it('muestra todo el contenido de las fichas en orden y deja los pasos a la vista', async () => {
+    const { page } = await openGuide();
     const play = page.querySelector('#como-jugar')!;
-    const headings = [...play.querySelectorAll('h3')];
-    expect(headings.map(h => h.textContent?.trim())).toEqual(['Regalos perdidos', 'Swarms o enjambres', 'Búsqueda de Starmie', 'Xmas Randoms: antecedente de PvP']);
-    const lists = [...play.querySelectorAll('ul')];
-    expect(lists).toHaveLength(4);
-    for (const list of lists) {
-      const items = list.querySelectorAll('li');
-      expect(items).toHaveLength(3);
-      for (const [index, label] of ['En qué consiste', 'Qué necesitas', 'Qué puedes conseguir'].entries()) {
-        expect(items[index].textContent).toContain(label);
-      }
-    }
-    expect(play.querySelector('#primer-paso[data-tone="recommendation"]')).toBeTruthy();
-    expect(play.querySelector('#bonus[data-tone="info"]')).toBeTruthy();
-    for (const id of ['swarm', 'link', 'eo', 'lost-present']) {
-      expect(page.querySelectorAll(`button[data-term="${id}"]`)).toHaveLength(1);
-    }
-    expect(GUIDE_CATALOG.navidad.contents).toHaveLength(3);
-    const raidBlocks = NAVIDAD_SECTIONS.find(section => section.id === 'raids')!.blocks;
-    const entryIndex = raidBlocks.findIndex(block => block.id === 'reglas-entrada');
-    expect(raidBlocks[entryIndex]).toMatchObject({ kind: 'heading', level: 3 });
-    expect(raidBlocks[entryIndex + 1]).toMatchObject({ kind: 'list', ordered: false, items: [{}, {}, {}] });
-    expect(entryIndex).toBeGreaterThan(raidBlocks.findIndex(block => block.id === 'link'));
-    expect(entryIndex).toBeLessThan(raidBlocks.findIndex(block => block.id === 'eo'));
-    const entryHeading = [...page.querySelectorAll('#raids h3')].find(h => h.textContent?.includes('Reglas de entrada'))!;
-    const entryList = entryHeading.nextElementSibling!;
-    expect(entryList.tagName).toBe('UL');
-    expect(entryList.querySelectorAll('li')).toHaveLength(3);
-    expect(entryList.textContent).not.toMatch(/\b95\b|Jirachi/);
-    expect(entryHeading.closest('details')).toBeNull();
-    const lostPresent = page.querySelector<HTMLButtonElement>('button[data-term="lost-present"]')!;
-    expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
-    lostPresent.click();
-    harness.detectChanges();
-    expect(lostPresent.getAttribute('aria-expanded')).toBe('true');
-    expect(page.querySelector('#definition-lost-present')?.textContent?.trim()).toBeTruthy();
-    lostPresent.click();
-    harness.detectChanges();
-    expect(lostPresent.getAttribute('aria-expanded')).toBe('false');
-    const cards = [...page.querySelectorAll<HTMLDetailsElement>('#raids .build-disclosure')].slice(0, 10);
-    expect(cards).toHaveLength(10);
-    const group = page.querySelector<HTMLDetailsElement>('#raids .route-disclosure')!;
-    expect(group.open).toBe(false);
-    expect(group.querySelector('summary')?.textContent).toContain('Atacantes');
-    expect(group.querySelector('.pillar-cards-list')).toBeTruthy();
-    expect(group.querySelector('.build-grid')).toBeNull();
-    const supports = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')][1];
-    expect(supports.open).toBe(false);
-    expect(supports.querySelectorAll('.build-disclosure')).toHaveLength(5);
-    expect(page.querySelector('#recomendacion-eo[data-tone="recommendation"]')).toBeTruthy();
-    group.open = true;
-    expect(supports.open).toBe(false);
-    supports.open = true;
-    expect(group.open).toBe(true);
-    for (const name of ['Whimsicott', 'Sableye', 'Murkrow']) expect(supports.textContent).toContain(name);
-    expect(supports.textContent).toContain('Trapicheo');
-    expect(supports.textContent).toContain('habilidad oculta');
-    for (const [card, name, nature, damage] of [[cards[0], 'Volcarona', 'Modesta', 'Ataque Especial'], [cards[1], 'Chandelure', 'Modesta', 'Ataque Especial'], [cards[2], 'Lucario', 'Firme', 'Ataque']] as const) {
-      expect(card.querySelector('summary')?.textContent).toContain(name);
-      expect(card.querySelector('summary')?.textContent).toContain(nature);
-      expect(card.querySelector('summary')?.textContent).toContain('2×31');
-      card.open = true;
-      expect(card.textContent).toContain('31 rec.');
-      expect(card.querySelector(`[aria-label="${damage}"]`)).toBeTruthy();
-      expect(card.textContent).toContain('recomendado');
-    }
-    for (const [index, name] of [[3, 'Blaziken'], [5, 'Gallade'], [9, 'Medicham']] as const) {
-      const card = cards[index];
-      expect(card.querySelector('summary')?.textContent).toContain(name);
-      expect(card.querySelector('summary')?.textContent).toContain('2×31');
-      card.open = true;
-      const ivs = NAVIDAD_SECTIONS.flatMap(section => section.blocks).find(block => block.id === 'crianza');
-      expect(ivs?.kind).toBe('disclosure');
-      if (ivs?.kind !== 'disclosure') throw new Error('Fichas no encontradas');
-      const builds = ivs.blocks.find(block => block.kind === 'builds');
-      if (builds?.kind !== 'builds') throw new Error('Fichas no encontradas');
-      const build = builds.builds.find(entry => entry.name === name)!;
-      expect(build.iv.Ataque).toEqual({ kind: 'exact', value: 31, recommended: true });
-      expect(build.iv.Velocidad).toEqual({ kind: 'exact', value: 31, recommended: true });
-      expect(build.iv['Ataque Especial']).toEqual({ kind: 'unknown' });
-    }
-    const disclosure = NAVIDAD_SECTIONS.flatMap(section => section.blocks).find(block => block.id === 'crianza');
-    if (disclosure?.kind !== 'disclosure') throw new Error('Fichas no encontradas');
-    const builds = disclosure.blocks.find(block => block.kind === 'builds');
-    if (builds?.kind !== 'builds') throw new Error('Fichas no encontradas');
-    expect(builds.builds).toHaveLength(16);
-    for (const build of builds.builds.slice(0, 10)) {
-      const damage = ['Volcarona', 'Chandelure', 'Vanilluxe'].includes(build.name) ? 'Ataque Especial' : 'Ataque';
-      for (const stat of Object.keys(build.ev) as (keyof typeof build.ev)[]) {
-        const recommended = stat === damage || stat === 'Velocidad';
-        expect(build.ev[stat]).toEqual(recommended ? { kind: 'exact', value: 252, recommended: true } : { kind: 'unknown' });
-        if (recommended) expect(build.iv[stat]).toEqual({ kind: 'exact', value: 31, recommended: true });
-      }
-    }
-    for (const [name, damage, ability, moves] of [
-      ['Typhlosion', 'Ataque Especial', 'Mar Llamas', ['Estallido', 'Lanzallamas', 'Onda Certera']],
-      ['Charizard', 'Ataque Especial', 'Mar Llamas', ['Lanzallamas', 'Anillo Ígneo', 'Onda Certera']],
-      ['Tyranitar', 'Ataque', 'Chorro Arena', ['Buena Baza', 'Triturar', 'Roca Afilada']],
-      ['Garchomp', 'Ataque', 'Velo Arena', ['Terremoto', 'Triturar']],
-      ['Rampardos', 'Ataque', 'Rompemoldes', ['Terremoto', 'Testarazo']],
-      ['Archeops', 'Ataque', 'Flaqueza', ['Testarazo']],
-    ] as const) {
-      const entry = builds.builds.find(b => b.name === name)!;
-      expect(entry.iv[damage]).toMatchObject({ kind: 'exact', value: 31 });
-      expect(entry.iv.Velocidad).toMatchObject({ kind: 'exact', value: 31 });
-      expect(entry.ev[damage]).toMatchObject({ kind: 'exact', value: 252 });
-      expect(entry.ev.Velocidad).toMatchObject({ kind: 'exact', value: 252 });
-      expect(entry.nature).toMatchObject({ value: damage === 'Ataque' ? 'Firme' : 'Modesta' });
-      expect(entry.ability).toMatchObject({ value: ability });
-      expect(entry.moves.map(m => m.kind === 'exact' ? m.value : '')).toEqual(moves);
-    }
-    const supportBlock = NAVIDAD_SECTIONS.flatMap(s => s.blocks).find(b => b.id === 'apoyos');
-    if (supportBlock?.kind !== 'disclosure') throw new Error('Apoyos no encontrados');
-    const supportBuilds = supportBlock.blocks.find(b => b.kind === 'builds');
-    if (supportBuilds?.kind !== 'builds') throw new Error('Fichas no encontradas');
-    const bronzong = supportBuilds.builds.find(b => b.name === 'Bronzong')!;
-    expect(bronzong.iv.Velocidad).toEqual({ kind: 'unknown' });
-    for (const stat of ['PS', 'Defensa', 'Defensa Especial'] as const) expect(bronzong.iv[stat]).toMatchObject({ value: 31 });
-    expect(bronzong.ev.PS).toMatchObject({ value: 252 });
-    expect(bronzong.ev.Defensa).toMatchObject({ value: 126 });
-    expect(bronzong.ev['Defensa Especial']).toMatchObject({ value: 126 });
-    const smeargle = supportBuilds.builds.find(b => b.name === 'Smeargle')!;
-    expect(smeargle.nature).toEqual({ kind: 'allowed', values: ['Miedosa', 'Alegre', 'Activa', 'Ingenua'] });
-    expect(smeargle.item).toMatchObject({ value: 'Pañuelo Elegido' });
-    expect(smeargle.moves).toEqual([
-      { kind: 'exact', value: 'Anticura', optional: true },
-      { kind: 'exact', value: 'Dulce Aroma', optional: true },
+    const cards = [...play.querySelectorAll('section[aria-labelledby]')];
+    expect(cards.map(card => card.id)).toEqual(['randoms', 'regalos', 'swarms']);
+    expect(cards.map(card => card.querySelector('h3')?.textContent)).toEqual([
+      'Cajas misteriosas de Navidad · Xmas Randoms', 'Regalos de Navidad y regalos de Santa', 'Enjambres navideños · Holiday Swarms',
     ]);
-    const expectedMoves: Record<string, string[]> = {
-      Volcarona: ['Lanzallamas (Fuego)', 'Zumbido (Bicho)'],
-      Chandelure: ['Lanzallamas (Fuego)', 'Bola Sombra (Fantasma)', 'Infortunio (Fantasma)'],
-      Lucario: ['A Bocajarro (Lucha)'],
-      Blaziken: ['Envite Ígneo (Fuego)', 'A Bocajarro (Lucha)'],
-      Darmanitan: ['Envite Ígneo (Fuego)', 'Fuerza Bruta (Lucha)'],
-      Gallade: ['Psicocorte (Psíquico)', 'A Bocajarro (Lucha)'],
-      Vanilluxe: ['Rayo Hielo (Hielo)', 'Ventisca (Hielo)'],
-      Cloyster: ['Concha Filo (Agua)', 'Carámbano (Hielo)'],
-      Krookodile: ['Triturar (Siniestro)', 'Buena Baza (Siniestro)', 'Terremoto (Tierra)'],
-      Medicham: ['Psicocorte (Psíquico)', 'Patada Salto Alta (Lucha)'],
-    };
-    const abilities: Record<string, string> = { Volcarona: 'Cuerpo Llama', Chandelure: 'Absorbe Fuego', Lucario: 'Foco Interno', Blaziken: 'Mar Llamas', Darmanitan: 'Potencia Bruta', Gallade: 'Cortante', Vanilluxe: 'Nevada', Cloyster: 'Encadenado', Krookodile: 'Intimidación', Medicham: 'Energía Pura' };
-    for (const build of builds.builds.slice(0, 10)) expect(build.ability).toEqual({ kind: 'exact', value: abilities[build.name], recommended: true });
-    expect(cards[2].textContent).not.toContain('Puño Meteoro');
-    expect(cards[9].textContent).not.toContain('Cabezazo Zen');
-    expect(builds.builds.find(build => build.name === 'Vanilluxe')?.nature).toMatchObject({ value: 'Miedosa' });
-    for (const [name, moves] of Object.entries(expectedMoves)) {
-      const card = cards.find(entry => entry.querySelector('summary')?.textContent?.includes(name))!;
-      expect(card).toBeTruthy();
-      card.open = true;
-      for (const move of moves) expect(card.textContent).toContain(move);
-      expect(builds.builds.find(entry => entry.name === name)?.moves).toEqual(
-        moves.map(value => ({ kind: 'exact', value, optional: true })),
-      );
+    expect(cards.map(card => card.querySelectorAll('ol > li').length)).toEqual([3, 4, 3]);
+    expect(cards.map(card => card.getAttribute('data-accent'))).toEqual(['carmine', 'gold', 'pine']);
+    const data = NAVIDAD_SECTIONS.find(section => section.id === 'como-jugar')!.blocks.filter(block => block.kind === 'farming-card');
+    for (const [i, card] of cards.entries()) {
+      const block = data[i];
+      expect(card.getAttribute('aria-labelledby')).toBe(card.querySelector('h3')?.id);
+      expect(card.querySelector('details, [hidden]')).toBeNull();
+      expect([...card.children].map(child => child.tagName)).toEqual(['H3', 'DL', 'P', 'H4', 'OL', 'P', 'ASIDE', 'P']);
+      expect([...card.querySelectorAll('dt')].map(label => label.textContent)).toEqual(['Inversión:', 'Requisitos:', 'Recompensa:', 'Recomendado para:']);
+      expect([...card.querySelectorAll('dd')].map(value => value.textContent)).toEqual([
+        plain(block.investment), plain(block.requirements), plain(block.reward), plain(block.recommendedFor),
+      ]);
+      expect(card.querySelector('h4')?.textContent).toBe('Cómo hacerlo');
+      expect([...card.querySelectorAll('ol > li')].map(item => item.textContent)).toEqual(block.steps.map(step => plain(step.runs)));
+      expect([...card.querySelectorAll(':scope > p')].map(item => item.textContent)).toEqual([
+        `Objetivo: ${plain(block.objective)}`, `Desventaja: ${plain(block.downside)}`, `Veredicto: ${plain(block.verdict)}`,
+      ]);
+      const notes = card.querySelectorAll('aside');
+      expect(notes).toHaveLength(1);
+      const note = notes[0];
+      const title = note.querySelector('p[id]');
+      expect(note.getAttribute('data-tone')).toBe('recommendation');
+      expect(note.getAttribute('aria-labelledby')).toBe(title?.id);
+      expect(title?.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+      expect(title?.textContent).toBe(`Consejo: ${typeof block.tip.title === 'string' ? block.tip.title : plain(block.tip.title)}`);
+      expect(title?.nextElementSibling?.textContent).toBe(plain(block.tip.runs));
     }
-    expect(cards.find(card => card.textContent?.includes('Cloyster'))?.textContent).toContain('Encadenado');
-    expect(supports.textContent).toContain('Viento Afín');
-    expect(supports.textContent).toContain('Pantalla Luz');
-    expect(supports.textContent).toContain('Truco');
-    expect(supports.textContent).toContain('Niebla');
-    for (const index of [0, 2]) {
-      expect(cards[index].querySelector('summary')?.textContent).toContain('252 rec.');
-      expect(cards[index].textContent).toContain('252 rec.');
+    expect(cards[0].querySelectorAll('ol strong')).toHaveLength(2);
+  });
+
+  it('conserva los popups en las primeras menciones', async () => {
+    const { page, harness } = await openGuide();
+    for (const [term, selector] of Object.entries({ gtl: '#randoms aside p[id]', mo: '#regalos dd', link: '#raids p', eo: '#raids p' })) {
+      const matches = page.querySelectorAll<HTMLButtonElement>(`button[data-term="${term}"]`);
+      expect(matches).toHaveLength(1);
+      if (term === 'gtl') {
+        expect(page.querySelector('article')?.textContent?.match(/\bGTL\b/g)).toEqual(['GTL']);
+        expect(matches[0].closest('p')?.textContent).toBe('Consejo: Revisa el GTL antes de vender.');
+      }
+      const button = matches[0];
+      expect(button.closest(selector)).toBeTruthy();
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+      // jsdom no calcula el layout: representa un disparador dentro del viewport.
+      vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 150, 30, 24));
+      button.focus();
+      button.click();
+      await harness.fixture.whenStable();
+      const popup = page.querySelector(`#definition-${term}`);
+      expect(popup?.textContent).toBe(NAVIDAD_GLOSSARY[term as keyof typeof NAVIDAD_GLOSSARY]);
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+      expect(button.getAttribute('aria-controls')).toBe(popup?.id);
+      button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await harness.fixture.whenStable();
+      expect(button.getAttribute('aria-expanded')).toBe('false');
     }
-    const disclosures = [...page.querySelectorAll<HTMLDetailsElement>('#raids .route-disclosure')];
-    const items = disclosures.find(d => d.querySelector('summary')?.textContent?.includes('Objetos para aumentar el daño'))!;
-    expect(items.open).toBe(false);
-    expect(disclosures.indexOf(items)).toBe(2);
-    items.open = true;
-    const grid = items.querySelector('ul.guide-list-grid')!;
-    expect(grid.querySelectorAll('li')).toHaveLength(19);
-    expect(items.querySelectorAll('p')).toHaveLength(1);
-    expect(items.textContent).not.toContain('Volcarona');
-    const icons = [...items.querySelectorAll<HTMLImageElement>('.inline-item-icon')];
-    expect(icons).toHaveLength(19);
-    expect(icons.every(icon => icon.getAttribute('src')?.includes('c0542f7c51215d9672439012838c99f520596cbd'))).toBe(true);
-    expect([...grid.querySelectorAll('.item-card-name')].map(el => el.textContent?.trim())).toEqual(['Vidasfera', 'Cinta Elegida', 'Gafas Elegidas', 'Cinta Fuerte', 'Gafas Especiales', 'Cinta Xperto', 'Carbón', 'Cinturón Negro', 'Agua Mística', 'Antiderretir', 'Polvo Plata', 'Hechizo', 'Rev. Metálico', 'Cuchara Tor.', 'Arena Fina', 'Gafas Sol', 'Metrónomo', 'Gemas', 'Tablas']);
-    const effects = [...grid.querySelectorAll('.item-card-effect')].map(el => el.textContent?.trim());
-    expect(effects).toEqual([
-      '+30 % daño de ataques físicos y especiales a costa de PS.',
-      '+50 % Ataque · Te fija en un movimiento.', '+50 % Atq. Esp. · Te fija en un movimiento.',
-      '+10 % potencia de movimientos físicos.', '+10 % potencia de movimientos especiales.',
-      '+20 % potencia de movimientos supereficaces.',
-      ...['Fuego', 'Lucha', 'Agua', 'Hielo', 'Bicho', 'Fantasma', 'Acero', 'Psíquico', 'Tierra', 'Siniestro'].map(type => `+20 % a movimientos de ${type}.`),
-      '+20 % potencia al repetir el mismo movimiento.',
-      '+50 % potencia a un movimiento de su tipo; se consumen.',
-      '+20 % a movimientos de su tipo mientras están equipadas.',
+  });
+
+  it('enlaza a la actividad shiny y mueve el foco sin añadir una parada de tabulación', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const scroller = TestBed.inject(ViewportScroller);
+    vi.spyOn(scroller, 'scrollToAnchor').mockImplementation(() => {});
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    await router.navigateByUrl(path);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const link = page.querySelector<HTMLAnchorElement>('#regalos aside a')!;
+    const shiny = page.querySelector('#shiny')!;
+    expect(link.textContent).toBe('buscar shinies');
+    expect(link.getAttribute('href')).toBe(`${path}#shiny`);
+    expect(shiny.getAttribute('tabindex')).toBe('-1');
+    link.focus();
+    expect(document.activeElement).toBe(link);
+    link.click();
+    await fixture.whenStable();
+    expect(router.url).toBe(`${path}#shiny`);
+    // Modela el evento de restauración del Router posterior al clic.
+    (router.events as Subject<Scroll>).next(new Scroll(new NavigationEnd(1, router.url, router.url), null, 'shiny'));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(shiny);
+  });
+
+  it('presenta dos builds de enjambres con sus roles, sprites y requisitos concretos', async () => {
+    const { page, harness } = await openGuide();
+    const play = page.querySelector('#como-jugar')!;
+    expect(play.querySelector(':scope > h4')?.textContent).toBe('Equipo de ejemplo para enjambres');
+    const [hunter, mobility] = [...play.querySelectorAll('details')];
+    expect(play.querySelectorAll('details')).toHaveLength(2);
+    expect(hunter.querySelector('summary small')?.textContent?.trim()).toBe('· Cazador');
+    expect(mobility.querySelector('summary small')?.textContent?.trim()).toBe('· Pokémon para MO');
+    expect(hunter.querySelector('summary')?.textContent).toMatch(/Smeargle\s*· Cazador/);
+    expect(mobility.querySelector('summary')?.textContent).toMatch(/Dragonite\s*· Pokémon para MO/);
+    expect(hunter.querySelector('summary img')?.getAttribute('src')).toMatch(/black-white\/235\.png$/);
+    expect(mobility.querySelector('summary img')?.getAttribute('src')).toMatch(/black-white\/149\.png$/);
+    expect(hunter.querySelector('summary [aria-hidden="true"] b')?.parentElement?.textContent).toContain('31 Atq / 27–31 Vel.');
+    expect(hunter.querySelector('summary')?.textContent).toContain('Velocidad: mayor o igual que 27 y menor o igual que 31');
+    for (const card of [hunter, mobility]) {
+      expect(card.open).toBe(false);
+      card.querySelector('summary')!.click();
+      await harness.fixture.whenStable();
+      expect(card.open).toBe(true);
+    }
+    expect(hunter.querySelector('tr:has([aria-label="Ataque"]) td')?.textContent).toBe('31');
+    const speed = hunter.querySelector('tr:has([aria-label="Velocidad"]) td');
+    expect(speed?.textContent).toBe('27–31');
+    expect(speed?.getAttribute('aria-label')).toBe('mayor o igual que 27 y menor o igual que 31');
+    expect(hunter.querySelector('[aria-label="EV: Sin información"]')).toBeTruthy();
+    expect([...hunter.querySelectorAll('dt + dd[aria-label]')].map(dd => dd.getAttribute('aria-label'))).toEqual(['Firme', 'Experto']);
+    expect([...hunter.querySelectorAll('dd li')].map(li => li.textContent)).toEqual(['Falsotortazo', 'Anegar', 'Espora', 'una MO a elección o Dulce Aroma']);
+    expect([...mobility.querySelectorAll('dd li')].map(li => li.textContent)).toEqual(['Surf', 'Vuelo', 'Corte', 'Fuerza']);
+    expect(mobility.querySelector('table, dt + dd[aria-label]')).toBeNull();
+    expect(mobility.textContent).toContain('Sin nivel adicional, naturaleza, IV, EV, habilidad ni objeto específicos para este uso.');
+  });
+
+  it('mantiene el selector aparte de los dos grupos plegados de referencias', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector('#raids')!;
+    const selector = raid.querySelector('app-regional-raid-selector')!;
+    expect([...selector.querySelectorAll('button')].map(button => button.textContent)).toEqual([
+      expect.stringContaining('Glaceon'), expect.stringContaining('Raichu'),
     ]);
-    expect(grid.textContent).toContain('se consumen');
-    expect(grid.textContent).toContain('supereficaces');
-    const firstName = icons[0].parentElement!.parentElement!.textContent;
-    icons[0].dispatchEvent(new Event('error'));
-    expect(icons[0].hidden).toBe(true);
-    expect(icons[0].parentElement!.parentElement!.textContent).toBe(firstName);
-    expect(page.querySelector('a[href*="111967-pokemmo-item-dex"]')).toBeTruthy();
-    expect(page.querySelector('a[href*="188874-all-pokemmo-plates"]')).toBeTruthy();
-    expect(page.querySelector('a[href*="194733-xmas-2025"]')).toBeTruthy();
-    expect(page.querySelector('a[href*="2PACX-1vRCh5UmtV90"]')).toBeTruthy();
+    const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
+    expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
+    expect(selector.compareDocumentPosition(choices[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(choices.map(choice => choice.open)).toEqual([false, false]);
+    expect(choices.map(choice => [...choice.querySelectorAll('details > summary')].map(summary => summary.querySelector('.build-name')?.textContent).filter(Boolean))).toEqual([
+      ['Volcarona', 'Chandelure', 'Lucario', 'Blaziken', 'Darmanitan', 'Gallade', 'Vanilluxe', 'Cloyster', 'Krookodile', 'Medicham', 'Typhlosion', 'Charizard', 'Tyranitar', 'Garchomp', 'Rampardos', 'Archeops'],
+      ['Whimsicott', 'Sableye', 'Murkrow', 'Bronzong', 'Smeargle'],
+    ]);
+    choices[1].querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(choices.map(choice => choice.open)).toEqual([false, true]);
+    const support = [...choices[1].querySelectorAll('details')].find(card => card.querySelector('.build-name')?.textContent === 'Smeargle')!;
+    support.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(support.open).toBe(true);
+    expect(support.querySelector('dd[aria-label="Ritmo Propio"]')).toBeTruthy();
+    expect(support.querySelector('dd[aria-label="Pañuelo Elegido"]')).toBeTruthy();
+    expect([...support.querySelectorAll('tr:has([aria-label="Velocidad"]) td')].map(td => td.textContent)).toEqual(['31', '252']);
+  });
+
+  it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {
+    const { page } = await openGuide();
+    expect(page.querySelector('#que-es')?.textContent).toContain('8 de enero de 2027');
+    const raid = page.querySelector('#raids')!;
+    expect([...raid.querySelectorAll('h3')].map(h => h.textContent)).toEqual(['Reglas de entrada', 'Jefes disponibles', 'Pokémon de referencia para raids']);
+    expect(raid.querySelector('h3')?.nextElementSibling?.textContent).toContain('Reúne un Link de cuatro jugadores.');
+    expect(raid.querySelector(':scope > ul > li:last-child')?.textContent).toContain('12 Wish Tags');
+    expect(raid.querySelector('aside, .item-cards, app-raid-turns')).toBeNull();
+    expect(raid.querySelector('app-regional-raid-selector p > strong')?.textContent).toBe('Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.');
+    const shiny = page.querySelector('#shiny')!;
+    expect(shiny.querySelector(':scope > p')?.textContent).toContain('Es una actividad recreativa, no uno de los farmeos recomendados.');
+    expect(shiny.querySelectorAll('ol > li')).toHaveLength(3);
+    const notes = [...shiny.querySelectorAll('aside[data-tone="info"]')];
+    expect(notes.map(note => note.querySelector('p[id]')?.textContent)).toEqual([
+      'Información: El bono salvaje no se aplica a huevos.', 'Información: Bono de las Mysterious Balls.',
+    ]);
+    expect(notes[0].parentElement?.id).toBe('bonus');
+    expect(notes[0].querySelector('p + p')?.textContent).toContain('Shedinja obtenido por evolución');
+    expect(notes[1].querySelector('p + p strong')?.textContent).toBe('15 % adicional sobre su propia tasa base');
+    expect(page.querySelector('article')?.textContent).not.toMatch(/Navidad 2025|NON-PUBLIC|ea19d3a|Revisa tu equipo antes de criar/);
   });
 });
