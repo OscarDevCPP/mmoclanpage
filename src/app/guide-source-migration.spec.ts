@@ -9,7 +9,6 @@ const expected: readonly [string, number | null][] = [
   ['/compendio/pve/pokemmo-hub', 4],
   ['/compendio/pve/introduccion-farmeo-gimnasios', 5],
   ['/compendio/pve/seis-pilares', 1],
-  ['/compendio/pve/navidad-2026', null],
   ['/compendio/pvp/pokemmo-showdown', 8],
   ['/compendio/pvp/construccion-de-equipos', 11],
   ['/compendio/pve/incursiones-legendarias', 5],
@@ -46,14 +45,6 @@ describe('Migración de fuentes del Compendio', () => {
           'https://mmobreeder.com/es/items/everstone',
         ]));
       }
-      if (path === '/compendio/pve/navidad-2026') {
-        const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
-        expect(entries.every(entry => entry.textContent?.includes(' — '))).toBe(true);
-        expect(footer.textContent).toContain('Actividades y novedades de la edición de 2025');
-        expect(footer.textContent).toContain('Ubicaciones y MO de las raids de 2025');
-        expect(footer.textContent).toContain('Movimientos y habilidades para las fichas');
-        expect(footer.textContent).toContain('no confirma las reglas de Navidad 2026');
-      }
       expect(footer.querySelectorAll('app-guide-sources ul > li > a > i')).toHaveLength(links.length);
       {
         const entries = Array.from(footer.querySelectorAll('app-guide-sources ul > li'));
@@ -70,6 +61,48 @@ describe('Migración de fuentes del Compendio', () => {
       }
     }
   }, 20000);
+
+  it('agrupa las fuentes de Navidad 2026 por sitio sin perder enlaces, créditos ni aportes', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create('/compendio/pve/navidad-2026');
+    const page = harness.routeNativeElement!;
+    expect(page.querySelectorAll('#fuentes')).toHaveLength(1);
+    const footer = page.querySelector('footer#fuentes')!;
+    expect(footer.querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
+    expect(footer.querySelectorAll('app-guide-sources')).toHaveLength(1);
+    const entries = [...footer.querySelectorAll('app-guide-sources ul > li')];
+    expect(entries.map(entry => entry.querySelector('strong')?.textContent)).toEqual([
+      'Foro de PokeMMO.', 'Soporte de PokeMMO.', 'PikaMMO.', 'PaludaGameplays · YouTube.',
+    ]);
+    expect(entries.map(entry => entry.querySelectorAll('a').length)).toEqual([6, 1, 2, 2]);
+    expect(entries[0].textContent).toContain('Changelog: Xmas 2026, parte 1 (Kyu): vigencia, actividades, recompensas y bonus; [Xmas 2026] The Ultimate Christmas Event Guide (CALLMESENSEIX): entregas, desbloqueos y ubicaciones;');
+    expect(entries[0].textContent).toContain('PokeMMO Shiny Hunting Guide (2026) (Sethsen): búsqueda por hordas con Dulce Aroma');
+    expect(entries[1].textContent?.trim()).toBe('Soporte de PokeMMO. Shiny Rate: compatibilidad del Amuleto Variocolor y el Estado de Donador.');
+    expect(entries[2].textContent?.trim()).toBe('PikaMMO. Shiny Charm (+10 %) y Donator Status Ticket: bonus individuales, duración del amuleto y compra en la Tienda de Regalos.');
+    expect(entries[3].textContent?.trim()).toBe('PaludaGameplays · YouTube. Glaceon, incursión 1/12 y Raichu, incursión 2/12: combates de la edición 2026, publicados el 25 de diciembre.');
+    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026.');
+    const links = entries.flatMap(entry => [...entry.querySelectorAll('a')]);
+    expect(links.map(a => a.getAttribute('href'))).toEqual([
+      'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/',
+      'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/',
+      'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/',
+      'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/',
+      'https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/',
+      'https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/',
+      'https://support.pokemmo.com/knowledgebase/article/shiny-rate',
+      'https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10',
+      'https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days',
+      'https://www.youtube.com/watch?v=3YH3pFkk0mY',
+      'https://www.youtube.com/watch?v=H4XRNAbXJ5Q',
+    ]);
+    for (const link of links) {
+      expect(link.textContent?.trim()).toBeTruthy();
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.getAttribute('aria-label')).toContain('se abre en una nueva pestaña');
+      expect(link.querySelector('.source-contribution')).toBeNull();
+    }
+  });
 
   it('presenta una única sección de fuentes al final de cada guía Speedrun', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });

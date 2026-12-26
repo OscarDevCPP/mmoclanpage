@@ -14,6 +14,22 @@ export type InlineMark =
   | { readonly kind: 'strong' }
   | { readonly kind: 'link'; readonly href: string; readonly fragment?: string };
 export interface InlineRun { readonly text: string; readonly marks: readonly InlineMark[]; }
+export interface InlineRunsContext { readonly $implicit: readonly InlineRun[]; }
+export interface FarmingCardBlock {
+  readonly kind: 'farming-card';
+  readonly id: string;
+  readonly title: string;
+  readonly investment: readonly InlineRun[];
+  readonly requirements: readonly InlineRun[];
+  readonly reward: readonly InlineRun[];
+  readonly recommendedFor: readonly InlineRun[];
+  readonly objective: readonly InlineRun[];
+  readonly steps: readonly [FarmingStep, ...FarmingStep[]];
+  readonly downside: readonly InlineRun[];
+  readonly tip: readonly InlineRun[];
+  readonly verdict: readonly InlineRun[];
+}
+interface FarmingStep { readonly id: string; readonly runs: readonly InlineRun[]; }
 export type GuideNoteTone = 'info' | 'recommendation' | 'trick' | 'warning';
 export type GuideHeadingRole = 'section' | 'subsection' | 'sources';
 export type HeadingAdornment = 'pennant' | 'pennant-strip';
@@ -26,13 +42,14 @@ export type GuideBlock =
   | { readonly kind: 'image'; readonly winter: WinterImageDecoration; readonly id: string; readonly src: string; readonly alt: string; readonly width: number; readonly height: number; readonly caption?: string; readonly layout: 'wide' | 'aside' }
   | { readonly kind: 'breeding-simulator'; readonly id: string }
   | { readonly kind: 'diagram'; readonly id: string; readonly description: string }
-  | { readonly kind: 'regional-raids'; readonly id: string; readonly raids: readonly RegionalRaid[] }
+  | FarmingCardBlock
+  | { readonly kind: 'regional-raids'; readonly id: string; readonly intro?: string; readonly raids: readonly RegionalRaid[] }
   | { readonly kind: 'raid-turns'; readonly id: string; readonly turns: readonly RaidTurn[] }
   | { readonly kind: 'builds'; readonly id: string; readonly builds: readonly PokemonBuild[]; readonly collapsible?: boolean; readonly grid?: boolean; readonly hideUnspecified?: boolean }
   | { readonly kind: 'tip'; readonly id: string; readonly tone?: GuideNoteTone; readonly title: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'subsection'; readonly id: string; readonly blocks: readonly GuideBlock[] }
   | { readonly kind: 'disclosure'; readonly id: string; readonly title: string; readonly blocks: readonly GuideBlock[] };
-export interface GuideSection { readonly id: string; readonly blocks: readonly GuideBlock[]; }
+export interface GuideSection { readonly id: string; readonly blocks: readonly GuideBlock[]; readonly focusOnNavigate?: true; }
 
 export interface GuideDefinition {
   readonly title: string; readonly category: string; readonly path: string; readonly subtitle: string;

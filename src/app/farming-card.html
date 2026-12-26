@@ -1,0 +1,23 @@
+@let data = card();
+<section [id]="data.id" [attr.aria-labelledby]="data.id + '-titulo'">
+  <h3 [id]="data.id + '-titulo'">{{ data.title }}</h3>
+  <dl>
+    <div><dt>Inversión:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.investment }" /></dd></div>
+    <div><dt>Requisitos:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.requirements }" /></dd></div>
+    <div><dt>Recompensa:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.reward }" /></dd></div>
+    <div><dt>Recomendado para:</dt><dd><ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.recommendedFor }" /></dd></div>
+  </dl>
+  <p><strong>Objetivo:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.objective }" /></p>
+  <h4>Cómo hacerlo</h4>
+  <ol>
+    @for (step of data.steps; track step.id) {
+      <li [id]="step.id">
+        @if (aliases()?.[step.id]; as alias) { <span [id]="alias" aria-hidden="true"></span> }
+        <ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: step.runs }" />
+      </li>
+    }
+  </ol>
+  <p><strong>Desventaja:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.downside }" /></p>
+  <p><strong>Consejo:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.tip }" /></p>
+  <p class="verdict"><strong>Veredicto:</strong>&ngsp;<ng-container *ngTemplateOutlet="renderRuns(); context: { $implicit: data.verdict }" /></p>
+</section>

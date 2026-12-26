@@ -127,11 +127,12 @@ export const GUIDE_CATALOG = {
   navidad: {
     topicsId: 'navidad-2026-topics', loadComponent: () => import('./navidad-guide').then(m => m.NavidadGuide),
     title: 'Evento de Navidad 2026', category: 'PvE', path: '/compendio/pve/navidad-2026',
-    subtitle: 'Prepárate para el evento con los antecedentes de 2023 a 2025.',
+    subtitle: 'Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de PvP, regalos, enjambres, raids y búsqueda de shinies.',
     contents: [
       { id: 'que-es', title: 'Qué es el evento de Navidad' },
-      { id: 'como-jugar', title: 'Cómo jugar el evento' },
+      { id: 'como-jugar', title: 'Farmeos de Navidad' },
       { id: 'raids', title: 'Raids de Navidad' },
+      { id: 'shiny', title: 'Actividad extra · Búsqueda de shinies' },
     ],
   },
   raidIntro: RAID_INTRO,
