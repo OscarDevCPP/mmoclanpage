@@ -15,7 +15,7 @@ describe('Ambientación de invierno', () => {
     const fixture = TestBed.createComponent(Winter);
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(24);
+    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(30);
     const original = fixture.nativeElement.querySelector('.winter');
     expect(fixture.componentInstance.snow()).toBe(true);
     vi.useFakeTimers();
@@ -27,7 +27,7 @@ describe('Ambientación de invierno', () => {
     expect(fixture.nativeElement.style.getPropertyValue('--snow-duration')).toBe('7000ms');
     vi.advanceTimersByTime(6999);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(24);
+    expect(fixture.nativeElement.querySelectorAll('.winter .flake')).toHaveLength(30);
     vi.advanceTimersByTime(1);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.winter')).toBeNull();
@@ -43,6 +43,46 @@ describe('Ambientación de invierno', () => {
 
     fixture.destroy();
     vi.useRealTimers();
+  });
+  it('sortea el patrón en cada entrada, pero no al cambiar el fragmento', async () => {
+    let sample = 0;
+    const random = vi.spyOn(Math, 'random').mockImplementation(() => ((sample++ * 7) % 31) / 31);
+    try {
+      const fixture = TestBed.createComponent(Winter);
+      const root = fixture.nativeElement as HTMLElement;
+      const readFlakes = () => [...root.querySelectorAll<SVGSVGElement>('.flake')].map(flake => ({
+        shape: flake.querySelector('path')?.getAttribute('d'),
+        size: flake.style.getPropertyValue('--size'),
+        x: flake.style.getPropertyValue('--x'),
+        y: flake.style.getPropertyValue('--start'),
+      }));
+
+      await fixture.whenStable();
+      const first = readFlakes();
+      expect(first).toHaveLength(30);
+      expect(new Set(first.map(flake => flake.shape)).size).toBe(3);
+      expect(new Set(first.map(flake => flake.size)).size).toBeGreaterThan(3);
+      expect(new Set(first.map(flake => flake.y)).size).toBeGreaterThan(1);
+      first.forEach(({ x }, index) => {
+        expect(parseFloat(x)).toBeGreaterThanOrEqual(index * 100 / 30);
+        expect(parseFloat(x)).toBeLessThan((index + 1) * 100 / 30);
+      });
+
+      const fragmentUrl = `${router.url}#fundamentos`;
+      events.next(new NavigationEnd(1, fragmentUrl, fragmentUrl));
+      await fixture.whenStable();
+      expect(readFlakes()).toEqual(first);
+
+      events.next(new NavigationEnd(2, '/recuerdos', '/recuerdos'));
+      await fixture.whenStable();
+      const next = readFlakes();
+      expect(next).toHaveLength(30);
+      for (const key of ['shape', 'size', 'x', 'y'] as const) {
+        expect(next.map(flake => flake[key])).not.toEqual(first.map(flake => flake[key]));
+      }
+    } finally {
+      random.mockRestore();
+    }
   });
   it('difiere la primera nevada durante la cinemática y no la repite al reabrirla', async () => {
     const presentation = TestBed.inject(PresentationState);
