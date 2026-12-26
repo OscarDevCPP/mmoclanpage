@@ -213,7 +213,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     expect([...selector.querySelectorAll('button')].map(button => button.textContent)).toEqual([
-      expect.stringContaining('Glaceon'), expect.stringContaining('Raichu'),
+      expect.stringContaining('Glaceon'), expect.stringContaining('Raichu'), expect.stringContaining('Stantler'),
     ]);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
@@ -233,6 +233,44 @@ describe('Evento de Navidad 2026', () => {
     expect(support.querySelector('dd[aria-label="Ritmo Propio"]')).toBeTruthy();
     expect(support.querySelector('dd[aria-label="Pañuelo Elegido"]')).toBeTruthy();
     expect([...support.querySelectorAll('tr:has([aria-label="Velocidad"]) td')].map(td => td.textContent)).toEqual(['31', '252']);
+  });
+
+  it('muestra los requisitos, las ubicaciones y la estrategia de Stantler en su ficha', async () => {
+    const { page, harness } = await openGuide();
+    const selector = page.querySelector('app-regional-raid-selector')!;
+    selector.querySelector<HTMLButtonElement>('button[data-boss="Stantler"]')!.click();
+    await harness.fixture.whenStable();
+    const card = selector.querySelector('.raid-card')!;
+    expect(card.querySelector('h4')?.textContent).toBe('Stantler · 3 estrellas');
+    expect([...card.querySelectorAll('h5')].map(h => h.textContent)).toEqual([
+      'Requisitos de entrada', 'Ubicaciones', 'Mecánicas del jefe', 'Estrategia',
+    ]);
+    expect([...card.querySelectorAll('h5:first-of-type + ul li')].map(li => li.textContent)).toEqual([
+      'Nivel mínimo: 65.',
+      'Entrenador Original (EO): al menos uno de tus Pokémon debe tenerte como EO.',
+      'Objetos: no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.',
+    ]);
+    expect([...card.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Ruta 11.', 'Johto: Ruta 39.', 'Hoenn: Ruta 117.', 'Sinnoh: Ruta 214.', 'Teselia: Ruta 4 — Golpe Roca.',
+    ]);
+    expect([...card.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio (100 % de PS): Stantler activa Espacio Raro y reduce el daño que recibe de los ataques físicos.',
+      'Al 75 % de PS: activa un escudo que solo se rompe con daño especial.',
+      'Al 60 % de PS: usa Hipnosis.',
+      'Al 25 % de PS: usa Rugido.',
+    ]);
+    const strategy = card.querySelector('.strategy')!;
+    expect(strategy.querySelector('p > strong:nth-child(2)')?.textContent).toBe('dos Pokémon con Onda Certera');
+    expect([...strategy.querySelectorAll('li > strong')].map(role => role.textContent)).toEqual([
+      'Jugador 1: Dulce Aroma.', 'Jugador 2: Espacio Raro.', 'Jugadores 3 y 4: daño.',
+    ]);
+    expect(strategy.querySelectorAll('li')[0].textContent).toContain('Equipa Bola Férrea');
+    expect(strategy.querySelectorAll('li')[1].textContent).toContain('Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.');
+    expect(strategy.textContent).toContain('Si no aportan daño especial los cuatro, el escudo se reinicia.');
+    expect(strategy.textContent).toContain('Baya Atania');
+    selector.querySelector<HTMLButtonElement>('.boss-rail button[data-boss="Raichu"]')!.click();
+    await harness.fixture.whenStable();
+    expect(selector.querySelector('.raid-card:not([inert]) .strategy')).toBeNull();
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {

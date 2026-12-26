@@ -14,11 +14,11 @@ async function setup(raids: readonly RegionalRaid[], intro?: string) {
 const locationTexts = (root: HTMLElement) => [...root.querySelectorAll('.locations li')].map(li => li.textContent);
 
 describe('Selector regional de raids', () => {
-  it('renderiza los dos jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
+  it('renderiza los jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { fixture, root } = await setup(NAVIDAD_RAIDS, intro);
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.bosses button')];
-    expect(buttons.map(b => b.dataset['boss'])).toEqual(['Glaceon', 'Raichu']);
+    expect(buttons.map(b => b.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler']);
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
     for (const button of buttons) {
       expect(button.textContent).toContain('Ver ubicaciones');

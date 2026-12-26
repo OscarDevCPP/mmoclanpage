@@ -1,4 +1,8 @@
+import type { InlineRun } from './guide-content';
 import type { RegionalRaid } from './regional-raid-selector';
+
+const strong = (text: string): InlineRun => ({ text, marks: [{ kind: 'strong' }] });
+const runs = (...parts: (string | InlineRun)[]): readonly InlineRun[] => parts.map(part => typeof part === 'string' ? { text: part, marks: [] } : part);
 
 export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   {
@@ -40,5 +44,37 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       + 'Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. '
       + 'Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. '
       + 'Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.',
+  },
+  {
+    name: 'Stantler', stars: 3,
+    requirements: { kind: 'list', id: 'stantler-requisitos', ordered: false, items: [
+      { id: 'nivel', runs: runs(strong('Nivel mínimo:'), ' 65.') },
+      { id: 'eo', runs: runs(strong('Entrenador Original (EO):'), ' al menos uno de tus Pokémon debe tenerte como EO.') },
+      { id: 'objetos', runs: runs(strong('Objetos:'), ' no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.') },
+    ] },
+    locations: [
+      { region: 'Kanto', place: 'Ruta 11' },
+      { region: 'Johto', place: 'Ruta 39' },
+      { region: 'Hoenn', place: 'Ruta 117' },
+      { region: 'Sinnoh', place: 'Ruta 214' },
+      { region: 'Teselia', place: 'Ruta 4', hm: 'Golpe Roca' },
+    ],
+    mechanics: [
+      { id: 'inicio', trigger: 'Al inicio (100 % de PS)', description: 'Stantler activa Espacio Raro y reduce el daño que recibe de los ataques físicos.' },
+      { id: 'escudo', trigger: 'Al 75 % de PS', description: 'activa un escudo que solo se rompe con daño especial.' },
+      { id: 'hipnosis', trigger: 'Al 60 % de PS', description: 'usa Hipnosis.' },
+      { id: 'rugido', trigger: 'Al 25 % de PS', description: 'usa Rugido.' },
+    ],
+    advice: [
+      { kind: 'paragraph', id: 'stantler-preparacion', runs: runs(strong('Prioriza los ataques especiales de tipo Lucha.'), ' Cada jugador debe llevar al menos ', strong('dos Pokémon con Onda Certera'), ' para tener un reemplazo si cae el primero.') },
+      { kind: 'paragraph', id: 'stantler-turno-1', runs: runs(strong('Turno 1: dos apoyos y dos atacantes.'), ' Repártanse estos puestos antes de entrar:') },
+      { kind: 'list', id: 'stantler-puestos', ordered: false, items: [
+        { id: 'dulce-aroma', runs: runs(strong('Jugador 1: Dulce Aroma.'), ' Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro. Dulce Aroma baja la evasión de Stantler y ayuda a que acierte Onda Certera.') },
+        { id: 'espacio-raro', runs: runs(strong('Jugador 2: Espacio Raro.'), ' Usa el movimiento para revertir el Espacio Raro de Stantler. Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.') },
+        { id: 'atacantes', runs: runs(strong('Jugadores 3 y 4: daño.'), ' Ataquen a Stantler, de preferencia con movimientos especiales de tipo Lucha.') },
+      ] },
+      { kind: 'paragraph', id: 'stantler-romper-escudo', runs: runs(strong('Al 75 %: los cuatro deben hacer daño especial.'), ' Preparen los cambios para tener cuatro atacantes especiales en el campo cuando aparezca el escudo. Si no aportan daño especial los cuatro, el escudo se reinicia. Si el Pokémon que usó Espacio Raro sigue en campo, cámbialo por un atacante. Si vas a usar Explosión para liberar ese puesto, hazlo antes de que aparezca el escudo.') },
+      { kind: 'paragraph', id: 'stantler-prevenir-sueno', runs: runs(strong('Al 60 %: prepárate para Hipnosis.'), ' Puedes equipar una ', strong('Baya Atania'), ' a un atacante clave para que despierte de inmediato si se duerme.') },
+    ],
   },
 ];
