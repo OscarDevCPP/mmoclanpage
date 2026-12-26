@@ -47,11 +47,6 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   },
   {
     name: 'Stantler', stars: 3,
-    requirements: { kind: 'list', id: 'stantler-requisitos', ordered: false, items: [
-      { id: 'nivel', runs: runs(strong('Nivel mínimo:'), ' 65.') },
-      { id: 'eo', runs: runs(strong('Entrenador Original (EO):'), ' al menos uno de tus Pokémon debe tenerte como EO.') },
-      { id: 'objetos', runs: runs(strong('Objetos:'), ' no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.') },
-    ] },
     locations: [
       { region: 'Kanto', place: 'Ruta 11' },
       { region: 'Johto', place: 'Ruta 39' },

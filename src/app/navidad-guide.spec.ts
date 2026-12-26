@@ -235,21 +235,19 @@ describe('Evento de Navidad 2026', () => {
     expect([...support.querySelectorAll('tr:has([aria-label="Velocidad"]) td')].map(td => td.textContent)).toEqual(['31', '252']);
   });
 
-  it('muestra los requisitos, las ubicaciones y la estrategia de Stantler en su ficha', async () => {
+  it('muestra Stantler con tres iconos y conserva su ficha sin requisitos particulares', async () => {
     const { page, harness } = await openGuide();
     const selector = page.querySelector('app-regional-raid-selector')!;
     selector.querySelector<HTMLButtonElement>('button[data-boss="Stantler"]')!.click();
     await harness.fixture.whenStable();
     const card = selector.querySelector('.raid-card')!;
-    expect(card.querySelector('h4')?.textContent).toBe('Stantler · 3 estrellas');
+    const title = card.querySelector('h4')!;
+    expect(title.textContent?.trim()).toBe('Stantler');
+    expect(title.querySelectorAll('[role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
     expect([...card.querySelectorAll('h5')].map(h => h.textContent)).toEqual([
-      'Requisitos de entrada', 'Ubicaciones', 'Mecánicas del jefe', 'Estrategia',
+      'Ubicaciones', 'Mecánicas del jefe', 'Estrategia',
     ]);
-    expect([...card.querySelectorAll('h5:first-of-type + ul li')].map(li => li.textContent)).toEqual([
-      'Nivel mínimo: 65.',
-      'Entrenador Original (EO): al menos uno de tus Pokémon debe tenerte como EO.',
-      'Objetos: no repitas objetos equipados dentro de tu equipo. Dos jugadores distintos sí pueden llevar cada uno un Pokémon con Bola Férrea.',
-    ]);
+    expect(card.textContent).not.toMatch(/Nivel mínimo:|Entrenador Original \(EO\):|no repitas objetos equipados/);
     expect([...card.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
       'Kanto: Ruta 11.', 'Johto: Ruta 39.', 'Hoenn: Ruta 117.', 'Sinnoh: Ruta 214.', 'Teselia: Ruta 4 — Golpe Roca.',
     ]);

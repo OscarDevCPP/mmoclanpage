@@ -13,6 +13,14 @@ async function setup(raids: readonly RegionalRaid[], intro?: string) {
 
 const locationTexts = (root: HTMLElement) => [...root.querySelectorAll('.locations li')].map(li => li.textContent);
 
+function expectRaidTitle(root: HTMLElement, name: string, stars: number) {
+  const title = root.querySelector('.raid-card h4')!;
+  expect(title.textContent?.trim()).toBe(name);
+  const rating = title.querySelector('[role="img"]');
+  expect(rating?.getAttribute('aria-label')).toBe(`${stars} estrellas`);
+  expect(rating?.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(stars);
+}
+
 describe('Selector regional de raids', () => {
   it('renderiza los jefes de Navidad 2026 y restaura el foco al elegir y volver', async () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
@@ -39,7 +47,7 @@ describe('Selector regional de raids', () => {
     expect(root.querySelector('.boss-rail')?.nextElementSibling?.classList.contains('details')).toBe(true);
     expect(rail[0].getAttribute('aria-pressed')).toBe('true');
     expect(document.activeElement).toBe(rail[0]);
-    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Glaceon · 3 estrellas');
+    expectRaidTitle(root, 'Glaceon', 3);
     expect([...root.querySelector('.raid-card')!.children].map(el => el.tagName)).toEqual(['H4', 'H5', 'UL', 'H5', 'UL', 'P']);
     expect(locationTexts(root)).toEqual(['Kanto: Isla 6 — Surf.', 'Johto: Ruta 45.', 'Hoenn: Ruta 116 — Corte.', 'Sinnoh: Ruta 210 — Treparrocas.', 'Teselia: Ruta 1 — Surf.']);
     expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
@@ -58,7 +66,7 @@ describe('Selector regional de raids', () => {
     rail[1].focus();
     rail[1].click();
     await fixture.whenStable();
-    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
+    expectRaidTitle(root, 'Raichu', 3);
     expect(locationTexts(root)).toEqual(['Kanto: Ruta 10.', 'Johto: Ruta 32.', 'Hoenn: Bosque Petalia.', 'Sinnoh: Forja Fuego — Surf.', 'Teselia: Ruta 2 — Corte.']);
     expect([...root.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
       'Al inicio (100 % de PS): dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.',
@@ -82,7 +90,7 @@ describe('Selector regional de raids', () => {
     expect(document.activeElement?.getAttribute('data-boss')).toBe('Raichu');
     (document.activeElement as HTMLButtonElement).click();
     await fixture.whenStable();
-    expect(root.querySelector('.raid-card h4')?.textContent).toBe('Raichu · 3 estrellas');
+    expectRaidTitle(root, 'Raichu', 3);
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Raichu');
   });
 
@@ -98,6 +106,7 @@ describe('Selector regional de raids', () => {
     expect(button.querySelector('svg')).toBeTruthy();
     button.click();
     await fixture.whenStable();
+    expectRaidTitle(root, 'Jefe de prueba', 4);
     expect(locationTexts(root)).toEqual(['Región de prueba: Ruta de prueba.']);
     expect(root.querySelector('.mechanics')).toBeNull();
     expect([...root.querySelectorAll('h5')].map(h => h.textContent)).toEqual(['Ubicaciones']);
