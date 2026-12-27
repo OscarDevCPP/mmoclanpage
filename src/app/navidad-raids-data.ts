@@ -7,6 +7,7 @@ const runs = (...parts: (string | InlineRun)[]): readonly InlineRun[] => parts.m
 export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   {
     name: 'Glaceon', stars: 3,
+    openingLine: '«Dale con puro Fuego especial de área y lleva Anticura y Niebla en tu equipo: los randoms te lo agradecerán.»',
     locations: [
       { region: 'Kanto', place: 'Isla 6', hm: 'Surf' },
       { region: 'Johto', place: 'Ruta 45' },
@@ -20,13 +21,17 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { id: 'reflejo', trigger: 'Al 65 % de PS', description: 'Glaceon usa Reflejo.' },
       { id: 'paz-mental', trigger: 'Al 50 % de PS', description: 'Glaceon usa Paz Mental.' },
     ],
-    advice: 'Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. '
-      + 'Repartan entre todo el grupo uno o dos Pokémon con Anticura. '
-      + 'Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. '
-      + 'Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.',
+    advice: [
+      { kind: 'list', id: 'glaceon-estrategia', ordered: false, items: [
+        { id: 'dano', runs: runs(strong('Ataquen en área.'), ' Prioricen ', strong('Onda Ígnea'), ' y ', strong('Estallido'), ' para evitar que Señuelo desvíe sus ataques.') },
+        { id: 'apoyos', runs: runs(strong('Cubran Anticura y Niebla.'), ' Repartan uno o dos usuarios de ', strong('Anticura'), ' entre todo el grupo y lleven al menos uno con ', strong('Niebla'), ' para borrar las subidas de Paz Mental. Murkrow con Bromista es una opción.') },
+        { id: 'equipo', runs: runs(strong('Arma tu equipo según los apoyos.'), ' Si tú cubres ambos, lleva cuatro atacantes de Fuego de área, uno con Anticura y uno con Niebla. Si otro jugador cubre Anticura, puedes llevar cinco atacantes y uno con Niebla.') },
+      ] },
+    ],
   },
   {
     name: 'Raichu', stars: 3,
+    openingLine: '«Gravedad y Viento Afín de entrada, puro Terremoto y bye bye, Raichu.»',
     locations: [
       { region: 'Kanto', place: 'Ruta 10' },
       { region: 'Johto', place: 'Ruta 32' },
@@ -36,17 +41,22 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
     ],
     mechanics: [
       { id: 'barrera-inicial', trigger: 'Al inicio (100 % de PS)', description: 'dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.' },
-      { id: 'leviton', trigger: 'Entre el 75 % y el 85 % de PS', description: 'Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.' },
+      { id: 'leviton', trigger: 'Entre el 75 % y el 85 % de PS', description: 'Raichu usa Levitón y se vuelve inmune a los ataques de Tierra si el movimiento tiene éxito.' },
       { id: 'reflejo', trigger: 'Alrededor del 60 % de PS', description: 'Raichu usa Reflejo.' },
       { id: 'maquinacion', trigger: 'Alrededor del 30 % de PS', description: 'Raichu usa Maquinación.' },
     ],
-    advice: 'Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador, como Krookodile, Garchomp, Golurk o Mamoswine. '
-      + 'Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. '
-      + 'Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. '
-      + 'Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.',
+    advice: [
+      { kind: 'list', id: 'raichu-estrategia', ordered: false, items: [
+        { id: 'tierra', runs: runs(strong('Tierra + Gravedad.'), ' Lleva de cuatro a cinco atacantes físicos de Tierra con ', strong('Terremoto'), ' por jugador, como Krookodile, Garchomp, Golurk o Mamoswine.') },
+        { id: 'apertura', runs: runs(strong('Gravedad en el turno 1.'), ' Úsenla con Sableye o Alakazam y abran también con ', strong('Viento Afín'), ' de Murkrow. Si Gravedad ya está activa cuando Raichu intenta usar Levitón, el movimiento falla y no hace falta repetir Gravedad.') },
+        { id: 'leviton', runs: runs(strong('Si Raichu activa Levitón.'), ' Usen Gravedad antes de retomar Terremoto. Renuévenle Viento Afín al grupo si la pelea se alarga. Si el daño alcanza, sigan atacando sin quitar Reflejo.') },
+        { id: 'fuego', runs: runs(strong('Alternativa: Sol + Fuego.'), ' Activen el sol y repartan dos Murkrow para turnarse con Viento Afín. Empiecen con Fuego físico y pasen a ', strong('Fuego especial'), ' cuando Raichu use Reflejo. Así no necesitan Gravedad.') },
+      ] },
+    ],
   },
   {
     name: 'Stantler', stars: 3,
+    openingLine: '«Acuerda quién usa Dulce Aroma y quién usa Espacio Raro en el primer turno, coordina el daño especial de los cuatro para romper el escudo en un solo turno y dale hasta el final: pa’ su casa.»',
     locations: [
       { region: 'Kanto', place: 'Ruta 11' },
       { region: 'Johto', place: 'Ruta 39' },
@@ -61,19 +71,18 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { id: 'rugido', trigger: 'Al 25 % de PS', description: 'usa Rugido.' },
     ],
     advice: [
-      { kind: 'paragraph', id: 'stantler-preparacion', runs: runs(strong('Prioriza los ataques especiales de tipo Lucha.'), ' Cada jugador debe llevar al menos ', strong('dos Pokémon con Onda Certera'), ' para tener un reemplazo si cae el primero.') },
-      { kind: 'paragraph', id: 'stantler-turno-1', runs: runs(strong('Turno 1: dos apoyos y dos atacantes.'), ' Repártanse estos puestos antes de entrar:') },
-      { kind: 'list', id: 'stantler-puestos', ordered: false, items: [
-        { id: 'dulce-aroma', runs: runs(strong('Jugador 1: Dulce Aroma.'), ' Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro. Dulce Aroma baja la evasión de Stantler y ayuda a que acierte Onda Certera.') },
-        { id: 'espacio-raro', runs: runs(strong('Jugador 2: Espacio Raro.'), ' Usa el movimiento para revertir el Espacio Raro de Stantler. Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.') },
-        { id: 'atacantes', runs: runs(strong('Jugadores 3 y 4: daño.'), ' Ataquen a Stantler, de preferencia con movimientos especiales de tipo Lucha.') },
+      { kind: 'list', id: 'stantler-estrategia', ordered: false, items: [
+        { id: 'preparacion', runs: runs(strong('Antes de entrar.'), ' Prioricen el daño especial de Lucha. Lleven al menos ', strong('dos Pokémon con Onda Certera por jugador'), ' para tener un reemplazo.') },
+        { id: 'dulce-aroma', runs: runs(strong('Turno 1 · Jugador 1.'), ' Usa ', strong('Dulce Aroma'), ' para bajar la evasión de Stantler y ayudar a que acierte Onda Certera. Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro.') },
+        { id: 'espacio-raro', runs: runs(strong('Turno 1 · Jugadores 2, 3 y 4.'), ' El jugador 2 revierte ', strong('Espacio Raro'), ' y puede llevar Bola Férrea si su Pokémon es rápido. Los jugadores 3 y 4 atacan, de preferencia con daño especial de Lucha.') },
+        { id: 'escudo', runs: runs(strong('Al 75 % · Escudo.'), ' Los cuatro deben infligir ', strong('daño especial en el mismo turno'), ' o el escudo se reinicia. Si el usuario de Espacio Raro sigue en campo, cámbienlo por un atacante. Si usan Explosión para liberar el puesto, háganlo antes de que aparezca el escudo.') },
+        { id: 'hipnosis', runs: runs(strong('Al 60 % · Hipnosis.'), ' Una ', strong('Baya Atania'), ' permite que un atacante clave despierte de inmediato si se duerme.') },
       ] },
-      { kind: 'paragraph', id: 'stantler-romper-escudo', runs: runs(strong('Al 75 %: los cuatro deben hacer daño especial.'), ' Preparen los cambios para tener cuatro atacantes especiales en el campo cuando aparezca el escudo. Si no aportan daño especial los cuatro, el escudo se reinicia. Si el Pokémon que usó Espacio Raro sigue en campo, cámbialo por un atacante. Si vas a usar Explosión para liberar ese puesto, hazlo antes de que aparezca el escudo.') },
-      { kind: 'paragraph', id: 'stantler-prevenir-sueno', runs: runs(strong('Al 60 %: prepárate para Hipnosis.'), ' Puedes equipar una ', strong('Baya Atania'), ' a un atacante clave para que despierte de inmediato si se duerme.') },
     ],
   },
   {
     name: 'Chimecho', stars: 3,
+    openingLine: '«Desde el 65 %, pega con movimientos especiales si tu Pokémon está entrenado en Ataque, o físicos si está entrenado en Ataque Especial, y lleva un Bronzong con Anticura, Espacio Raro y Psicoonda: suficiente por hoy.»',
     locations: [
       { region: 'Kanto', place: 'Monte Ascuas', hm: 'Surf y Fuerza' },
       { region: 'Johto', place: 'Ruta 47', hm: 'Surf y Cascada' },
@@ -83,17 +92,18 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
     ],
     mechanics: [
       { id: 'defensas', trigger: 'Al inicio', description: 'Chimecho sube su Defensa y su Defensa Especial.' },
-      { id: 'inversion', trigger: 'Al 65 % de PS', description: 'invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.' },
+      { id: 'inversion', trigger: 'Al 65 % de PS', description: 'invierte las categorías de daño: los movimientos físicos pasan a infligir daño especial y los especiales, daño físico.' },
       { id: 'deseo', trigger: 'Al 50 % de PS', description: 'usa Deseo.' },
       { id: 'espacio-raro', trigger: 'Al 35 % de PS', description: 'usa Espacio Raro.' },
     ],
     advice: [
-      { kind: 'paragraph', id: 'chimecho-preparacion', runs: runs('Antes de entrar, decidan quién lleva ', strong('Anticura'), ' y quién lleva ', strong('Espacio Raro'), '. Para el resto del equipo, prioricen ataques de tipo ', strong('Siniestro, Fantasma y Bicho'), '.') },
       { kind: 'list', id: 'chimecho-consejos', ordered: false, items: [
-        { id: 'inversion', runs: runs(strong('Para la inversión del 65 %:'), ' lleven atacantes con un movimiento de la categoría opuesta. Un Heracross Firme con 252 EV en Ataque puede empezar con Megacuerno y pasar a Zumbido tras la inversión. Un Hydreigon Modesto puede hacer lo contrario y pasar de un ataque especial a Triturar.') },
-        { id: 'anticura', runs: runs(strong('Para frenar Deseo:'), ' si te toca llevar Anticura, manda un Pokémon con defensas bajas cuando Chimecho se acerque al 50 % de PS. Si cae, saca a tu usuario de Anticura en el turno siguiente y usa el movimiento antes de que Deseo cure al jefe.') },
-        { id: 'espacio-raro', runs: runs(strong('Para anular Espacio Raro:'), ' cuando Chimecho esté entre el 40 % y el 45 % de PS, calculen si el daño del grupo lo bajará al 35 % ese turno. Si llegan, hagan primero los ataques y dejen Espacio Raro para el final, después de que Chimecho active el suyo. Así no dejan de atacar antes de tiempo.') },
-        { id: 'apertura-opcional', runs: runs(strong('Apertura opcional:'), ' en el turno 1, usa ', strong('Lanzamiento'), ' con un Krookodile equipado con ', strong('Flecha Venenosa'), '. Si Chimecho queda envenenado, los cuatro pueden usar ', strong('Infortunio'), ' en el turno 2, siempre que aún no haya invertido el daño. Reserven Infortunio para ese turno.') },
+        { id: 'preparacion', runs: runs(strong('Antes de entrar.'), ' Decidan quién cubre Anticura y Espacio Raro. Para el daño, prioricen ataques de tipo ', strong('Siniestro, Fantasma y Bicho'), '.') },
+        { id: 'bronzong', runs: runs(strong('Bronzong para los dos apoyos.'), ' Aguanta varios turnos y puede encargarse él solo de usar ', strong('Anticura'), ' y revertir ', strong('Espacio Raro'), '. Cuando no le toque apoyar, puede seguir haciendo daño con ', strong('Psicoonda'), '.') },
+        { id: 'apertura-opcional', runs: runs(strong('Turnos 1 y 2 · Apertura opcional.'), ' En el turno 1, usa ', strong('Lanzamiento'), ' con Krookodile equipado con ', strong('Flecha Venenosa'), '. Si Chimecho queda envenenado y aún no ha invertido el daño, los cuatro pueden usar ', strong('Infortunio'), ' en el turno 2. Resérvenlo para ese turno.') },
+        { id: 'inversion', runs: runs(strong('Al 65 % · Inversión.'), ' Tras la inversión, manda un Pokémon entrenado en ', strong('Ataque'), ' con un ', strong('movimiento especial'), ', o uno entrenado en ', strong('Ataque Especial'), ' con un ', strong('movimiento físico'), '. No hace falta que siga en campo el atacante que empezó el combate.') },
+        { id: 'anticura', runs: runs(strong('Cerca del 50 % · Deseo.'), ' Usa ', strong('Anticura'), ' antes de que Deseo cure al jefe. Si tu usuario de Anticura aún está en reserva, puedes sacar un Pokémon con defensas bajas cerca del 50 %; si cae, manda al apoyo en el turno siguiente.') },
+        { id: 'espacio-raro', runs: runs(strong('Al 35 % · Espacio Raro.'), ' Cuando Chimecho esté entre el 40 % y el 45 %, calculen si ese turno lo bajarán al 35 %. Si llegan, ataquen primero y usen ', strong('Espacio Raro'), ' después de que Chimecho active el suyo.') },
       ] },
     ],
   },

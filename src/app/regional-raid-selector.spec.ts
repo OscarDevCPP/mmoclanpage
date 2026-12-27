@@ -37,7 +37,7 @@ describe('Selector regional de raids', () => {
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
     expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('5');
     expect(root.querySelectorAll('.raid-card')).toHaveLength(5);
-    expect(root.querySelectorAll('.opening-line')).toHaveLength(1);
+    expect(root.querySelectorAll('.opening-line > em')).toHaveLength(5);
     for (const card of cards) {
       expect(card.open).toBe(false);
       expect(card.getAttribute('name')).toBe('regional-raids-test');
@@ -45,8 +45,9 @@ describe('Selector regional de raids', () => {
       expect(summary.querySelector('strong')?.textContent).toBe(card.dataset['boss']);
       expect(summary.querySelector('img')?.getAttribute('src')).toBe(pokemonSprite(card.dataset['boss']!));
       expect(summary.querySelectorAll('[role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
+      expect(card.querySelector('.opening-line')?.nextElementSibling?.textContent).toBe('Ubicaciones');
       expect(card.querySelector('.mechanics')).toBeTruthy();
-      expect(card.querySelector('.advice')).toBeTruthy();
+      expect(card.querySelector('.strategy > h4')?.textContent).toBe('Estrategia');
     }
     const [glaceon, raichu, stantler] = cards;
     const image = glaceon.querySelector('img')!;
@@ -61,18 +62,14 @@ describe('Selector regional de raids', () => {
       'Al 65 % de PS: Glaceon usa Reflejo.',
       'Al 50 % de PS: Glaceon usa Paz Mental.',
     ]);
-    expect(glaceon.querySelector('.advice')?.textContent).toContain('Onda Ígnea y Estallido');
-    expect(glaceon.querySelector('.advice')?.textContent).toContain('Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista');
     expect(locationTexts(raichu)).toEqual(['Kanto: Ruta 10.', 'Johto: Ruta 32.', 'Hoenn: Bosque Petalia.', 'Sinnoh: Forja Fuego — Surf.', 'Teselia: Ruta 2 — Corte.']);
     expect([...raichu.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
       'Al inicio (100 % de PS): dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.',
-      'Entre el 75 % y el 85 % de PS: Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.',
+      'Entre el 75 % y el 85 % de PS: Raichu usa Levitón y se vuelve inmune a los ataques de Tierra si el movimiento tiene éxito.',
       'Alrededor del 60 % de PS: Raichu usa Reflejo.',
       'Alrededor del 30 % de PS: Raichu usa Maquinación.',
     ]);
-    expect(raichu.querySelector('.advice')?.textContent).toContain('Tierra + Gravedad');
-    expect(raichu.querySelector('.advice')?.textContent).toContain('Sol + Fuego');
-    expect(stantler.querySelector('.strategy [data-block="stantler-preparacion"]')).toBeTruthy();
+    expect(stantler.querySelector('.strategy [data-block="stantler-estrategia"]')).toBeTruthy();
   });
 
   it('mantiene visible la ficha al abrirla sin reconstruir el contenido ni mover el foco', async () => {

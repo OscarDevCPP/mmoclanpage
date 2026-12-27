@@ -245,6 +245,26 @@ describe('Evento de Navidad 2026', () => {
     expect([...support.querySelectorAll('tr:has([aria-label="Velocidad"]) td')].map(td => td.textContent)).toEqual(['31', '252']);
   });
 
+  it('muestra los apoyos generales de Glaceon y prioriza Gravedad al inicio contra Raichu', async () => {
+    const { page } = await openGuide();
+    const glaceon = page.querySelector('details[data-boss="Glaceon"]')!;
+    expect(glaceon.querySelector('.opening-line em')?.textContent).toBe('«Dale con puro Fuego especial de área y lleva Anticura y Niebla en tu equipo: los randoms te lo agradecerán.»');
+    expect([...glaceon.querySelectorAll('.strategy li > strong:first-child')].map(label => label.textContent)).toEqual([
+      'Ataquen en área.', 'Cubran Anticura y Niebla.', 'Arma tu equipo según los apoyos.',
+    ]);
+    expect(glaceon.querySelector('.strategy')?.textContent).toContain('Si otro jugador cubre Anticura, puedes llevar cinco atacantes y uno con Niebla.');
+    expect(glaceon.querySelector('.strategy')?.textContent).not.toContain('randoms');
+
+    const raichu = page.querySelector('details[data-boss="Raichu"]')!;
+    expect(raichu.querySelector('.opening-line em')?.textContent).toBe('«Gravedad y Viento Afín de entrada, puro Terremoto y bye bye, Raichu.»');
+    const advice = [...raichu.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(advice).toHaveLength(4);
+    expect(advice[1]).toContain('Gravedad en el turno 1.');
+    expect(advice[1]).toContain('el movimiento falla y no hace falta repetir Gravedad');
+    expect(advice[2]).toContain('Usen Gravedad antes de retomar Terremoto.');
+    expect(advice[3]).toContain('Alternativa: Sol + Fuego.');
+  });
+
   it('muestra Stantler con tres iconos y conserva su ficha sin requisitos particulares', async () => {
     const { page, harness } = await openGuide();
     const selector = page.querySelector('app-regional-raid-selector')!;
@@ -267,14 +287,16 @@ describe('Evento de Navidad 2026', () => {
       'Al 25 % de PS: usa Rugido.',
     ]);
     const strategy = card.querySelector('.strategy')!;
-    expect(strategy.querySelector('p > strong:nth-child(2)')?.textContent).toBe('dos Pokémon con Onda Certera');
-    expect([...strategy.querySelectorAll('li > strong')].map(role => role.textContent)).toEqual([
-      'Jugador 1: Dulce Aroma.', 'Jugador 2: Espacio Raro.', 'Jugadores 3 y 4: daño.',
+    expect(card.querySelector('.opening-line em')?.textContent).toContain('coordina el daño especial de los cuatro para romper el escudo en un solo turno');
+    expect([...strategy.querySelectorAll('li > strong:first-child')].map(role => role.textContent)).toEqual([
+      'Antes de entrar.', 'Turno 1 · Jugador 1.', 'Turno 1 · Jugadores 2, 3 y 4.', 'Al 75 % · Escudo.', 'Al 60 % · Hipnosis.',
     ]);
-    expect(strategy.querySelectorAll('li')[0].textContent).toContain('Equipa Bola Férrea');
-    expect(strategy.querySelectorAll('li')[1].textContent).toContain('Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.');
-    expect(strategy.textContent).toContain('Si no aportan daño especial los cuatro, el escudo se reinicia.');
-    expect(strategy.textContent).toContain('Baya Atania');
+    const advice = [...strategy.querySelectorAll('li')].map(li => li.textContent);
+    expect(advice[0]).toContain('dos Pokémon con Onda Certera por jugador');
+    expect(advice[1]).toContain('Equipa Bola Férrea');
+    expect(advice[2]).toContain('puede llevar Bola Férrea si su Pokémon es rápido');
+    expect(advice[3]).toContain('Los cuatro deben infligir daño especial en el mismo turno o el escudo se reinicia.');
+    expect(advice[4]).toContain('Baya Atania');
     stantler.querySelector('summary')!.click();
     await harness.fixture.whenStable();
     expect(stantler.open).toBe(true);
@@ -296,21 +318,19 @@ describe('Evento de Navidad 2026', () => {
     ]);
     expect([...chimecho.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
       'Al inicio: Chimecho sube su Defensa y su Defensa Especial.',
-      'Al 65 % de PS: invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.',
+      'Al 65 % de PS: invierte las categorías de daño: los movimientos físicos pasan a infligir daño especial y los especiales, daño físico.',
       'Al 50 % de PS: usa Deseo.',
       'Al 35 % de PS: usa Espacio Raro.',
     ]);
-    const strategy = chimecho.querySelector('.strategy')!;
-    expect([...strategy.querySelectorAll('p strong')].map(label => label.textContent)).toEqual([
-      'Anticura', 'Espacio Raro', 'Siniestro, Fantasma y Bicho',
-    ]);
-    const advice = [...strategy.querySelectorAll('li')].map(li => li.textContent);
-    expect(advice).toHaveLength(4);
-    expect(advice[0]).toContain('Megacuerno y pasar a Zumbido');
-    expect(advice[0]).toContain('de un ataque especial a Triturar');
-    expect(advice[1]).toContain('Anticura en el turno siguiente');
-    expect(advice[2]).toContain('Espacio Raro para el final, después de que Chimecho active el suyo');
-    expect(advice[3]).toContain('Infortunio en el turno 2, siempre que aún no haya invertido el daño');
+    expect(chimecho.querySelector('.opening-line em')?.textContent).toContain('un Bronzong con Anticura, Espacio Raro y Psicoonda');
+    const advice = [...chimecho.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(advice).toHaveLength(6);
+    expect(advice[1]).toContain('usar Anticura y revertir Espacio Raro');
+    expect(advice[1]).toContain('seguir haciendo daño con Psicoonda');
+    expect(advice[2]).toContain('los cuatro pueden usar Infortunio en el turno 2');
+    expect(advice[3]).toContain('manda un Pokémon entrenado en Ataque con un movimiento especial, o uno entrenado en Ataque Especial con un movimiento físico.');
+    expect(advice[4]).toContain('Usa Anticura antes de que Deseo cure al jefe.');
+    expect(advice[5]).toContain('usen Espacio Raro después de que Chimecho active el suyo.');
   });
 
   it('muestra la frase de Sawsbuck en cursiva antes de las ubicaciones y conserva su estrategia', async () => {
