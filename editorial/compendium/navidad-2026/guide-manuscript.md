@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.6` · **Estado:** ficha de Chimecho aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.5`.
+**Versión:** `navidad-2026-v4.7` · **Estado:** ficha de Sawsbuck aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.6`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -207,6 +207,35 @@ Antes de entrar, decidan quién lleva **Anticura** y quién lleva **Espacio Raro
 - **Para anular Espacio Raro:** cuando Chimecho esté entre el 40 % y el 45 % de PS, calculen si el daño del grupo lo bajará al 35 % ese turno. Si llegan, hagan primero los ataques y dejen Espacio Raro para el final, después de que Chimecho active el suyo. Así no dejan de atacar antes de tiempo.
 - **Apertura opcional:** en el turno 1, usa **Lanzamiento** con un Krookodile equipado con **Flecha Venenosa**. Si Chimecho queda envenenado, los cuatro pueden usar **Infortunio** en el turno 2, siempre que aún no haya invertido el daño. Reserven Infortunio para ese turno.
 
+#### Sawsbuck ★★★
+
+*«Abre con Viento Afín y elimina la baya al inicio, dale con puro daño especial supereficaz sin poner el sol y guarda Niebla para borrar Agilidad al 20 %: Sawsbuck izi.»*
+
+**Ubicaciones**
+
+- **Kanto:** Ruta 16 — Corte.
+- **Johto:** Ruta 35.
+- **Hoenn:** Ruta 111.
+- **Sinnoh:** Bosque Vetusto.
+- **Teselia:** Ruta 18 — Surf.
+
+**Mecánicas del jefe**
+
+Sawsbuck tiene la habilidad **Clorofila** y lleva equipada una **Baya Zidra**.
+
+- **Desde el inicio:** Sawsbuck se adelanta a los Pokémon que usan ataques físicos. Esta mecánica no afecta a los ataques especiales.
+- **Al 85 % de PS:** usa Danza Espada.
+- **Alrededor del 50 % de PS:** vuelve a usar Danza Espada.
+- **Al 20 % de PS:** usa Agilidad.
+
+**Estrategia**
+
+- **Coordinen los apoyos.** Que cada jugador lleve un Murkrow con **Viento Afín** y **Niebla**. Antes de entrar, acuerden quién abre con Viento Afín en el primer turno y quién guarda Niebla para el final.
+- **Quiten la baya al inicio.** Usen **Truco** con un Sableye equipado con **Llamasfera**, o **Calcinación** con otro Pokémon.
+- **Prioricen el daño especial.** Lleven ataques especiales supereficaces de tipo **Bicho, Fuego, Hielo o Lucha**. Si llevan algún atacante físico, que tenga **Banda Focus** o la habilidad **Robustez**.
+- **No pongan el sol.** Eviten llevar a Ninetales con **Día Soleado**: el sol activa Clorofila de Sawsbuck.
+- **Guarden Niebla para Agilidad.** No la gasten en borrar las subidas de Danza Espada: el plan es golpear primero, no aguantar sus golpes. Cuando Sawsbuck use Agilidad al 20 % de PS, usen **Niebla antes de renovar Viento Afín**.
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -275,6 +304,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.7:** tras revisar la ficha completa, el responsable respondió «perfecto agrega a la guia esta raid». Sawsbuck va como quinto jefe de `regional-raids`, con tres estrellas y una frase entre comillas en cursiva al comienzo de su ficha, antes de «Ubicaciones». La habilidad y el objeto van en un párrafo al inicio de «Mecánicas del jefe»; la estrategia usa la lista compartida. No cambian las otras fichas, las fuentes públicas, la ruta ni los fragmentos.
+
 **Aprobación del v4.6 (26 de diciembre de 2026):** tras revisar la ficha completa de Chimecho, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. Chimecho es el cuarto jefe del selector `regional-raids` existente, con tres estrellas, cinco ubicaciones, cuatro mecánicas y una estrategia con un párrafo de preparación y una lista de consejos. No cambian la ruta, los fragmentos, las fichas anteriores ni los recursos compartidos.
 
 **Solicitud del v4.5:** el responsable pidió retirar el apartado «Requisitos de entrada» de Stantler y sustituir «3 estrellas» en los títulos de las fichas por tantos iconos como indique cada raid, con «Glaceon ***» como ejemplo. Se conservan las reglas generales, el resto de las fichas y la cuadrícula. El grupo de iconos conserva un nombre accesible con la cantidad de estrellas.
@@ -324,6 +355,8 @@ Consultadas el 25 de diciembre de 2026.
 - Stantler: el responsable aportó las ubicaciones, las restricciones y los umbrales, aclaró que el nivel 65 es el mínimo de entrada y confirmó que los apoyos del primer turno son dos jugadores distintos. Bola Férrea se equipa al apoyo de Dulce Aroma para intentar actuar antes bajo Espacio Raro y es opcional para el apoyo rápido que lo revierte. No garantiza que acierte Onda Certera. CALLMESENSEIX respalda las ubicaciones de la edición; los marcadores numéricos del apunte no venían con enlaces y no se trasladan al texto. No se verificó el combate en el cliente.
 
 - Chimecho: el responsable aportó las cinco ubicaciones, las MO indicadas, las mecánicas y los consejos de combate. Confirmó expresar la inversión como un intercambio de categorías de daño, sin detallar la fórmula. CALLMESENSEIX, consultado de nuevo el 26 de diciembre de 2026, respalda la dificultad y las cinco ubicaciones, incluidas las MO de Johto y Hoenn; las MO de Kanto se toman del responsable. El foro no respalda esos umbrales ni se probó el combate en el cliente.
+
+- Sawsbuck: el responsable aportó las ubicaciones, las dos MO indicadas, la dificultad, el orden frente a ataques físicos, la habilidad, el objeto, los umbrales y la estrategia. El umbral de la segunda Danza Espada es aproximado. No se comprobó el combate en el cliente ni se atribuyen estas observaciones a las fuentes públicas de las otras fichas.
 
 ### Línea base de la guía anterior
 

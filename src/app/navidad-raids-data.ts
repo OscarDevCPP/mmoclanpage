@@ -97,4 +97,31 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Sawsbuck', stars: 3,
+    openingLine: '«Abre con Viento Afín y elimina la baya al inicio, dale con puro daño especial supereficaz sin poner el sol y guarda Niebla para borrar Agilidad al 20 %: Sawsbuck izi.»',
+    locations: [
+      { region: 'Kanto', place: 'Ruta 16', hm: 'Corte' },
+      { region: 'Johto', place: 'Ruta 35' },
+      { region: 'Hoenn', place: 'Ruta 111' },
+      { region: 'Sinnoh', place: 'Bosque Vetusto' },
+      { region: 'Teselia', place: 'Ruta 18', hm: 'Surf' },
+    ],
+    mechanicsIntro: { kind: 'paragraph', id: 'sawsbuck-habilidad-y-objeto', runs: runs('Sawsbuck tiene la habilidad ', strong('Clorofila'), ' y lleva equipada una ', strong('Baya Zidra'), '.') },
+    mechanics: [
+      { id: 'orden-fisico', trigger: 'Desde el inicio', description: 'Sawsbuck se adelanta a los Pokémon que usan ataques físicos. Esta mecánica no afecta a los ataques especiales.' },
+      { id: 'danza-espada-inicial', trigger: 'Al 85 % de PS', description: 'usa Danza Espada.' },
+      { id: 'danza-espada-final', trigger: 'Alrededor del 50 % de PS', description: 'vuelve a usar Danza Espada.' },
+      { id: 'agilidad', trigger: 'Al 20 % de PS', description: 'usa Agilidad.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'sawsbuck-estrategia', ordered: false, items: [
+        { id: 'apoyos', runs: runs(strong('Coordinen los apoyos.'), ' Que cada jugador lleve un Murkrow con ', strong('Viento Afín'), ' y ', strong('Niebla'), '. Antes de entrar, acuerden quién abre con Viento Afín en el primer turno y quién guarda Niebla para el final.') },
+        { id: 'baya', runs: runs(strong('Quiten la baya al inicio.'), ' Usen ', strong('Truco'), ' con un Sableye equipado con ', strong('Llamasfera'), ', o ', strong('Calcinación'), ' con otro Pokémon.') },
+        { id: 'dano', runs: runs(strong('Prioricen el daño especial.'), ' Lleven ataques especiales supereficaces de tipo ', strong('Bicho, Fuego, Hielo o Lucha'), '. Si llevan algún atacante físico, que tenga ', strong('Banda Focus'), ' o la habilidad ', strong('Robustez'), '.') },
+        { id: 'sol', runs: runs(strong('No pongan el sol.'), ' Eviten llevar a Ninetales con ', strong('Día Soleado'), ': el sol activa Clorofila de Sawsbuck.') },
+        { id: 'agilidad', runs: runs(strong('Guarden Niebla para Agilidad.'), ' No la gasten en borrar las subidas de Danza Espada: el plan es golpear primero, no aguantar sus golpes. Cuando Sawsbuck use Agilidad al 20 % de PS, usen ', strong('Niebla antes de renovar Viento Afín'), '.') },
+      ] },
+    ],
+  },
 ];

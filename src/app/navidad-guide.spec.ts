@@ -221,9 +221,9 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho']);
-    expect(bosses.map(boss => boss.open)).toEqual([false, false, false, false]);
-    expect(bosses.map(boss => boss.querySelectorAll('.locations li').length)).toEqual([5, 5, 5, 5]);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck']);
+    expect(bosses.every(boss => !boss.open)).toBe(true);
+    expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
@@ -311,6 +311,36 @@ describe('Evento de Navidad 2026', () => {
     expect(advice[1]).toContain('Anticura en el turno siguiente');
     expect(advice[2]).toContain('Espacio Raro para el final, después de que Chimecho active el suyo');
     expect(advice[3]).toContain('Infortunio en el turno 2, siempre que aún no haya invertido el daño');
+  });
+
+  it('muestra la frase de Sawsbuck en cursiva antes de las ubicaciones y conserva su estrategia', async () => {
+    const { page, harness } = await openGuide();
+    const sawsbuck = page.querySelector<HTMLDetailsElement>('details[data-boss="Sawsbuck"]')!;
+    expect(sawsbuck.open).toBe(false);
+    expect(sawsbuck.querySelectorAll('summary [role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
+    sawsbuck.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(sawsbuck.open).toBe(true);
+    const opening = sawsbuck.querySelector('.raid-card > p:first-child > em');
+    expect(opening?.textContent).toBe('«Abre con Viento Afín y elimina la baya al inicio, dale con puro daño especial supereficaz sin poner el sol y guarda Niebla para borrar Agilidad al 20 %: Sawsbuck izi.»');
+    expect(opening?.parentElement?.nextElementSibling?.textContent).toBe('Ubicaciones');
+    expect([...sawsbuck.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Ruta 16 — Corte.', 'Johto: Ruta 35.', 'Hoenn: Ruta 111.',
+      'Sinnoh: Bosque Vetusto.', 'Teselia: Ruta 18 — Surf.',
+    ]);
+    const mechanics = sawsbuck.querySelector('.mechanics')!;
+    expect(mechanics.previousElementSibling?.textContent).toBe('Sawsbuck tiene la habilidad Clorofila y lleva equipada una Baya Zidra.');
+    expect([...mechanics.querySelectorAll('li')].map(li => li.textContent)).toEqual([
+      'Desde el inicio: Sawsbuck se adelanta a los Pokémon que usan ataques físicos. Esta mecánica no afecta a los ataques especiales.',
+      'Al 85 % de PS: usa Danza Espada.', 'Alrededor del 50 % de PS: vuelve a usar Danza Espada.', 'Al 20 % de PS: usa Agilidad.',
+    ]);
+    const advice = [...sawsbuck.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(advice).toHaveLength(5);
+    expect(advice[0]).toContain('un Murkrow con Viento Afín y Niebla');
+    expect(advice[1]).toContain('Truco con un Sableye equipado con Llamasfera, o Calcinación');
+    expect(advice[2]).toContain('Banda Focus o la habilidad Robustez');
+    expect(advice[3]).toContain('el sol activa Clorofila de Sawsbuck');
+    expect(advice[4]).toContain('Niebla antes de renovar Viento Afín');
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {
