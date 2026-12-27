@@ -33,9 +33,9 @@ describe('Selector regional de raids', () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { root } = await setup(NAVIDAD_RAIDS, intro);
     const cards = [...root.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler']);
+    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho']);
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
-    expect(root.querySelectorAll('.raid-card')).toHaveLength(3);
+    expect(root.querySelectorAll('.raid-card')).toHaveLength(4);
     for (const card of cards) {
       expect(card.open).toBe(false);
       expect(card.getAttribute('name')).toBe('regional-raids-test');

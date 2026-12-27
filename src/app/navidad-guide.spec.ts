@@ -221,9 +221,9 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler']);
-    expect(bosses.map(boss => boss.open)).toEqual([false, false, false]);
-    expect(bosses.map(boss => boss.querySelectorAll('.locations li').length)).toEqual([5, 5, 5]);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho']);
+    expect(bosses.map(boss => boss.open)).toEqual([false, false, false, false]);
+    expect(bosses.map(boss => boss.querySelectorAll('.locations li').length)).toEqual([5, 5, 5, 5]);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
@@ -282,6 +282,35 @@ describe('Evento de Navidad 2026', () => {
     await harness.fixture.whenStable();
     expect(stantler.open).toBe(false);
     expect(stantler.querySelector('.strategy')).toBe(strategy);
+  });
+
+  it('muestra las ubicaciones y la estrategia de Chimecho al abrir su ficha', async () => {
+    const { page, harness } = await openGuide();
+    const chimecho = page.querySelector<HTMLDetailsElement>('details[data-boss="Chimecho"]')!;
+    chimecho.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(chimecho.open).toBe(true);
+    expect([...chimecho.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Monte Ascuas — Surf y Fuerza.', 'Johto: Ruta 47 — Surf y Cascada.', 'Hoenn: Ruta 120 — Corte.',
+      'Sinnoh: Ruta 222.', 'Teselia: Santuario Abundancia.',
+    ]);
+    expect([...chimecho.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio: Chimecho sube su Defensa y su Defensa Especial.',
+      'Al 65 % de PS: invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.',
+      'Al 50 % de PS: usa Deseo.',
+      'Al 35 % de PS: usa Espacio Raro.',
+    ]);
+    const strategy = chimecho.querySelector('.strategy')!;
+    expect([...strategy.querySelectorAll('p strong')].map(label => label.textContent)).toEqual([
+      'Anticura', 'Espacio Raro', 'Siniestro, Fantasma y Bicho',
+    ]);
+    const advice = [...strategy.querySelectorAll('li')].map(li => li.textContent);
+    expect(advice).toHaveLength(4);
+    expect(advice[0]).toContain('Megacuerno y pasar a Zumbido');
+    expect(advice[0]).toContain('de un ataque especial a Triturar');
+    expect(advice[1]).toContain('Anticura en el turno siguiente');
+    expect(advice[2]).toContain('Espacio Raro para el final, después de que Chimecho active el suyo');
+    expect(advice[3]).toContain('Infortunio en el turno 2, siempre que aún no haya invertido el daño');
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {

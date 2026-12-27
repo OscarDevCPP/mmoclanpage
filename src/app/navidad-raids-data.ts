@@ -72,4 +72,29 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { kind: 'paragraph', id: 'stantler-prevenir-sueno', runs: runs(strong('Al 60 %: prepárate para Hipnosis.'), ' Puedes equipar una ', strong('Baya Atania'), ' a un atacante clave para que despierte de inmediato si se duerme.') },
     ],
   },
+  {
+    name: 'Chimecho', stars: 3,
+    locations: [
+      { region: 'Kanto', place: 'Monte Ascuas', hm: 'Surf y Fuerza' },
+      { region: 'Johto', place: 'Ruta 47', hm: 'Surf y Cascada' },
+      { region: 'Hoenn', place: 'Ruta 120', hm: 'Corte' },
+      { region: 'Sinnoh', place: 'Ruta 222' },
+      { region: 'Teselia', place: 'Santuario Abundancia' },
+    ],
+    mechanics: [
+      { id: 'defensas', trigger: 'Al inicio', description: 'Chimecho sube su Defensa y su Defensa Especial.' },
+      { id: 'inversion', trigger: 'Al 65 % de PS', description: 'invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.' },
+      { id: 'deseo', trigger: 'Al 50 % de PS', description: 'usa Deseo.' },
+      { id: 'espacio-raro', trigger: 'Al 35 % de PS', description: 'usa Espacio Raro.' },
+    ],
+    advice: [
+      { kind: 'paragraph', id: 'chimecho-preparacion', runs: runs('Antes de entrar, decidan quién lleva ', strong('Anticura'), ' y quién lleva ', strong('Espacio Raro'), '. Para el resto del equipo, prioricen ataques de tipo ', strong('Siniestro, Fantasma y Bicho'), '.') },
+      { kind: 'list', id: 'chimecho-consejos', ordered: false, items: [
+        { id: 'inversion', runs: runs(strong('Para la inversión del 65 %:'), ' lleven atacantes con un movimiento de la categoría opuesta. Un Heracross Firme con 252 EV en Ataque puede empezar con Megacuerno y pasar a Zumbido tras la inversión. Un Hydreigon Modesto puede hacer lo contrario y pasar de un ataque especial a Triturar.') },
+        { id: 'anticura', runs: runs(strong('Para frenar Deseo:'), ' si te toca llevar Anticura, manda un Pokémon con defensas bajas cuando Chimecho se acerque al 50 % de PS. Si cae, saca a tu usuario de Anticura en el turno siguiente y usa el movimiento antes de que Deseo cure al jefe.') },
+        { id: 'espacio-raro', runs: runs(strong('Para anular Espacio Raro:'), ' cuando Chimecho esté entre el 40 % y el 45 % de PS, calculen si el daño del grupo lo bajará al 35 % ese turno. Si llegan, hagan primero los ataques y dejen Espacio Raro para el final, después de que Chimecho active el suyo. Así no dejan de atacar antes de tiempo.') },
+        { id: 'apertura-opcional', runs: runs(strong('Apertura opcional:'), ' en el turno 1, usa ', strong('Lanzamiento'), ' con un Krookodile equipado con ', strong('Flecha Venenosa'), '. Si Chimecho queda envenenado, los cuatro pueden usar ', strong('Infortunio'), ' en el turno 2, siempre que aún no haya invertido el daño. Reserven Infortunio para ese turno.') },
+      ] },
+    ],
+  },
 ];
