@@ -8,7 +8,9 @@ type RaidTextBlock = Extract<GuideBlock, { kind: 'paragraph' | 'list' }>;
 export interface RegionalRaid {
   readonly name: string;
   readonly stars: 3 | 4;
+  readonly openingLine?: string;
   readonly locations: readonly { readonly region: string; readonly place: string; readonly hm?: string }[];
+  readonly mechanicsIntro?: Extract<RaidTextBlock, { kind: 'paragraph' }>;
   readonly mechanics?: readonly { readonly id: string; readonly trigger: string; readonly description: string }[];
   readonly requirements?: Extract<RaidTextBlock, { kind: 'list' }>;
   readonly advice: string | readonly [RaidTextBlock, ...RaidTextBlock[]];
@@ -45,6 +47,9 @@ export interface RegionalRaid {
               <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5"/></svg>
             </summary>
             <div class="raid-card">
+              @if (raid.openingLine; as line) {
+                <p class="opening-line"><em>{{ line }}</em></p>
+              }
               @if (raid.requirements; as requirements) {
                 <h4>Requisitos de entrada</h4>
                 <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [requirements] }" />
@@ -53,11 +58,16 @@ export interface RegionalRaid {
               <ul class="locations">@for (location of raid.locations; track location.region) {
                 <li><strong>{{ location.region }}:</strong> {{ location.place }}@if (location.hm; as hm) {<span> — {{ hm }}</span>}.</li>
               }</ul>
-              @if (raid.mechanics?.length) {
+              @if (raid.mechanicsIntro || raid.mechanics?.length) {
                 <h4>Mecánicas del jefe</h4>
-                <ul class="mechanics">@for (mechanic of raid.mechanics; track mechanic.id) {
-                  <li><strong>{{ mechanic.trigger }}:</strong> {{ mechanic.description }}</li>
-                }</ul>
+                @if (raid.mechanicsIntro; as mechanicsIntro) {
+                  <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [mechanicsIntro] }" />
+                }
+                @if (raid.mechanics?.length) {
+                  <ul class="mechanics">@for (mechanic of raid.mechanics; track mechanic.id) {
+                    <li><strong>{{ mechanic.trigger }}:</strong> {{ mechanic.description }}</li>
+                  }</ul>
+                }
               }
               @if (typeof raid.advice === 'string') {
                 <p class="advice"><strong>Consejo de combate:</strong> {{ raid.advice }}</p>
@@ -103,6 +113,7 @@ export interface RegionalRaid {
       padding:.75em clamp(.65rem, 3vw, 1rem); margin-block-start:.4em;
       border-inline-start:2px solid var(--accent-text); overflow-wrap:anywhere;
     }
+    .opening-line { margin:0 0 .85em; }
     h4 { margin:0 0 .35em; font:700 1em/1.4 var(--font-body); }
     ul { margin:0 0 .85em; padding-inline-start:1.3em; }
     li { margin-block:.3em; }

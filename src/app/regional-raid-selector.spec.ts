@@ -33,10 +33,11 @@ describe('Selector regional de raids', () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { root } = await setup(NAVIDAD_RAIDS, intro);
     const cards = [...root.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho']);
+    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck']);
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
-    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('4');
-    expect(root.querySelectorAll('.raid-card')).toHaveLength(4);
+    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('5');
+    expect(root.querySelectorAll('.raid-card')).toHaveLength(5);
+    expect(root.querySelectorAll('.opening-line')).toHaveLength(1);
     for (const card of cards) {
       expect(card.open).toBe(false);
       expect(card.getAttribute('name')).toBe('regional-raids-test');
@@ -98,6 +99,16 @@ describe('Selector regional de raids', () => {
     expect(document.activeElement).toBe(summary);
     expect(raid.querySelector('.raid-card')).toBe(card);
     expect(scroll).toHaveBeenCalledTimes(1);
+  });
+
+  it('muestra una introducción de mecánicas sin inventar disparadores si no hay lista', async () => {
+    const { root } = await setup([{
+      name: 'Jefe de prueba', stars: 4, advice: 'coordina con el grupo.',
+      locations: [{ region: 'Región de prueba', place: 'Ruta de prueba' }],
+      mechanicsIntro: { kind: 'paragraph', id: 'mecanicas-prueba', runs: [] },
+    }]);
+    expect(root.querySelector('[data-block="mecanicas-prueba"]')?.previousElementSibling?.textContent).toBe('Mecánicas del jefe');
+    expect(root.querySelector('ul.mechanics')).toBeNull();
   });
 
   it.each([undefined, []])('conserva el nombre y los requisitos aunque falten sprite, MO o mecánicas (%p)', async mechanics => {
