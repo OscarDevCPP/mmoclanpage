@@ -33,9 +33,10 @@ describe('Selector regional de raids', () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { root } = await setup(NAVIDAD_RAIDS, intro);
     const cards = [...root.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler']);
+    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho']);
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
-    expect(root.querySelectorAll('.raid-card')).toHaveLength(3);
+    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('4');
+    expect(root.querySelectorAll('.raid-card')).toHaveLength(4);
     for (const card of cards) {
       expect(card.open).toBe(false);
       expect(card.getAttribute('name')).toBe('regional-raids-test');
@@ -73,21 +74,30 @@ describe('Selector regional de raids', () => {
     expect(stantler.querySelector('.strategy [data-block="stantler-preparacion"]')).toBeTruthy();
   });
 
-  it('abre y cierra la misma ficha sin reconstruir su contenido ni mover el foco', async () => {
+  it('mantiene visible la ficha al abrirla sin reconstruir el contenido ni mover el foco', async () => {
     const { fixture, root } = await setup(NAVIDAD_RAIDS);
     const raid = root.querySelector<HTMLDetailsElement>('details.raid')!;
     const card = raid.querySelector('.raid-card');
     const summary = raid.querySelector('summary')!;
+    const scroll = vi.fn();
+    Object.defineProperty(summary, 'scrollIntoView', { value: scroll });
+    const nextToggle = () => new Promise<void>(resolve => raid.addEventListener('toggle', () => resolve(), { once: true }));
     summary.focus();
+    const opened = nextToggle();
     summary.click();
+    await opened;
     await fixture.whenStable();
     expect(raid.open).toBe(true);
     expect(document.activeElement).toBe(summary);
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest', behavior: 'instant' });
+    const closed = nextToggle();
     summary.click();
+    await closed;
     await fixture.whenStable();
     expect(raid.open).toBe(false);
     expect(document.activeElement).toBe(summary);
     expect(raid.querySelector('.raid-card')).toBe(card);
+    expect(scroll).toHaveBeenCalledTimes(1);
   });
 
   it.each([undefined, []])('conserva el nombre y los requisitos aunque falten sprite, MO o mecánicas (%p)', async mechanics => {
@@ -97,6 +107,7 @@ describe('Selector regional de raids', () => {
       requirements: { kind: 'list', id: 'req-raid', ordered: false, items: [] },
     }]);
     expect(root.querySelector('.selector > p')).toBeNull();
+    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('1');
     const card = root.querySelector('details.raid')!;
     const summary = card.querySelector('summary')!;
     expect(summary.querySelector('img')).toBeNull();

@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.5` · **Estado:** retirada de los requisitos particulares de Stantler y uso de iconos de estrellas en los títulos de las fichas, solicitados para implementación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.4`.
+**Versión:** `navidad-2026-v4.6` · **Estado:** ficha de Chimecho aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.5`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -181,6 +181,32 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Al 60 %: prepárate para Hipnosis.** Puedes equipar una **Baya Atania** a un atacante clave para que despierte de inmediato si se duerme.
 
+#### Chimecho ★★★
+
+**Ubicaciones**
+
+- **Kanto:** Monte Ascuas — Surf y Fuerza.
+- **Johto:** Ruta 47 — Surf y Cascada.
+- **Hoenn:** Ruta 120 — Corte.
+- **Sinnoh:** Ruta 222.
+- **Teselia:** Santuario Abundancia.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** Chimecho sube su Defensa y su Defensa Especial.
+- **Al 65 % de PS:** invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.
+- **Al 50 % de PS:** usa Deseo.
+- **Al 35 % de PS:** usa Espacio Raro.
+
+**Estrategia**
+
+Antes de entrar, decidan quién lleva **Anticura** y quién lleva **Espacio Raro**. Para el resto del equipo, prioricen ataques de tipo **Siniestro, Fantasma y Bicho**.
+
+- **Para la inversión del 65 %:** lleven atacantes con un movimiento de la categoría opuesta. Un Heracross Firme con 252 EV en Ataque puede empezar con Megacuerno y pasar a Zumbido tras la inversión. Un Hydreigon Modesto puede hacer lo contrario y pasar de un ataque especial a Triturar.
+- **Para frenar Deseo:** si te toca llevar Anticura, manda un Pokémon con defensas bajas cuando Chimecho se acerque al 50 % de PS. Si cae, saca a tu usuario de Anticura en el turno siguiente y usa el movimiento antes de que Deseo cure al jefe.
+- **Para anular Espacio Raro:** cuando Chimecho esté entre el 40 % y el 45 % de PS, calculen si el daño del grupo lo bajará al 35 % ese turno. Si llegan, hagan primero los ataques y dejen Espacio Raro para el final, después de que Chimecho active el suyo. Así no dejan de atacar antes de tiempo.
+- **Apertura opcional:** en el turno 1, usa **Lanzamiento** con un Krookodile equipado con **Flecha Venenosa**. Si Chimecho queda envenenado, los cuatro pueden usar **Infortunio** en el turno 2, siempre que aún no haya invertido el daño. Reserven Infortunio para ese turno.
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -249,6 +275,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.6 (26 de diciembre de 2026):** tras revisar la ficha completa de Chimecho, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. Chimecho es el cuarto jefe del selector `regional-raids` existente, con tres estrellas, cinco ubicaciones, cuatro mecánicas y una estrategia con un párrafo de preparación y una lista de consejos. No cambian la ruta, los fragmentos, las fichas anteriores ni los recursos compartidos.
+
 **Solicitud del v4.5:** el responsable pidió retirar el apartado «Requisitos de entrada» de Stantler y sustituir «3 estrellas» en los títulos de las fichas por tantos iconos como indique cada raid, con «Glaceon ***» como ejemplo. Se conservan las reglas generales, el resto de las fichas y la cuadrícula. El grupo de iconos conserva un nombre accesible con la cantidad de estrellas.
 
 **Aprobación del v4.4:** tras revisar el texto completo de la ficha de Stantler, el responsable respondió «ok, aplicalo». La ficha se añade como tercer jefe del selector existente, con requisitos visibles antes de las ubicaciones y una estrategia con párrafos y una lista de puestos. Se conservan las fichas anteriores y no se autoriza la publicación.
@@ -294,6 +322,8 @@ Consultadas el 25 de diciembre de 2026.
 - Jefes: PaludaGameplays publicó ambas incursiones de 2026 el 25 de diciembre. Se inspeccionaron fotogramas públicos del inicio: Glaceon está protegido por sus aliados (≈0:25); Raichu levanta la barrera de sus aliados al empezar (≈0:20). No se probó ninguna raid en el cliente. Para Glaceon, el responsable del contenido confirmó el alcance de Señuelo, la nieve y Gélido al 80 %, que Sequía no sustituye la nieve, Reflejo al 65 % y Paz Mental al 50 %. También aportó los consejos de Fuego de área, Anticura, Niebla y las dos composiciones para jugar con desconocidos. Las guías comunitarias de karlozOB (p. 3) y caav, resumida por [MMOBreeder](https://mmobreeder.com/raids/glaceon), recogen otros disparadores; no se trasladan al Glaceon de 2026. Para Raichu, el responsable del contenido confirmó los dos Clefairy inmunes al daño con Compiescolta, Levitón entre el 75 % y el 85 %, Reflejo cerca del 60 % y Maquinación cerca del 30 %, además de las opciones de Tierra y Sol. El turno 2 es orientativo: usar Gravedad al activarse Levitón. Los disparadores de karlozOB (p. 4) y de [la ficha histórica de MMOBreeder](https://mmobreeder.com/raids/raichu) difieren y no se trasladan al cuerpo. Los marcadores numéricos del apunte no venían acompañados de enlaces; no se reproducen ni se atribuyen a las fuentes ya listadas. Las ubicaciones de cinco regiones para ambos jefes coinciden entre CALLMESENSEIX y karlozOB. El listado comunitario de doce nombres no demuestra que se hayan abierto todos.
 
 - Stantler: el responsable aportó las ubicaciones, las restricciones y los umbrales, aclaró que el nivel 65 es el mínimo de entrada y confirmó que los apoyos del primer turno son dos jugadores distintos. Bola Férrea se equipa al apoyo de Dulce Aroma para intentar actuar antes bajo Espacio Raro y es opcional para el apoyo rápido que lo revierte. No garantiza que acierte Onda Certera. CALLMESENSEIX respalda las ubicaciones de la edición; los marcadores numéricos del apunte no venían con enlaces y no se trasladan al texto. No se verificó el combate en el cliente.
+
+- Chimecho: el responsable aportó las cinco ubicaciones, las MO indicadas, las mecánicas y los consejos de combate. Confirmó expresar la inversión como un intercambio de categorías de daño, sin detallar la fórmula. CALLMESENSEIX, consultado de nuevo el 26 de diciembre de 2026, respalda la dificultad y las cinco ubicaciones, incluidas las MO de Johto y Hoenn; las MO de Kanto se toman del responsable. El foro no respalda esos umbrales ni se probó el combate en el cliente.
 
 ### Línea base de la guía anterior
 
