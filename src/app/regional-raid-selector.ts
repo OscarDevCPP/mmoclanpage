@@ -20,10 +20,10 @@ export interface RegionalRaid {
   template: `
     <div class="selector">
       @if (intro(); as prompt) { <p><strong>{{ prompt }}</strong></p> }
-      <div class="bosses" role="group" aria-label="Jefes de raid">
+      <div class="bosses" role="group" aria-label="Jefes de raid" [style.--raid-count]="raids().length">
         @for (raid of raids(); track raid.name) {
-          <details class="raid" [attr.data-boss]="raid.name" [attr.name]="'regional-raids-' + groupId()">
-            <summary>
+          <details #disclosure class="raid" [attr.data-boss]="raid.name" [attr.name]="'regional-raids-' + groupId()" (toggle)="revealOpenRaid(disclosure, title)">
+            <summary #title>
               <span class="portrait" aria-hidden="true">
                 @if (sprite(raid.name); as url) { <img #image [src]="url" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" (error)="image.hidden = true"> }
                 <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false">
@@ -75,9 +75,15 @@ export interface RegionalRaid {
   `,
   styles: `
     .selector { margin-block: 1em 1.5em; }
-    .bosses { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.6rem; align-items:start; }
+    .bosses {
+      --raid-gap:.6rem;
+      /* The full-width card spans every track; bound their count so it cannot activate extra columns. */
+      --raid-share:calc((100% + var(--raid-gap)) / max(1, var(--raid-count)) - var(--raid-gap));
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, max(12.5rem, var(--raid-share))),1fr));
+      gap:var(--raid-gap); align-items:start;
+    }
     .raid { min-width:0; }
-    .raid[open] { grid-column:1 / -1; }
+    .raid[open] { grid-row:1; grid-column:1 / -1; }
     summary {
       display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.45rem;
       min-height:44px; padding:.45rem .55rem; background:var(--surface); border:2px solid var(--border);
@@ -111,4 +117,8 @@ export class RegionalRaidSelector {
   readonly renderBlocks = input.required<TemplateRef<{ $implicit: readonly RaidTextBlock[] }>>();
   protected readonly sprite = pokemonSprite;
   protected readonly starSlots = [1, 2, 3, 4] as const;
+
+  protected revealOpenRaid(disclosure: HTMLDetailsElement, summary: HTMLElement): void {
+    if (disclosure.open) summary.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+  }
 }
