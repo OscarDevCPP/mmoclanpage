@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.7` · **Estado:** ficha de Sawsbuck aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.6`.
+**Versión:** `navidad-2026-v4.8` · **Estado:** revisión de Glaceon, Raichu, Stantler y Chimecho aprobada para implementación y verificación local; publicación no autorizada. Sawsbuck y el resto de `navidad-2026-v4.7` se conservan.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -114,6 +114,8 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 #### Glaceon ★★★
 
+*«Dale con puro Fuego especial de área y lleva Anticura y Niebla en tu equipo: los randoms te lo agradecerán.»*
+
 **Ubicaciones**
 
 - **Kanto:** Isla 6 — Surf.
@@ -129,9 +131,15 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 - **Al 65 % de PS:** Glaceon usa Reflejo.
 - **Al 50 % de PS:** Glaceon usa Paz Mental.
 
-**Consejo de combate:** Prioriza ataques especiales de Fuego que alcancen a varios objetivos, como Onda Ígnea y Estallido. Repartan entre todo el grupo uno o dos Pokémon con Anticura. Al menos una persona debe llevar Niebla para borrar las subidas de Paz Mental; Murkrow con Bromista es una opción. Si entras con jugadores al azar, prepara uno de estos equipos de seis: 5 con ataques de Fuego de área + 1 con Niebla; o 4 con ataques de Fuego de área + 1 con Niebla + 1 con Anticura.
+**Estrategia**
+
+- **Ataquen en área.** Prioricen **Onda Ígnea** y **Estallido** para evitar que Señuelo desvíe sus ataques.
+- **Cubran Anticura y Niebla.** Repartan uno o dos usuarios de **Anticura** entre todo el grupo y lleven al menos uno con **Niebla** para borrar las subidas de Paz Mental. Murkrow con Bromista es una opción.
+- **Arma tu equipo según los apoyos.** Si tú cubres ambos, lleva cuatro atacantes de Fuego de área, uno con Anticura y uno con Niebla. Si otro jugador cubre Anticura, puedes llevar cinco atacantes y uno con Niebla.
 
 #### Raichu ★★★
+
+*«Gravedad y Viento Afín de entrada, puro Terremoto y bye bye, Raichu.»*
 
 **Ubicaciones**
 
@@ -144,13 +152,20 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 **Mecánicas del jefe**
 
 - **Al inicio (100 % de PS):** dos Clefairy inmunes al daño reducen el daño que recibe Raichu con Compiescolta.
-- **Entre el 75 % y el 85 % de PS:** Raichu usa Levitón y se vuelve inmune a los ataques de Tierra.
+- **Entre el 75 % y el 85 % de PS:** Raichu usa Levitón y se vuelve inmune a los ataques de Tierra si el movimiento tiene éxito.
 - **Alrededor del 60 % de PS:** Raichu usa Reflejo.
 - **Alrededor del 30 % de PS:** Raichu usa Maquinación.
 
-**Consejo de combate:** Tierra + Gravedad: lleva de 4 a 5 atacantes físicos de tipo Tierra con Terremoto por jugador, como Krookodile, Garchomp, Golurk o Mamoswine. Usa Gravedad con Sableye o Alakazam en cuanto Raichu active Levitón, normalmente en el turno 2, antes de volver a usar Terremoto. Un segundo usuario de Gravedad puede servir de respaldo. Abre con Viento Afín de Murkrow y renuévalo si el combate se alarga. Si tu equipo hace suficiente daño, sigue atacando sin quitar Reflejo. Sol + Fuego: activa el sol y reparte dos Murkrow entre jugadores para turnarse con Viento Afín. Empieza con atacantes físicos de Fuego y pasa a especiales cuando Raichu use Reflejo. Así no dependes de Gravedad.
+**Estrategia**
+
+- **Tierra + Gravedad.** Lleva de cuatro a cinco atacantes físicos de Tierra con **Terremoto** por jugador, como Krookodile, Garchomp, Golurk o Mamoswine.
+- **Gravedad en el turno 1.** Úsenla con Sableye o Alakazam y abran también con **Viento Afín** de Murkrow. Si Gravedad ya está activa cuando Raichu intenta usar Levitón, el movimiento falla y no hace falta repetir Gravedad.
+- **Si Raichu activa Levitón.** Usen Gravedad antes de retomar Terremoto. Renuévenle Viento Afín al grupo si la pelea se alarga. Si el daño alcanza, sigan atacando sin quitar Reflejo.
+- **Alternativa: Sol + Fuego.** Activen el sol y repartan dos Murkrow para turnarse con Viento Afín. Empiecen con Fuego físico y pasen a **Fuego especial** cuando Raichu use Reflejo. Así no necesitan Gravedad.
 
 #### Stantler ★★★
+
+*«Acuerda quién usa Dulce Aroma y quién usa Espacio Raro en el primer turno, coordina el daño especial de los cuatro para romper el escudo en un solo turno y dale hasta el final: pa’ su casa.»*
 
 **Ubicaciones**
 
@@ -169,19 +184,15 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 
 **Estrategia**
 
-**Prioriza los ataques especiales de tipo Lucha.** Cada jugador debe llevar al menos **dos Pokémon con Onda Certera** para tener un reemplazo si cae el primero.
-
-**Turno 1: dos apoyos y dos atacantes.** Repártanse estos puestos antes de entrar:
-
-- **Jugador 1: Dulce Aroma.** Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro. Dulce Aroma baja la evasión de Stantler y ayuda a que acierte Onda Certera.
-- **Jugador 2: Espacio Raro.** Usa el movimiento para revertir el Espacio Raro de Stantler. Si tu Pokémon es rápido, también puedes equiparle Bola Férrea.
-- **Jugadores 3 y 4: daño.** Ataquen a Stantler, de preferencia con movimientos especiales de tipo Lucha.
-
-**Al 75 %: los cuatro deben hacer daño especial.** Preparen los cambios para tener cuatro atacantes especiales en el campo cuando aparezca el escudo. Si no aportan daño especial los cuatro, el escudo se reinicia. Si el Pokémon que usó Espacio Raro sigue en campo, cámbialo por un atacante. Si vas a usar Explosión para liberar ese puesto, hazlo antes de que aparezca el escudo.
-
-**Al 60 %: prepárate para Hipnosis.** Puedes equipar una **Baya Atania** a un atacante clave para que despierte de inmediato si se duerme.
+- **Antes de entrar.** Prioricen el daño especial de Lucha. Lleven al menos **dos Pokémon con Onda Certera por jugador** para tener un reemplazo.
+- **Turno 1 · Jugador 1.** Usa **Dulce Aroma** para bajar la evasión de Stantler y ayudar a que acierte Onda Certera. Equipa Bola Férrea para intentar actuar antes que los atacantes bajo Espacio Raro.
+- **Turno 1 · Jugadores 2, 3 y 4.** El jugador 2 revierte **Espacio Raro** y puede llevar Bola Férrea si su Pokémon es rápido. Los jugadores 3 y 4 atacan, de preferencia con daño especial de Lucha.
+- **Al 75 % · Escudo.** Los cuatro deben infligir **daño especial en el mismo turno** o el escudo se reinicia. Si el usuario de Espacio Raro sigue en campo, cámbienlo por un atacante. Si usan Explosión para liberar el puesto, háganlo antes de que aparezca el escudo.
+- **Al 60 % · Hipnosis.** Una **Baya Atania** permite que un atacante clave despierte de inmediato si se duerme.
 
 #### Chimecho ★★★
+
+*«Desde el 65 %, pega con movimientos especiales si tu Pokémon está entrenado en Ataque, o físicos si está entrenado en Ataque Especial, y lleva un Bronzong con Anticura, Espacio Raro y Psicoonda: suficiente por hoy.»*
 
 **Ubicaciones**
 
@@ -194,18 +205,18 @@ Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la e
 **Mecánicas del jefe**
 
 - **Al inicio:** Chimecho sube su Defensa y su Defensa Especial.
-- **Al 65 % de PS:** invierte las categorías de daño. Los ataques físicos pasan a infligir daño especial y los especiales, daño físico. Por ejemplo, Zumbido pasa a infligir daño físico y Megacuerno, daño especial.
+- **Al 65 % de PS:** invierte las categorías de daño: los movimientos físicos pasan a infligir daño especial y los especiales, daño físico.
 - **Al 50 % de PS:** usa Deseo.
 - **Al 35 % de PS:** usa Espacio Raro.
 
 **Estrategia**
 
-Antes de entrar, decidan quién lleva **Anticura** y quién lleva **Espacio Raro**. Para el resto del equipo, prioricen ataques de tipo **Siniestro, Fantasma y Bicho**.
-
-- **Para la inversión del 65 %:** lleven atacantes con un movimiento de la categoría opuesta. Un Heracross Firme con 252 EV en Ataque puede empezar con Megacuerno y pasar a Zumbido tras la inversión. Un Hydreigon Modesto puede hacer lo contrario y pasar de un ataque especial a Triturar.
-- **Para frenar Deseo:** si te toca llevar Anticura, manda un Pokémon con defensas bajas cuando Chimecho se acerque al 50 % de PS. Si cae, saca a tu usuario de Anticura en el turno siguiente y usa el movimiento antes de que Deseo cure al jefe.
-- **Para anular Espacio Raro:** cuando Chimecho esté entre el 40 % y el 45 % de PS, calculen si el daño del grupo lo bajará al 35 % ese turno. Si llegan, hagan primero los ataques y dejen Espacio Raro para el final, después de que Chimecho active el suyo. Así no dejan de atacar antes de tiempo.
-- **Apertura opcional:** en el turno 1, usa **Lanzamiento** con un Krookodile equipado con **Flecha Venenosa**. Si Chimecho queda envenenado, los cuatro pueden usar **Infortunio** en el turno 2, siempre que aún no haya invertido el daño. Reserven Infortunio para ese turno.
+- **Antes de entrar.** Decidan quién cubre Anticura y Espacio Raro. Para el daño, prioricen ataques de tipo **Siniestro, Fantasma y Bicho**.
+- **Bronzong para los dos apoyos.** Aguanta varios turnos y puede encargarse él solo de usar **Anticura** y revertir **Espacio Raro**. Cuando no le toque apoyar, puede seguir haciendo daño con **Psicoonda**.
+- **Turnos 1 y 2 · Apertura opcional.** En el turno 1, usa **Lanzamiento** con Krookodile equipado con **Flecha Venenosa**. Si Chimecho queda envenenado y aún no ha invertido el daño, los cuatro pueden usar **Infortunio** en el turno 2. Resérvenlo para ese turno.
+- **Al 65 % · Inversión.** Tras la inversión, manda un Pokémon entrenado en **Ataque** con un **movimiento especial**, o uno entrenado en **Ataque Especial** con un **movimiento físico**. No hace falta que siga en campo el atacante que empezó el combate.
+- **Cerca del 50 % · Deseo.** Usa **Anticura** antes de que Deseo cure al jefe. Si tu usuario de Anticura aún está en reserva, puedes sacar un Pokémon con defensas bajas cerca del 50 %; si cae, manda al apoyo en el turno siguiente.
+- **Al 35 % · Espacio Raro.** Cuando Chimecho esté entre el 40 % y el 45 %, calculen si ese turno lo bajarán al 35 %. Si llegan, ataquen primero y usen **Espacio Raro** después de que Chimecho active el suyo.
 
 #### Sawsbuck ★★★
 
@@ -304,6 +315,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.8:** el responsable respondió «aplica los cambios» al texto completo de Glaceon, Raichu, Stantler y Chimecho. Cada frase de apertura va entre comillas y en cursiva antes de «Ubicaciones»; se dirige a quien entra sin grupo armado. Las viñetas de «Estrategia» sirven para cualquier grupo. Se reutilizan la apertura y la lista del selector. Se conservan Sawsbuck, las cinco ubicaciones de cada jefe, las estrellas, las fuentes públicas, la ruta y los fragmentos.
+
 **Aprobación del v4.7:** tras revisar la ficha completa, el responsable respondió «perfecto agrega a la guia esta raid». Sawsbuck va como quinto jefe de `regional-raids`, con tres estrellas y una frase entre comillas en cursiva al comienzo de su ficha, antes de «Ubicaciones». La habilidad y el objeto van en un párrafo al inicio de «Mecánicas del jefe»; la estrategia usa la lista compartida. No cambian las otras fichas, las fuentes públicas, la ruta ni los fragmentos.
 
 **Aprobación del v4.6 (26 de diciembre de 2026):** tras revisar la ficha completa de Chimecho, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. Chimecho es el cuarto jefe del selector `regional-raids` existente, con tres estrellas, cinco ubicaciones, cuatro mecánicas y una estrategia con un párrafo de preparación y una lista de consejos. No cambian la ruta, los fragmentos, las fichas anteriores ni los recursos compartidos.
@@ -357,6 +370,8 @@ Consultadas el 25 de diciembre de 2026.
 - Chimecho: el responsable aportó las cinco ubicaciones, las MO indicadas, las mecánicas y los consejos de combate. Confirmó expresar la inversión como un intercambio de categorías de daño, sin detallar la fórmula. CALLMESENSEIX, consultado de nuevo el 26 de diciembre de 2026, respalda la dificultad y las cinco ubicaciones, incluidas las MO de Johto y Hoenn; las MO de Kanto se toman del responsable. El foro no respalda esos umbrales ni se probó el combate en el cliente.
 
 - Sawsbuck: el responsable aportó las ubicaciones, las dos MO indicadas, la dificultad, el orden frente a ataques físicos, la habilidad, el objeto, los umbrales y la estrategia. El umbral de la segunda Danza Espada es aproximado. No se comprobó el combate en el cliente ni se atribuyen estas observaciones a las fuentes públicas de las otras fichas.
+
+- Revisión v4.8: el responsable indicó que, si Gravedad ya está activa cuando Raichu intenta Levitón, este falla y no hace falta repetir Gravedad. Para Chimecho recomendó a Bronzong con Anticura, Espacio Raro y Psicoonda, y aclaró que la inversión determina qué atacante sacar, sin presuponer que el atacante inicial permanezca en campo. No se probaron estas indicaciones en el cliente ni se atribuyen a las fuentes públicas previas.
 
 ### Línea base de la guía anterior
 
