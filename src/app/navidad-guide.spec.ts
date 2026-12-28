@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -361,6 +361,33 @@ describe('Evento de Navidad 2026', () => {
     expect(advice[2]).toContain('Banda Focus o la habilidad Robustez');
     expect(advice[3]).toContain('el sol activa Clorofila de Sawsbuck');
     expect(advice[4]).toContain('Niebla antes de renovar Viento Afín');
+  });
+
+  it('muestra las cinco ubicaciones de Beartic y distingue la apertura del respaldo para su escudo', async () => {
+    const { page, harness } = await openGuide();
+    const beartic = page.querySelector<HTMLDetailsElement>('details[data-boss="Beartic"]')!;
+    beartic.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(beartic.open).toBe(true);
+    expect(beartic.querySelectorAll('summary [role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
+    expect(beartic.querySelector('.opening-line em')?.textContent).toBe('«Full fuego especial + Viento Afín, eso es todo ._.»');
+    expect([...beartic.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Calle Victoria — Fuerza.', 'Johto: Cueva Oscura — Surf y Destello.',
+      'Hoenn: Calle Victoria.', 'Sinnoh: Isla Hierro.', 'Teselia: Monte Tuerca.',
+    ]);
+    expect([...beartic.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio: activa Paisaje Nevado. Con la nieve, Quitanieves duplica su Velocidad. Sequía no puede quitar la nieve.',
+      'Al 75 % de PS: usa Danza Espada.',
+      'Al 35 % de PS: usa Rugido.',
+      'Al 25 % de PS: activa un escudo protector. Para romperlo, Beartic debe tener reducida la Defensa o la Defensa Especial, según el tipo de ataque que usen.',
+    ]);
+    const advice = [...beartic.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(advice).toEqual([
+      'Fuego especial + Viento Afín desde el primer turno. Que un jugador abra con Viento Afín para contrarrestar la velocidad de Quitanieves. Para hacer daño, lleven atacantes especiales de Fuego: la nieve aumenta la Defensa de los Pokémon de tipo Hielo, no su Defensa Especial.',
+      'Lleven Viento Afín de repuesto. Conviene que los cuatro lleven un Pokémon con el movimiento. Si Rugido saca del campo al encargado de renovar Viento Afín, otro jugador puede cubrirlo.',
+      'Si el escudo no se rompe, bajen la defensa que corresponda. Usen Llanto Falso si están pegando con ataques especiales o Chirrido si están pegando con físicos.',
+    ]);
+    expect(beartic.querySelector('.strategy > p:last-child')?.textContent).toBe('Consejo: No gasten un turno bajándole las defensas si Beartic ya se las redujo con A Bocajarro. Si quieren llevar un respaldo para el escudo, Whimsicott con Viento Afín y Llanto Falso cubre ambos papeles.');
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {

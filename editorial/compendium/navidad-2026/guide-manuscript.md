@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.8` · **Estado:** revisión de Glaceon, Raichu, Stantler y Chimecho aprobada para implementación y verificación local; publicación no autorizada. Sawsbuck y el resto de `navidad-2026-v4.7` se conservan.
+**Versión:** `navidad-2026-v4.10` · **Estado:** ficha de Beartic aprobada para implementación y verificación local, con el ajuste de Fuego especial pedido por el responsable; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.8`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -247,6 +247,33 @@ Sawsbuck tiene la habilidad **Clorofila** y lleva equipada una **Baya Zidra**.
 - **No pongan el sol.** Eviten llevar a Ninetales con **Día Soleado**: el sol activa Clorofila de Sawsbuck.
 - **Guarden Niebla para Agilidad.** No la gasten en borrar las subidas de Danza Espada: el plan es golpear primero, no aguantar sus golpes. Cuando Sawsbuck use Agilidad al 20 % de PS, usen **Niebla antes de renovar Viento Afín**.
 
+#### Beartic ★★★
+
+*«Full fuego especial + Viento Afín, eso es todo ._.»*
+
+**Ubicaciones**
+
+- **Kanto:** Calle Victoria — Fuerza.
+- **Johto:** Cueva Oscura — Surf y Destello.
+- **Hoenn:** Calle Victoria.
+- **Sinnoh:** Isla Hierro.
+- **Teselia:** Monte Tuerca.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** activa Paisaje Nevado. Con la nieve, Quitanieves duplica su Velocidad. Sequía no puede quitar la nieve.
+- **Al 75 % de PS:** usa Danza Espada.
+- **Al 35 % de PS:** usa Rugido.
+- **Al 25 % de PS:** activa un escudo protector. Para romperlo, Beartic debe tener reducida la Defensa o la Defensa Especial, según el tipo de ataque que usen.
+
+**Estrategia**
+
+- **Fuego especial + Viento Afín desde el primer turno.** Que un jugador abra con Viento Afín para contrarrestar la velocidad de Quitanieves. Para hacer daño, lleven atacantes especiales de Fuego: la nieve aumenta la Defensa de los Pokémon de tipo Hielo, no su Defensa Especial.
+- **Lleven Viento Afín de repuesto.** Conviene que los cuatro lleven un Pokémon con el movimiento. Si Rugido saca del campo al encargado de renovar Viento Afín, otro jugador puede cubrirlo.
+- **Si el escudo no se rompe, bajen la defensa que corresponda.** Usen **Llanto Falso** si están pegando con ataques especiales o **Chirrido** si están pegando con físicos.
+
+**Consejo:** No gasten un turno bajándole las defensas si Beartic ya se las redujo con **A Bocajarro**. Si quieren llevar un respaldo para el escudo, **Whimsicott con Viento Afín y Llanto Falso** cubre ambos papeles.
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -315,6 +342,10 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Ajuste solicitado para el v4.10 (28 de diciembre de 2026):** el responsable indicó añadir el consejo de llevar Fuego especial por el aumento de Defensa de los Pokémon de tipo Hielo bajo la nieve y pidió el texto de la nueva frase. Se conserva el resto de la ficha del v4.9. El [changelog de PokeMMO del 28 de abril de 2023](https://forums.pokemmo.com/index.php?/topic/156650-changelog-28042023/), consultado el 28 de diciembre de 2026, documenta ese efecto general de la nieve; no es una fuente para las fases de Beartic de 2026.
+
+**Aprobación del v4.9 (28 de diciembre de 2026):** el responsable respondió «perfecto agrega la raid» a la ficha completa de Beartic y a la solicitud de incorporarla al selector y revisarla en la vista previa local. Es el sexto jefe de `regional-raids`, después de Sawsbuck. La frase va en cursiva antes de «Ubicaciones» y el consejo va como párrafo al final de «Estrategia». No cambian la ruta, los fragmentos, las fichas anteriores ni las fuentes públicas.
+
 **Aprobación del v4.8:** el responsable respondió «aplica los cambios» al texto completo de Glaceon, Raichu, Stantler y Chimecho. Cada frase de apertura va entre comillas y en cursiva antes de «Ubicaciones»; se dirige a quien entra sin grupo armado. Las viñetas de «Estrategia» sirven para cualquier grupo. Se reutilizan la apertura y la lista del selector. Se conservan Sawsbuck, las cinco ubicaciones de cada jefe, las estrellas, las fuentes públicas, la ruta y los fragmentos.
 
 **Aprobación del v4.7:** tras revisar la ficha completa, el responsable respondió «perfecto agrega a la guia esta raid». Sawsbuck va como quinto jefe de `regional-raids`, con tres estrellas y una frase entre comillas en cursiva al comienzo de su ficha, antes de «Ubicaciones». La habilidad y el objeto van en un párrafo al inicio de «Mecánicas del jefe»; la estrategia usa la lista compartida. No cambian las otras fichas, las fuentes públicas, la ruta ni los fragmentos.
@@ -372,6 +403,8 @@ Consultadas el 25 de diciembre de 2026.
 - Sawsbuck: el responsable aportó las ubicaciones, las dos MO indicadas, la dificultad, el orden frente a ataques físicos, la habilidad, el objeto, los umbrales y la estrategia. El umbral de la segunda Danza Espada es aproximado. No se comprobó el combate en el cliente ni se atribuyen estas observaciones a las fuentes públicas de las otras fichas.
 
 - Revisión v4.8: el responsable indicó que, si Gravedad ya está activa cuando Raichu intenta Levitón, este falla y no hace falta repetir Gravedad. Para Chimecho recomendó a Bronzong con Anticura, Espacio Raro y Psicoonda, y aclaró que la inversión determina qué atacante sacar, sin presuponer que el atacante inicial permanezca en campo. No se probaron estas indicaciones en el cliente ni se atribuyen a las fuentes públicas previas.
+
+- Beartic: CALLMESENSEIX, consultado el 28 de diciembre de 2026, respalda las tres estrellas y las cinco ubicaciones, incluidas las MO de Kanto y Johto. El responsable aportó los disparadores, Quitanieves, que Sequía no puede quitar la nieve, la condición del escudo y los apoyos de combate. A Bocajarro reduce la Defensa y la Defensa Especial del propio Beartic cuando lo usa; bajar la defensa con un apoyo es una opción de respaldo, no una acción obligatoria. No se probaron esas mecánicas en el cliente ni se trasladan los umbrales de guías de otros años.
 
 ### Línea base de la guía anterior
 
