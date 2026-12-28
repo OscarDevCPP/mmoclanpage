@@ -134,4 +134,29 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Beartic', stars: 3,
+    openingLine: '«Full fuego especial + Viento Afín, eso es todo ._.»',
+    locations: [
+      { region: 'Kanto', place: 'Calle Victoria', hm: 'Fuerza' },
+      { region: 'Johto', place: 'Cueva Oscura', hm: 'Surf y Destello' },
+      { region: 'Hoenn', place: 'Calle Victoria' },
+      { region: 'Sinnoh', place: 'Isla Hierro' },
+      { region: 'Teselia', place: 'Monte Tuerca' },
+    ],
+    mechanics: [
+      { id: 'nieve', trigger: 'Al inicio', description: 'activa Paisaje Nevado. Con la nieve, Quitanieves duplica su Velocidad. Sequía no puede quitar la nieve.' },
+      { id: 'danza-espada', trigger: 'Al 75 % de PS', description: 'usa Danza Espada.' },
+      { id: 'rugido', trigger: 'Al 35 % de PS', description: 'usa Rugido.' },
+      { id: 'escudo', trigger: 'Al 25 % de PS', description: 'activa un escudo protector. Para romperlo, Beartic debe tener reducida la Defensa o la Defensa Especial, según el tipo de ataque que usen.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'beartic-estrategia', ordered: false, items: [
+        { id: 'apertura', runs: runs(strong('Fuego especial + Viento Afín desde el primer turno.'), ' Que un jugador abra con Viento Afín para contrarrestar la velocidad de Quitanieves. Para hacer daño, lleven atacantes especiales de Fuego: la nieve aumenta la Defensa de los Pokémon de tipo Hielo, no su Defensa Especial.') },
+        { id: 'repuesto', runs: runs(strong('Lleven Viento Afín de repuesto.'), ' Conviene que los cuatro lleven un Pokémon con el movimiento. Si Rugido saca del campo al encargado de renovar Viento Afín, otro jugador puede cubrirlo.') },
+        { id: 'escudo', runs: runs(strong('Si el escudo no se rompe, bajen la defensa que corresponda.'), ' Usen ', strong('Llanto Falso'), ' si están pegando con ataques especiales o ', strong('Chirrido'), ' si están pegando con físicos.') },
+      ] },
+      { kind: 'paragraph', id: 'beartic-consejo', runs: runs(strong('Consejo:'), ' No gasten un turno bajándole las defensas si Beartic ya se las redujo con ', strong('A Bocajarro'), '. Si quieren llevar un respaldo para el escudo, ', strong('Whimsicott con Viento Afín y Llanto Falso'), ' cubre ambos papeles.') },
+    ],
+  },
 ];
