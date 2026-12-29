@@ -159,4 +159,26 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { kind: 'paragraph', id: 'beartic-consejo', runs: runs(strong('Consejo:'), ' No gasten un turno bajándole las defensas si Beartic ya se las redujo con ', strong('A Bocajarro'), '. Si quieren llevar un respaldo para el escudo, ', strong('Whimsicott con Viento Afín y Llanto Falso'), ' cubre ambos papeles.') },
     ],
   },
+  {
+    name: 'Clefable', stars: 3,
+    openingLine: '«Full Lucha + Anticura, muy fácil.»',
+    locations: [
+      { region: 'Kanto', place: 'Monte Moon' },
+      { region: 'Johto', place: 'Calle Victoria', hm: 'Fuerza' },
+      { region: 'Hoenn', place: 'Cueva Granito' },
+      { region: 'Sinnoh', place: 'Senda Desolada', hm: 'Surf y Golpe Roca' },
+      { region: 'Teselia', place: 'Estancia Orientación', hm: 'Fuerza, Surf y Golpe Roca' },
+    ],
+    mechanics: [
+      { id: 'tambor-y-descanso', trigger: 'Al inicio · Tambor y Descanso', description: 'Clefable usa Tambor y sube su Ataque a +6. Inmediatamente usa Descanso, se despierta con su Baya Atania y queda entre el 80 % y el 83 % de PS, aproximadamente.' },
+      { id: 'barrera', trigger: 'Al inicio · Barrera extraña', description: 'También levanta una barrera que impide reducir sus estadísticas, así que no pueden quitarle el +6 de Ataque de Tambor.' },
+      { id: 'masa-cosmica', trigger: 'Al 20 % de PS · Masa Cósmica', description: 'Sube su Defensa y su Defensa Especial.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'clefable-estrategia', ordered: false, items: [
+        { id: 'anticura', runs: runs(strong('Repartan Anticura.'), ' Lleven tres o cuatro Pokémon con ', strong('Anticura'), ' entre todo el Link, idealmente uno por jugador.') },
+        { id: 'lucha', runs: runs(strong('Ataquen con Lucha.'), ' Dediquen el resto del equipo a hacer daño de tipo ', strong('Lucha'), '. No necesitan ', strong('Viento Afín'), ': Clefable es lento.') },
+      ] },
+    ],
+  },
 ];

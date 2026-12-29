@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.10` · **Estado:** ficha de Beartic aprobada para implementación y verificación local, con el ajuste de Fuego especial pedido por el responsable; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.8`.
+**Versión:** `navidad-2026-v4.11` · **Estado:** ficha de Clefable aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.10`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -274,6 +274,29 @@ Sawsbuck tiene la habilidad **Clorofila** y lleva equipada una **Baya Zidra**.
 
 **Consejo:** No gasten un turno bajándole las defensas si Beartic ya se las redujo con **A Bocajarro**. Si quieren llevar un respaldo para el escudo, **Whimsicott con Viento Afín y Llanto Falso** cubre ambos papeles.
 
+#### Clefable ★★★
+
+*«Full Lucha + Anticura, muy fácil.»*
+
+**Ubicaciones**
+
+- **Kanto:** Monte Moon.
+- **Johto:** Calle Victoria — Fuerza.
+- **Hoenn:** Cueva Granito.
+- **Sinnoh:** Senda Desolada — Surf y Golpe Roca.
+- **Teselia:** Estancia Orientación — Fuerza, Surf y Golpe Roca.
+
+**Mecánicas del jefe**
+
+- **Al inicio · Tambor y Descanso:** Clefable usa Tambor y sube su Ataque a +6. Inmediatamente usa Descanso, se despierta con su Baya Atania y queda entre el 80 % y el 83 % de PS, aproximadamente.
+- **Al inicio · Barrera extraña:** También levanta una barrera que impide reducir sus estadísticas, así que no pueden quitarle el +6 de Ataque de Tambor.
+- **Al 20 % de PS · Masa Cósmica:** Sube su Defensa y su Defensa Especial.
+
+**Estrategia**
+
+- **Repartan Anticura.** Lleven tres o cuatro Pokémon con **Anticura** entre todo el Link, idealmente uno por jugador.
+- **Ataquen con Lucha.** Dediquen el resto del equipo a hacer daño de tipo **Lucha**. No necesitan **Viento Afín**: Clefable es lento.
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -342,6 +365,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.11 (28 de diciembre de 2026):** el responsable respondió «si» a la ficha completa de Clefable y a la solicitud de incorporarla después de Beartic y verificarla en la vista previa local, sin publicar. Es el séptimo jefe de `regional-raids`; se usan la apertura en cursiva, las ubicaciones, los disparadores con el separador del selector y una lista de estrategia. Se conservan la ruta, los fragmentos y las fuentes públicas.
+
 **Ajuste solicitado para el v4.10 (28 de diciembre de 2026):** el responsable indicó añadir el consejo de llevar Fuego especial por el aumento de Defensa de los Pokémon de tipo Hielo bajo la nieve y pidió el texto de la nueva frase. Se conserva el resto de la ficha del v4.9. El [changelog de PokeMMO del 28 de abril de 2023](https://forums.pokemmo.com/index.php?/topic/156650-changelog-28042023/), consultado el 28 de diciembre de 2026, documenta ese efecto general de la nieve; no es una fuente para las fases de Beartic de 2026.
 
 **Aprobación del v4.9 (28 de diciembre de 2026):** el responsable respondió «perfecto agrega la raid» a la ficha completa de Beartic y a la solicitud de incorporarla al selector y revisarla en la vista previa local. Es el sexto jefe de `regional-raids`, después de Sawsbuck. La frase va en cursiva antes de «Ubicaciones» y el consejo va como párrafo al final de «Estrategia». No cambian la ruta, los fragmentos, las fichas anteriores ni las fuentes públicas.
@@ -405,6 +430,8 @@ Consultadas el 25 de diciembre de 2026.
 - Revisión v4.8: el responsable indicó que, si Gravedad ya está activa cuando Raichu intenta Levitón, este falla y no hace falta repetir Gravedad. Para Chimecho recomendó a Bronzong con Anticura, Espacio Raro y Psicoonda, y aclaró que la inversión determina qué atacante sacar, sin presuponer que el atacante inicial permanezca en campo. No se probaron estas indicaciones en el cliente ni se atribuyen a las fuentes públicas previas.
 
 - Beartic: CALLMESENSEIX, consultado el 28 de diciembre de 2026, respalda las tres estrellas y las cinco ubicaciones, incluidas las MO de Kanto y Johto. El responsable aportó los disparadores, Quitanieves, que Sequía no puede quitar la nieve, la condición del escudo y los apoyos de combate. A Bocajarro reduce la Defensa y la Defensa Especial del propio Beartic cuando lo usa; bajar la defensa con un apoyo es una opción de respaldo, no una acción obligatoria. No se probaron esas mecánicas en el cliente ni se trasladan los umbrales de guías de otros años.
+
+- Clefable: la guía de CALLMESENSEIX, consultada el 28 de diciembre de 2026, respalda las tres estrellas, las ubicaciones de las cinco regiones y las MO indicadas para Johto, Sinnoh y Teselia. El responsable confirmó que la raid abrió y aportó la secuencia de Tambor, Descanso y Baya Atania, el rango aproximado de PS, la barrera, Masa Cósmica al 20 % y la estrategia de Lucha y Anticura sin Viento Afín. No se probó el combate en el cliente ni se trasladaron las fases de ediciones anteriores.
 
 ### Línea base de la guía anterior
 

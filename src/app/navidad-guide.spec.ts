@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -388,6 +388,30 @@ describe('Evento de Navidad 2026', () => {
       'Si el escudo no se rompe, bajen la defensa que corresponda. Usen Llanto Falso si están pegando con ataques especiales o Chirrido si están pegando con físicos.',
     ]);
     expect(beartic.querySelector('.strategy > p:last-child')?.textContent).toBe('Consejo: No gasten un turno bajándole las defensas si Beartic ya se las redujo con A Bocajarro. Si quieren llevar un respaldo para el escudo, Whimsicott con Viento Afín y Llanto Falso cubre ambos papeles.');
+  });
+
+  it('muestra las ubicaciones, las fases y la estrategia aprobadas para Clefable', async () => {
+    const { page, harness } = await openGuide();
+    const clefable = page.querySelector<HTMLDetailsElement>('details[data-boss="Clefable"]')!;
+    clefable.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(clefable.open).toBe(true);
+    expect(clefable.querySelectorAll('summary [role="img"][aria-label="3 estrellas"] svg')).toHaveLength(3);
+    expect(clefable.querySelector('.opening-line em')?.textContent).toBe('«Full Lucha + Anticura, muy fácil.»');
+    expect([...clefable.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...clefable.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Monte Moon.', 'Johto: Calle Victoria — Fuerza.', 'Hoenn: Cueva Granito.',
+      'Sinnoh: Senda Desolada — Surf y Golpe Roca.', 'Teselia: Estancia Orientación — Fuerza, Surf y Golpe Roca.',
+    ]);
+    expect([...clefable.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio · Tambor y Descanso: Clefable usa Tambor y sube su Ataque a +6. Inmediatamente usa Descanso, se despierta con su Baya Atania y queda entre el 80 % y el 83 % de PS, aproximadamente.',
+      'Al inicio · Barrera extraña: También levanta una barrera que impide reducir sus estadísticas, así que no pueden quitarle el +6 de Ataque de Tambor.',
+      'Al 20 % de PS · Masa Cósmica: Sube su Defensa y su Defensa Especial.',
+    ]);
+    expect([...clefable.querySelectorAll('.strategy li')].map(li => li.textContent)).toEqual([
+      'Repartan Anticura. Lleven tres o cuatro Pokémon con Anticura entre todo el Link, idealmente uno por jugador.',
+      'Ataquen con Lucha. Dediquen el resto del equipo a hacer daño de tipo Lucha. No necesitan Viento Afín: Clefable es lento.',
+    ]);
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {
