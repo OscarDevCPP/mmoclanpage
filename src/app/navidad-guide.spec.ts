@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -412,6 +412,49 @@ describe('Evento de Navidad 2026', () => {
       'Repartan Anticura. Lleven tres o cuatro Pokémon con Anticura entre todo el Link, idealmente uno por jugador.',
       'Ataquen con Lucha. Dediquen el resto del equipo a hacer daño de tipo Lucha. No necesitan Viento Afín: Clefable es lento.',
     ]);
+  });
+
+  it('muestra las cuatro fases y distingue los apoyos de los atacantes de Tangrowth', async () => {
+    const { page, harness } = await openGuide();
+    const tangrowth = page.querySelector<HTMLDetailsElement>('details[data-boss="Tangrowth"]')!;
+    expect(tangrowth.open).toBe(false);
+    tangrowth.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(tangrowth.open).toBe(true);
+    expect(tangrowth.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    const opening = tangrowth.querySelector('.opening-line em');
+    expect(opening?.textContent).toBe('«Viento Afín + Chandelure con Anticura + Calcinación o Truco + 3 atacantes especiales supereficaces al inicio y 2 con daño no eficaz contra el tipo Planta: esa es la fórmula.»');
+    expect(opening?.parentElement?.nextElementSibling?.textContent).toBe('Ubicaciones');
+    expect([...tangrowth.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...tangrowth.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Bosque Verde.', 'Johto: Bosque Encinar.', 'Hoenn: Ruta 119.', 'Sinnoh: Ruta 212 — Corte.', 'Teselia: Bosque Perdido.',
+    ]);
+    const mechanics = tangrowth.querySelector('.mechanics')!;
+    expect(mechanics.previousElementSibling?.textContent).toBe('Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.');
+    expect([...mechanics.querySelectorAll('li')].map(li => li.textContent)).toEqual([
+      'Al inicio: usa Día Soleado. El sol no se puede quitar durante la raid.',
+      'Al 80 % de PS: usa Desarrollo.',
+      'Al 60 % de PS: usa Arraigo y empieza a recuperar PS con las raíces.',
+      'Al 35 % de PS: crea un área extraña que invierte la efectividad de los tipos y elimina las inmunidades de tipo.',
+    ]);
+    const strategy = tangrowth.querySelector('.strategy')!;
+    const [phases, supports, attackers] = strategy.querySelectorAll(':scope > ul');
+    expect(phases.textContent).toContain('Usen Truco o Calcinación. Trapicheo y Picadura también sirven.');
+    expect(phases.textContent).toContain('que un Chandelure ponga Anticura y los demás sigan atacando');
+    expect(phases.textContent).toContain('Tierra, Eléctrico, Planta o Agua');
+    expect(supports.previousElementSibling?.textContent).toBe('Apoyos recomendados');
+    expect(supports.textContent).toContain('Despejar para bajar la evasión');
+    expect(supports.textContent).toContain('Articuno, Zapdos y Moltres como respaldo de Viento Afín');
+    expect(attackers.previousElementSibling?.textContent).toBe('Atacantes con STAB supereficaz en ambas fases (antes → después de la inversión)');
+    expect([...attackers.querySelectorAll('li')].map(li => li.textContent)).toEqual([
+      'Galvantula: Zumbido · Bicho → Rayo · Eléctrico.',
+      'Nidoking o Nidoqueen: Bomba Lodo · Veneno → Tierra Viva · Tierra.',
+      'Roserade o Venusaur: Bomba Lodo · Veneno → Rayo Solar · Planta.',
+      'Rotom Ventilador: Tajo Aéreo · Volador → Rayo · Eléctrico.',
+      'Lapras: Rayo Hielo · Hielo → Salmuera · Agua.',
+    ]);
+    expect(strategy.querySelector('p:last-child')?.textContent).toContain('desde el turno 3 con Zumbido y pasar a Rayo en cuanto se active la inversión');
+    expect(strategy.textContent).not.toMatch(/en área|Onda Ígnea|Starmie/);
   });
 
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {

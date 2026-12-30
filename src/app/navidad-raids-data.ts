@@ -181,4 +181,44 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Tangrowth', stars: 4,
+    openingLine: '«Viento Afín + Chandelure con Anticura + Calcinación o Truco + 3 atacantes especiales supereficaces al inicio y 2 con daño no eficaz contra el tipo Planta: esa es la fórmula.»',
+    locations: [
+      { region: 'Kanto', place: 'Bosque Verde' },
+      { region: 'Johto', place: 'Bosque Encinar' },
+      { region: 'Hoenn', place: 'Ruta 119' },
+      { region: 'Sinnoh', place: 'Ruta 212', hm: 'Corte' },
+      { region: 'Teselia', place: 'Bosque Perdido' },
+    ],
+    mechanicsIntro: { kind: 'paragraph', id: 'tangrowth-defensa-y-baya', runs: runs('Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.') },
+    mechanics: [
+      { id: 'sol', trigger: 'Al inicio', description: 'usa Día Soleado. El sol no se puede quitar durante la raid.' },
+      { id: 'desarrollo', trigger: 'Al 80 % de PS', description: 'usa Desarrollo.' },
+      { id: 'arraigo', trigger: 'Al 60 % de PS', description: 'usa Arraigo y empieza a recuperar PS con las raíces.' },
+      { id: 'inversion', trigger: 'Al 35 % de PS', description: 'crea un área extraña que invierte la efectividad de los tipos y elimina las inmunidades de tipo.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'tangrowth-estrategia', ordered: false, items: [
+        { id: 'quitar-baya', runs: runs(strong('Quiten la baya en el primer turno.'), ' Usen ', strong('Truco'), ' o ', strong('Calcinación'), '. ', strong('Trapicheo'), ' y ', strong('Picadura'), ' también sirven.') },
+        { id: 'dano-inicial', runs: runs(strong('Empiecen con daño especial de Fuego, Bicho, Veneno, Hielo o Volador.'), ' Los ataques de Fuego aprovechan el sol.') },
+        { id: 'anticura', runs: runs(strong('Túrnense con Anticura.'), ' Chandelure puede pegar con ', strong('Lanzallamas'), ' mientras no haga falta cortar la curación. Cuando Tangrowth use ', strong('Arraigo'), ', que un Chandelure ponga ', strong('Anticura'), ' y los demás sigan atacando. Si hace falta renovarla, se turnan.') },
+        { id: 'dano-invertido', runs: runs(strong('Cambien de tipo al 35 %.'), ' Cuando se invierta la efectividad, usen daño especial de ', strong('Tierra, Eléctrico, Planta o Agua'), '. Agua también pasa a ser supereficaz, pero el sol sigue reduciendo su daño.') },
+      ] },
+      { kind: 'paragraph', id: 'tangrowth-apoyos-titulo', runs: runs(strong('Apoyos recomendados')) },
+      { kind: 'list', id: 'tangrowth-apoyos', ordered: false, items: [
+        { id: 'whimsicott', runs: runs(strong('Whimsicott para abrir con desconocidos.'), ' Si nadie se encarga de la baya, usa ', strong('Trapicheo'), '. Si ya está cubierto, puedes poner el primer ', strong('Viento Afín'), '. También puedes usar ', strong('Despejar'), ' para bajar la evasión y ayudar a que acierte ', strong('Trueno'), ', aunque con el sol fijo ', strong('Rayo'), ' es más fiable.') },
+        { id: 'aves', runs: runs(strong('Articuno, Zapdos y Moltres como respaldo de Viento Afín.'), ' Con ', strong('Pañuelo Elegido'), ' pueden entrar a renovarlo si nadie más puede, o dedicarse a pegar. Si usan Viento Afín, deben salir del campo antes de elegir otro movimiento. ', strong('Articuno'), ' puede usar ', strong('Rayo Hielo'), ' y ', strong('Moltres'), ', ', strong('Sofoco'), ' antes de la inversión. ', strong('Zapdos'), ' puede usar ', strong('Meteorobola'), ' de Fuego bajo el sol y pasar a ', strong('Rayo'), ' tras la inversión.') },
+      ] },
+      { kind: 'paragraph', id: 'tangrowth-atacantes-titulo', runs: runs(strong('Atacantes con STAB supereficaz en ambas fases'), ' (antes → después de la inversión)') },
+      { kind: 'list', id: 'tangrowth-atacantes', ordered: false, items: [
+        { id: 'galvantula', runs: runs(strong('Galvantula:'), ' Zumbido · Bicho → Rayo · Eléctrico.') },
+        { id: 'nido', runs: runs(strong('Nidoking o Nidoqueen:'), ' Bomba Lodo · Veneno → Tierra Viva · Tierra.') },
+        { id: 'rosa-venusaur', runs: runs(strong('Roserade o Venusaur:'), ' Bomba Lodo · Veneno → Rayo Solar · Planta.') },
+        { id: 'rotom', runs: runs(strong('Rotom Ventilador:'), ' Tajo Aéreo · Volador → Rayo · Eléctrico.') },
+        { id: 'lapras', runs: runs(strong('Lapras:'), ' Rayo Hielo · Hielo → Salmuera · Agua.') },
+      ] },
+      { kind: 'paragraph', id: 'tangrowth-doble-stab', runs: runs(strong('Galvantula'), ' puede entrar desde el ', strong('turno 3'), ' con Zumbido y pasar a Rayo en cuanto se active la inversión, sin cambiar de Pokémon. ', strong('Roserade y Venusaur'), ' aprovechan el sol fijo para lanzar Rayo Solar sin cargar. ', strong('Lapras'), ' queda como alternativa de Agua.') },
+    ],
+  },
 ];

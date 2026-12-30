@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.11` · **Estado:** ficha de Clefable aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.10`.
+**Versión:** `navidad-2026-v4.12` · **Estado:** ficha de Tangrowth aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.11`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -297,6 +297,49 @@ Sawsbuck tiene la habilidad **Clorofila** y lleva equipada una **Baya Zidra**.
 - **Repartan Anticura.** Lleven tres o cuatro Pokémon con **Anticura** entre todo el Link, idealmente uno por jugador.
 - **Ataquen con Lucha.** Dediquen el resto del equipo a hacer daño de tipo **Lucha**. No necesitan **Viento Afín**: Clefable es lento.
 
+#### Tangrowth ★★★★
+
+*«Viento Afín + Chandelure con Anticura + Calcinación o Truco + 3 atacantes especiales supereficaces al inicio y 2 con daño no eficaz contra el tipo Planta: esa es la fórmula.»*
+
+**Ubicaciones**
+
+- **Kanto:** Bosque Verde.
+- **Johto:** Bosque Encinar.
+- **Hoenn:** Ruta 119.
+- **Sinnoh:** Ruta 212 — Corte.
+- **Teselia:** Bosque Perdido.
+
+**Mecánicas del jefe**
+
+Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
+
+- **Al inicio:** usa Día Soleado. El sol no se puede quitar durante la raid.
+- **Al 80 % de PS:** usa Desarrollo.
+- **Al 60 % de PS:** usa Arraigo y empieza a recuperar PS con las raíces.
+- **Al 35 % de PS:** crea un área extraña que invierte la efectividad de los tipos y elimina las inmunidades de tipo.
+
+**Estrategia**
+
+- **Quiten la baya en el primer turno.** Usen **Truco** o **Calcinación**. **Trapicheo** y **Picadura** también sirven.
+- **Empiecen con daño especial de Fuego, Bicho, Veneno, Hielo o Volador.** Los ataques de Fuego aprovechan el sol.
+- **Túrnense con Anticura.** Chandelure puede pegar con **Lanzallamas** mientras no haga falta cortar la curación. Cuando Tangrowth use **Arraigo**, que un Chandelure ponga **Anticura** y los demás sigan atacando. Si hace falta renovarla, se turnan.
+- **Cambien de tipo al 35 %.** Cuando se invierta la efectividad, usen daño especial de **Tierra, Eléctrico, Planta o Agua**. Agua también pasa a ser supereficaz, pero el sol sigue reduciendo su daño.
+
+**Apoyos recomendados**
+
+- **Whimsicott para abrir con desconocidos.** Si nadie se encarga de la baya, usa **Trapicheo**. Si ya está cubierto, puedes poner el primer **Viento Afín**. También puedes usar **Despejar** para bajar la evasión y ayudar a que acierte **Trueno**, aunque con el sol fijo **Rayo** es más fiable.
+- **Articuno, Zapdos y Moltres como respaldo de Viento Afín.** Con **Pañuelo Elegido** pueden entrar a renovarlo si nadie más puede, o dedicarse a pegar. Si usan Viento Afín, deben salir del campo antes de elegir otro movimiento. **Articuno** puede usar **Rayo Hielo** y **Moltres**, **Sofoco** antes de la inversión. **Zapdos** puede usar **Meteorobola** de Fuego bajo el sol y pasar a **Rayo** tras la inversión.
+
+**Atacantes con STAB supereficaz en ambas fases** (antes → después de la inversión)
+
+- **Galvantula:** Zumbido · Bicho → Rayo · Eléctrico.
+- **Nidoking o Nidoqueen:** Bomba Lodo · Veneno → Tierra Viva · Tierra.
+- **Roserade o Venusaur:** Bomba Lodo · Veneno → Rayo Solar · Planta.
+- **Rotom Ventilador:** Tajo Aéreo · Volador → Rayo · Eléctrico.
+- **Lapras:** Rayo Hielo · Hielo → Salmuera · Agua.
+
+**Galvantula** puede entrar desde el **turno 3** con Zumbido y pasar a Rayo en cuanto se active la inversión, sin cambiar de Pokémon. **Roserade y Venusaur** aprovechan el sol fijo para lanzar Rayo Solar sin cargar. **Lapras** queda como alternativa de Agua.
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -365,6 +408,8 @@ Consultadas el 25 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
 
+**Aprobación del v4.12 (29 de diciembre de 2026):** después de revisar el texto completo con Calcinación y Truco para la baya y sin menciones a los golpes en área, el responsable respondió «dale, agreaga a la guia». Tangrowth es el octavo jefe de `regional-raids`, inmediatamente después de Clefable, y lleva cuatro estrellas. Se reutilizan la apertura en cursiva, la introducción de mecánicas y los bloques de párrafo y lista de la estrategia. Las cinco filas de atacantes del borrador se muestran en la lista ya admitida por el selector, con la dirección «antes → después de la inversión» y los mismos pares de movimientos y tipos. No se crean componentes ni se cambian la ruta, los fragmentos, las fichas anteriores ni las fuentes públicas. La aprobación no autoriza publicar.
+
 **Aprobación del v4.11 (28 de diciembre de 2026):** el responsable respondió «si» a la ficha completa de Clefable y a la solicitud de incorporarla después de Beartic y verificarla en la vista previa local, sin publicar. Es el séptimo jefe de `regional-raids`; se usan la apertura en cursiva, las ubicaciones, los disparadores con el separador del selector y una lista de estrategia. Se conservan la ruta, los fragmentos y las fuentes públicas.
 
 **Ajuste solicitado para el v4.10 (28 de diciembre de 2026):** el responsable indicó añadir el consejo de llevar Fuego especial por el aumento de Defensa de los Pokémon de tipo Hielo bajo la nieve y pidió el texto de la nueva frase. Se conserva el resto de la ficha del v4.9. El [changelog de PokeMMO del 28 de abril de 2023](https://forums.pokemmo.com/index.php?/topic/156650-changelog-28042023/), consultado el 28 de diciembre de 2026, documenta ese efecto general de la nieve; no es una fuente para las fases de Beartic de 2026.
@@ -432,6 +477,10 @@ Consultadas el 25 de diciembre de 2026.
 - Beartic: CALLMESENSEIX, consultado el 28 de diciembre de 2026, respalda las tres estrellas y las cinco ubicaciones, incluidas las MO de Kanto y Johto. El responsable aportó los disparadores, Quitanieves, que Sequía no puede quitar la nieve, la condición del escudo y los apoyos de combate. A Bocajarro reduce la Defensa y la Defensa Especial del propio Beartic cuando lo usa; bajar la defensa con un apoyo es una opción de respaldo, no una acción obligatoria. No se probaron esas mecánicas en el cliente ni se trasladan los umbrales de guías de otros años.
 
 - Clefable: la guía de CALLMESENSEIX, consultada el 28 de diciembre de 2026, respalda las tres estrellas, las ubicaciones de las cinco regiones y las MO indicadas para Johto, Sinnoh y Teselia. El responsable confirmó que la raid abrió y aportó la secuencia de Tambor, Descanso y Baya Atania, el rango aproximado de PS, la barrera, Masa Cósmica al 20 % y la estrategia de Lucha y Anticura sin Viento Afín. No se probó el combate en el cliente ni se trasladaron las fases de ediciones anteriores.
+
+- Tangrowth: la guía de CALLMESENSEIX de 2026 respalda las cuatro estrellas y las cinco ubicaciones, incluido Corte en Sinnoh; coinciden con su [guía de 2025](https://forums.pokemmo.com/index.php?/topic/194733-xmas-2025-the-ultimate-christmas-event-guide/). El responsable confirmó la apertura, la resistencia física, la baya sin identificar, el sol fijo, los tres umbrales de PS, la inversión de tipos, la apertura con Viento Afín y los apoyos. No se probaron en el cliente ni se trasladaron los umbrales de 2024. La [partida de lasaGna de 2025](https://www.youtube.com/watch?v=tP-3MDnX9Ys) muestra el sol, Anticura y Arraigo, y daño supereficaz de Fuego después del enfurecimiento en esa edición; no se usa como prueba de la inversión de 2026. No se añade nivel, EO ni otro requisito sin confirmación de la entrada.
+
+- Tangrowth, movimientos y apoyos: [Move Effects in Raids](https://forums.pokemmo.com/index.php?/topic/194472-move-effects-in-raids/) documenta Anticura y Despejar en raids de 4★, no un ensayo de este jefe. La Pokédex de PikaMMO documenta los movimientos de [Chandelure](https://www.pikammo.fr/Pokemmo/en/pokedex/chandelure), [Whimsicott](https://www.pikammo.fr/Pokemmo/en/pokedex/whimsicott), [Articuno](https://www.pikammo.fr/Pokemmo/en/pokedex/articuno), [Zapdos](https://www.pikammo.fr/Pokemmo/en/pokedex/zapdos), [Moltres](https://www.pikammo.fr/Pokemmo/en/pokedex/moltres), [Galvantula](https://www.pikammo.fr/Pokemmo/en/pokedex/galvantula), [Nidoking](https://www.pikammo.fr/Pokemmo/en/pokedex/nidoking), [Nidoqueen](https://www.pikammo.fr/Pokemmo/en/pokedex/nidoqueen), [Roserade](https://www.pikammo.fr/Pokemmo/en/pokedex/roserade), [Venusaur](https://www.pikammo.fr/Pokemmo/en/pokedex/venusaur) y [Lapras](https://www.pikammo.fr/Pokemmo/en/pokedex/lapras). También se cotejaron [Rotom Ventilador](https://mmoshowdown.com/dex/pokemon/rotomfan/ut/) y [Trueno](https://mmoshowdown.com/dex/moves/thunder/) en PokeMMO StratDex, el efecto del sol en [Rayo Solar](https://www.pikammo.fr/Pokemmo/en/moves/solar-beam) y [Meteorobola](https://www.pikammo.fr/Pokemmo/en/moves/weather-ball) en PikaMMO, y [Trapicheo](https://mmobreeder.com/es/moves/switcheroo) como movimiento huevo de Cottonee en MMOBreeder. Fuentes consultadas el 29 de diciembre de 2026. No se presentan las opciones como un equipo obligatorio ni como pruebas de combate en el cliente.
 
 ### Línea base de la guía anterior
 
