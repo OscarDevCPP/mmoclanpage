@@ -34,6 +34,12 @@
   .guide figure.figure-aside { float: right; width: min(40%, var(--image-width)); margin: .25rem 0 1rem 1.5rem; clear: right; }
 }
 
+.guide-table { inline-size: min(100%, var(--reading-measure)); margin-block: .75rem 1rem; border-collapse: collapse; table-layout: fixed; font-size: .92em; line-height: 1.5; }
+.guide-table :is(th, td) { padding: .6em clamp(.5em, 2vw, .9em); border-block-end: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.guide-table thead { background: var(--surface); }
+.guide-table thead th:first-child { width: 34%; }
+.guide-table tbody th { font-variant-numeric: tabular-nums; }
+
 .guide .guide-advice { background: var(--surface); padding: clamp(1rem, 3vw, 1.5rem); }
 .guide .advice-label { display: block; margin-bottom: .5rem; color: var(--muted); font-size: .85em; font-weight: bold; }
 .guide .guide-advice .heading--note { margin-bottom: 1rem; }

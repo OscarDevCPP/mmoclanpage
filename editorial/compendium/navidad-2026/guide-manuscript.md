@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.13` · **Estado:** subsección de Suicune Alfa aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.12`.
+**Versión:** `navidad-2026-v4.16` · **Estado:** cambio de orden solicitado para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el contenido de `navidad-2026-v4.15`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -107,6 +107,41 @@ Dragonite puede llevar cuatro MO útiles a la vez. Para usarlo solo para desplaz
 ### Reglas de entrada
 
 Reúne un Link de cuatro jugadores. Antes de organizar el equipo, revisa en la entrada el nivel exigido, cuántos Pokémon debes llevar y cuántos deben tener tu EO. Respeta las restricciones de especies y objetos que indique esa raid. Después, reparte entre el grupo los ataques y los movimientos de apoyo que respondan a lo que hace el jefe.
+
+### Pokémon de referencia para raids
+
+Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
+
+#### Atacantes
+
+Como punto de partida, las fichas de atacantes recomiendan **31 IV y 252 EV en Velocidad y en la estadística ofensiva indicada**. La naturaleza, la habilidad y los movimientos son sugerencias.
+
+- **Volcarona.** Ataque Especial; naturaleza Modesta; habilidad Cuerpo Llama. Lanzallamas (Fuego), Zumbido (Bicho). Atacante especial de Fuego/Bicho; se usó como referencia para Tangrowth y Gardevoir en 2024. Cuerpo Llama puede quemar por contacto.
+- **Chandelure.** Ataque Especial; naturaleza Modesta; habilidad Absorbe Fuego. Lanzallamas (Fuego), Bola Sombra (Fantasma), Infortunio (Fantasma). Referencia para Gardevoir en 2024. Absorbe Fuego no activa Infortunio: el movimiento aprovecha un problema de estado del objetivo.
+- **Lucario.** Ataque; naturaleza Firme; habilidad Foco Interno. A Bocajarro (Lucha). A Bocajarro reduce las defensas de quien lo usa. Foco Interno puede evitar retrocesos.
+- **Blaziken.** Ataque; naturaleza Firme; habilidad Mar Llamas. Envite Ígneo (Fuego), A Bocajarro (Lucha). Envite Ígneo causa daño de retroceso y A Bocajarro reduce las defensas de quien lo usa. Mar Llamas favorece los ataques de Fuego con pocos PS.
+- **Darmanitan.** Ataque; naturaleza Alegre; habilidad Potencia Bruta. Envite Ígneo (Fuego), Fuerza Bruta (Lucha). El Darmanitan estándar apareció en una estrategia experimental para Articuno en 2025; esta ficha es una variante. Potencia Bruta favorece movimientos compatibles con efectos secundarios. Fuerza Bruta reduce el Ataque y la Defensa de quien lo usa.
+- **Gallade.** Ataque; naturaleza Firme; habilidad Cortante. Psicocorte (Psíquico), A Bocajarro (Lucha). Cortante favorece Psicocorte. A Bocajarro reduce las defensas de quien lo usa.
+- **Vanilluxe.** Ataque Especial; naturaleza Miedosa; habilidad Nevada. Rayo Hielo (Hielo), con Ventisca como opción si aseguras el clima. Fue una referencia para una fase de Tangrowth en 2024.
+- **Cloyster.** Ataque; naturaleza Alegre; habilidad Encadenado. Concha Filo (Agua), Carámbano (Hielo). Encadenado garantiza cinco golpes con Carámbano. Fue una opción para Togekiss en 2024.
+- **Krookodile.** Ataque; naturaleza Alegre; habilidad Intimidación. Triturar (Siniestro), Buena Baza (Siniestro), Terremoto (Tierra). Fue una referencia para Gardevoir en 2024. Buena Baza puede ganar potencia si el objetivo actúa primero; antes de usar Terremoto, comprueba a quién afecta.
+- **Medicham.** Ataque; naturaleza Firme; habilidad Energía Pura. Psicocorte (Psíquico), Patada Salto Alta (Lucha). Si falla Patada Salto Alta, Medicham recibe daño.
+- **Typhlosion.** Ataque Especial; naturaleza Modesta; habilidad Mar Llamas. Estallido, Lanzallamas, Onda Certera.
+- **Charizard.** Ataque Especial; naturaleza Modesta; habilidad Mar Llamas. Lanzallamas, Anillo Ígneo, Onda Certera.
+- **Tyranitar.** Ataque; naturaleza Firme; habilidad Chorro Arena. Buena Baza, Triturar, Roca Afilada.
+- **Garchomp.** Ataque; naturaleza Firme; habilidad Velo Arena. Terremoto, Triturar.
+- **Rampardos.** Ataque; naturaleza Firme; habilidad Rompemoldes. Terremoto, Testarazo.
+- **Archeops.** Ataque; naturaleza Firme; habilidad Flaqueza. Testarazo.
+
+#### Apoyos
+
+Whimsicott, Sableye y Murkrow no tienen naturaleza, IV ni EV fijos en estas fichas. Si necesitas que aguanten, puedes buscar más de 25 IV en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que tu estrategia no pida otros valores. Los movimientos son opciones.
+
+- **Whimsicott.** Habilidad Bromista. Viento Afín, Pantalla Luz, Trapicheo. Trapicheo figura como movimiento huevo de Cottonee.
+- **Sableye.** Habilidad oculta Bromista. Reflejo, Pantalla Luz, Truco.
+- **Murkrow.** Habilidad oculta Bromista. Viento Afín, Niebla.
+- **Bronzong.** Habilidad Levitación. Naturaleza Osada, Agitada, Floja, Plácida, Serena, Amable, Cauta o Grosera. IV: 31 en PS, Defensa y Defensa Especial. EV: 252 en PS, 126 en Defensa y 126 en Defensa Especial. Infortunio, Espacio Raro, Psiconda, Anticura.
+- **Smeargle.** Habilidad Ritmo Propio. Naturaleza Miedosa, Alegre, Activa o Ingenua. IV: 31 en Velocidad. EV: 252 en Velocidad. Objeto: Pañuelo Elegido. Anticura, Dulce Aroma.
 
 ### Jefes disponibles
 
@@ -342,20 +377,36 @@ Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
 
 ### Raid de Suicune Alfa ★★★★★
 
-Ve a la **Ruta 37 de Johto**, al sur de Ciudad Iris. Esta raid da **Suicune Alfa**, pero **no da una Wish Tag** ni cuenta entre las 12 que desbloquean a Jirachi. Está disponible hasta que termine el evento de Navidad.
+**Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
 
-#### Antes de entrar
+#### Requisitos
 
-- **Reúne un Link de cuatro jugadores y repartan los puestos.** Preparen las fichas de su propio puesto: dos Pokémon de la misma especie pueden necesitar EVs, naturaleza u objeto distintos.
-- **Busca a Golduck a la izquierda y evita a Kingdra a la derecha.** La partida de referencia se ganó con Vaporeon a la derecha. Otras combinaciones pueden cambiar la secuencia.
-- **Conserva la velocidad de Shaymin del P4.** Debe actuar después del Jynx del P1. Con las fichas indicadas, al nivel 100 quedan en **288 y 289 de Velocidad**, respectivamente. No subas el IV de Velocidad de ese Shaymin a 31.
-- **No añadas EVs de aguante al Sableye ni al Zapdos del P2.** La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva **80 EVs en Velocidad**.
+- Un Link de cuatro personas.
+- Al menos cuatro Pokémon con tu EO[^suicune-eo] por persona.
 
-Esta es la estrategia de **Dream chaser** posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.
+[^suicune-eo]: Entrenador original (OT, Original Trainer, en inglés). Para este requisito, tu personaje debe figurar como entrenador original del Pokémon; no basta con que seas su dueño actual.
 
-#### Equipos por puesto
+#### Fases
 
-**Orden de EVs e IVs:** PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. **«—»** indica que la tabla no fija ese IV. Los **0** se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.
+| PS de Suicune | Qué hace Suicune |
+|---|---|
+| 100 % · Inicio | Usa **Viento Afín**. |
+| Alrededor del 80 % | Empieza a llover y los ataques de Agua ganan potencia. |
+| Entre el 75 % y el 70 % | Activa un **aura protectora**. Si dos ataques consecutivos son del mismo tipo, bloquea el segundo aunque lo lance otro jugador. |
+| Alrededor del 50 % | Usa **Paz Mental**: sube su Ataque Especial y su Defensa Especial. |
+| Cerca del 30 % | Se desespera y acelera sus acciones. No está confirmado que sea otro Viento Afín. |
+
+Los porcentajes son aproximados. Guíate por los avisos del combate.
+
+<details>
+<summary>Estrategia china de Dream chaser: Lluevehojas y Trueno</summary>
+
+- **Apertura:** busquen a Golduck a la izquierda y eviten a Kingdra a la derecha. La partida de referencia se ganó con Vaporeon a la derecha. En el primer turno, Murkrow contrarresta el Viento Afín de Suicune y la apertura cuenta con dos activaciones del Casco Dentado de Ninetales.
+- **Daño:** usen Fogonazo para intentar bajar la Defensa Especial y aprovechen la lluvia para acertar Trueno. Desde el **75 %**, alternen los tipos en el orden real de los golpes: **Eléctrico → Planta → Eléctrico**.
+- **Preparación:** al nivel 100, el Shaymin del P4 debe quedar en **288 de Velocidad** para actuar después del Jynx del P1 (**289**). No añadan EVs de aguante al Sableye ni al Zapdos del P2: el guion cuenta con sus relevos. El Zapdos del P3 lleva **80 EVs en Velocidad**.
+- **Ajustes:** P1–P4 son puestos, no el orden de acción. Si un crítico, una congelación o una parálisis cambia quién sigue en campo, ajusten el turno.
+
+#### Equipo
 
 **P1 — Abre con Jynx**
 
@@ -402,9 +453,7 @@ Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y super
 | Zapdos | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Modesta · Presión · Gema Eléctrica | Trueno |
 | Roserade | `0/0/0/252/0/252` | `0/0/0/31/0/31` | Que no baje Velocidad · Cura Natural · Semilla Milagro | Lluevehojas |
 
-#### Combate turno a turno
-
-Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver tu acción. **P1–P4 no indican quién actúa primero.** Lee el aviso del turno antes de elegir el movimiento.
+#### Turno por turno
 
 | Turno | P1 | P2 | P3 | P4 | Aviso |
 |---|---|---|---|---|---|
@@ -420,40 +469,7 @@ Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver
 | 10 | Zapdos: Trueno | Apoya con daño si hace falta | Zapdos: Trueno | Roserade: Lluevehojas | El orden de daño buscado es **Eléctrico → Planta → Eléctrico**. |
 | 11 | Remata con un ataque de Planta si hace falta | — | — | — | No necesitas este turno si Suicune ya cayó. |
 
-### Pokémon de referencia para raids
-
-Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
-
-#### Atacantes
-
-Como punto de partida, las fichas de atacantes recomiendan **31 IV y 252 EV en Velocidad y en la estadística ofensiva indicada**. La naturaleza, la habilidad y los movimientos son sugerencias.
-
-- **Volcarona.** Ataque Especial; naturaleza Modesta; habilidad Cuerpo Llama. Lanzallamas (Fuego), Zumbido (Bicho). Atacante especial de Fuego/Bicho; se usó como referencia para Tangrowth y Gardevoir en 2024. Cuerpo Llama puede quemar por contacto.
-- **Chandelure.** Ataque Especial; naturaleza Modesta; habilidad Absorbe Fuego. Lanzallamas (Fuego), Bola Sombra (Fantasma), Infortunio (Fantasma). Referencia para Gardevoir en 2024. Absorbe Fuego no activa Infortunio: el movimiento aprovecha un problema de estado del objetivo.
-- **Lucario.** Ataque; naturaleza Firme; habilidad Foco Interno. A Bocajarro (Lucha). A Bocajarro reduce las defensas de quien lo usa. Foco Interno puede evitar retrocesos.
-- **Blaziken.** Ataque; naturaleza Firme; habilidad Mar Llamas. Envite Ígneo (Fuego), A Bocajarro (Lucha). Envite Ígneo causa daño de retroceso y A Bocajarro reduce las defensas de quien lo usa. Mar Llamas favorece los ataques de Fuego con pocos PS.
-- **Darmanitan.** Ataque; naturaleza Alegre; habilidad Potencia Bruta. Envite Ígneo (Fuego), Fuerza Bruta (Lucha). El Darmanitan estándar apareció en una estrategia experimental para Articuno en 2025; esta ficha es una variante. Potencia Bruta favorece movimientos compatibles con efectos secundarios. Fuerza Bruta reduce el Ataque y la Defensa de quien lo usa.
-- **Gallade.** Ataque; naturaleza Firme; habilidad Cortante. Psicocorte (Psíquico), A Bocajarro (Lucha). Cortante favorece Psicocorte. A Bocajarro reduce las defensas de quien lo usa.
-- **Vanilluxe.** Ataque Especial; naturaleza Miedosa; habilidad Nevada. Rayo Hielo (Hielo), con Ventisca como opción si aseguras el clima. Fue una referencia para una fase de Tangrowth en 2024.
-- **Cloyster.** Ataque; naturaleza Alegre; habilidad Encadenado. Concha Filo (Agua), Carámbano (Hielo). Encadenado garantiza cinco golpes con Carámbano. Fue una opción para Togekiss en 2024.
-- **Krookodile.** Ataque; naturaleza Alegre; habilidad Intimidación. Triturar (Siniestro), Buena Baza (Siniestro), Terremoto (Tierra). Fue una referencia para Gardevoir en 2024. Buena Baza puede ganar potencia si el objetivo actúa primero; antes de usar Terremoto, comprueba a quién afecta.
-- **Medicham.** Ataque; naturaleza Firme; habilidad Energía Pura. Psicocorte (Psíquico), Patada Salto Alta (Lucha). Si falla Patada Salto Alta, Medicham recibe daño.
-- **Typhlosion.** Ataque Especial; naturaleza Modesta; habilidad Mar Llamas. Estallido, Lanzallamas, Onda Certera.
-- **Charizard.** Ataque Especial; naturaleza Modesta; habilidad Mar Llamas. Lanzallamas, Anillo Ígneo, Onda Certera.
-- **Tyranitar.** Ataque; naturaleza Firme; habilidad Chorro Arena. Buena Baza, Triturar, Roca Afilada.
-- **Garchomp.** Ataque; naturaleza Firme; habilidad Velo Arena. Terremoto, Triturar.
-- **Rampardos.** Ataque; naturaleza Firme; habilidad Rompemoldes. Terremoto, Testarazo.
-- **Archeops.** Ataque; naturaleza Firme; habilidad Flaqueza. Testarazo.
-
-#### Apoyos
-
-Whimsicott, Sableye y Murkrow no tienen naturaleza, IV ni EV fijos en estas fichas. Si necesitas que aguanten, puedes buscar más de 25 IV en PS, Defensa y Defensa Especial e invertir 252 EV en Defensa, siempre que tu estrategia no pida otros valores. Los movimientos son opciones.
-
-- **Whimsicott.** Habilidad Bromista. Viento Afín, Pantalla Luz, Trapicheo. Trapicheo figura como movimiento huevo de Cottonee.
-- **Sableye.** Habilidad oculta Bromista. Reflejo, Pantalla Luz, Truco.
-- **Murkrow.** Habilidad oculta Bromista. Viento Afín, Niebla.
-- **Bronzong.** Habilidad Levitación. Naturaleza Osada, Agitada, Floja, Plácida, Serena, Amable, Cauta o Grosera. IV: 31 en PS, Defensa y Defensa Especial. EV: 252 en PS, 126 en Defensa y 126 en Defensa Especial. Infortunio, Espacio Raro, Psiconda, Anticura.
-- **Smeargle.** Habilidad Ritmo Propio. Naturaleza Miedosa, Alegre, Activa o Ingenua. IV: 31 en Velocidad. EV: 252 en Velocidad. Objeto: Pañuelo Elegido. Anticura, Dulce Aroma.
+</details>
 
 ## Actividad Extra - Bono shiny
 
@@ -483,11 +499,19 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
 - **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
-- **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): ajustes durante el combate.
+- **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Ajuste solicitado para el v4.16:** mover íntegra la sección «Pokémon de referencia para raids», con «Atacantes» y «Apoyos», justo después de «Reglas de entrada» y antes de «Jefes disponibles». Se conservan las fichas, el índice y los fragmentos; Suicune sigue después del selector. No se autorizó publicar.
+
+**Aprobación del v4.15 (30 de diciembre de 2026):** el responsable respondió «si» a la propuesta de redacción y del rótulo «Estrategia china de Dream chaser: Lluevehojas y Trueno». Ubicación, requisitos y fases quedan visibles; `EO` reutiliza la ayuda emergente y muestra la definición de la nota `suicune-eo`. El responsable indicó el requisito del Link y de los cuatro Pokémon con EO propio por persona; no es una comprobación del equipo editorial en el cliente. La tabla de fases describe al jefe con independencia de la estrategia y conserva `#suicune-fases`. Un bloque `disclosure` contiene las cuatro notas del plan, las 23 fichas por puesto ya existentes y el mismo `raid-turns` de 11 opciones. Se conserva `#suicune`, la posición en el índice y la atribución de la estrategia posterior a la corrección de la IA en Fuentes. No se autorizó publicar.
+
+**Aprobación del v4.14 (30 de diciembre de 2026):** tras revisar la tabla de cinco filas y la aclaración sobre los porcentajes, el responsable respondió «ok, agregalo,» a incluirla en la guía, entre «Antes de entrar» y «Equipos por puesto». Se presenta como una tabla visible de consulta, independiente de las fichas y del selector de turnos. No se cambian equipos, turnos, índice ni fragmentos anteriores. No se autorizó publicar esta revisión.
+
+**Evidencia del v4.14:** la grabación de Dream chaser muestra Viento Afín al abrir, lluvia en el [3:14](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=194), la protección por tipo en el [3:50](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=230), Paz Mental en el [8:03](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=483) y el aviso de aceleración en el [10:00](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=600). La tabla de DiTiao sitúa el aura cerca del 75 %; la [guía comunitaria de siRNAase](https://docs.google.com/document/d/1gYkssq6VipqW6Q87RrG-wYW4_eY42eePXri5p28wwQ0/edit?usp=sharing) estima lluvia al 80 %, aura al 70 % y Paz Mental al 50 %. Las cifras son referencias aproximadas: no se midieron en el cliente ni se importaron los umbrales de 2024. La guía comunitaria se consultó para los umbrales, no para modificar el guion de Dream chaser. No se confirma el nombre, la duración ni el multiplicador de la aceleración final.
 
 **Aprobación del v4.13 (29 de diciembre de 2026):** tras revisar la subsección completa, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. «Raid de Suicune Alfa» se enlaza desde el índice interior bajo «Raids de esta temporada». `#suicune` queda después del selector `regional-raids` y antes de las fichas de referencia. La preparación y los avisos quedan a la vista; cuatro bloques `disclosure` contienen las 23 fichas `builds` en orden de entrada y `raid-turns` muestra los 11 turnos con filtro por puesto. Se conservan la ruta y todos los fragmentos y jefes anteriores. Las tablas de este manuscrito son el registro de contenido y no se duplican en el sitio.
 

@@ -78,6 +78,19 @@
           }
           @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }
           @case ('paragraph') { <p><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }
+          @case ('table') {
+            <table class="guide-table" [attr.aria-labelledby]="block.labelledBy">
+              <thead><tr><th scope="col">{{ block.columns[0] }}</th><th scope="col">{{ block.columns[1] }}</th></tr></thead>
+              <tbody>
+                @for (row of block.rows; track row.id) {
+                  <tr>
+                    <th scope="row">{{ row.label }}</th>
+                    <td><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: row.runs }" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
           @case ('list') { @if (block.ordered) { <ol [attr.start]="block.start ?? null">@for (item of block.items; track item.id) { <li><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs }" /></li> }</ol> } @else { <ul [class.guide-list-grid]="block.grid" [class.item-cards]="block.itemCards">@for (item of block.items; track item.id) { <li>@if (block.itemCards) { <span class="item-card-name"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs.slice(0, 1) }" /></span><span class="item-card-effect">{{ item.runs[1].text }}</span> } @else { <ng-container *ngTemplateOutlet="runs.template; context: { $implicit: item.runs }" /> }</li> }</ul> } }
           @case ('builds') { <div class="pillar-cards" [class.pillar-cards-list]="block.collapsible !== false && !block.grid" [class.build-grid]="block.grid">@for (pillar of block.builds; track pillar.name) { <app-pokemon-build [build]="pillar" [collapsible]="block.collapsible ?? true" [hideUnspecified]="block.hideUnspecified ?? false" [stackWhenNarrow]="block.stackWhenNarrow ?? false" /> }</div> }
           @case ('farming-card') { <app-farming-card [card]="block" [renderRuns]="runs.template" [renderNote]="renderNote" [aliases]="guide().aliases" /> }
