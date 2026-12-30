@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.12` · **Estado:** ficha de Tangrowth aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.11`.
+**Versión:** `navidad-2026-v4.13` · **Estado:** subsección de Suicune Alfa aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.12`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -340,6 +340,86 @@ Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
 
 **Galvantula** puede entrar desde el **turno 3** con Zumbido y pasar a Rayo en cuanto se active la inversión, sin cambiar de Pokémon. **Roserade y Venusaur** aprovechan el sol fijo para lanzar Rayo Solar sin cargar. **Lapras** queda como alternativa de Agua.
 
+### Raid de Suicune Alfa ★★★★★
+
+Ve a la **Ruta 37 de Johto**, al sur de Ciudad Iris. Esta raid da **Suicune Alfa**, pero **no da una Wish Tag** ni cuenta entre las 12 que desbloquean a Jirachi. Está disponible hasta que termine el evento de Navidad.
+
+#### Antes de entrar
+
+- **Reúne un Link de cuatro jugadores y repartan los puestos.** Preparen las fichas de su propio puesto: dos Pokémon de la misma especie pueden necesitar EVs, naturaleza u objeto distintos.
+- **Busca a Golduck a la izquierda y evita a Kingdra a la derecha.** La partida de referencia se ganó con Vaporeon a la derecha. Otras combinaciones pueden cambiar la secuencia.
+- **Conserva la velocidad de Shaymin del P4.** Debe actuar después del Jynx del P1. Con las fichas indicadas, al nivel 100 quedan en **288 y 289 de Velocidad**, respectivamente. No subas el IV de Velocidad de ese Shaymin a 31.
+- **No añadas EVs de aguante al Sableye ni al Zapdos del P2.** La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva **80 EVs en Velocidad**.
+
+Esta es la estrategia de **Dream chaser** posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.
+
+#### Equipos por puesto
+
+**Orden de EVs e IVs:** PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. **«—»** indica que la tabla no fija ese IV. Los **0** se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.
+
+**P1 — Abre con Jynx**
+
+Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y supere **254 de Velocidad** para ayudar en el remate.
+
+| Pokémon | EVs | IVs | Naturaleza · habilidad · objeto | Movimientos |
+|---|---|---|---|---|
+| Jynx | `0/0/0/0/252/252` | `31/0/0/0/31/31` | Rara · Piel Seca · Llamasfera | Truco, Llanto Falso, Seducción, Espacio Raro |
+| Vileplume | `0/0/0/252/252/0` | `31/0/0/31/31/0` | Modesta · Clorofila · Gema Planta | Lluevehojas |
+| Cradily | `252/0/0/0/252/0` | `31/0/0/0/31/0` | Serena · Colector · Chaleco Asalto | Energibola, Poder Pasado; Hierba Lazo como alternativa a Energibola |
+| Murkrow | `0/0/0/0/0/0` | `0/0/0/0/0/0` | Dócil · Bromista · Baya Magua | Viento Afín |
+| Zapdos | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Miedosa · Presión · Gafas Elegidas | Trueno |
+
+**P2 — Abre con Sableye**
+
+| Pokémon | EVs | IVs | Naturaleza · habilidad · objeto | Movimientos |
+|---|---|---|---|---|
+| Sableye | `0/0/0/0/0/0` | `31/0/31/0/31/0` | Agitada · Bromista · Refleluz | Pantalla Luz, Gravedad, Último Lugar |
+| Shaymin Forma Cielo | `0/0/0/252/0/0` | `31/—/31/31/31/31` | Alocada · Dicha · Gema Planta | Fogonazo |
+| Zapdos | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Modesta · Presión · Gema Eléctrica | Trueno |
+| Cradily | `210/0/0/0/200/100` | `31/0/0/31/31/31` | Serena · Colector · Chaleco Asalto | Constricción (*Wrap*), Energibola; Hierba Lazo como alternativa a Energibola |
+| Exeggutor | `0/0/0/0/0/0` | `31/0/31/31/31/31` | Rara · Clorofila · Baya Magua | Gravedad, Pantalla Luz, Lluevehojas |
+| Roserade | `0/0/0/252/0/252` | `0/0/0/31/0/31` | Modesta · Cura Natural · Gafas Elegidas | Lluevehojas |
+
+**P3 — Abre con Murkrow**
+
+| Pokémon | EVs | IVs | Naturaleza · habilidad · objeto | Movimientos |
+|---|---|---|---|---|
+| Murkrow | `0/0/0/0/0/0` | `0/0/0/0/0/0` | Rara · Bromista · Banda Focus | Viento Afín |
+| Virizion | `0/0/0/252/246/12` | `31/0/31/31/31/31` | Modesta · Justiciero · Vidasfera | Rayo Solar, Lluevehojas, Velo Sagrado |
+| Roserade | `0/0/100/252/0/158` | `31/0/31/31/31/31` | Modesta · Cura Natural · Gema Planta | Lluevehojas, Seducción |
+| Ampharos | `0/0/0/252/252/0` | `31/0/0/31/31/31` | Modesta · Más · Flecha Venenosa | Trueno, Movimiento Sísmico, Seducción, Lanzamiento |
+| Shaymin Forma Cielo | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Modesta · Dicha · Gafas Elegidas | Fogonazo |
+| Zapdos | `0/0/0/252/0/80` | `31/—/31/31/31/31` | Modesta · Presión · Gema Eléctrica | Trueno |
+
+**P4 — Abre con Ninetales**
+
+| Pokémon | EVs | IVs | Naturaleza · habilidad · objeto | Movimientos |
+|---|---|---|---|---|
+| Ninetales | `50/0/50/0/90/100` | `31/—/31/—/31/31` | Rara · Sequía · Casco Dentado | Seducción |
+| Shaymin Forma Cielo | `0/0/0/252/0/0` | `31/—/31/31/31/29` | Alocada · Dicha · Gema Planta | Fogonazo |
+| Virizion | `80/0/0/252/0/12` | `31/—/31/31/31/31` | Afable · Justiciero · Vidasfera | Lluevehojas, Velo Sagrado, A Bocajarro |
+| Ampharos | `0/0/0/252/242/12` | `31/31/31/31/31/31` | Modesta · Más · Gafas Elegidas | Trueno |
+| Zapdos | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Modesta · Presión · Gema Eléctrica | Trueno |
+| Roserade | `0/0/0/252/0/252` | `0/0/0/31/0/31` | Que no baje Velocidad · Cura Natural · Semilla Milagro | Lluevehojas |
+
+#### Combate turno a turno
+
+Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver tu acción. **P1–P4 no indican quién actúa primero.** Lee el aviso del turno antes de elegir el movimiento.
+
+| Turno | P1 | P2 | P3 | P4 | Aviso |
+|---|---|---|---|---|---|
+| 1 | Jynx: Truco sobre Suicune | Sableye: Pantalla Luz | Murkrow: Viento Afín | Ninetales: Seducción | La apertura cuenta con dos activaciones del Casco Dentado. |
+| 2 | Jynx: Llanto Falso | Sableye: Gravedad | Virizion: Rayo Solar | Shaymin: Fogonazo | No reinicies solo porque el primer Fogonazo no baje la Defensa Especial. |
+| 3 | Jynx: Seducción | Shaymin: Fogonazo | Virizion: Lluevehojas | Virizion: Lluevehojas | La tabla sitúa el cambio de resistencia cerca del 75 % de PS. |
+| 4 | Jynx: Espacio Raro | Zapdos: Trueno | Roserade: Lluevehojas | Virizion: Velo Sagrado | Si el Zapdos del P2 se congela, el turno puede desviarse del plan. |
+| 5 | Jynx: Llanto Falso | Cradily: Constricción | Roserade o Ampharos: Seducción | Ampharos: Trueno, o Virizion: A Bocajarro | Elige la alternativa según qué Pokémon siga en campo. |
+| 6 | Vileplume: Lluevehojas | Cradily: Energibola o Hierba Lazo | Ampharos: Movimiento Sísmico o Lanzamiento | Ampharos: Trueno | Si Suicune ya está paralizado, P3 usa Movimiento Sísmico. Si no, usa Lanzamiento con Flecha Venenosa. |
+| 7 | Cradily: Energibola o Hierba Lazo | Cradily: Energibola o Hierba Lazo | Ampharos: Trueno | Ampharos: Trueno | Si Suicune quedó paralizado en vez de envenenado, no cuentes con el daño de veneno para el remate. |
+| 8 | Cradily: Energibola o Hierba Lazo | Exeggutor: Gravedad | Ampharos: Movimiento Sísmico | Ampharos: Trueno | Prepara los relevos para el cierre. |
+| 9 | Murkrow: Viento Afín | Roserade: Lluevehojas | Shaymin: Fogonazo | Zapdos: Trueno | Entre los ataques, el orden es **Shaymin del P3 → Zapdos del P4 → Roserade del P2**. |
+| 10 | Zapdos: Trueno | Apoya con daño si hace falta | Zapdos: Trueno | Roserade: Lluevehojas | El orden de daño buscado es **Eléctrico → Planta → Eléctrico**. |
+| 11 | Remata con un ataque de Planta si hace falta | — | — | — | No necesitas este turno si Suicune ya cayó. |
+
 ### Pokémon de referencia para raids
 
 Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.
@@ -397,16 +477,21 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
 - **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
 - **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
+- **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.13 (29 de diciembre de 2026):** tras revisar la subsección completa, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. «Raid de Suicune Alfa» se enlaza desde el índice interior bajo «Raids de esta temporada». `#suicune` queda después del selector `regional-raids` y antes de las fichas de referencia. La preparación y los avisos quedan a la vista; cuatro bloques `disclosure` contienen las 23 fichas `builds` en orden de entrada y `raid-turns` muestra los 11 turnos con filtro por puesto. Se conservan la ruta y todos los fragmentos y jefes anteriores. Las tablas de este manuscrito son el registro de contenido y no se duplican en el sitio.
+
+**Evidencia del v4.13:** la guía de CALLMESENSEIX respalda las 5★, la zona al sur de Ciudad Iris, la recompensa y que Suicune no forma parte de las 12 raids. El [resumen público de PokeMMO Duders](https://discord.com/topics/890279182867791934/1587057804299210837) precisa Ruta 37. Desu anunció la corrección de la IA de raids antes de la partida que documenta Bilibili. Las fichas, los movimientos y la secuencia proceden de la tabla actualizada de Dream chaser publicada [en los comentarios de la grabación](https://www.bilibili.com/video/BV1fd2Bz3Eg2/#reply328509150352). Se contrastaron fotogramas de la apertura, relevos y victoria; la partida no sigue la tabla al pie de la letra. No se probó la raid en el cliente, no se infieren requisitos de entrada y no se considera comprobado si un IV 0 de la tabla admite sustitutos.
 
 **Aprobación del v4.12 (29 de diciembre de 2026):** después de revisar el texto completo con Calcinación y Truco para la baya y sin menciones a los golpes en área, el responsable respondió «dale, agreaga a la guia». Tangrowth es el octavo jefe de `regional-raids`, inmediatamente después de Clefable, y lleva cuatro estrellas. Se reutilizan la apertura en cursiva, la introducción de mecánicas y los bloques de párrafo y lista de la estrategia. Las cinco filas de atacantes del borrador se muestran en la lista ya admitida por el selector, con la dirección «antes → después de la inversión» y los mismos pares de movimientos y tipos. No se crean componentes ni se cambian la ruta, los fragmentos, las fichas anteriores ni las fuentes públicas. La aprobación no autoriza publicar.
 

@@ -48,7 +48,7 @@ describe('Evento de Navidad 2026', () => {
     expect(page.querySelector('#starmie')).toBeNull();
   });
 
-  it('indexa los tres farmeos, el selector de jefes y solo la sección principal del bono shiny', async () => {
+  it('indexa los tres farmeos, el selector de jefes, Suicune y la sección principal del bono shiny', async () => {
     const { page } = await openGuide();
     const toc = page.querySelector('nav[aria-label="Contenido de esta guía"]')!;
     expect(toc.querySelector('details, [hidden]')).toBeNull();
@@ -59,13 +59,13 @@ describe('Evento de Navidad 2026', () => {
     ])).toEqual([
       ['El evento y hasta cuándo dura', []],
       ['Farmeos recomendados', ['Cajas de Navidad en Xmas Randoms', 'Regalos de Navidad y de Santa', 'Enjambres navideños']],
-      ['Raids de esta temporada', ['Jefes disponibles']],
+      ['Raids de esta temporada', ['Jefes disponibles', 'Raid de Suicune Alfa']],
       ['Actividad Extra - Bono shiny', []],
     ]);
     expect(groups[2].querySelector(':scope > a')).toBeNull();
     const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
     expect(links.map(link => link.getAttribute('href'))).toEqual(
-      ['que-es', 'como-jugar', 'randoms', 'regalos', 'swarms', 'jefes', 'shiny'].map(id => `${path}#${id}`),
+      ['que-es', 'como-jugar', 'randoms', 'regalos', 'swarms', 'jefes', 'suicune', 'shiny'].map(id => `${path}#${id}`),
     );
     for (const link of links) {
       const targets = page.querySelectorAll(link.hash);
@@ -75,7 +75,7 @@ describe('Evento de Navidad 2026', () => {
     expect(page.querySelector('#jefes')?.nextElementSibling?.matches('app-regional-raid-selector')).toBe(true);
   });
 
-  it.each(['jefes', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
+  it.each(['jefes', 'suicune', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
     const scroll = vi.fn();
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scroll;
@@ -457,14 +457,59 @@ describe('Evento de Navidad 2026', () => {
     expect(strategy.textContent).not.toMatch(/en área|Onda Ígnea|Starmie/);
   });
 
+  it('mantiene la raid especial fuera del selector y ofrece las fichas exactas por puesto', async () => {
+    const { page } = await openGuide();
+    const raid = page.querySelector('#raid-suicune')!;
+    expect(raid.previousElementSibling?.matches('app-regional-raid-selector')).toBe(true);
+    expect(raid.querySelector(':scope > p')?.textContent).toContain('no da una Wish Tag');
+    expect(raid.querySelector(':scope > ul')?.textContent).toContain('Golduck a la izquierda');
+    const parties = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
+    expect(parties.map(party => party.querySelector('summary')?.textContent)).toEqual([
+      'P1 — Abre con Jynx', 'P2 — Abre con Sableye', 'P3 — Abre con Murkrow', 'P4 — Abre con Ninetales',
+    ]);
+    expect(parties.map(party => party.querySelectorAll('app-pokemon-build').length)).toEqual([5, 6, 6, 6]);
+    expect(parties.every(party => !party.open)).toBe(true);
+    const checkSpeed = (party: HTMLDetailsElement, name: string, iv: string, ev: string) => {
+      const build = [...party.querySelectorAll('app-pokemon-build')].find(card => card.querySelector('.build-name')?.textContent === name)!;
+      expect([...build.querySelectorAll('tbody tr:last-child td')].map(cell => cell.textContent)).toEqual([iv, ev]);
+    };
+    checkSpeed(parties[0], 'Jynx', '31', '252');
+    checkSpeed(parties[1], 'Sableye', '0', '0');
+    checkSpeed(parties[2], 'Zapdos', '31', '80');
+    checkSpeed(parties[3], 'Shaymin Forma Cielo', '29', '0');
+    expect(page.querySelector('a[href*="9ce6dfdb08b016c5c03e3899d704e35f263205397"]')).toBeTruthy();
+  });
+
+  it('conserva la selección de puesto y los avisos al recorrer los turnos de Suicune', async () => {
+    const { page, harness } = await openGuide();
+    const panel = page.querySelector('#raid-suicune app-raid-turns')!;
+    const select = panel.querySelector('select')!;
+    const next = panel.querySelector<HTMLButtonElement>('button[aria-label="Turno siguiente"]')!;
+    expect(select.options).toHaveLength(11);
+    expect(panel.querySelector('li[data-seat="1"]')?.textContent).toContain('Objetivo: Suicune');
+    panel.querySelector<HTMLButtonElement>('button[data-seat="3"]')!.click();
+    select.selectedIndex = 5;
+    select.dispatchEvent(new Event('change'));
+    await harness.fixture.whenStable();
+    expect(panel.querySelectorAll('.actions li')).toHaveLength(1);
+    expect(panel.querySelector('.actions li')?.textContent).toContain('Movimiento Sísmico o Lanzamiento');
+    expect(panel.querySelector('.turn-note')?.textContent).toContain('Si Suicune ya está paralizado');
+    next.click();
+    await harness.fixture.whenStable();
+    expect(next.getAttribute('aria-disabled')).toBe('false');
+    expect(panel.querySelector('button[data-seat="3"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(panel.querySelector('.turn-note')?.textContent).toContain('no cuentes con el daño de veneno');
+  });
+
   it('deja visibles las reglas de entrada y las exclusiones shiny sin trasladar bloques históricos', async () => {
     const { page } = await openGuide();
     expect(page.querySelector('#que-es')?.textContent).toContain('8 de enero de 2027');
     const raid = page.querySelector('#raids')!;
-    expect([...raid.querySelectorAll('h3')].map(h => h.textContent)).toEqual(['Reglas de entrada', 'Jefes disponibles', 'Pokémon de referencia para raids']);
+    expect([...raid.querySelectorAll('h3')].map(h => h.textContent)).toEqual(['Reglas de entrada', 'Jefes disponibles', 'Raid de Suicune Alfa ★★★★★', 'Pokémon de referencia para raids']);
     expect(raid.querySelector('h3')?.nextElementSibling?.textContent).toContain('Reúne un Link de cuatro jugadores.');
     expect(raid.querySelector(':scope > ul > li:last-child')?.textContent).toContain('12 Wish Tags');
-    expect(raid.querySelector('aside, .item-cards, app-raid-turns')).toBeNull();
+    expect(raid.querySelector('aside, .item-cards')).toBeNull();
+    expect(raid.querySelectorAll('app-raid-turns')).toHaveLength(1);
     expect(raid.querySelector('app-regional-raid-selector p > strong')?.textContent).toBe('Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.');
     const shiny = page.querySelector('#shiny')!;
     expect(shiny.querySelector(':scope > p')?.textContent).toContain('Es una actividad recreativa, no uno de los farmeos recomendados.');

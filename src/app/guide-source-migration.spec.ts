@@ -72,20 +72,22 @@ describe('Migración de fuentes del Compendio', () => {
     expect(footer.querySelector('h2')?.textContent?.trim()).toBe('Fuentes');
     expect(footer.querySelectorAll('app-guide-sources')).toHaveLength(1);
     const entries = [...footer.querySelectorAll('app-guide-sources ul > li')];
-    expect(entries.map(entry => entry.querySelectorAll('a').length)).toEqual([9, 1, 4, 2, 1, 2]);
+    expect(entries.map(entry => entry.querySelectorAll('a').length)).toEqual([10, 1, 4, 2, 1, 2, 2]);
     expect(entries.map(entry => entry.textContent?.trim())).toEqual([
-      'Foro de PokeMMO. Changelog: Xmas 2026, parte 1 (Kyu): vigencia, actividades, recompensas y bonus; [Xmas 2026] The Ultimate Christmas Event Guide (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; The Complete Lost Present Hunt Guide (Xanarchy): punto de entrega en Kanto; Christmas Raid Strategy Guide (karlozOB): propuestas comunitarias de combate; PokeMMO Shiny Hunting Guide (2026) (Sethsen): búsqueda por hordas con Dulce Aroma; Swift Swimming Through the Competition: icono de PvP y acceso a Matchmaking Signup en el cliente; Guía general de alfas: uso de Anegar y Espora y nombre de la habilidad Experto en español; Pouf’s Smeargles Services: movimientos de Smeargle para capturar; [Xmas 2025] Articuno Raid Guide (CALLMESENSEIX): ejemplo histórico de Darmanitan.',
+      'Foro de PokeMMO. Changelog: Xmas 2026, parte 1 (Kyu): vigencia, actividades, recompensas y bonus; [Xmas 2026] The Ultimate Christmas Event Guide (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; dificultad, ubicación y recompensa de Suicune; Corrección de la IA de raids (Desu): corrección de las decisiones de los jefes; The Complete Lost Present Hunt Guide (Xanarchy): punto de entrega en Kanto; Christmas Raid Strategy Guide (karlozOB): propuestas comunitarias de combate; PokeMMO Shiny Hunting Guide (2026) (Sethsen): búsqueda por hordas con Dulce Aroma; Swift Swimming Through the Competition: icono de PvP y acceso a Matchmaking Signup en el cliente; Guía general de alfas: uso de Anegar y Espora y nombre de la habilidad Experto en español; Pouf’s Smeargles Services: movimientos de Smeargle para capturar; [Xmas 2025] Articuno Raid Guide (CALLMESENSEIX): ejemplo histórico de Darmanitan.',
       'Soporte de PokeMMO. Shiny Rate: compatibilidad del Amuleto Variocolor y el Estado de Donador.',
       'PikaMMO. Shiny Charm (+10 %) y Donator Status Ticket: bonos individuales, duración del amuleto y compra en la Tienda de Regalos; Dragonite: compatibilidad con las cuatro MO del ejemplo; Dive Ocarina: ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.',
       'MMOBreeder. Smeargle: habilidad Experto; Pokédex de PokeMMO: movimientos y habilidades para consultar las fichas de referencia.',
       'caav. 2024 XMas Raid Info: ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.',
       'PaludaGameplays · YouTube. Glaceon, incursión 1/12 y Raichu, incursión 2/12: combates de la edición 2026, publicados el 25 de diciembre.',
+      'Bilibili. Tabla actualizada de Dream chaser (DiTiao): fichas y secuencia; Grabación de la victoria: ajustes durante el combate.',
     ]);
-    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026.');
+    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.');
     const links = entries.flatMap(entry => [...entry.querySelectorAll('a')]);
     expect(links.map(a => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Changelog: Xmas 2026, parte 1', 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/'],
       ['[Xmas 2026] The Ultimate Christmas Event Guide', 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/'],
+      ['Corrección de la IA de raids', 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795'],
       ['The Complete Lost Present Hunt Guide', 'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/'],
       ['Christmas Raid Strategy Guide', 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/'],
       ['PokeMMO Shiny Hunting Guide (2026)', 'https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/'],
@@ -103,6 +105,8 @@ describe('Migración de fuentes del Compendio', () => {
       ['2024 XMas Raid Info', 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub'],
       ['Glaceon, incursión 1/12', 'https://www.youtube.com/watch?v=3YH3pFkk0mY'],
       ['Raichu, incursión 2/12', 'https://www.youtube.com/watch?v=H4XRNAbXJ5Q'],
+      ['Tabla actualizada de Dream chaser', 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg'],
+      ['Grabación de la victoria', 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061'],
     ]);
     for (const link of links) {
       expect(link.textContent?.trim()).toBeTruthy();
