@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.14` · **Estado:** tabla de fases de Suicune Alfa aprobada para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el resto de `navidad-2026-v4.13`.
+**Versión:** `navidad-2026-v4.15` · **Estado:** reorganización de Suicune Alfa aprobada para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el resto de `navidad-2026-v4.14`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -342,32 +342,36 @@ Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
 
 ### Raid de Suicune Alfa ★★★★★
 
-Ve a la **Ruta 37 de Johto**, al sur de Ciudad Iris. Esta raid da **Suicune Alfa**, pero **no da una Wish Tag** ni cuenta entre las 12 que desbloquean a Jirachi. Está disponible hasta que termine el evento de Navidad.
+**Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
 
-#### Antes de entrar
+#### Requisitos
 
-- **Reúne un Link de cuatro jugadores y repartan los puestos.** Preparen las fichas de su propio puesto: dos Pokémon de la misma especie pueden necesitar EVs, naturaleza u objeto distintos.
-- **Busca a Golduck a la izquierda y evita a Kingdra a la derecha.** La partida de referencia se ganó con Vaporeon a la derecha. Otras combinaciones pueden cambiar la secuencia.
-- **Conserva la velocidad de Shaymin del P4.** Debe actuar después del Jynx del P1. Con las fichas indicadas, al nivel 100 quedan en **288 y 289 de Velocidad**, respectivamente. No subas el IV de Velocidad de ese Shaymin a 31.
-- **No añadas EVs de aguante al Sableye ni al Zapdos del P2.** La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva **80 EVs en Velocidad**.
+- Un Link de cuatro personas.
+- Al menos cuatro Pokémon con tu EO[^suicune-eo] por persona.
 
-Esta es la estrategia de **Dream chaser** posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.
+[^suicune-eo]: Entrenador original (OT, Original Trainer, en inglés). Para este requisito, tu personaje debe figurar como entrenador original del Pokémon; no basta con que seas su dueño actual.
 
-#### Fases de Suicune según sus PS
+#### Fases
 
-| PS de Suicune | Qué cambia y cómo responder |
+| PS de Suicune | Qué hace Suicune |
 |---|---|
-| 100 % · Inicio | Suicune abre con **Viento Afín**. El Murkrow de P3 usa el suyo para contrarrestar la ventaja de Velocidad. |
-| Alrededor del 80 % | Empieza a llover. La lluvia vuelve más fiable **Trueno**, pero también potencia los ataques de Agua. |
-| Entre el 75 % y el 70 % | Aparece el **aura protectora**: bloquea el segundo ataque si repite el tipo del anterior, aunque los lancen jugadores distintos. Desde el **75 %**, alternen en el orden real de ejecución: **Eléctrico → Planta → Eléctrico**. |
-| Alrededor del 50 % | Usa **Paz Mental** y sube su Ataque Especial y su Defensa Especial. Las bajadas de Defensa Especial de **Fogonazo** ayudan a contrarrestarlo. |
-| Cerca del 30 % | Se desespera y **acelera sus acciones**. No está confirmado que sea otro Viento Afín. |
+| 100 % · Inicio | Usa **Viento Afín**. |
+| Alrededor del 80 % | Empieza a llover y los ataques de Agua ganan potencia. |
+| Entre el 75 % y el 70 % | Activa un **aura protectora**. Si dos ataques consecutivos son del mismo tipo, bloquea el segundo aunque lo lance otro jugador. |
+| Alrededor del 50 % | Usa **Paz Mental**: sube su Ataque Especial y su Defensa Especial. |
+| Cerca del 30 % | Se desespera y acelera sus acciones. No está confirmado que sea otro Viento Afín. |
 
-Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.
+Los porcentajes son aproximados. Guíate por los avisos del combate.
 
-#### Equipos por puesto
+<details>
+<summary>Estrategia china de Dream chaser: Lluevehojas y Trueno</summary>
 
-**Orden de EVs e IVs:** PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. **«—»** indica que la tabla no fija ese IV. Los **0** se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.
+- **Apertura:** busquen a Golduck a la izquierda y eviten a Kingdra a la derecha. La partida de referencia se ganó con Vaporeon a la derecha. En el primer turno, Murkrow contrarresta el Viento Afín de Suicune y la apertura cuenta con dos activaciones del Casco Dentado de Ninetales.
+- **Daño:** usen Fogonazo para intentar bajar la Defensa Especial y aprovechen la lluvia para acertar Trueno. Desde el **75 %**, alternen los tipos en el orden real de los golpes: **Eléctrico → Planta → Eléctrico**.
+- **Preparación:** al nivel 100, el Shaymin del P4 debe quedar en **288 de Velocidad** para actuar después del Jynx del P1 (**289**). No añadan EVs de aguante al Sableye ni al Zapdos del P2: el guion cuenta con sus relevos. El Zapdos del P3 lleva **80 EVs en Velocidad**.
+- **Ajustes:** P1–P4 son puestos, no el orden de acción. Si un crítico, una congelación o una parálisis cambia quién sigue en campo, ajusten el turno.
+
+#### Equipo
 
 **P1 — Abre con Jynx**
 
@@ -414,9 +418,7 @@ Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y super
 | Zapdos | `0/0/0/252/0/252` | `31/—/31/31/31/31` | Modesta · Presión · Gema Eléctrica | Trueno |
 | Roserade | `0/0/0/252/0/252` | `0/0/0/31/0/31` | Que no baje Velocidad · Cura Natural · Semilla Milagro | Lluevehojas |
 
-#### Combate turno a turno
-
-Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver tu acción. **P1–P4 no indican quién actúa primero.** Lee el aviso del turno antes de elegir el movimiento.
+#### Turno por turno
 
 | Turno | P1 | P2 | P3 | P4 | Aviso |
 |---|---|---|---|---|---|
@@ -431,6 +433,8 @@ Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver
 | 9 | Murkrow: Viento Afín | Roserade: Lluevehojas | Shaymin: Fogonazo | Zapdos: Trueno | Entre los ataques, el orden es **Shaymin del P3 → Zapdos del P4 → Roserade del P2**. |
 | 10 | Zapdos: Trueno | Apoya con daño si hace falta | Zapdos: Trueno | Roserade: Lluevehojas | El orden de daño buscado es **Eléctrico → Planta → Eléctrico**. |
 | 11 | Remata con un ataque de Planta si hace falta | — | — | — | No necesitas este turno si Suicune ya cayó. |
+
+</details>
 
 ### Pokémon de referencia para raids
 
@@ -500,6 +504,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.15 (30 de diciembre de 2026):** el responsable respondió «si» a la propuesta de redacción y del rótulo «Estrategia china de Dream chaser: Lluevehojas y Trueno». Ubicación, requisitos y fases quedan visibles; `EO` reutiliza la ayuda emergente y muestra la definición de la nota `suicune-eo`. El responsable indicó el requisito del Link y de los cuatro Pokémon con EO propio por persona; no es una comprobación del equipo editorial en el cliente. La tabla de fases describe al jefe con independencia de la estrategia y conserva `#suicune-fases`. Un bloque `disclosure` contiene las cuatro notas del plan, las 23 fichas por puesto ya existentes y el mismo `raid-turns` de 11 opciones. Se conserva `#suicune`, la posición en el índice y la atribución de la estrategia posterior a la corrección de la IA en Fuentes. No se autorizó publicar.
 
 **Aprobación del v4.14 (30 de diciembre de 2026):** tras revisar la tabla de cinco filas y la aclaración sobre los porcentajes, el responsable respondió «ok, agregalo,» a incluirla en la guía, entre «Antes de entrar» y «Equipos por puesto». Se presenta como una tabla visible de consulta, independiente de las fichas y del selector de turnos. No se cambian equipos, turnos, índice ni fragmentos anteriores. No se autorizó publicar esta revisión.
 

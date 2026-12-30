@@ -457,13 +457,49 @@ describe('Evento de Navidad 2026', () => {
     expect(strategy.textContent).not.toMatch(/en área|Onda Ígnea|Starmie/);
   });
 
-  it('mantiene la raid especial fuera del selector y ofrece las fichas exactas por puesto', async () => {
-    const { page } = await openGuide();
+  it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {
+    const { page, harness } = await openGuide();
     const raid = page.querySelector('#raid-suicune')!;
     expect(raid.previousElementSibling?.matches('app-regional-raid-selector')).toBe(true);
-    expect(raid.querySelector(':scope > p')?.textContent).toContain('no da una Wish Tag');
-    expect(raid.querySelector(':scope > ul')?.textContent).toContain('Golduck a la izquierda');
-    const parties = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
+    expect(raid.querySelector('#suicune + p')?.textContent).toBe('Ubicación: Ruta 37, Johto, al sur de Ciudad Iris.');
+    const requirements = raid.querySelector(':scope > h4 + ul')!;
+    expect(requirements.previousElementSibling?.textContent).toBe('Requisitos');
+    expect([...requirements.querySelectorAll('li')].map(item => item.textContent)).toEqual([
+      'Un Link de cuatro personas.', 'Al menos cuatro Pokémon con tu EO por persona.',
+    ]);
+    const eo = requirements.querySelector<HTMLButtonElement>('button[data-term="suicune-eo"]')!;
+    eo.click();
+    await harness.fixture.whenStable();
+    expect(eo.getAttribute('aria-expanded')).toBe('true');
+    const definitionId = eo.getAttribute('aria-controls');
+    expect(page.querySelector(`#${definitionId}`)?.textContent).toBe(NAVIDAD_GLOSSARY['suicune-eo']);
+    expect(page.querySelectorAll(`#${definitionId}`)).toHaveLength(1);
+    expect(page.querySelector('button[data-term="eo"]')?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('agrupa las notas, las fichas exactas por puesto y los turnos en un solo desplegable', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector('#raid-suicune')!;
+    const strategies = raid.querySelectorAll<HTMLDetailsElement>(':scope > details');
+    expect(strategies).toHaveLength(1);
+    const strategy = strategies[0];
+    const summary = strategy.querySelector<HTMLElement>(':scope > summary')!;
+    expect(summary.textContent).toBe('Estrategia china de Dream chaser: Lluevehojas y Trueno');
+    expect(strategy.open).toBe(false);
+    summary.click();
+    await harness.fixture.whenStable();
+    expect(strategy.open).toBe(true);
+    const notes = strategy.querySelector(':scope > ul')!;
+    expect([...notes.querySelectorAll('li > strong:first-child')].map(label => label.textContent)).toEqual([
+      'Apertura:', 'Daño:', 'Preparación:', 'Ajustes:',
+    ]);
+    expect(notes.textContent).toContain('Golduck a la izquierda');
+    expect(notes.textContent).toContain('Eléctrico → Planta → Eléctrico');
+    expect([...strategy.querySelectorAll(':scope > h4')].map(heading => heading.textContent)).toEqual(['Equipo', 'Turno por turno']);
+    expect(notes.nextElementSibling?.textContent).toBe('Equipo');
+    expect(strategy.querySelector(':scope > h4:last-of-type + app-raid-turns select')?.children).toHaveLength(11);
+    expect(strategy.querySelectorAll(':scope > p')).toHaveLength(0);
+    const parties = [...strategy.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(parties.map(party => party.querySelector('summary')?.textContent)).toEqual([
       'P1 — Abre con Jynx', 'P2 — Abre con Sableye', 'P3 — Abre con Murkrow', 'P4 — Abre con Ninetales',
     ]);
@@ -480,29 +516,32 @@ describe('Evento de Navidad 2026', () => {
     expect(page.querySelector('a[href*="9ce6dfdb08b016c5c03e3899d704e35f263205397"]')).toBeTruthy();
   });
 
-  it('deja visibles las cinco fases de Suicune entre la preparación y los equipos', async () => {
+  it('deja visibles las cinco fases de Suicune sin depender de la estrategia', async () => {
     const { page } = await openGuide();
     const raid = page.querySelector('#raid-suicune')!;
-    expect([...raid.querySelectorAll(':scope > h4')].map(heading => heading.textContent)).toEqual([
-      'Antes de entrar', 'Fases de Suicune según sus PS', 'Equipos por puesto', 'Combate turno a turno',
-    ]);
+    expect([...raid.querySelectorAll(':scope > h4')].map(heading => heading.textContent)).toEqual(['Requisitos', 'Fases']);
     const table = raid.querySelector(':scope > #suicune-fases + table')!;
     expect(table.getAttribute('aria-labelledby')).toBe('suicune-fases');
-    expect([...table.querySelectorAll('thead th[scope="col"]')].map(cell => cell.textContent)).toEqual([
-      'PS de Suicune', 'Qué cambia y cómo responder',
-    ]);
+    expect([...table.querySelectorAll('thead th[scope="col"]')].map(cell => cell.textContent)).toEqual(['PS de Suicune', 'Qué hace Suicune']);
     const rows = [...table.querySelectorAll('tbody tr')];
     expect(rows.map(row => row.querySelector('th[scope="row"]')?.textContent)).toEqual([
       '100 % · Inicio', 'Alrededor del 80 %', 'Entre el 75 % y el 70 %', 'Alrededor del 50 %', 'Cerca del 30 %',
     ]);
-    expect(rows[2].querySelector('td')?.textContent).toContain('bloquea el segundo ataque si repite el tipo del anterior');
-    expect(rows[2].querySelector('strong:last-child')?.textContent).toBe('Eléctrico → Planta → Eléctrico');
-    expect(rows[4].querySelector('td')?.textContent).toContain('No está confirmado que sea otro Viento Afín.');
-    expect(table.nextElementSibling?.textContent).toBe('Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.');
+    expect(rows.map(row => row.querySelector('td')?.textContent)).toEqual([
+      'Usa Viento Afín.',
+      'Empieza a llover y los ataques de Agua ganan potencia.',
+      'Activa un aura protectora. Si dos ataques consecutivos son del mismo tipo, bloquea el segundo aunque lo lance otro jugador.',
+      'Usa Paz Mental: sube su Ataque Especial y su Defensa Especial.',
+      'Se desespera y acelera sus acciones. No está confirmado que sea otro Viento Afín.',
+    ]);
+    expect(table.nextElementSibling?.textContent).toBe('Los porcentajes son aproximados. Guíate por los avisos del combate.');
+    expect(table.nextElementSibling?.nextElementSibling?.matches('details:not([open])')).toBe(true);
   });
 
   it('conserva la selección de puesto y los avisos al recorrer los turnos de Suicune', async () => {
     const { page, harness } = await openGuide();
+    page.querySelector<HTMLElement>('#raid-suicune > details > summary')!.click();
+    await harness.fixture.whenStable();
     const panel = page.querySelector('#raid-suicune app-raid-turns')!;
     const select = panel.querySelector('select')!;
     const next = panel.querySelector<HTMLButtonElement>('button[aria-label="Turno siguiente"]')!;

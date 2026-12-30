@@ -9,6 +9,7 @@ export const NAVIDAD_GLOSSARY = {
   mo: 'Máquina Oculta; enseña movimientos que ayudan a atravesar ciertas zonas.',
   link: 'Grupo que forman los jugadores para jugar juntos.',
   eo: 'Entrenador Original del Pokémon.',
+  'suicune-eo': 'Entrenador original (OT, Original Trainer, en inglés). Para este requisito, tu personaje debe figurar como entrenador original del Pokémon; no basta con que seas su dueño actual.',
 } as const;
 
 export const NAVIDAD_ALIASES = {
@@ -95,35 +96,38 @@ const swarms: FarmingCardBlock = {
 const suicuneHeading = (id: string, title: string): GuideBlock => ({ kind: 'heading', id, level: 4, role: 'subsection', runs: runs(title) });
 const SUICUNE: GuideBlock = { kind: 'subsection', id: 'raid-suicune', blocks: [
   { kind: 'heading', id: 'suicune', level: 3, role: 'subsection', runs: runs('Raid de Suicune Alfa ★★★★★'), focusOnNavigate: true },
-  p('suicune-ubicacion', 'Ve a la ', strong('Ruta 37 de Johto'), ', al sur de Ciudad Iris. Esta raid da ', strong('Suicune Alfa'), ', pero ', strong('no da una Wish Tag'), ' ni cuenta entre las 12 que desbloquean a Jirachi. Está disponible hasta que termine el evento de Navidad.'),
-  suicuneHeading('suicune-antes-de-entrar', 'Antes de entrar'),
-  { kind: 'list', id: 'suicune-preparacion', ordered: false, items: [
-    step('suicune-puestos', strong('Reúne un Link de cuatro jugadores y repartan los puestos.'), ' Preparen las fichas de su propio puesto: dos Pokémon de la misma especie pueden necesitar EVs, naturaleza u objeto distintos.'),
-    step('suicune-aliados', strong('Busca a Golduck a la izquierda y evita a Kingdra a la derecha.'), ' La partida de referencia se ganó con Vaporeon a la derecha. Otras combinaciones pueden cambiar la secuencia.'),
-    step('suicune-velocidad-shaymin', strong('Conserva la velocidad de Shaymin del P4.'), ' Debe actuar después del Jynx del P1. Con las fichas indicadas, al nivel 100 quedan en ', strong('288 y 289 de Velocidad'), ', respectivamente. No subas el IV de Velocidad de ese Shaymin a 31.'),
-    step('suicune-velocidad-zapdos', strong('No añadas EVs de aguante al Sableye ni al Zapdos del P2.'), ' La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva ', strong('80 EVs en Velocidad'), '.'),
+  p('suicune-ubicacion', strong('Ubicación:'), ' Ruta 37, Johto, al sur de Ciudad Iris.'),
+  suicuneHeading('suicune-requisitos', 'Requisitos'),
+  { kind: 'list', id: 'suicune-entrada', ordered: false, items: [
+    step('suicune-link', 'Un Link de cuatro personas.'),
+    step('suicune-eo', 'Al menos cuatro Pokémon con tu ', term('suicune-eo', 'EO'), ' por persona.'),
   ] },
-  p('suicune-variante', 'Esta es la estrategia de ', strong('Dream chaser'), ' posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.'),
-  { kind: 'heading', id: 'suicune-fases', level: 4, role: 'subsection', runs: runs('Fases de Suicune según sus PS'), focusOnNavigate: true },
-  { kind: 'table', id: 'suicune-tabla-fases', labelledBy: 'suicune-fases', columns: ['PS de Suicune', 'Qué cambia y cómo responder'], rows: [
-    { label: '100 % · Inicio', ...step('viento-afin', 'Suicune abre con ', strong('Viento Afín'), '. El Murkrow de P3 usa el suyo para contrarrestar la ventaja de Velocidad.') },
-    { label: 'Alrededor del 80 %', ...step('lluvia', 'Empieza a llover. La lluvia vuelve más fiable ', strong('Trueno'), ', pero también potencia los ataques de Agua.') },
-    { label: 'Entre el 75 % y el 70 %', ...step('aura', 'Aparece el ', strong('aura protectora'), ': bloquea el segundo ataque si repite el tipo del anterior, aunque los lancen jugadores distintos. Desde el ', strong('75 %'), ', alternen en el orden real de ejecución: ', strong('Eléctrico → Planta → Eléctrico'), '.') },
-    { label: 'Alrededor del 50 %', ...step('paz-mental', 'Usa ', strong('Paz Mental'), ' y sube su Ataque Especial y su Defensa Especial. Las bajadas de Defensa Especial de ', strong('Fogonazo'), ' ayudan a contrarrestarlo.') },
-    { label: 'Cerca del 30 %', ...step('aceleracion', 'Se desespera y ', strong('acelera sus acciones'), '. No está confirmado que sea otro Viento Afín.') },
+  { kind: 'heading', id: 'suicune-fases', level: 4, role: 'subsection', runs: runs('Fases'), focusOnNavigate: true },
+  { kind: 'table', id: 'suicune-tabla-fases', labelledBy: 'suicune-fases', columns: ['PS de Suicune', 'Qué hace Suicune'], rows: [
+    { label: '100 % · Inicio', ...step('viento-afin', 'Usa ', strong('Viento Afín'), '.') },
+    { label: 'Alrededor del 80 %', ...step('lluvia', 'Empieza a llover y los ataques de Agua ganan potencia.') },
+    { label: 'Entre el 75 % y el 70 %', ...step('aura', 'Activa un ', strong('aura protectora'), '. Si dos ataques consecutivos son del mismo tipo, bloquea el segundo aunque lo lance otro jugador.') },
+    { label: 'Alrededor del 50 %', ...step('paz-mental', 'Usa ', strong('Paz Mental'), ': sube su Ataque Especial y su Defensa Especial.') },
+    { label: 'Cerca del 30 %', ...step('aceleracion', 'Se desespera y acelera sus acciones. No está confirmado que sea otro Viento Afín.') },
   ] },
-  p('suicune-aviso-fases', 'Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.'),
-  suicuneHeading('suicune-equipos', 'Equipos por puesto'),
-  p('suicune-estadisticas', strong('Orden de EVs e IVs:'), ' PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. ', strong('«—»'), ' indica que la tabla no fija ese IV. Los ', strong('0'), ' se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.'),
-  ...SUICUNE_PARTIES.map((builds, index): GuideBlock => ({
-    kind: 'disclosure', id: `suicune-p${index + 1}`, title: `P${index + 1} — Abre con ${builds[0].name}`, blocks: [
-      ...(index === 0 ? [p('suicune-respaldo-p1', 'Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y supere ', strong('254 de Velocidad'), ' para ayudar en el remate.')] : []),
-      { kind: 'builds', id: `suicune-fichas-p${index + 1}`, builds, stackWhenNarrow: true },
-    ],
-  })),
-  suicuneHeading('suicune-turnos', 'Combate turno a turno'),
-  p('suicune-leer-turnos', 'Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver tu acción. ', strong('P1–P4 no indican quién actúa primero.'), ' Lee el aviso del turno antes de elegir el movimiento.'),
-  { kind: 'raid-turns', id: 'suicune-secuencia', turns: SUICUNE_TURNS },
+  p('suicune-aviso-fases', 'Los porcentajes son aproximados. Guíate por los avisos del combate.'),
+  { kind: 'disclosure', id: 'suicune-estrategia', title: 'Estrategia china de Dream chaser: Lluevehojas y Trueno', blocks: [
+    { kind: 'list', id: 'suicune-plan', ordered: false, items: [
+      step('suicune-apertura', strong('Apertura:'), ' busquen a Golduck a la izquierda y eviten a Kingdra a la derecha. La partida de referencia se ganó con Vaporeon a la derecha. En el primer turno, Murkrow contrarresta el Viento Afín de Suicune y la apertura cuenta con dos activaciones del Casco Dentado de Ninetales.'),
+      step('suicune-dano', strong('Daño:'), ' usen Fogonazo para intentar bajar la Defensa Especial y aprovechen la lluvia para acertar Trueno. Desde el ', strong('75 %'), ', alternen los tipos en el orden real de los golpes: ', strong('Eléctrico → Planta → Eléctrico'), '.'),
+      step('suicune-preparacion', strong('Preparación:'), ' al nivel 100, el Shaymin del P4 debe quedar en ', strong('288 de Velocidad'), ' para actuar después del Jynx del P1 (', strong('289'), '). No añadan EVs de aguante al Sableye ni al Zapdos del P2: el guion cuenta con sus relevos. El Zapdos del P3 lleva ', strong('80 EVs en Velocidad'), '.'),
+      step('suicune-ajustes', strong('Ajustes:'), ' P1–P4 son puestos, no el orden de acción. Si un crítico, una congelación o una parálisis cambia quién sigue en campo, ajusten el turno.'),
+    ] },
+    suicuneHeading('suicune-equipos', 'Equipo'),
+    ...SUICUNE_PARTIES.map((builds, index): GuideBlock => ({
+      kind: 'disclosure', id: `suicune-p${index + 1}`, title: `P${index + 1} — Abre con ${builds[0].name}`, blocks: [
+        ...(index === 0 ? [p('suicune-respaldo-p1', 'Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y supere ', strong('254 de Velocidad'), ' para ayudar en el remate.')] : []),
+        { kind: 'builds', id: `suicune-fichas-p${index + 1}`, builds, stackWhenNarrow: true },
+      ],
+    })),
+    suicuneHeading('suicune-turnos', 'Turno por turno'),
+    { kind: 'raid-turns', id: 'suicune-secuencia', turns: SUICUNE_TURNS },
+  ] },
 ] };
 
 const [intro, play, raids, shiny] = GUIDE_CATALOG.navidad.contents;
