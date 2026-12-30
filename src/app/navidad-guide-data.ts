@@ -1,6 +1,7 @@
 import { GUIDE_CATALOG } from './guide-catalog';
 import { NAVIDAD_ATTACKERS, NAVIDAD_SUPPORTS, NAVIDAD_SWARM_HUNTER, NAVIDAD_SWARM_MOBILITY } from './navidad-builds';
 import { NAVIDAD_RAIDS } from './navidad-raids-data';
+import { SUICUNE_PARTIES, SUICUNE_TURNS } from './navidad-suicune-data';
 import type { FarmingCardBlock, GuideBlock, GuideSection, InlineRun } from './guide-content';
 
 export const NAVIDAD_GLOSSARY = {
@@ -91,6 +92,31 @@ const swarms: FarmingCardBlock = {
   verdict: runs('conviene si ya tienes Poké Balls y quieres aprovechar el tiempo entre ciclos de regalos. Si vas justo de dinero, empieza con los regalos.'),
 };
 
+const suicuneHeading = (id: string, title: string): GuideBlock => ({ kind: 'heading', id, level: 4, role: 'subsection', runs: runs(title) });
+const SUICUNE: GuideBlock = { kind: 'subsection', id: 'raid-suicune', blocks: [
+  { kind: 'heading', id: 'suicune', level: 3, role: 'subsection', runs: runs('Raid de Suicune Alfa ★★★★★'), focusOnNavigate: true },
+  p('suicune-ubicacion', 'Ve a la ', strong('Ruta 37 de Johto'), ', al sur de Ciudad Iris. Esta raid da ', strong('Suicune Alfa'), ', pero ', strong('no da una Wish Tag'), ' ni cuenta entre las 12 que desbloquean a Jirachi. Está disponible hasta que termine el evento de Navidad.'),
+  suicuneHeading('suicune-antes-de-entrar', 'Antes de entrar'),
+  { kind: 'list', id: 'suicune-preparacion', ordered: false, items: [
+    step('suicune-puestos', strong('Reúne un Link de cuatro jugadores y repartan los puestos.'), ' Preparen las fichas de su propio puesto: dos Pokémon de la misma especie pueden necesitar EVs, naturaleza u objeto distintos.'),
+    step('suicune-aliados', strong('Busca a Golduck a la izquierda y evita a Kingdra a la derecha.'), ' La partida de referencia se ganó con Vaporeon a la derecha. Otras combinaciones pueden cambiar la secuencia.'),
+    step('suicune-velocidad-shaymin', strong('Conserva la velocidad de Shaymin del P4.'), ' Debe actuar después del Jynx del P1. Con las fichas indicadas, al nivel 100 quedan en ', strong('288 y 289 de Velocidad'), ', respectivamente. No subas el IV de Velocidad de ese Shaymin a 31.'),
+    step('suicune-velocidad-zapdos', strong('No añadas EVs de aguante al Sableye ni al Zapdos del P2.'), ' La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva ', strong('80 EVs en Velocidad'), '.'),
+  ] },
+  p('suicune-variante', 'Esta es la estrategia de ', strong('Dream chaser'), ' posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.'),
+  suicuneHeading('suicune-equipos', 'Equipos por puesto'),
+  p('suicune-estadisticas', strong('Orden de EVs e IVs:'), ' PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. ', strong('«—»'), ' indica que la tabla no fija ese IV. Los ', strong('0'), ' se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.'),
+  ...SUICUNE_PARTIES.map((builds, index): GuideBlock => ({
+    kind: 'disclosure', id: `suicune-p${index + 1}`, title: `P${index + 1} — Abre con ${builds[0].name}`, blocks: [
+      ...(index === 0 ? [p('suicune-respaldo-p1', 'Lleva también un sexto Pokémon que pueda pegarle supereficaz a Suicune y supere ', strong('254 de Velocidad'), ' para ayudar en el remate.')] : []),
+      { kind: 'builds', id: `suicune-fichas-p${index + 1}`, builds, stackWhenNarrow: true },
+    ],
+  })),
+  suicuneHeading('suicune-turnos', 'Combate turno a turno'),
+  p('suicune-leer-turnos', 'Usa las flechas para cambiar de turno y selecciona tu puesto si solo quieres ver tu acción. ', strong('P1–P4 no indican quién actúa primero.'), ' Lee el aviso del turno antes de elegir el movimiento.'),
+  { kind: 'raid-turns', id: 'suicune-secuencia', turns: SUICUNE_TURNS },
+] };
+
 const [intro, play, raids, shiny] = GUIDE_CATALOG.navidad.contents;
 export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
   { ...section(intro,
@@ -116,6 +142,7 @@ export const NAVIDAD_SECTIONS: readonly GuideSection[] = [
     ] },
     { kind: 'heading', id: 'jefes', level: 3, role: 'subsection', runs: runs('Jefes disponibles'), focusOnNavigate: true },
     { kind: 'regional-raids', id: 'selector-jefes', intro: 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.', raids: NAVIDAD_RAIDS },
+    SUICUNE,
     heading('fichas-raids', 'Pokémon de referencia para raids'),
     p('fichas-intro', 'Las fichas de atacantes y apoyos son opciones de preparación, no equipos obligatorios ni estrategias confirmadas para todos los jefes de 2026. Elige según las mecánicas del jefe y el papel que te toque en el grupo.'),
     { kind: 'disclosure', id: 'crianza', title: 'Atacantes', blocks: [
@@ -149,7 +176,8 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'sources', id: 'fuentes-lista', sources: [
     { title: 'Foro de PokeMMO', format: 'annotated', resources: [
       { title: 'Changelog: Xmas 2026, parte 1', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/', author: 'Kyu', contribution: 'vigencia, actividades, recompensas y bonus' },
-      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones' },
+      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones; dificultad, ubicación y recompensa de Suicune' },
+      { title: 'Corrección de la IA de raids', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795', author: 'Desu', contribution: 'corrección de las decisiones de los jefes' },
       { title: 'The Complete Lost Present Hunt Guide', href: 'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/', author: 'Xanarchy', contribution: 'punto de entrega en Kanto' },
       { title: 'Christmas Raid Strategy Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/', author: 'karlozOB', contribution: 'propuestas comunitarias de combate' },
       { title: 'PokeMMO Shiny Hunting Guide (2026)', href: 'https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/', author: 'Sethsen', contribution: 'búsqueda por hordas con Dulce Aroma' },
@@ -178,6 +206,10 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'Glaceon, incursión 1/12', href: 'https://www.youtube.com/watch?v=3YH3pFkk0mY' },
       { title: 'Raichu, incursión 2/12', href: 'https://www.youtube.com/watch?v=H4XRNAbXJ5Q', joinWith: 'y' },
     ] },
+    { title: 'Bilibili', format: 'annotated', resources: [
+      { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
+      { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'ajustes durante el combate' },
+    ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.'),
 ];

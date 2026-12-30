@@ -139,6 +139,7 @@ export const GUIDE_CATALOG = {
       ] } },
       { id: 'raids', title: 'Raids de esta temporada', inPage: { groupOnly: true, children: [
         { id: 'jefes', title: 'Jefes disponibles' },
+        { id: 'suicune', title: 'Raid de Suicune Alfa' },
       ] } },
       { id: 'shiny', title: 'Actividad Extra - Bono shiny' },
     ],
