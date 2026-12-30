@@ -216,7 +216,7 @@ describe('Evento de Navidad 2026', () => {
     expect(mobility.textContent).toContain('Sin nivel adicional, naturaleza, IV, EV, habilidad ni objeto específicos para este uso.');
   });
 
-  it('mantiene el selector aparte de los dos grupos plegados de referencias', async () => {
+  it('mantiene los dos grupos de referencias plegados justo antes de los jefes', async () => {
     const { page, harness } = await openGuide();
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
@@ -227,7 +227,7 @@ describe('Evento de Navidad 2026', () => {
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
-    expect(selector.compareDocumentPosition(choices[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(choices[1].nextElementSibling?.id).toBe('jefes');
     expect(choices.map(choice => choice.open)).toEqual([false, false]);
     expect(choices.map(choice => [...choice.querySelectorAll('details > summary')].map(summary => summary.querySelector('.build-name')?.textContent).filter(Boolean))).toEqual([
       ['Volcarona', 'Chandelure', 'Lucario', 'Blaziken', 'Darmanitan', 'Gallade', 'Vanilluxe', 'Cloyster', 'Krookodile', 'Medicham', 'Typhlosion', 'Charizard', 'Tyranitar', 'Garchomp', 'Rampardos', 'Archeops'],
@@ -565,7 +565,10 @@ describe('Evento de Navidad 2026', () => {
     const { page } = await openGuide();
     expect(page.querySelector('#que-es')?.textContent).toContain('8 de enero de 2027');
     const raid = page.querySelector('#raids')!;
-    expect([...raid.querySelectorAll('h3')].map(h => h.textContent)).toEqual(['Reglas de entrada', 'Jefes disponibles', 'Raid de Suicune Alfa ★★★★★', 'Pokémon de referencia para raids']);
+    expect([...raid.querySelectorAll('h3')].map(h => h.textContent)).toEqual([
+      'Reglas de entrada', 'Pokémon de referencia para raids', 'Jefes disponibles', 'Raid de Suicune Alfa ★★★★★',
+    ]);
+    expect(raid.querySelector('#recomendacion-eo')?.nextElementSibling?.textContent).toBe('Pokémon de referencia para raids');
     expect(raid.querySelector('h3')?.nextElementSibling?.textContent).toContain('Reúne un Link de cuatro jugadores.');
     expect(raid.querySelector(':scope > ul > li:last-child')?.textContent).toContain('12 Wish Tags');
     expect(raid.querySelector('aside, .item-cards')).toBeNull();
