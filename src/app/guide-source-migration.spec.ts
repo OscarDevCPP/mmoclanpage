@@ -80,9 +80,9 @@ describe('Migración de fuentes del Compendio', () => {
       'MMOBreeder. Smeargle: habilidad Experto; Pokédex de PokeMMO: movimientos y habilidades para consultar las fichas de referencia.',
       'caav. 2024 XMas Raid Info: ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.',
       'PaludaGameplays · YouTube. Glaceon, incursión 1/12 y Raichu, incursión 2/12: combates de la edición 2026, publicados el 25 de diciembre.',
-      'Bilibili. Tabla actualizada de Dream chaser (DiTiao): fichas y secuencia; Grabación de la victoria: ajustes durante el combate.',
+      'Bilibili. Tabla actualizada de Dream chaser (DiTiao): fichas y secuencia; Grabación de la victoria: fases y ajustes durante el combate.',
     ]);
-    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.');
+    expect(footer.querySelector('p')?.textContent).toBe('Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.');
     const links = entries.flatMap(entry => [...entry.querySelectorAll('a')]);
     expect(links.map(a => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Changelog: Xmas 2026, parte 1', 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/'],

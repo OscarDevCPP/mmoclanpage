@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.13` · **Estado:** subsección de Suicune Alfa aprobada para implementación y verificación local; publicación no autorizada. Se conserva el resto de `navidad-2026-v4.12`.
+**Versión:** `navidad-2026-v4.14` · **Estado:** tabla de fases de Suicune Alfa aprobada para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el resto de `navidad-2026-v4.13`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -353,6 +353,18 @@ Ve a la **Ruta 37 de Johto**, al sur de Ciudad Iris. Esta raid da **Suicune Alfa
 
 Esta es la estrategia de **Dream chaser** posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.
 
+#### Fases de Suicune según sus PS
+
+| PS de Suicune | Qué cambia y cómo responder |
+|---|---|
+| 100 % · Inicio | Suicune abre con **Viento Afín**. El Murkrow de P3 usa el suyo para contrarrestar la ventaja de Velocidad. |
+| Alrededor del 80 % | Empieza a llover. La lluvia vuelve más fiable **Trueno**, pero también potencia los ataques de Agua. |
+| Entre el 75 % y el 70 % | Aparece el **aura protectora**: bloquea el segundo ataque si repite el tipo del anterior, aunque los lancen jugadores distintos. Desde el **75 %**, alternen en el orden real de ejecución: **Eléctrico → Planta → Eléctrico**. |
+| Alrededor del 50 % | Usa **Paz Mental** y sube su Ataque Especial y su Defensa Especial. Las bajadas de Defensa Especial de **Fogonazo** ayudan a contrarrestarlo. |
+| Cerca del 30 % | Se desespera y **acelera sus acciones**. No está confirmado que sea otro Viento Afín. |
+
+Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.
+
 #### Equipos por puesto
 
 **Orden de EVs e IVs:** PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. **«—»** indica que la tabla no fija ese IV. Los **0** se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.
@@ -483,11 +495,15 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
 - **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
-- **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): ajustes durante el combate.
+- **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.14 (30 de diciembre de 2026):** tras revisar la tabla de cinco filas y la aclaración sobre los porcentajes, el responsable respondió «ok, agregalo,» a incluirla en la guía, entre «Antes de entrar» y «Equipos por puesto». Se presenta como una tabla visible de consulta, independiente de las fichas y del selector de turnos. No se cambian equipos, turnos, índice ni fragmentos anteriores. No se autorizó publicar esta revisión.
+
+**Evidencia del v4.14:** la grabación de Dream chaser muestra Viento Afín al abrir, lluvia en el [3:14](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=194), la protección por tipo en el [3:50](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=230), Paz Mental en el [8:03](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=483) y el aviso de aceleración en el [10:00](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=600). La tabla de DiTiao sitúa el aura cerca del 75 %; la [guía comunitaria de siRNAase](https://docs.google.com/document/d/1gYkssq6VipqW6Q87RrG-wYW4_eY42eePXri5p28wwQ0/edit?usp=sharing) estima lluvia al 80 %, aura al 70 % y Paz Mental al 50 %. Las cifras son referencias aproximadas: no se midieron en el cliente ni se importaron los umbrales de 2024. La guía comunitaria se consultó para los umbrales, no para modificar el guion de Dream chaser. No se confirma el nombre, la duración ni el multiplicador de la aceleración final.
 
 **Aprobación del v4.13 (29 de diciembre de 2026):** tras revisar la subsección completa, el responsable respondió «si» a incorporarla y verificarla en la vista previa local, sin publicar. «Raid de Suicune Alfa» se enlaza desde el índice interior bajo «Raids de esta temporada». `#suicune` queda después del selector `regional-raids` y antes de las fichas de referencia. La preparación y los avisos quedan a la vista; cuatro bloques `disclosure` contienen las 23 fichas `builds` en orden de entrada y `raid-turns` muestra los 11 turnos con filtro por puesto. Se conservan la ruta y todos los fragmentos y jefes anteriores. Las tablas de este manuscrito son el registro de contenido y no se duplican en el sitio.
 

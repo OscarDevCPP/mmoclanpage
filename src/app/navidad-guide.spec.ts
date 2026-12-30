@@ -75,7 +75,7 @@ describe('Evento de Navidad 2026', () => {
     expect(page.querySelector('#jefes')?.nextElementSibling?.matches('app-regional-raid-selector')).toBe(true);
   });
 
-  it.each(['jefes', 'suicune', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
+  it.each(['jefes', 'suicune', 'suicune-fases', 'primer-paso', 'recomendacion-eo', 'recomendacion-eo-titulo'])('restaura el enlace #%s al entrar directamente', async (id) => {
     const scroll = vi.fn();
     const original = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = scroll;
@@ -478,6 +478,27 @@ describe('Evento de Navidad 2026', () => {
     checkSpeed(parties[2], 'Zapdos', '31', '80');
     checkSpeed(parties[3], 'Shaymin Forma Cielo', '29', '0');
     expect(page.querySelector('a[href*="9ce6dfdb08b016c5c03e3899d704e35f263205397"]')).toBeTruthy();
+  });
+
+  it('deja visibles las cinco fases de Suicune entre la preparación y los equipos', async () => {
+    const { page } = await openGuide();
+    const raid = page.querySelector('#raid-suicune')!;
+    expect([...raid.querySelectorAll(':scope > h4')].map(heading => heading.textContent)).toEqual([
+      'Antes de entrar', 'Fases de Suicune según sus PS', 'Equipos por puesto', 'Combate turno a turno',
+    ]);
+    const table = raid.querySelector(':scope > #suicune-fases + table')!;
+    expect(table.getAttribute('aria-labelledby')).toBe('suicune-fases');
+    expect([...table.querySelectorAll('thead th[scope="col"]')].map(cell => cell.textContent)).toEqual([
+      'PS de Suicune', 'Qué cambia y cómo responder',
+    ]);
+    const rows = [...table.querySelectorAll('tbody tr')];
+    expect(rows.map(row => row.querySelector('th[scope="row"]')?.textContent)).toEqual([
+      '100 % · Inicio', 'Alrededor del 80 %', 'Entre el 75 % y el 70 %', 'Alrededor del 50 %', 'Cerca del 30 %',
+    ]);
+    expect(rows[2].querySelector('td')?.textContent).toContain('bloquea el segundo ataque si repite el tipo del anterior');
+    expect(rows[2].querySelector('strong:last-child')?.textContent).toBe('Eléctrico → Planta → Eléctrico');
+    expect(rows[4].querySelector('td')?.textContent).toContain('No está confirmado que sea otro Viento Afín.');
+    expect(table.nextElementSibling?.textContent).toBe('Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.');
   });
 
   it('conserva la selección de puesto y los avisos al recorrer los turnos de Suicune', async () => {

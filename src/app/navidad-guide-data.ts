@@ -104,6 +104,15 @@ const SUICUNE: GuideBlock = { kind: 'subsection', id: 'raid-suicune', blocks: [
     step('suicune-velocidad-zapdos', strong('No añadas EVs de aguante al Sableye ni al Zapdos del P2.'), ' La estrategia cuenta con sus relevos. Tampoco entrenes todos los Zapdos igual: el del P3 lleva ', strong('80 EVs en Velocidad'), '.'),
   ] },
   p('suicune-variante', 'Esta es la estrategia de ', strong('Dream chaser'), ' posterior a la corrección de la IA. Usa sus equipos y turnos juntos. Un crítico, una congelación o una parálisis pueden obligarte a ajustar el guion, como ocurrió en la grabación.'),
+  { kind: 'heading', id: 'suicune-fases', level: 4, role: 'subsection', runs: runs('Fases de Suicune según sus PS'), focusOnNavigate: true },
+  { kind: 'table', id: 'suicune-tabla-fases', labelledBy: 'suicune-fases', columns: ['PS de Suicune', 'Qué cambia y cómo responder'], rows: [
+    { label: '100 % · Inicio', ...step('viento-afin', 'Suicune abre con ', strong('Viento Afín'), '. El Murkrow de P3 usa el suyo para contrarrestar la ventaja de Velocidad.') },
+    { label: 'Alrededor del 80 %', ...step('lluvia', 'Empieza a llover. La lluvia vuelve más fiable ', strong('Trueno'), ', pero también potencia los ataques de Agua.') },
+    { label: 'Entre el 75 % y el 70 %', ...step('aura', 'Aparece el ', strong('aura protectora'), ': bloquea el segundo ataque si repite el tipo del anterior, aunque los lancen jugadores distintos. Desde el ', strong('75 %'), ', alternen en el orden real de ejecución: ', strong('Eléctrico → Planta → Eléctrico'), '.') },
+    { label: 'Alrededor del 50 %', ...step('paz-mental', 'Usa ', strong('Paz Mental'), ' y sube su Ataque Especial y su Defensa Especial. Las bajadas de Defensa Especial de ', strong('Fogonazo'), ' ayudan a contrarrestarlo.') },
+    { label: 'Cerca del 30 %', ...step('aceleracion', 'Se desespera y ', strong('acelera sus acciones'), '. No está confirmado que sea otro Viento Afín.') },
+  ] },
+  p('suicune-aviso-fases', 'Los porcentajes son aproximados. Guíate por los avisos del combate, no por el número de turno.'),
   suicuneHeading('suicune-equipos', 'Equipos por puesto'),
   p('suicune-estadisticas', strong('Orden de EVs e IVs:'), ' PS / Ataque / Defensa / Ataque Especial / Defensa Especial / Velocidad. ', strong('«—»'), ' indica que la tabla no fija ese IV. Los ', strong('0'), ' se conservan como aparecen en la fuente; no se ha comprobado que todos sean obligatorios.'),
   ...SUICUNE_PARTIES.map((builds, index): GuideBlock => ({
@@ -208,8 +217,8 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
     ] },
     { title: 'Bilibili', format: 'annotated', resources: [
       { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
-      { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'ajustes durante el combate' },
+      { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'fases y ajustes durante el combate' },
     ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 de diciembre de 2026.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.'),
 ];
