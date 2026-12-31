@@ -2,15 +2,19 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
+import { assertPrerenderCoverage, expectedPrerenderPaths } from './expected-prerender-paths.mjs';
 import { prerenderPaths } from './prerender-paths.mjs';
 
-const root = 'dist/black-talon';
+const root = process.argv[2] ?? 'dist/black-talon';
 const paths = await prerenderPaths(root);
-assert.equal(paths.length, 25);
+assertPrerenderCoverage(await expectedPrerenderPaths(), paths);
 const titles = new Set(), descriptions = new Set(), canonicals = new Set();
 let internalLinks = 0;
 for (const path of paths) {
-  const html = await readFile(join(root, 'browser', path, 'index.html'), 'utf8');
+  const html = await readFile(join(root, 'browser', path, 'index.html'), 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    throw new Error(`Falta el HTML prerenderizado de ${path}`, { cause: error });
+  });
   const one = regex => { const all = [...html.matchAll(regex)]; assert.equal(all.length, 1, path); return all[0][1]; };
   const title = one(/<title>(.*?)<\/title>/g);
   const description = one(/<meta name="description" content="([^"]+)"/g);
