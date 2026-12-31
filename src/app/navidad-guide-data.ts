@@ -189,7 +189,7 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'sources', id: 'fuentes-lista', sources: [
     { title: 'Foro de PokeMMO', format: 'annotated', resources: [
       { title: 'Changelog: Xmas 2026, parte 1', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/', author: 'Kyu', contribution: 'vigencia, actividades, recompensas y bonus' },
-      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones; dificultad, ubicación y recompensa de Suicune' },
+      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe; dificultad, ubicación y recompensa de Suicune' },
       { title: 'Corrección de la IA de raids', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795', author: 'Desu', contribution: 'corrección de las decisiones de los jefes' },
       { title: 'The Complete Lost Present Hunt Guide', href: 'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/', author: 'Xanarchy', contribution: 'punto de entrega en Kanto' },
       { title: 'Christmas Raid Strategy Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/', author: 'karlozOB', contribution: 'propuestas comunitarias de combate' },
@@ -215,14 +215,15 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
     { title: 'caav', format: 'annotated', resources: [
       { title: '2024 XMas Raid Info', href: 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub', contribution: 'ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026' },
     ] },
-    { title: 'PaludaGameplays · YouTube', format: 'annotated', contribution: 'combates de la edición 2026, publicados el 25 de diciembre', resources: [
-      { title: 'Glaceon, incursión 1/12', href: 'https://www.youtube.com/watch?v=3YH3pFkk0mY' },
-      { title: 'Raichu, incursión 2/12', href: 'https://www.youtube.com/watch?v=H4XRNAbXJ5Q', joinWith: 'y' },
+    { title: 'YouTube', format: 'annotated', resources: [
+      { title: 'Glaceon, incursión 1/12', href: 'https://www.youtube.com/watch?v=3YH3pFkk0mY', author: 'PaludaGameplays' },
+      { title: 'Raichu, incursión 2/12', href: 'https://www.youtube.com/watch?v=H4XRNAbXJ5Q', author: 'PaludaGameplays', joinWith: 'y', contribution: 'combates de la edición 2026, publicados el 25 de diciembre' },
+      { title: 'PokeMMO Christmas Event 2026: Vanilluxe Raid Guide', href: 'https://youtu.be/OAUbG3citwA?t=285', author: 'wsir', contribution: 'aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe' },
     ] },
     { title: 'Bilibili', format: 'annotated', resources: [
       { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
       { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'fases y ajustes durante el combate' },
     ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe, el 31 de diciembre de 2026.'),
 ];

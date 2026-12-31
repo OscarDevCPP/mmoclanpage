@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.16` · **Estado:** cambio de orden solicitado para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el contenido de `navidad-2026-v4.15`.
+**Versión:** `navidad-2026-v4.20` · **Estado:** ficha de Vanilluxe aprobada para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el contenido de `navidad-2026-v4.16`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -17,6 +17,7 @@ Guía de farmeos y actividades del evento de Navidad 2026 en PokeMMO: cajas de P
    3. [Enjambres navideños](#swarms)
 3. Raids de esta temporada
    1. [Jefes disponibles](#jefes)
+   2. [Raid de Suicune Alfa](#suicune)
 4. [Actividad Extra - Bono shiny](#shiny)
 
 ## Qué es el evento de Navidad
@@ -375,6 +376,33 @@ Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
 
 **Galvantula** puede entrar desde el **turno 3** con Zumbido y pasar a Rayo en cuanto se active la inversión, sin cambiar de Pokémon. **Roserade y Venusaur** aprovechan el sol fijo para lanzar Rayo Solar sin cargar. **Lapras** queda como alternativa de Agua.
 
+#### Vanilluxe ★★★★
+
+*«Viento Afín y Niebla, más 3–4 atacantes especiales y 2 físicos por jugador, todos con daño supereficaz.»*
+
+**Ubicaciones**
+
+- **Kanto:** Ruta 7.
+- **Johto:** Ruta 44.
+- **Hoenn:** Ruta 115 — Surf.
+- **Sinnoh:** Ruta 217.
+- **Teselia:** Boquete Gigante.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** activa nieve permanente y usa Aligerar automáticamente, antes de que actúe el equipo. La nieve no se puede quitar ni sustituir.
+- **Al 65 % de PS:** usa Armadura Ácida y sube su Defensa.
+- **Al 60 % de PS:** activa Burbuja protectora. Solo se rompe con ataques físicos. Si no la rompen en ese turno, la burbuja regenera el daño recibido.
+- **Al 35 % de PS:** vuelve a usar Aligerar.
+
+**Estrategia**
+
+- **Repartan los apoyos.** Lleven **3–4 Murkrow con Bromista, Viento Afín y Niebla** entre todo el Link. Cada jugador con Murkrow lleva **3 atacantes especiales y 2 físicos**; quien no lleve Murkrow lleva **4 especiales y 2 físicos**. Equipen a todos los atacantes con objetos que potencien su daño.
+- **Usen Niebla en el turno 1.** Quiten la subida de Velocidad inicial mientras los demás empiezan a hacer daño especial supereficaz. **Eviten abrir con Volcarona**: si sigue en campo al llegar a la burbuja, puede retrasar el relevo al atacante físico.
+- **Apunten solo a Vanilluxe.** Prefieran ataques de un solo objetivo para no debilitar a sus acompañantes y provocar la entrada de **Beartic**. Si aparece, intenten tumbarlo con **Onda Ígnea** o **Estallido**.
+- **Preparen los relevos entre el 70 % y el 64 %.** No esperen a ver la burbuja. Cuando se active, los cuatro puestos deben tener un atacante físico en campo y **golpear a Vanilluxe en el mismo turno**.
+- **Adelanten Viento Afín entre el 45 % y el 37 %.** Pónganlo antes de que Vanilluxe vuelva a usar Aligerar. En el turno siguiente a Aligerar, usen **Niebla** para quitarle la subida de Velocidad.
+
 ### Raid de Suicune Alfa ★★★★★
 
 **Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
@@ -493,17 +521,21 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
 - **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
-- **PaludaGameplays · YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q): combates de la edición 2026, publicados el 25 de diciembre.
+- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe.
 - **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe, el 31 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.20:** el responsable pidió respetar el mismo formato que las fichas anteriores y respondió «ok, agregalo a la guia» tras revisar la ficha completa. Vanilluxe queda como noveno jefe de `regional-raids`, después de Tangrowth, con cuatro estrellas, apertura en cursiva, cinco ubicaciones, lista de mecánicas y estrategia. No se añade una tabla, un selector de turnos, fichas de equipos ni una entrada del índice. El enlace ya existente a Suicune se repone solo en la transcripción del índice del manuscrito. La aprobación no incluye publicación.
+
+**Evidencia del v4.20:** CALLMESENSEIX respalda la dificultad y las cinco ubicaciones de Vanilluxe, incluido Surf en Hoenn. La grabación de wsir muestra el aviso de ataques físicos, la regeneración y la ruptura de la burbuja. El responsable confirma nieve fija, Aligerar automático y al 35 %, Armadura Ácida al 65 % (no al 75 % del resumen de wsir), burbuja al 60 % y la estrategia de apoyos, relevos y Beartic. La preparación no presupone un mínimo de golpes ni recomienda prioridad. No se probó el combate en el cliente.
 
 **Ajuste solicitado para el v4.16:** mover íntegra la sección «Pokémon de referencia para raids», con «Atacantes» y «Apoyos», justo después de «Reglas de entrada» y antes de «Jefes disponibles». Se conservan las fichas, el índice y los fragmentos; Suicune sigue después del selector. No se autorizó publicar.
 

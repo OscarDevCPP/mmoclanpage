@@ -221,4 +221,30 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { kind: 'paragraph', id: 'tangrowth-doble-stab', runs: runs(strong('Galvantula'), ' puede entrar desde el ', strong('turno 3'), ' con Zumbido y pasar a Rayo en cuanto se active la inversión, sin cambiar de Pokémon. ', strong('Roserade y Venusaur'), ' aprovechan el sol fijo para lanzar Rayo Solar sin cargar. ', strong('Lapras'), ' queda como alternativa de Agua.') },
     ],
   },
+  {
+    name: 'Vanilluxe', stars: 4,
+    openingLine: '«Viento Afín y Niebla, más 3–4 atacantes especiales y 2 físicos por jugador, todos con daño supereficaz.»',
+    locations: [
+      { region: 'Kanto', place: 'Ruta 7' },
+      { region: 'Johto', place: 'Ruta 44' },
+      { region: 'Hoenn', place: 'Ruta 115', hm: 'Surf' },
+      { region: 'Sinnoh', place: 'Ruta 217' },
+      { region: 'Teselia', place: 'Boquete Gigante' },
+    ],
+    mechanics: [
+      { id: 'inicio', trigger: 'Al inicio', description: 'activa nieve permanente y usa Aligerar automáticamente, antes de que actúe el equipo. La nieve no se puede quitar ni sustituir.' },
+      { id: 'armadura-acida', trigger: 'Al 65 % de PS', description: 'usa Armadura Ácida y sube su Defensa.' },
+      { id: 'burbuja-protectora', trigger: 'Al 60 % de PS', description: 'activa Burbuja protectora. Solo se rompe con ataques físicos. Si no la rompen en ese turno, la burbuja regenera el daño recibido.' },
+      { id: 'aligerar-final', trigger: 'Al 35 % de PS', description: 'vuelve a usar Aligerar.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'vanilluxe-estrategia', ordered: false, items: [
+        { id: 'apoyos', runs: runs(strong('Repartan los apoyos.'), ' Lleven ', strong('3–4 Murkrow con Bromista, Viento Afín y Niebla'), ' entre todo el Link. Cada jugador con Murkrow lleva ', strong('3 atacantes especiales y 2 físicos'), '; quien no lleve Murkrow lleva ', strong('4 especiales y 2 físicos'), '. Equipen a todos los atacantes con objetos que potencien su daño.') },
+        { id: 'turno-1', runs: runs(strong('Usen Niebla en el turno 1.'), ' Quiten la subida de Velocidad inicial mientras los demás empiezan a hacer daño especial supereficaz. ', strong('Eviten abrir con Volcarona'), ': si sigue en campo al llegar a la burbuja, puede retrasar el relevo al atacante físico.') },
+        { id: 'beartic', runs: runs(strong('Apunten solo a Vanilluxe.'), ' Prefieran ataques de un solo objetivo para no debilitar a sus acompañantes y provocar la entrada de ', strong('Beartic'), '. Si aparece, intenten tumbarlo con ', strong('Onda Ígnea'), ' o ', strong('Estallido'), '.') },
+        { id: 'relevos', runs: runs(strong('Preparen los relevos entre el 70 % y el 64 %.'), ' No esperen a ver la burbuja. Cuando se active, los cuatro puestos deben tener un atacante físico en campo y ', strong('golpear a Vanilluxe en el mismo turno'), '.') },
+        { id: 'viento-afin', runs: runs(strong('Adelanten Viento Afín entre el 45 % y el 37 %.'), ' Pónganlo antes de que Vanilluxe vuelva a usar Aligerar. En el turno siguiente a Aligerar, usen ', strong('Niebla'), ' para quitarle la subida de Velocidad.') },
+      ] },
+    ],
+  },
 ];

@@ -33,16 +33,16 @@ describe('Selector regional de raids', () => {
     const intro = 'Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.';
     const { root } = await setup(NAVIDAD_RAIDS, intro);
     const cards = [...root.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(cards.map(card => card.dataset['boss'])).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth']);
+    expect(cards.map(card => card.dataset['boss'])).toEqual(NAVIDAD_RAIDS.map(raid => raid.name));
     expect(root.querySelector('p > strong')?.textContent).toBe(intro);
-    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe('8');
-    expect(root.querySelectorAll('.raid-card')).toHaveLength(8);
-    expect(root.querySelectorAll('.opening-line > em')).toHaveLength(8);
-    for (const card of cards) {
+    expect(root.querySelector<HTMLElement>('.bosses')?.style.getPropertyValue('--raid-count')).toBe(String(NAVIDAD_RAIDS.length));
+    expect(root.querySelectorAll('.raid-card')).toHaveLength(NAVIDAD_RAIDS.length);
+    expect(root.querySelectorAll('.opening-line > em')).toHaveLength(NAVIDAD_RAIDS.length);
+    for (const [index, card] of cards.entries()) {
       expect(card.open).toBe(false);
       expect(card.getAttribute('name')).toBe('regional-raids-test');
       const summary = card.querySelector('summary')!;
-      const stars = card.dataset['boss'] === 'Tangrowth' ? 4 : 3;
+      const { stars } = NAVIDAD_RAIDS[index];
       expect(summary.querySelector('strong')?.textContent).toBe(card.dataset['boss']);
       expect(summary.querySelector('img')?.getAttribute('src')).toBe(pokemonSprite(card.dataset['boss']!));
       expect(summary.querySelectorAll(`[role="img"][aria-label="${stars} estrellas"] svg`)).toHaveLength(stars);

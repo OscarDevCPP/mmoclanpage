@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -455,6 +455,38 @@ describe('Evento de Navidad 2026', () => {
     ]);
     expect(strategy.querySelector('p:last-child')?.textContent).toContain('desde el turno 3 con Zumbido y pasar a Rayo en cuanto se active la inversión');
     expect(strategy.textContent).not.toMatch(/en área|Onda Ígnea|Starmie/);
+  });
+
+  it('muestra a Vanilluxe con el formato de las otras raids y coordina los relevos para la burbuja', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Vanilluxe"]')!;
+    expect(raid.open).toBe(false);
+    raid.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Viento Afín y Niebla, más 3–4 atacantes especiales y 2 físicos por jugador, todos con daño supereficaz.»');
+    expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Ruta 7.', 'Johto: Ruta 44.', 'Hoenn: Ruta 115 — Surf.', 'Sinnoh: Ruta 217.', 'Teselia: Boquete Gigante.',
+    ]);
+    expect([...raid.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio: activa nieve permanente y usa Aligerar automáticamente, antes de que actúe el equipo. La nieve no se puede quitar ni sustituir.',
+      'Al 65 % de PS: usa Armadura Ácida y sube su Defensa.',
+      'Al 60 % de PS: activa Burbuja protectora. Solo se rompe con ataques físicos. Si no la rompen en ese turno, la burbuja regenera el daño recibido.',
+      'Al 35 % de PS: vuelve a usar Aligerar.',
+    ]);
+    const [support, opening, targets, bubble, speed] = [...raid.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(support).toContain('3–4 Murkrow con Bromista, Viento Afín y Niebla entre todo el Link. Cada jugador con Murkrow lleva 3 atacantes especiales y 2 físicos; quien no lleve Murkrow lleva 4 especiales y 2 físicos.');
+    expect(support).toContain('objetos que potencien su daño');
+    expect(opening).toContain('Usen Niebla en el turno 1.');
+    expect(opening).toContain('Eviten abrir con Volcarona');
+    expect(targets).toContain('ataques de un solo objetivo para no debilitar a sus acompañantes y provocar la entrada de Beartic. Si aparece, intenten tumbarlo con Onda Ígnea o Estallido.');
+    expect(bubble).toContain('entre el 70 % y el 64 %');
+    expect(bubble).toContain('los cuatro puestos deben tener un atacante físico en campo y golpear a Vanilluxe en el mismo turno');
+    expect(speed).toContain('Viento Afín entre el 45 % y el 37 %');
+    expect(speed).toContain('En el turno siguiente a Aligerar, usen Niebla');
+    expect(raid.querySelector('table, app-raid-turns')).toBeNull();
   });
 
   it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {
