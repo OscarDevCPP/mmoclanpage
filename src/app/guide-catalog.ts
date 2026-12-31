@@ -96,12 +96,12 @@ export const GUIDE_CATALOG = {
     topicsId: 'speedrun-kanto-topics', title: 'Guía de Speedrun - Kanto', category: 'PvE',
     path: '/compendio/pve/speedrun-kanto', firstChapterAtRoot: true, subtitle: 'Recorre la historia de Kanto y las siete islas hasta entregar el Zafiro a Celio.',
     chapters: [
-      { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
-      { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },
-      { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterThree) },
-      { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFour) },
-      { slug: 'siete-islas', title: 'Capítulo 5: El Rubí y las siete islas', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFive) },
-      { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterSix) },
+      { slug: 'paleta-carmin', title: 'Capítulo 1: De Paleta a Carmín', description: 'Empieza la historia de Kanto en PokeMMO: cruza el Bosque Verde y el Monte Moon, pasa por Ciudad Celeste y consigue la medalla de Ciudad Carmín.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterOne) },
+      { slug: 'lavanda-azulona', title: 'Capítulo 2: Lavanda y Azulona', description: 'Cruza el Túnel Roca hasta Pueblo Lavanda, consigue la medalla de Ciudad Azulona y recorre el escondite del Team Rocket en PokeMMO.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterTwo) },
+      { slug: 'fucsia-azafran', title: 'Capítulo 3: Fucsia y Azafrán', description: 'Consigue la Poké Flauta en la Torre Pokémon, recorre el gimnasio de Ciudad Fucsia y sigue los mapas de Silph S. A. y del gimnasio de Azafrán en PokeMMO.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterThree) },
+      { slug: 'canela-liga', title: 'Capítulo 4: De Canela a la Liga', description: 'Encuentra la llave de la Mansión Pokémon, supera el gimnasio de Ciudad Verde y cruza Calle Victoria para llegar a la Liga de Kanto en PokeMMO.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFour) },
+      { slug: 'siete-islas', title: 'Capítulo 5: El Rubí y las siete islas', description: 'Viaja a Isla 1 después de la Liga de Kanto y resuelve el puzle de rocas del Monte Ascuas para entregar el Rubí a Celio en PokeMMO.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterFive) },
+      { slug: 'zafiro-team-rocket', title: 'Capítulo 6: El Zafiro y el Team Rocket', description: 'Ayuda a Lorelei en Cueva Cascada, sigue la pista del Zafiro hasta el Almacén Rocket y recupera la gema para entregársela a Celio en PokeMMO.', loadComponent: () => import('./kanto-speedrun').then(m => m.KantoChapterSix) },
     ],
   }),
   speedrun: {

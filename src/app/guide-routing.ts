@@ -15,6 +15,7 @@ export interface GuideTopic extends GuideTopicLink {
 export interface GuideChapter {
   readonly slug: string;
   readonly title: string;
+  readonly description?: string;
   readonly loadComponent: NonNullable<Route['loadComponent']>;
 }
 
@@ -63,7 +64,7 @@ export function guideRoutes(guides: readonly GuideCatalogEntry[]): Routes {
     return guide.chapters.map((chapter, index) => ({
       path: chapters[index].path.slice(1),
       title: `${chapter.title} · ${guide.title} · El Compendio · Black Talon`,
-      data: { description, chapterPresentation: { guideTitle: guide.title, title: chapter.title, index }, chapterNavigation: { previous: chapters[index - 1], next: chapters[index + 1] } },
+      data: { description: chapter.description ?? description, chapterPresentation: { guideTitle: guide.title, title: chapter.title, index }, chapterNavigation: { previous: chapters[index - 1], next: chapters[index + 1] } },
       loadComponent: chapter.loadComponent,
     }));
   });

@@ -18,7 +18,7 @@ const third: GuideDefinition = { ...first, title: 'Final', path: '/prueba/tres' 
 @Component({ selector: 'test-chapter-three', imports: [GuidePage], template: '<app-guide-page [guide]="guide" />' }) class Three { guide = third; }
 const entry = chapteredGuide({ topicsId: 'test-topics', title: 'Guía de prueba', category: 'PvE', path: '/prueba', subtitle: 'Prueba', chapters: [
   { slug: 'uno', title: 'Inicio', loadComponent: async () => One },
-  { slug: 'dos', title: 'Continuación', loadComponent: async () => Two },
+  { slug: 'dos', title: 'Continuación', description: 'Descripción del segundo capítulo.', loadComponent: async () => Two },
   { slug: 'tres', title: 'Final', loadComponent: async () => Three },
 ] });
 
@@ -28,10 +28,19 @@ describe('Guías con capítulos optativos', () => {
     expect(entry.contents.map(item => item.path)).toEqual(['/prueba/uno', '/prueba/dos', '/prueba/tres']);
     expect(guideRoutes([entry]).map(route => route.path)).toEqual(['prueba/uno', 'prueba/dos', 'prueba/tres']);
     expect(guideRoutes([entry])[1].title).toBe('Continuación · Guía de prueba · El Compendio · Black Talon');
+    expect(guideRoutes([entry]).map(route => route.data?.['description'])).toEqual(['Prueba', 'Descripción del segundo capítulo.', 'Prueba']);
     expect(() => chapteredGuide({ topicsId: 'x', title: 'x', category: 'x', path: '/x', subtitle: '', chapters: [
       { slug: 'duplicado', title: 'a', loadComponent: async () => One }, { slug: 'duplicado', title: 'b', loadComponent: async () => Two },
     ] })).toThrow();
   });
+  it('publica una descripción distinta para cada capítulo de Kanto', () => {
+    const descriptions = routes.filter(route => route.path?.startsWith('compendio/pve/speedrun-kanto'))
+      .map(route => route.data?.['description']);
+    const chapterTopics = ['Ciudad Carmín', 'Túnel Roca', 'Silph S. A.', 'Calle Victoria', 'Monte Ascuas', 'Almacén Rocket'];
+    expect(descriptions).toEqual(chapterTopics.map(topic => expect.stringContaining(topic)));
+    expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+
   it('presenta una sola entrada de Kanto con sus seis capítulos en el índice PvE', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
