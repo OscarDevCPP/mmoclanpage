@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.23` · **Estado:** ficha de Salamence aprobada para implementación y verificación local, con la frase de apertura indicada después de la aprobación. No incluye publicación. Se conserva el contenido de `navidad-2026-v4.22`.
+**Versión:** `navidad-2026-v4.24` · **Estado:** frase de apertura de Salamence corregida por el responsable para implementación y verificación local. No incluye publicación. El resto del contenido conserva lo aprobado en `navidad-2026-v4.23`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -466,7 +466,7 @@ Si las fases por PS no coinciden con el turno previsto, guíense por los avisos 
 
 #### Salamence ★★★★
 
-*«Full hielo | Xatu | Viento Afín ×2 | Niebla = derrotar a Salamence»*
+*«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»*
 
 **Ubicaciones**
 
@@ -620,6 +620,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.24 (1 de enero de 2027):** el responsable indicó «la frase es» y dio el texto exacto de la apertura de Salamence. Se reproduce literalmente dentro de las comillas de la ficha, sin modificar ubicaciones, mecánicas ni estrategia.
 
 **Aprobación del v4.23 (1 de enero de 2027):** el responsable respondió «ok, agregalo a la guia» tras revisar la ficha completa y después indicó la frase de apertura «Full hielo | Xatu | Viento afin x2 | niebla = Derrotar salamancce», con ortografía ajustada en el texto público. Salamence queda como duodécimo jefe de `regional-raids`, después de Gardevoir, con cuatro estrellas, frase de apertura en cursiva, cinco ubicaciones, mecánicas y estrategia. El orden identifica la incursión 12 de 12; no se añade un rótulo de numeración al selector ni una entrada al índice. No se autoriza publicación.
 
