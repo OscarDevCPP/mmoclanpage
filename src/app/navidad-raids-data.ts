@@ -303,4 +303,30 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { kind: 'paragraph', id: 'gardevoir-avisos', runs: runs('Si las fases por PS no coinciden con el turno previsto, guíense por los avisos del combate.') },
     ],
   },
+  {
+    name: 'Salamence', stars: 4,
+    openingLine: '«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»',
+    locations: [
+      { region: 'Kanto', place: 'Cañón Sétano, en Isla 7' },
+      { region: 'Johto', place: 'Guarida Dragón', hm: 'Surf y Torbellino' },
+      { region: 'Hoenn', place: 'Monte Cenizo' },
+      { region: 'Sinnoh', place: 'Ruta 225', hm: 'Surf' },
+      { region: 'Teselia', place: 'Zona Desierto' },
+    ],
+    mechanics: [
+      { id: 'rugido', trigger: 'Al inicio', description: 'Salamence usa Rugido y fuerza cambios. Xatu puede reflejar el Rugido que reciba con Espejo Mágico.' },
+      { id: 'subidas', trigger: 'Alrededor del 70 % de PS', description: 'sube su Ataque, Defensa, Ataque Especial, Defensa Especial y Velocidad.' },
+      { id: 'viento-afin', trigger: 'Alrededor del 50 % de PS', description: 'activa Viento Afín para su equipo.' },
+      { id: 'deseo', trigger: 'Alrededor del 35 % de PS', description: 'usa Deseo para recuperar PS.' },
+      { id: 'pulso-cura', trigger: 'Durante el combate', description: 'Clefable y Chimecho pueden curar a Salamence con Pulso Cura.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'salamence-estrategia', ordered: false, items: [
+        { id: 'apoyos', runs: runs(strong('Repartan los apoyos entre los cuatro.'), ' Lleven ', strong('un Xatu con Espejo Mágico y Viento Afín'), ', ', strong('un segundo usuario de Viento Afín'), ', ', strong('uno con Niebla'), ' y ', strong('uno con Anticura'), '. Completen los equipos con atacantes de ', strong('Hielo (×4)'), '.') },
+        { id: 'apertura', runs: runs(strong('Abran con los apoyos en campo.'), ' Xatu pone el primer Viento Afín. Los otros tres también empiezan con sus apoyos: si solo tienen atacantes en reserva, ', strong('Rugido hará entrar a uno sin gastar un turno en cambiarlo'), '.') },
+        { id: 'objetivo', runs: runs(strong('Ataquen solo a Salamence.'), ' Usen ', strong('Rayo Hielo, Carámbano'), ' u otros ataques de Hielo de un solo objetivo. Eviten los ataques de área: debilitar a sus acompañantes puede provocar que entre un Clefable o un Chimecho.') },
+        { id: 'relevos', runs: runs(strong('Vuelvan a sacar los apoyos cuando toque.'), ' Usen ', strong('Niebla'), ' después de la subida del 70 %. Renueven ', strong('Viento Afín cuando termine el primero de su equipo'), '. Usen ', strong('Anticura en cuanto vean la animación de Deseo'), '.') },
+      ] },
+    ],
+  },
 ];

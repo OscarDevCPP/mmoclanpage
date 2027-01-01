@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir', 'Salamence']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -548,6 +548,34 @@ describe('Evento de Navidad 2026', () => {
       'Turno 6: usen cuatro ataques de Lucha o Psíquico con Pokémon lentos o equipados con Servicio de Habitación.',
     ]);
     expect(raid.querySelector('table, app-raid-turns')).toBeNull();
+  });
+
+  it('muestra las ubicaciones y fases de Salamence y distingue los avisos para cada apoyo', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Salamence"]')!;
+    expect(raid.open).toBe(false);
+    raid.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»');
+    expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Cañón Sétano, en Isla 7.', 'Johto: Guarida Dragón — Surf y Torbellino.', 'Hoenn: Monte Cenizo.',
+      'Sinnoh: Ruta 225 — Surf.', 'Teselia: Zona Desierto.',
+    ]);
+    expect([...raid.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio: Salamence usa Rugido y fuerza cambios. Xatu puede reflejar el Rugido que reciba con Espejo Mágico.',
+      'Alrededor del 70 % de PS: sube su Ataque, Defensa, Ataque Especial, Defensa Especial y Velocidad.',
+      'Alrededor del 50 % de PS: activa Viento Afín para su equipo.',
+      'Alrededor del 35 % de PS: usa Deseo para recuperar PS.',
+      'Durante el combate: Clefable y Chimecho pueden curar a Salamence con Pulso Cura.',
+    ]);
+    const [roles, opening, focus, timings] = [...raid.querySelectorAll('.strategy li')].map(item => item.textContent);
+    expect(roles).toContain('un Xatu con Espejo Mágico y Viento Afín, un segundo usuario de Viento Afín, uno con Niebla y uno con Anticura');
+    expect(opening).toContain('si solo tienen atacantes en reserva, Rugido hará entrar a uno');
+    expect(focus).toContain('ataques de Hielo de un solo objetivo');
+    expect(timings).toBe('Vuelvan a sacar los apoyos cuando toque. Usen Niebla después de la subida del 70 %. Renueven Viento Afín cuando termine el primero de su equipo. Usen Anticura en cuanto vean la animación de Deseo.');
   });
 
   it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {

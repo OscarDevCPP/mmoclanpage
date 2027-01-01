@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.22` · **Estado:** ficha de Gardevoir aprobada para implementación y verificación local; la versión para publicar se acuerda por separado. Se conserva el contenido de `navidad-2026-v4.21`.
+**Versión:** `navidad-2026-v4.24` · **Estado:** frase de apertura de Salamence corregida por el responsable para implementación y verificación local. No incluye publicación. El resto del contenido conserva lo aprobado en `navidad-2026-v4.23`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -464,6 +464,33 @@ Antes de entrar, acuerden quién usa **Viento Afín** y quién usa **Último Lug
 
 Si las fases por PS no coinciden con el turno previsto, guíense por los avisos del combate.
 
+#### Salamence ★★★★
+
+*«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»*
+
+**Ubicaciones**
+
+- **Kanto:** Cañón Sétano, en Isla 7.
+- **Johto:** Guarida Dragón — Surf y Torbellino.
+- **Hoenn:** Monte Cenizo.
+- **Sinnoh:** Ruta 225 — Surf.
+- **Teselia:** Zona Desierto.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** Salamence usa Rugido y fuerza cambios. Xatu puede reflejar el Rugido que reciba con Espejo Mágico.
+- **Alrededor del 70 % de PS:** sube su Ataque, Defensa, Ataque Especial, Defensa Especial y Velocidad.
+- **Alrededor del 50 % de PS:** activa Viento Afín para su equipo.
+- **Alrededor del 35 % de PS:** usa Deseo para recuperar PS.
+- **Durante el combate:** Clefable y Chimecho pueden curar a Salamence con Pulso Cura.
+
+**Estrategia**
+
+- **Repartan los apoyos entre los cuatro.** Lleven **un Xatu con Espejo Mágico y Viento Afín**, **un segundo usuario de Viento Afín**, **uno con Niebla** y **uno con Anticura**. Completen los equipos con atacantes de **Hielo (×4)**.
+- **Abran con los apoyos en campo.** Xatu pone el primer Viento Afín. Los otros tres también empiezan con sus apoyos: si solo tienen atacantes en reserva, **Rugido hará entrar a uno sin gastar un turno en cambiarlo**.
+- **Ataquen solo a Salamence.** Usen **Rayo Hielo, Carámbano** u otros ataques de Hielo de un solo objetivo. Eviten los ataques de área: debilitar a sus acompañantes puede provocar que entre un Clefable o un Chimecho.
+- **Vuelvan a sacar los apoyos cuando toque.** Usen **Niebla** después de la subida del 70 %. Renueven **Viento Afín cuando termine el primero de su equipo**. Usen **Anticura en cuanto vean la animación de Deseo**.
+
 ### Raid de Suicune Alfa ★★★★★
 
 **Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
@@ -582,17 +609,23 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe, Togekiss y Gardevoir; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe, Togekiss, Gardevoir y Salamence; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
 - **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
-- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate.
+- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate; [PokeMMO Christmas Event 2026: Salamence Raid Guide](https://youtu.be/JEpoEOW1bZM?t=61) (wsir): Rugido, fases por PS y apoyos; [Salamence, incursión 12/12](https://youtu.be/0Fu6RWHLUzM?t=50) (PaludaGameplays): Rugido y Deseo en el combate de 2026.
 - **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.24 (1 de enero de 2027):** el responsable indicó «la frase es» y dio el texto exacto de la apertura de Salamence. Se reproduce literalmente dentro de las comillas de la ficha, sin modificar ubicaciones, mecánicas ni estrategia.
+
+**Aprobación del v4.23 (1 de enero de 2027):** el responsable respondió «ok, agregalo a la guia» tras revisar la ficha completa y después indicó la frase de apertura «Full hielo | Xatu | Viento afin x2 | niebla = Derrotar salamancce», con ortografía ajustada en el texto público. Salamence queda como duodécimo jefe de `regional-raids`, después de Gardevoir, con cuatro estrellas, frase de apertura en cursiva, cinco ubicaciones, mecánicas y estrategia. El orden identifica la incursión 12 de 12; no se añade un rótulo de numeración al selector ni una entrada al índice. No se autoriza publicación.
+
+**Evidencia del v4.23:** CALLMESENSEIX documenta las cinco ubicaciones y las MO. Para Johto, la guía de ubicaciones de [superworldsun](https://youtu.be/lrl1U4BiPjk?t=705) menciona Surf y Torbellino y muestra la llegada al santuario; se toma ese acceso y no Cascada, que aparece en la diapositiva de wsir. La videoguía de wsir enumera Rugido y los umbrales aproximados del 70 %, 50 % y 35 %; su sección de estrategia identifica a Clefable y Chimecho como usuarios de Pulso Cura. La grabación de PaludaGameplays muestra Rugido al inicio y Deseo durante el combate. Los consejos de abrir con los apoyos, usar ataques de un objetivo, renovar Viento Afín cuando se acabe el primero de los jugadores y aplicar Anticura al ver la animación de Deseo proceden del responsable. No se probó el combate en el cliente ni se trasladaron las fases de ediciones anteriores.
 
 **Aprobación del v4.22 (31 de diciembre de 2026):** el responsable respondió «ok agregalo a la guia y luego un lanzamiento a produccion» tras revisar la ficha completa. Confirmó que los atacantes de Siniestro y de Lucha se cuentan por jugador y los usuarios de Viento Afín y Último Lugar se reparten entre los cuatro. Se retiró la advertencia sobre Servicio de Habitación al entrar con Espacio Raro activo. Gardevoir queda como undécimo jefe de `regional-raids`, después de Togekiss, con las indicaciones de los seis turnos como lista dentro de la ficha, sin tabla, selector de turnos ni entrada del índice. La versión y sus notas se acuerdan por separado.
 
