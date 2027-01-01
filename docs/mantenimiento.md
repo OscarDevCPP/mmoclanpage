@@ -68,7 +68,7 @@ El índice `/compendio` reúne las guías reales de PvP y PvE. La presentación 
 
 El catálogo `src/app/guide-catalog.ts` define título, categoría, ruta, cargador diferido y secciones del índice. El índice general y las rutas se derivan del catálogo; el índice interior usa los mismos metadatos. Para encontrar su contenido, sigue el `loadComponent` de la entrada hasta el componente y sus fuentes. Por ejemplo, crianza carga `breeding-guide.ts`, donde se definen sus secciones; otras guías usan `pvp-guide.ts` o `pve-guide.ts`. Se emplean los tipos de `guide-content.ts` y el renderer `guide-page`. Mantén únicos los identificadores de sección y conserva los fragmentos públicos existentes.
 
-Para incorporar una guía aprobada, crea su contenido y un componente de ruta como `pve-pilares.ts` que entregue al `GuidePage` una `GuideDefinition`; añade una entrada propia al catálogo con su `loadComponent`, `topicsId` y secciones. Por ejemplo, una sección de contenido (ficticia y no publicada) puede tener esta forma:
+Para incorporar una guía aprobada, crea su contenido y un componente de ruta como `pve-pilares.ts` que entregue al `GuidePage` una `GuideDefinition`; añade una entrada propia al catálogo con su `loadComponent`, `topicsId` y secciones. En las guías por capítulos, `description` en cada capítulo aparece en los metadatos de su URL; si se omite, se hereda la descripción de la guía. Por ejemplo, una sección de contenido (ficticia y no publicada) puede tener esta forma:
 
 ```ts
 { id: 'primer-paso', blocks: [

@@ -247,4 +247,31 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Togekiss', stars: 4,
+    openingLine: '«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪»',
+    locations: [
+      { region: 'Kanto', place: 'Ruta 21', hm: 'Surf' },
+      { region: 'Johto', place: 'Ruta 46', hm: 'Treparrocas' },
+      { region: 'Hoenn', place: 'Ruta 111', hm: 'Bici Acrobática' },
+      { region: 'Sinnoh', place: 'Ruta 207' },
+      { region: 'Teselia', place: 'Ruta 14', hm: 'Surf y Cascada' },
+    ],
+    mechanicsIntro: { kind: 'paragraph', id: 'togekiss-baya', runs: runs('Togekiss lleva equipada una ', strong('Baya Arabol'), '.') },
+    mechanics: [
+      { id: 'arcoiris', trigger: 'Al inicio', description: 'aparece un arcoíris del lado rival que aumenta la probabilidad de que sus ataques causen efectos secundarios.' },
+      { id: 'paz-mental', trigger: 'Al 80 % de PS', description: 'usa Paz Mental y sube su Ataque Especial y su Defensa Especial.' },
+      { id: 'viento-afin', trigger: 'Al 65 % de PS', description: 'activa Viento Afín para su equipo.' },
+      { id: 'deseo', trigger: 'Al 35 % de PS', description: 'usa Deseo para recuperar PS.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'togekiss-estrategia', ordered: false, items: [
+        { id: 'apoyos', runs: runs(strong('Repartan los apoyos antes de entrar.'), ' Entre los cuatro, lleven ', strong('dos usuarios de Viento Afín, uno de Dulce Aroma y uno de Truco'), '. Acuerden también ', strong('quién se encarga de Anticura'), '. Dediquen el resto del equipo a hacer daño.') },
+        { id: 'apertura', runs: runs(strong('Abran con Dulce Aroma, Viento Afín, Truco y un ataque.'), ' Repartan una acción por jugador. ', strong('Dulce Aroma'), ' baja la evasión de Togekiss y ', strong('Truco'), ' le quita la Baya Arabol. ', strong('Sableye'), ' puede encargarse de Truco y, si sobrevive, usar ', strong('Velo Sagrado'), ' o ', strong('Pantalla Luz'), '.') },
+        { id: 'atacantes', runs: runs(strong('Prioricen Testarazo.'), ' Lleven más usuarios de ', strong('Testarazo'), ' que de ', strong('Trueno'), '. Si no tienen Testarazo, usen ', strong('Roca Afilada'), '. Si llevan Trueno, lo habitual es ', strong('uno por jugador'), ', con ', strong('dos como máximo'), ' si el segundo sustituye a ', strong('Avalancha'), ', que no se recomienda.') },
+        { id: 'relevos', runs: runs(strong('Guarden a los más rápidos para el final.'), ' Si llevan usuarios de ', strong('Trueno'), ', sáquenlos primero. Hagan entrar a los atacantes más lentos en los primeros turnos y reserven a los más rápidos para el remate. Guarden el segundo ', strong('Viento Afín'), ' para cuando Togekiss acelere a su equipo.') },
+        { id: 'anticura', runs: runs(strong('Bloqueen Deseo con Anticura.'), ' Al acercarse al ', strong('35 % de PS'), ', tengan listo a quien lleve ', strong('Anticura'), ' y úsenla antes de que Deseo cure a Togekiss. Guíense por los PS del jefe, no por un turno fijo.') },
+      ] },
+    ],
+  },
 ];
