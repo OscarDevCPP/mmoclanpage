@@ -274,4 +274,33 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Gardevoir', stars: 4,
+    openingLine: '«Esquema intercalado: 2–3 atacantes de Siniestro y 2–3 de Lucha por jugador; un Viento Afín y un Último Lugar entre los cuatro.»',
+    locations: [
+      { region: 'Kanto', place: 'Bosque Baya, en Isla Tera' },
+      { region: 'Johto', place: 'Ruinas Alfa' },
+      { region: 'Hoenn', place: 'Ruta 123', hm: 'Surf' },
+      { region: 'Sinnoh', place: 'Ruta 221' },
+      { region: 'Teselia', place: 'Solar de los Sueños' },
+    ],
+    mechanics: [
+      { id: 'alternancia', trigger: 'Desde el inicio', description: 'la efectividad de los tipos alterna cada turno. En los impares rige la tabla normal y Siniestro es supereficaz. En los pares se invierten la efectividad y las inmunidades: Lucha y Psíquico pasan a ser supereficaces contra Gardevoir.' },
+      { id: 'paz-mental', trigger: 'Al 75 % de PS', description: 'usa Paz Mental y sube su Ataque Especial y su Defensa Especial.' },
+      { id: 'zona-extrana', trigger: 'Al 50 % de PS', description: 'activa Zona Extraña, que intercambia la Defensa y la Defensa Especial de los Pokémon en campo.' },
+      { id: 'espacio-raro', trigger: 'Al 35 % de PS', description: 'activa Espacio Raro. Los Pokémon más lentos actúan primero entre movimientos de la misma prioridad.' },
+    ],
+    advice: [
+      { kind: 'paragraph', id: 'gardevoir-apoyos', runs: runs('Antes de entrar, acuerden quién usa ', strong('Viento Afín'), ' y quién usa ', strong('Último Lugar'), '. Solo necesitan uno de cada entre los cuatro.') },
+      { kind: 'list', id: 'gardevoir-estrategia', ordered: false, items: [
+        { id: 'turno-1', runs: runs(strong('Turno 1:'), ' tres ataques supereficaces y un ', strong('Viento Afín'), '.') },
+        { id: 'turno-2', runs: runs(strong('Turno 2:'), ' cuatro ataques de ', strong('Lucha o Psíquico'), '.') },
+        { id: 'turno-3', runs: runs(strong('Turno 3:'), ' cuatro ataques supereficaces con la tabla normal.') },
+        { id: 'turno-4', runs: runs(strong('Turno 4:'), ' tres ataques de ', strong('Lucha o Psíquico'), ' y ', strong('Último Lugar'), ' sobre Gardevoir para retrasar sus ataques.') },
+        { id: 'turno-5', runs: runs(strong('Turno 5:'), ' usen ', strong('Golpe Bajo'), ' con los cuatro Pokémon para atacar con prioridad.') },
+        { id: 'turno-6', runs: runs(strong('Turno 6:'), ' usen cuatro ataques de ', strong('Lucha o Psíquico'), ' con Pokémon lentos o equipados con ', strong('Servicio de Habitación'), '.') },
+      ] },
+      { kind: 'paragraph', id: 'gardevoir-avisos', runs: runs('Si las fases por PS no coinciden con el turno previsto, guíense por los avisos del combate.') },
+    ],
+  },
 ];

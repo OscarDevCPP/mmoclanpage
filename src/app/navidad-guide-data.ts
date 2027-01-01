@@ -189,7 +189,7 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
   { kind: 'sources', id: 'fuentes-lista', sources: [
     { title: 'Foro de PokeMMO', format: 'annotated', resources: [
       { title: 'Changelog: Xmas 2026, parte 1', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/', author: 'Kyu', contribution: 'vigencia, actividades, recompensas y bonus' },
-      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe y Togekiss; dificultad, ubicación y recompensa de Suicune' },
+      { title: '[Xmas 2026] The Ultimate Christmas Event Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/', author: 'CALLMESENSEIX', contribution: 'entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe, Togekiss y Gardevoir; dificultad, ubicación y recompensa de Suicune' },
       { title: 'Corrección de la IA de raids', href: 'https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795', author: 'Desu', contribution: 'corrección de las decisiones de los jefes' },
       { title: 'The Complete Lost Present Hunt Guide', href: 'https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/', author: 'Xanarchy', contribution: 'punto de entrega en Kanto' },
       { title: 'Christmas Raid Strategy Guide', href: 'https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/', author: 'karlozOB', contribution: 'propuestas comunitarias de combate' },
@@ -221,11 +221,13 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'PokeMMO Christmas Event 2026: Vanilluxe Raid Guide', href: 'https://youtu.be/OAUbG3citwA?t=285', author: 'wsir', contribution: 'aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe' },
       { title: 'PokeMMO Christmas Event 2026: Togekiss Raid Guide', href: 'https://youtu.be/DYnwdSRacKM?t=48', author: 'wsir', contribution: 'fases por PS, Baya Arabol y uso de Anticura' },
       { title: 'Combate contra Togekiss', href: 'https://youtu.be/0LcfkA2c0Mg?t=40', author: 'PaludaGameplays', contribution: 'arcoíris, Paz Mental y Viento Afín en la raid de 2026' },
+      { title: 'PokeMMO Christmas Event 2026: Gardevoir Raid Guide', href: 'https://youtu.be/WIc9AvsOauk?t=63', author: 'wsir', contribution: 'alternancia de la efectividad y fases por PS' },
+      { title: 'Gardevoir, incursión 11/12', href: 'https://youtu.be/RgYKOX2a-4g?t=215', author: 'PaludaGameplays', contribution: 'Zona Extraña y Espacio Raro en combate' },
     ] },
     { title: 'Bilibili', format: 'annotated', resources: [
       { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
       { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'fases y ajustes durante el combate' },
     ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe y Togekiss, el 31 de diciembre de 2026.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026.'),
 ];

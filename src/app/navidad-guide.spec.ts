@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -516,6 +516,37 @@ describe('Evento de Navidad 2026', () => {
     expect(attacks).toContain('lo habitual es uno por jugador, con dos como máximo si el segundo sustituye a Avalancha');
     expect(speed).toContain('Guarden el segundo Viento Afín para cuando Togekiss acelere a su equipo.');
     expect(healing).toBe('Bloqueen Deseo con Anticura. Al acercarse al 35 % de PS, tengan listo a quien lleve Anticura y úsenla antes de que Deseo cure a Togekiss. Guíense por los PS del jefe, no por un turno fijo.');
+    expect(raid.querySelector('table, app-raid-turns')).toBeNull();
+  });
+
+  it('separa la alternancia de Gardevoir y sus fases del plan de seis turnos', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Gardevoir"]')!;
+    expect(raid.open).toBe(false);
+    raid.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Esquema intercalado: 2–3 atacantes de Siniestro y 2–3 de Lucha por jugador; un Viento Afín y un Último Lugar entre los cuatro.»');
+    expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Bosque Baya, en Isla Tera.', 'Johto: Ruinas Alfa.', 'Hoenn: Ruta 123 — Surf.',
+      'Sinnoh: Ruta 221.', 'Teselia: Solar de los Sueños.',
+    ]);
+    expect([...raid.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Desde el inicio: la efectividad de los tipos alterna cada turno. En los impares rige la tabla normal y Siniestro es supereficaz. En los pares se invierten la efectividad y las inmunidades: Lucha y Psíquico pasan a ser supereficaces contra Gardevoir.',
+      'Al 75 % de PS: usa Paz Mental y sube su Ataque Especial y su Defensa Especial.',
+      'Al 50 % de PS: activa Zona Extraña, que intercambia la Defensa y la Defensa Especial de los Pokémon en campo.',
+      'Al 35 % de PS: activa Espacio Raro. Los Pokémon más lentos actúan primero entre movimientos de la misma prioridad.',
+    ]);
+    expect([...raid.querySelectorAll('.strategy li')].map(li => li.textContent)).toEqual([
+      'Turno 1: tres ataques supereficaces y un Viento Afín.',
+      'Turno 2: cuatro ataques de Lucha o Psíquico.',
+      'Turno 3: cuatro ataques supereficaces con la tabla normal.',
+      'Turno 4: tres ataques de Lucha o Psíquico y Último Lugar sobre Gardevoir para retrasar sus ataques.',
+      'Turno 5: usen Golpe Bajo con los cuatro Pokémon para atacar con prioridad.',
+      'Turno 6: usen cuatro ataques de Lucha o Psíquico con Pokémon lentos o equipados con Servicio de Habitación.',
+    ]);
     expect(raid.querySelector('table, app-raid-turns')).toBeNull();
   });
 

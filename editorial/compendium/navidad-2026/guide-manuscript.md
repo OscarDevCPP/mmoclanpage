@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.21` · **Estado:** ficha de Togekiss aprobada para implementación y verificación local; publicación de esta revisión no autorizada. Se conserva el contenido de `navidad-2026-v4.20`.
+**Versión:** `navidad-2026-v4.22` · **Estado:** ficha de Gardevoir aprobada para implementación y verificación local; la versión para publicar se acuerda por separado. Se conserva el contenido de `navidad-2026-v4.21`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -432,6 +432,38 @@ Togekiss lleva equipada una **Baya Arabol**.
 - **Guarden a los más rápidos para el final.** Si llevan usuarios de **Trueno**, sáquenlos primero. Hagan entrar a los atacantes más lentos en los primeros turnos y reserven a los más rápidos para el remate. Guarden el segundo **Viento Afín** para cuando Togekiss acelere a su equipo.
 - **Bloqueen Deseo con Anticura.** Al acercarse al **35 % de PS**, tengan listo a quien lleve **Anticura** y úsenla antes de que Deseo cure a Togekiss. Guíense por los PS del jefe, no por un turno fijo.
 
+#### Gardevoir ★★★★
+
+*«Esquema intercalado: 2–3 atacantes de Siniestro y 2–3 de Lucha por jugador; un Viento Afín y un Último Lugar entre los cuatro.»*
+
+**Ubicaciones**
+
+- **Kanto:** Bosque Baya, en Isla Tera.
+- **Johto:** Ruinas Alfa.
+- **Hoenn:** Ruta 123 — Surf.
+- **Sinnoh:** Ruta 221.
+- **Teselia:** Solar de los Sueños.
+
+**Mecánicas del jefe**
+
+- **Desde el inicio:** la efectividad de los tipos alterna cada turno. En los **impares** rige la tabla normal y **Siniestro** es supereficaz. En los **pares** se invierten la efectividad y las inmunidades: **Lucha y Psíquico** pasan a ser supereficaces contra Gardevoir.
+- **Al 75 % de PS:** usa **Paz Mental** y sube su Ataque Especial y su Defensa Especial.
+- **Al 50 % de PS:** activa **Zona Extraña**, que intercambia la Defensa y la Defensa Especial de los Pokémon en campo.
+- **Al 35 % de PS:** activa **Espacio Raro**. Los Pokémon más lentos actúan primero entre movimientos de la misma prioridad.
+
+**Estrategia**
+
+Antes de entrar, acuerden quién usa **Viento Afín** y quién usa **Último Lugar**. Solo necesitan uno de cada entre los cuatro.
+
+- **Turno 1:** tres ataques supereficaces y un **Viento Afín**.
+- **Turno 2:** cuatro ataques de **Lucha o Psíquico**.
+- **Turno 3:** cuatro ataques supereficaces con la tabla normal.
+- **Turno 4:** tres ataques de **Lucha o Psíquico** y **Último Lugar** sobre Gardevoir para retrasar sus ataques.
+- **Turno 5:** usen **Golpe Bajo** con los cuatro Pokémon para atacar con prioridad.
+- **Turno 6:** usen cuatro ataques de **Lucha o Psíquico** con Pokémon lentos o equipados con **Servicio de Habitación**.
+
+Si las fases por PS no coinciden con el turno previsto, guíense por los avisos del combate.
+
 ### Raid de Suicune Alfa ★★★★★
 
 **Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
@@ -550,17 +582,21 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 
 ## Fuentes
 
-- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe y Togekiss; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
+- **Foro de PokeMMO.** [Changelog: Xmas 2026, parte 1](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/) (Kyu): vigencia, actividades, recompensas y bonus; [[Xmas 2026] The Ultimate Christmas Event Guide](https://forums.pokemmo.com/index.php?/topic/202257-xmas-2026-the-ultimate-christmas-event-guide/) (CALLMESENSEIX): entregas, desbloqueos y ubicaciones, incluidas las de Vanilluxe, Togekiss y Gardevoir; dificultad, ubicación y recompensa de Suicune; [Corrección de la IA de raids](https://forums.pokemmo.com/index.php?/topic/202376-changelog-xmas-2026/#comment-2255795) (Desu): corrección de las decisiones de los jefes; [The Complete Lost Present Hunt Guide](https://forums.pokemmo.com/index.php?/topic/185673-the-complete-lost-present-hunt-guide/) (Xanarchy): punto de entrega en Kanto; [Christmas Raid Strategy Guide](https://forums.pokemmo.com/index.php?/topic/202337-christmas-raid-strategy-guide/) (karlozOB): propuestas comunitarias de combate; [PokeMMO Shiny Hunting Guide (2026)](https://forums.pokemmo.com/index.php?/topic/120706-pokemmo-shiny-hunting-guide-2026-encnespt-released-in-2020/) (Sethsen): búsqueda por hordas con Dulce Aroma; [Swift Swimming Through the Competition](https://forums.pokemmo.com/index.php?/topic/191883-uu-swift-swimming-through-the-competition-friday-26th-september/): icono de PvP y acceso a Matchmaking Signup en el cliente; [Guía general de alfas](https://forums.pokemmo.com/index.php?/topic/188257-es-%E2%98%85guia-general-de-alfas%E2%98%85-en-proceso-sujeta-a-cambios/): uso de Anegar y Espora y nombre de la habilidad Experto en español; [Pouf’s Smeargles Services](https://forums.pokemmo.com/index.php?/topic/111185-poufs-smeargles-services/): movimientos de Smeargle para capturar; [[Xmas 2025] Articuno Raid Guide](https://forums.pokemmo.com/index.php?/topic/194980-xmas-2025-articuno-raid-guide/) (CALLMESENSEIX): ejemplo histórico de Darmanitan.
 - **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
-- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026.
+- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate.
 - **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe y Togekiss, el 31 de diciembre de 2026.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026, y las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.22 (31 de diciembre de 2026):** el responsable respondió «ok agregalo a la guia y luego un lanzamiento a produccion» tras revisar la ficha completa. Confirmó que los atacantes de Siniestro y de Lucha se cuentan por jugador y los usuarios de Viento Afín y Último Lugar se reparten entre los cuatro. Se retiró la advertencia sobre Servicio de Habitación al entrar con Espacio Raro activo. Gardevoir queda como undécimo jefe de `regional-raids`, después de Togekiss, con las indicaciones de los seis turnos como lista dentro de la ficha, sin tabla, selector de turnos ni entrada del índice. La versión y sus notas se acuerdan por separado.
+
+**Evidencia del v4.22:** CALLMESENSEIX respalda la dificultad y las cinco ubicaciones. El capítulo «Mechanics» de wsir (1:03) documenta la alternancia y los umbrales del 75 %, 50 % y 35 %; su capítulo «Turn By Turn» ayuda a confirmar la paridad. La grabación de Paluda muestra por separado Zona Extraña (3:35) y Espacio Raro (4:55), y el aviso de normalización de tipos e inmunidades (5:25). La estrategia de seis turnos es la del responsable; no se presenta como un ensayo en el cliente por parte del equipo editorial.
 
 **Aprobación del v4.21 (31 de diciembre de 2026):** el responsable respondió «ok, agregalo a la guia» tras revisar la ficha completa con Anticura como parte del plan, no como opción. Togekiss queda después de Vanilluxe como décimo jefe de `regional-raids`, con cuatro estrellas, apertura en cursiva, cinco ubicaciones, lista de mecánicas y estrategia. No se añade una tabla, un selector de turnos ni una entrada del índice. La aprobación no incluye publicación.
 
