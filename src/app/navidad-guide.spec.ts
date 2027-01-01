@@ -221,7 +221,7 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -486,6 +486,36 @@ describe('Evento de Navidad 2026', () => {
     expect(bubble).toContain('los cuatro puestos deben tener un atacante físico en campo y golpear a Vanilluxe en el mismo turno');
     expect(speed).toContain('Viento Afín entre el 45 % y el 37 %');
     expect(speed).toContain('En el turno siguiente a Aligerar, usen Niebla');
+    expect(raid.querySelector('table, app-raid-turns')).toBeNull();
+  });
+
+  it('muestra a Togekiss en el selector y coordina Anticura antes de la curación de Deseo', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Togekiss"]')!;
+    expect(raid.open).toBe(false);
+    raid.querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪»');
+    expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
+      'Kanto: Ruta 21 — Surf.', 'Johto: Ruta 46 — Treparrocas.', 'Hoenn: Ruta 111 — Bici Acrobática.',
+      'Sinnoh: Ruta 207.', 'Teselia: Ruta 14 — Surf y Cascada.',
+    ]);
+    expect(raid.querySelector('.mechanics')?.previousElementSibling?.textContent).toBe('Togekiss lleva equipada una Baya Arabol.');
+    expect([...raid.querySelectorAll('.mechanics li')].map(li => li.textContent)).toEqual([
+      'Al inicio: aparece un arcoíris del lado rival que aumenta la probabilidad de que sus ataques causen efectos secundarios.',
+      'Al 80 % de PS: usa Paz Mental y sube su Ataque Especial y su Defensa Especial.',
+      'Al 65 % de PS: activa Viento Afín para su equipo.',
+      'Al 35 % de PS: usa Deseo para recuperar PS.',
+    ]);
+    const [support, opening, attacks, speed, healing] = [...raid.querySelectorAll('.strategy li')].map(li => li.textContent);
+    expect(support).toContain('dos usuarios de Viento Afín, uno de Dulce Aroma y uno de Truco. Acuerden también quién se encarga de Anticura.');
+    expect(opening).toContain('Abran con Dulce Aroma, Viento Afín, Truco y un ataque. Repartan una acción por jugador.');
+    expect(attacks).toContain('lo habitual es uno por jugador, con dos como máximo si el segundo sustituye a Avalancha');
+    expect(speed).toContain('Guarden el segundo Viento Afín para cuando Togekiss acelere a su equipo.');
+    expect(healing).toBe('Bloqueen Deseo con Anticura. Al acercarse al 35 % de PS, tengan listo a quien lleve Anticura y úsenla antes de que Deseo cure a Togekiss. Guíense por los PS del jefe, no por un turno fijo.');
     expect(raid.querySelector('table, app-raid-turns')).toBeNull();
   });
 
