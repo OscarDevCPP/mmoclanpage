@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.27` · **Estado:** ficha de Jirachi 4★ aprobada para implementación y verificación local. El resto del contenido conserva lo aprobado en `navidad-2026-v4.26`. La autorización de publicación se gestiona por separado.
+**Versión:** `navidad-2026-v4.28` · **Estado:** ajuste de la frase de apertura de Salamence aprobado para implementación y verificación local. El resto del contenido conserva lo aprobado en `navidad-2026-v4.27`. La autorización de publicación se gestiona por separado.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -466,7 +466,7 @@ Si las fases por PS no coinciden con el turno previsto, guíense por los avisos 
 
 #### Salamence ★★★★
 
-*«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»*
+*«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura | Pokémon más rápidos al final = derrotar a salamance»*
 
 **Ubicaciones**
 
@@ -650,6 +650,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence y Jirachi, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.28 (1 de enero de 2027):** el responsable pidió añadir a la apertura de Salamence que para el final se necesitan Pokémon más rápidos. Se añadió la indicación sin fijar un umbral de Velocidad ni modificar el resto de la ficha. No se autorizó publicar.
 
 **Aprobación del v4.27 (1 de enero de 2027):** tras revisar la ficha completa de Jirachi 4★, el responsable respondió «agregalo a al guia». Añadir la ficha al selector existente, después de Salamence. Usar un párrafo bajo «Ubicaciones» en lugar de una lista de regiones. Conservar los cuatro disparadores, los seis turnos y la preparación, sin referencias audiovisuales en la ficha. No añadir Jirachi 5★ ni cambiar el índice, la ruta, las doce fichas regionales o Suicune. No se autorizó publicar.
 

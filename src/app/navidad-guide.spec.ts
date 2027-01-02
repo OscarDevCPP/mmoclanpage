@@ -558,7 +558,7 @@ describe('Evento de Navidad 2026', () => {
     await harness.fixture.whenStable();
     expect(raid.open).toBe(true);
     expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
-    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»');
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura | Pokémon más rápidos al final = derrotar a salamance»');
     expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
     expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
       'Kanto: Cañón Sétano, en Isla 7.', 'Johto: Guarida Dragón — Surf y Torbellino.', 'Hoenn: Monte Cenizo.',
