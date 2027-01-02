@@ -77,6 +77,7 @@
 .route-disclosure { border: 1px solid var(--muted); margin-block: .75rem; padding: .5rem 1rem; }
 .route-disclosure summary { cursor: pointer; font-weight: bold; padding-block: .5rem; }
 .route-disclosure li { margin-block: .45rem; }
+app-regional-raid-selector h5.heading--subsection { font: 700 1em/1.4 var(--font-body); }
 
 .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 

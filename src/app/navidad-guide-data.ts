@@ -228,11 +228,15 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'Salamence, incursión 12/12', href: 'https://youtu.be/0Fu6RWHLUzM?t=50', author: 'PaludaGameplays', contribution: 'Rugido y Deseo en el combate de 2026' },
       { title: 'Jirachi 4★ en seis turnos', href: 'https://www.youtube.com/watch?v=QUI7P2Gcp9Y', author: 'iPhobos', contribution: 'mecánicas y referencia de los relevos después del segundo turno' },
       { title: 'PokeMMO Christmas Event 2026: Jirachi 4 Star Raid Guide', href: 'https://youtu.be/fUGNjla7VjU?t=5', author: 'wsir', contribution: 'límite de nivel y requisito de EO' },
+      { title: 'PokeMMO Christmas Event 2026: Jirachi 5 Star Raid Guide', href: 'https://youtu.be/e9xBIftGLiY', author: 'wsir', contribution: 'requisitos, reinicios y combate de nivel 100' },
+    ] },
+    { title: 'Notion', format: 'annotated', resources: [
+      { title: 'Jirachi 5★', href: 'https://app.notion.com/p/Jirachi-5-448f878d8d46801cb54bc2b66a2cfc48', author: 'wsir', contribution: 'fases, equipos por puesto y secuencia de siete turnos' },
     ] },
     { title: 'Bilibili', format: 'annotated', resources: [
       { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
       { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'fases y ajustes durante el combate' },
     ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence y Jirachi, el 1 de enero de 2027.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; las de Salamence y Jirachi 4★, el 1 de enero de 2027; y las de Jirachi 5★, el 2 de enero de 2027.'),
 ];

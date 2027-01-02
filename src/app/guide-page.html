@@ -74,6 +74,7 @@
               @case (3) { <h3 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h3> }
               @case (4) { <h4 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h4> }
               @case (5) { <h5 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h5> }
+              @case (6) { <h6 class="heading" [class]="classes" [attr.id]="anchor" [attr.tabindex]="tabIndex"><span><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></span></h6> }
             }
           }
           @case ('note-title') { <p class="heading heading--note"><ng-container *ngTemplateOutlet="runs.template; context: { $implicit: block.runs }" /></p> }

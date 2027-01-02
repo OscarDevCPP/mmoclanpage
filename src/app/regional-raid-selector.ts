@@ -4,18 +4,19 @@ import type { GuideBlock } from './guide-content';
 import { pokemonSprite } from './pokemon-icons';
 
 type RaidTextBlock = Extract<GuideBlock, { kind: 'paragraph' | 'list' }>;
+type RaidStrategyBlock = Extract<GuideBlock, { kind: 'paragraph' | 'list' | 'heading' | 'disclosure' | 'raid-turns' }>;
 
 type RaidLocation = { readonly region: string; readonly place: string; readonly hm?: string };
 type RaidParagraph = Extract<RaidTextBlock, { kind: 'paragraph' }>;
 
 export type RegionalRaid = {
   readonly name: string;
-  readonly stars: 3 | 4;
+  readonly stars: 3 | 4 | 5;
   readonly openingLine?: string;
   readonly mechanicsIntro?: RaidParagraph;
   readonly mechanics?: readonly { readonly id: string; readonly trigger: string; readonly description: string }[];
   readonly requirements?: Extract<RaidTextBlock, { kind: 'list' }>;
-  readonly advice: string | readonly [RaidTextBlock, ...RaidTextBlock[]];
+  readonly advice: string | readonly [RaidStrategyBlock, ...RaidStrategyBlock[]];
 } & (
   | { readonly locations: readonly RaidLocation[]; readonly locationInstruction?: never }
   | { readonly locationInstruction: RaidParagraph; readonly locations?: never }
@@ -28,8 +29,8 @@ export type RegionalRaid = {
     <div class="selector">
       @if (intro(); as prompt) { <p><strong>{{ prompt }}</strong></p> }
       <div class="bosses" role="group" aria-label="Jefes de raid" [style.--raid-count]="raids().length">
-        @for (raid of raids(); track raid.name) {
-          <details #disclosure class="raid" [attr.data-boss]="raid.name" [attr.name]="'regional-raids-' + groupId()" (toggle)="revealOpenRaid(disclosure, title)">
+        @for (raid of raids(); track raid.name + ':' + raid.stars) {
+          <details #disclosure class="raid" [attr.data-boss]="raid.name" [attr.data-stars]="raid.stars" [attr.name]="'regional-raids-' + groupId()" (toggle)="revealOpenRaid(disclosure, title)">
             <summary #title>
               <span class="portrait" aria-hidden="true">
                 @if (sprite(raid.name); as url) { <img #image [src]="url" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" (error)="image.hidden = true"> }
@@ -134,9 +135,9 @@ export class RegionalRaidSelector {
   readonly raids = input.required<readonly RegionalRaid[]>();
   readonly groupId = input.required<string>();
   readonly intro = input<string>();
-  readonly renderBlocks = input.required<TemplateRef<{ $implicit: readonly RaidTextBlock[] }>>();
+  readonly renderBlocks = input.required<TemplateRef<{ $implicit: readonly RaidStrategyBlock[] }>>();
   protected readonly sprite = pokemonSprite;
-  protected readonly starSlots = [1, 2, 3, 4] as const;
+  protected readonly starSlots = [1, 2, 3, 4, 5] as const;
 
   protected revealOpenRaid(disclosure: HTMLDetailsElement, summary: HTMLElement): void {
     if (disclosure.open) summary.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });

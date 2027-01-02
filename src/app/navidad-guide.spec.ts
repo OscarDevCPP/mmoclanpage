@@ -221,7 +221,8 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir', 'Salamence', 'Jirachi']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir', 'Salamence', 'Jirachi', 'Jirachi']);
+    expect(bosses.slice(-2).map(boss => boss.dataset['stars'])).toEqual(['4', '5']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
     expect(bosses.slice(0, 12).every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
@@ -580,7 +581,7 @@ describe('Evento de Navidad 2026', () => {
 
   it('muestra el acceso de Jirachi y los dos controles de daño en la estrategia', async () => {
     const { page, harness } = await openGuide();
-    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Jirachi"]')!;
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Jirachi"][data-stars="4"]')!;
     const summary = raid.querySelector('summary')!;
     expect(raid.open).toBe(false);
     summary.click();
@@ -607,6 +608,82 @@ describe('Evento de Navidad 2026', () => {
     expect(turns[4].textContent).toContain('Fuego con Banda Focus o Chaleco Asalto');
     expect(turns[5].textContent).toContain('Archeops con Testarazo');
     expect(raid.querySelector('.strategy p')?.textContent).toContain('229 de Velocidad');
+  });
+
+  it('muestra los requisitos, los equipos por puesto y los siete turnos de Jirachi 5★ en su ficha', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Jirachi"][data-stars="5"]')!;
+    expect(raid.previousElementSibling?.matches('[data-boss="Jirachi"][data-stars="4"]')).toBe(true);
+    expect(raid.open).toBe(false);
+    const summary = raid.querySelector<HTMLElement>(':scope > summary')!;
+    summary.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(summary.querySelectorAll('[aria-label="5 estrellas"] svg')).toHaveLength(5);
+    const headings = [...raid.querySelectorAll('h4, h5')];
+    expect(headings.map(heading => heading.textContent)).toEqual([
+      'Requisitos de entrada', 'Ubicaciones', 'Mecánicas del jefe', 'Estrategia', 'Equipo por jugador', 'Turno por turno',
+    ]);
+    expect([...headings[0].nextElementSibling!.querySelectorAll('li')].map(item => item.textContent)).toEqual([
+      'El combate tiene un límite de nivel 100. Cada jugador debe llevar al menos dos Pokémon con su EO.',
+      'Completen primero Jirachi de 4 estrellas.',
+    ]);
+    expect(headings[1].nextElementSibling?.textContent).toContain('para ir a Birth Island y elegir el combate de 5 estrellas');
+    expect(raid.querySelector('.locations, a, iframe')).toBeNull();
+    expect([...raid.querySelectorAll('.mechanics li > strong')].map(label => label.textContent)).toEqual([
+      'Al inicio:', 'Alrededor del 85 % de PS:', 'Cerca del 60 % de PS:', 'Alrededor del 50 % de PS:', 'Cerca de un tercio de PS:',
+    ]);
+    expect(raid.querySelector('.strategy > p')?.textContent).toContain('si el Whimsicott de P2 no cae después de usar Despejar en el turno 2');
+
+    const teams = [...raid.querySelectorAll<HTMLDetailsElement>('.strategy > details')];
+    expect(teams.map(team => team.querySelector('summary')?.textContent)).toEqual([
+      'P1 — Abre con Typhlosion', 'P2 — Abre con Whimsicott (Despejar)', 'P3 — Abre con Ninetales', 'P4 — Abre con Whimsicott (Trapicheo)',
+    ]);
+    expect(teams.every(team => !team.open)).toBe(true);
+    expect(teams.map(team => [...team.querySelectorAll('.build-name')].map(name => name.textContent))).toEqual([
+      ['Typhlosion', 'Charizard', 'Volcarona', 'Archeops', 'Darmanitan', 'Espeon'],
+      ['Whimsicott', 'Volcarona', 'Archeops', 'Darmanitan', 'Espeon', 'Typhlosion'],
+      ['Ninetales', 'Charizard', 'Volcarona', 'Archeops', 'Darmanitan', 'Espeon'],
+      ['Whimsicott', 'Charizard', 'Volcarona', 'Murkrow', 'Darmanitan', 'Espeon'],
+    ]);
+    teams[1].querySelector('summary')!.click();
+    await harness.fixture.whenStable();
+    expect(teams[1].open).toBe(true);
+    const [whimsicott, volcarona] = teams[1].querySelectorAll('app-pokemon-build');
+    expect(whimsicott.querySelector('dd[aria-label="Baya Zidra"]')).toBeTruthy();
+    expect(whimsicott.querySelector('tr:has([aria-label="PS"]) td:last-child')?.textContent).toBe('252');
+    expect(whimsicott.querySelector('tr:has([aria-label="Defensa Especial"]) td:last-child')?.textContent).toBe('252');
+    expect(volcarona.querySelector('dd[aria-label="Chaleco Asalto"]')).toBeTruthy();
+    expect([...volcarona.querySelectorAll('tbody td:last-child')].map(cell => cell.textContent)).toEqual(['-', '-', '-', '252', '62', '196']);
+    expect(teams[3].querySelector('dd[aria-label="Sin objeto"]')).toBeTruthy();
+
+    const panel = raid.querySelector('app-raid-turns')!;
+    const picker = panel.querySelector('select')!;
+    expect(picker.options).toHaveLength(7);
+    const pick = async (index: number) => {
+      picker.selectedIndex = index;
+      picker.dispatchEvent(new Event('change'));
+      await harness.fixture.whenStable();
+    };
+    const moves = () => [...panel.querySelectorAll('.actions li strong')].map(move => move.textContent);
+    const byTurn = [
+      ['Estallido', 'Despejar', 'Sofoco', 'Trapicheo'], ['Sofoco', 'Despejar', 'Sofoco', 'Sofoco'],
+      ['Sofoco', 'Sofoco', 'Sofoco', 'Sofoco'], ['Testarazo', 'Testarazo', 'Testarazo', 'Chirrido'],
+      ['Envite Ígneo', 'Envite Ígneo', 'Envite Ígneo', 'Envite Ígneo'], ['Psíquico', 'Psíquico', 'Psíquico', 'Psíquico'],
+      ['—', 'Estallido', '—', '—'],
+    ];
+    for (const [index, actions] of byTurn.entries()) {
+      await pick(index);
+      expect(moves()).toEqual(actions);
+    }
+    panel.querySelector<HTMLButtonElement>('button[data-seat="2"]')!.click();
+    await pick(5);
+    expect(moves()).toEqual(['Psíquico']);
+    expect(panel.querySelector('.turn-note')?.textContent).toContain('Entren con todos los PS');
+    panel.querySelector<HTMLButtonElement>('button[aria-label="Turno siguiente"]')!.click();
+    await harness.fixture.whenStable();
+    expect(moves()).toEqual(['Estallido']);
+    expect(panel.querySelector('.turn-note')?.textContent).toContain('P2 remata con Estallido');
   });
 
   it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {
@@ -724,7 +801,7 @@ describe('Evento de Navidad 2026', () => {
     expect(raid.querySelector('h3')?.nextElementSibling?.textContent).toContain('Reúne un Link de cuatro jugadores.');
     expect(raid.querySelector(':scope > ul > li:last-child')?.textContent).toContain('12 Wish Tags');
     expect(raid.querySelector('aside, .item-cards')).toBeNull();
-    expect(raid.querySelectorAll('app-raid-turns')).toHaveLength(1);
+    expect(raid.querySelectorAll('app-raid-turns')).toHaveLength(2);
     expect(raid.querySelector('app-regional-raid-selector p > strong')?.textContent).toBe('Selecciona un jefe para ver sus ubicaciones, mecánicas y consejos.');
     const shiny = page.querySelector('#shiny')!;
     expect(shiny.querySelector(':scope > p')?.textContent).toContain('Es una actividad recreativa, no uno de los farmeos recomendados.');
