@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.24` · **Estado:** frase de apertura de Salamence corregida por el responsable para implementación y verificación local. No incluye publicación. El resto del contenido conserva lo aprobado en `navidad-2026-v4.23`.
+**Versión:** `navidad-2026-v4.25` · **Estado:** Anticura añadido a la frase de apertura de Salamence a petición del responsable. No incluye publicación. El resto del contenido conserva lo aprobado en `navidad-2026-v4.24`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -466,7 +466,7 @@ Si las fases por PS no coinciden con el turno previsto, guíense por los avisos 
 
 #### Salamence ★★★★
 
-*«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»*
+*«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»*
 
 **Ubicaciones**
 
@@ -620,6 +620,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.25 (1 de enero de 2027):** el responsable pidió añadir Anticura a la frase de apertura de Salamence. El resto de la frase y la ficha se conservan sin cambios.
 
 **Corrección del v4.24 (1 de enero de 2027):** el responsable indicó «la frase es» y dio el texto exacto de la apertura de Salamence. Se reproduce literalmente dentro de las comillas de la ficha, sin modificar ubicaciones, mecánicas ni estrategia.
 

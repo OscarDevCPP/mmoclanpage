@@ -305,7 +305,7 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   },
   {
     name: 'Salamence', stars: 4,
-    openingLine: '«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»',
+    openingLine: '«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»',
     locations: [
       { region: 'Kanto', place: 'Cañón Sétano, en Isla 7' },
       { region: 'Johto', place: 'Guarida Dragón', hm: 'Surf y Torbellino' },
