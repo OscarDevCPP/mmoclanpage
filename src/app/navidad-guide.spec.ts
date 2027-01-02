@@ -221,9 +221,9 @@ describe('Evento de Navidad 2026', () => {
     const raid = page.querySelector('#raids')!;
     const selector = raid.querySelector('app-regional-raid-selector')!;
     const bosses = [...selector.querySelectorAll<HTMLDetailsElement>('details.raid')];
-    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir', 'Salamence']);
+    expect(bosses.map(boss => boss.querySelector('summary strong')?.textContent)).toEqual(['Glaceon', 'Raichu', 'Stantler', 'Chimecho', 'Sawsbuck', 'Beartic', 'Clefable', 'Tangrowth', 'Vanilluxe', 'Togekiss', 'Gardevoir', 'Salamence', 'Jirachi']);
     expect(bosses.every(boss => !boss.open)).toBe(true);
-    expect(bosses.every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
+    expect(bosses.slice(0, 12).every(boss => boss.querySelectorAll('.locations li').length === 5)).toBe(true);
     expect(bosses.every(boss => boss.querySelector('.mechanics') && boss.querySelector('.advice'))).toBe(true);
     const choices = [...raid.querySelectorAll<HTMLDetailsElement>(':scope > details')];
     expect(choices.map(choice => choice.querySelector(':scope > summary')?.textContent)).toEqual(['Atacantes', 'Apoyos']);
@@ -558,7 +558,7 @@ describe('Evento de Navidad 2026', () => {
     await harness.fixture.whenStable();
     expect(raid.open).toBe(true);
     expect(raid.querySelectorAll('summary [role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
-    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»');
+    expect(raid.querySelector('.opening-line em')?.textContent).toBe('«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura | Pokémon más rápidos al final = derrotar a salamance»');
     expect([...raid.querySelectorAll('h4')].map(heading => heading.textContent)).toEqual(['Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
     expect([...raid.querySelectorAll('.locations li')].map(li => li.textContent)).toEqual([
       'Kanto: Cañón Sétano, en Isla 7.', 'Johto: Guarida Dragón — Surf y Torbellino.', 'Hoenn: Monte Cenizo.',
@@ -576,6 +576,37 @@ describe('Evento de Navidad 2026', () => {
     expect(opening).toContain('si solo tienen atacantes en reserva, Rugido hará entrar a uno');
     expect(focus).toContain('ataques de Hielo de un solo objetivo');
     expect(timings).toBe('Vuelvan a sacar los apoyos cuando toque. Usen Niebla después de la subida del 70 %. Renueven Viento Afín cuando termine el primero de su equipo. Usen Anticura en cuanto vean la animación de Deseo.');
+  });
+
+  it('muestra el acceso de Jirachi y los dos controles de daño en la estrategia', async () => {
+    const { page, harness } = await openGuide();
+    const raid = page.querySelector<HTMLDetailsElement>('app-regional-raid-selector details[data-boss="Jirachi"]')!;
+    const summary = raid.querySelector('summary')!;
+    expect(raid.open).toBe(false);
+    summary.click();
+    await harness.fixture.whenStable();
+    expect(raid.open).toBe(true);
+    expect(summary.querySelectorAll('[role="img"][aria-label="4 estrellas"] svg')).toHaveLength(4);
+    const headings = [...raid.querySelectorAll('h4')];
+    expect(headings.map(heading => heading.textContent)).toEqual(['Requisitos de entrada', 'Ubicaciones', 'Mecánicas del jefe', 'Estrategia']);
+    expect(headings[0].nextElementSibling?.textContent).toBe('El combate tiene un límite de nivel 80. Cada jugador debe llevar al menos un Pokémon con su EO.');
+    expect(headings[1].nextElementSibling?.textContent).toBe('Usar objeto Estrella de deseos, que se forma al derrotar a las 12 raids.');
+    expect(raid.querySelector('.locations, a, iframe')).toBeNull();
+    expect([...raid.querySelectorAll('.mechanics li > strong')].map(label => label.textContent)).toEqual([
+      'Al inicio:', 'Alrededor del 80 % de PS:', 'Cerca del 60 % de PS:', 'En el tramo final:',
+    ]);
+    const turns = [...raid.querySelectorAll('.strategy li')];
+    expect(turns).toHaveLength(6);
+    expect(turns[0].textContent).toContain('Typhlosion en uno de los dos puestos de la izquierda');
+    expect(turns[0].textContent).toContain('dos Murkrow con Despejar');
+    expect(turns[0].textContent).toContain('sin EV en PS ni en Defensa Especial');
+    expect(turns[1].textContent).toContain('alrededor del 80 % de PS');
+    expect(turns[1].querySelector('strong')?.textContent).toBe('Turno 2 — Activen el primer Deseo Oculto★.');
+    expect(turns[2].textContent).toContain('Chaleco Asalto o Banda Focus');
+    expect(turns[3].querySelector('strong')?.textContent).toBe('Turno 4 — Activen el segundo Deseo Oculto★.');
+    expect(turns[4].textContent).toContain('Fuego con Banda Focus o Chaleco Asalto');
+    expect(turns[5].textContent).toContain('Archeops con Testarazo');
+    expect(raid.querySelector('.strategy p')?.textContent).toContain('229 de Velocidad');
   });
 
   it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {

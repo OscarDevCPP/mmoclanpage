@@ -46,7 +46,7 @@ describe('Selector regional de raids', () => {
       expect(summary.querySelector('strong')?.textContent).toBe(card.dataset['boss']);
       expect(summary.querySelector('img')?.getAttribute('src')).toBe(pokemonSprite(card.dataset['boss']!));
       expect(summary.querySelectorAll(`[role="img"][aria-label="${stars} estrellas"] svg`)).toHaveLength(stars);
-      expect(card.querySelector('.opening-line')?.nextElementSibling?.textContent).toBe('Ubicaciones');
+      expect(card.querySelector('.opening-line')?.nextElementSibling?.textContent).toBe(NAVIDAD_RAIDS[index].requirements ? 'Requisitos de entrada' : 'Ubicaciones');
       expect(card.querySelector('.mechanics')).toBeTruthy();
       expect(card.querySelector('.strategy > h4')?.textContent).toBe('Estrategia');
     }
@@ -97,6 +97,16 @@ describe('Selector regional de raids', () => {
     expect(document.activeElement).toBe(summary);
     expect(raid.querySelector('.raid-card')).toBe(card);
     expect(scroll).toHaveBeenCalledTimes(1);
+  });
+
+  it('renderiza una instrucción de acceso en lugar de una lista regional', async () => {
+    const { root } = await setup([{
+      name: 'Jefe de prueba', stars: 4, advice: 'coordina con el grupo.',
+      locationInstruction: { kind: 'paragraph', id: 'acceso-prueba', runs: [] },
+    }]);
+    const instruction = root.querySelector('[data-block="acceso-prueba"]');
+    expect(instruction?.previousElementSibling?.textContent).toBe('Ubicaciones');
+    expect(root.querySelector('.locations')).toBeNull();
   });
 
   it('muestra una introducción de mecánicas sin inventar disparadores si no hay lista', async () => {

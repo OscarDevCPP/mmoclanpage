@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.26` · **Estado:** frase de apertura de Togekiss aprobada para implementación por el responsable. La autorización de la versión de publicación se gestiona por separado. El resto del contenido conserva lo aprobado en `navidad-2026-v4.25`.
+**Versión:** `navidad-2026-v4.28` · **Estado:** ajuste de la frase de apertura de Salamence aprobado para implementación y verificación local. El resto del contenido conserva lo aprobado en `navidad-2026-v4.27`. La autorización de publicación se gestiona por separado.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -466,7 +466,7 @@ Si las fases por PS no coinciden con el turno previsto, guíense por los avisos 
 
 #### Salamence ★★★★
 
-*«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»*
+*«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura | Pokémon más rápidos al final = derrotar a salamance»*
 
 **Ubicaciones**
 
@@ -490,6 +490,36 @@ Si las fases por PS no coinciden con el turno previsto, guíense por los avisos 
 - **Abran con los apoyos en campo.** Xatu pone el primer Viento Afín. Los otros tres también empiezan con sus apoyos: si solo tienen atacantes en reserva, **Rugido hará entrar a uno sin gastar un turno en cambiarlo**.
 - **Ataquen solo a Salamence.** Usen **Rayo Hielo, Carámbano** u otros ataques de Hielo de un solo objetivo. Eviten los ataques de área: debilitar a sus acompañantes puede provocar que entre un Clefable o un Chimecho.
 - **Vuelvan a sacar los apoyos cuando toque.** Usen **Niebla** después de la subida del 70 %. Renueven **Viento Afín cuando termine el primero de su equipo**. Usen **Anticura en cuanto vean la animación de Deseo**.
+
+#### Jirachi ★★★★
+
+*«Quiten las rocas al abrir y hagan suficiente daño en los turnos 2 y 4 para activar los dos Deseos Ocultos.»*
+
+**Requisitos de entrada**
+
+- El combate tiene un límite de nivel 80. Cada jugador debe llevar al menos **un Pokémon con su EO**.
+
+**Ubicaciones**
+
+Usar objeto **Estrella de deseos**, que se forma al derrotar a las 12 raids.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** Jirachi coloca Trampa Rocas★. Hacen falta dos Despejar para retirarlas por completo. Clefairy aparece a la izquierda y reduce el daño que recibe Jirachi con Compiescolta.
+- **Alrededor del 80 % de PS:** Jirachi prepara el primer Deseo Oculto★. El golpe llega con retraso, antes de que el equipo pueda actuar en un turno posterior. Jirachi vuelve a prepararlo más adelante.
+- **Cerca del 60 % de PS:** Jirachi concentra su energía. La efectividad de los tipos se invierte y las inmunidades desaparecen al terminar el turno, no al aparecer el aviso de concentración. Mientras dure la inversión, Psíquico y Roca golpean supereficaz a Jirachi.
+- **En el tramo final:** la efectividad vuelve a la normalidad y luego se invierte otra vez. Fíjense en el aviso antes de elegir con qué tipo atacar.
+
+**Estrategia**
+
+- **Turno 1 — Quiten las rocas y tumben a Clefairy.** Coloquen a **Typhlosion en uno de los dos puestos de la izquierda** y usen **Estallido** para tumbar a Clefairy. Los otros puestos los ocupan **dos Murkrow con Despejar** y un usuario de **Truco** para quitarle los **Restos** a Jirachi. Murkrow es recomendable por su bajo aguante; lleven al usuario de Truco **sin EV en PS ni en Defensa Especial** para facilitar el relevo. No necesitan buscar un segundo acompañante concreto. **Reinicien si Clefairy reaparece en el turno 2.**
+- **Turno 2 — Activen el primer Deseo Oculto★.** Usen **cuatro atacantes de Fuego** con objetos que potencien el daño y movimientos fuertes como **Sofoco** o **Anillo Ígneo**. Bajen a Jirachi hasta **alrededor del 80 % de PS**, donde debe aparecer el aviso de **Deseo Oculto★**. Si los ataques acertaron y no salió el aviso, revisen la potencia de los movimientos y los objetos equipados.
+- **Turno 3 — Aguanten el primer Deseo Oculto★.** Entren con atacantes de **Fuego** con **Chaleco Asalto** o **Banda Focus**. Los de Banda Focus deben entrar con **todos sus PS**; por eso es importante quitar las rocas al abrir. Después del golpe, sigan con Fuego hasta acercar a Jirachi al **60 % de PS** y provocar la inversión al final del turno.
+- **Turno 4 — Activen el segundo Deseo Oculto★.** Con los tipos invertidos, usen ataques fuertes de **Psíquico o Roca**. Pueden usar **Starmie, Medicham, Alakazam o Gallade**. El objetivo de este turno es que aparezca el **segundo aviso de Deseo Oculto★**. Si no aparece, faltó daño para seguir el guion.
+- **Turno 5 — Aguanten el segundo Deseo Oculto★.** Cuando los tipos vuelvan a la normalidad, saquen otro grupo de atacantes de **Fuego con Banda Focus o Chaleco Asalto**. Aguanten el golpe y sigan pegando con Fuego hasta provocar la segunda inversión.
+- **Turno 6 — Rematen con los tipos invertidos.** Cuando aparezca el aviso de inversión, vuelvan a usar **Psíquico o Roca**. **Archeops con Testarazo** es una opción.
+
+**Preparación:** los atacantes del plan deben superar los **228 de Velocidad** al nivel 80. Un **Volcarona** con una naturaleza que no modifique la Velocidad, **31 IV en Velocidad** y **252 EV en Ataque Especial, 62 en Defensa Especial y 196 en Velocidad** llega a **229 de Velocidad**.
 
 ### Raid de Suicune Alfa ★★★★★
 
@@ -613,13 +643,19 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 - **Soporte de PokeMMO.** [Shiny Rate](https://support.pokemmo.com/knowledgebase/article/shiny-rate): compatibilidad del Amuleto Variocolor y el Estado de Donador.
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
-- **caav.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026.
-- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate; [PokeMMO Christmas Event 2026: Salamence Raid Guide](https://youtu.be/JEpoEOW1bZM?t=61) (wsir): Rugido, fases por PS y apoyos; [Salamence, incursión 12/12](https://youtu.be/0Fu6RWHLUzM?t=50) (PaludaGameplays): Rugido y Deseo en el combate de 2026.
+- **Google Docs.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub) (caav): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026; [Jirachi modo fácil](https://docs.google.com/document/d/1F5kWdIco9wauatZ11p61hWabvbPYAwxnhrcpyYicP0Y/edit) (iPhobos): referencia de Velocidad y entrenamiento de Volcarona.
+- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate; [PokeMMO Christmas Event 2026: Salamence Raid Guide](https://youtu.be/JEpoEOW1bZM?t=61) (wsir): Rugido, fases por PS y apoyos; [Salamence, incursión 12/12](https://youtu.be/0Fu6RWHLUzM?t=50) (PaludaGameplays): Rugido y Deseo en el combate de 2026; [Jirachi 4★ en seis turnos](https://www.youtube.com/watch?v=QUI7P2Gcp9Y) (iPhobos): mecánicas y referencia de los relevos después del segundo turno; [PokeMMO Christmas Event 2026: Jirachi 4 Star Raid Guide](https://youtu.be/fUGNjla7VjU?t=5) (wsir): límite de nivel y requisito de EO.
 - **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence y Jirachi, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.28 (1 de enero de 2027):** el responsable pidió añadir a la apertura de Salamence que para el final se necesitan Pokémon más rápidos. Se añadió la indicación sin fijar un umbral de Velocidad ni modificar el resto de la ficha. No se autorizó publicar.
+
+**Aprobación del v4.27 (1 de enero de 2027):** tras revisar la ficha completa de Jirachi 4★, el responsable respondió «agregalo a al guia». Añadir la ficha al selector existente, después de Salamence. Usar un párrafo bajo «Ubicaciones» en lugar de una lista de regiones. Conservar los cuatro disparadores, los seis turnos y la preparación, sin referencias audiovisuales en la ficha. No añadir Jirachi 5★ ni cambiar el índice, la ruta, las doce fichas regionales o Suicune. No se autorizó publicar.
+
+**Evidencia del v4.27:** el responsable aportó la apertura con dos Murkrow, Typhlosion a la izquierda y Truco sin EV en PS ni Defensa Especial; indicó los objetivos de daño de los turnos 2 y 4 y los relevos con Chaleco Asalto o Banda Focus en los turnos 3 y 5. La referencia de iPhobos sustenta los avisos, la alternancia de tipos y la preparación de Volcarona, no una prueba de la apertura aprobada por el equipo editorial. Los umbrales son aproximados; no se fija un porcentaje para la segunda inversión. wsir documenta el nivel y el EO.
 
 **Corrección del v4.26 (1 de enero de 2027):** el responsable respondió «perfecto agregalo y lancemos a produccion» a la propuesta de mencionar en la apertura de Togekiss dos usuarios de Viento Afín y los apoyos de Dulce Aroma, Truco y Anticura. Velo Sagrado y Pantalla Luz quedan como opciones en la estrategia.
 
