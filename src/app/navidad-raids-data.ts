@@ -249,7 +249,7 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   },
   {
     name: 'Togekiss', stars: 4,
-    openingLine: '«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪»',
+    openingLine: '«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪ Y entre los cuatro: Viento Afín ×2, Dulce Aroma, Truco y Anticura.»',
     locations: [
       { region: 'Kanto', place: 'Ruta 21', hm: 'Surf' },
       { region: 'Johto', place: 'Ruta 46', hm: 'Treparrocas' },
@@ -305,7 +305,7 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   },
   {
     name: 'Salamence', stars: 4,
-    openingLine: '«Full hielo | Xatu-viento afin | viento afin | Niebla = derrotar a salamance»',
+    openingLine: '«Full hielo | Xatu-viento afin | viento afin | Niebla | Anticura = derrotar a salamance»',
     locations: [
       { region: 'Kanto', place: 'Cañón Sétano, en Isla 7' },
       { region: 'Johto', place: 'Guarida Dragón', hm: 'Surf y Torbellino' },
