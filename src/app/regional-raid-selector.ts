@@ -5,16 +5,21 @@ import { pokemonSprite } from './pokemon-icons';
 
 type RaidTextBlock = Extract<GuideBlock, { kind: 'paragraph' | 'list' }>;
 
-export interface RegionalRaid {
+type RaidLocation = { readonly region: string; readonly place: string; readonly hm?: string };
+type RaidParagraph = Extract<RaidTextBlock, { kind: 'paragraph' }>;
+
+export type RegionalRaid = {
   readonly name: string;
   readonly stars: 3 | 4;
   readonly openingLine?: string;
-  readonly locations: readonly { readonly region: string; readonly place: string; readonly hm?: string }[];
-  readonly mechanicsIntro?: Extract<RaidTextBlock, { kind: 'paragraph' }>;
+  readonly mechanicsIntro?: RaidParagraph;
   readonly mechanics?: readonly { readonly id: string; readonly trigger: string; readonly description: string }[];
   readonly requirements?: Extract<RaidTextBlock, { kind: 'list' }>;
   readonly advice: string | readonly [RaidTextBlock, ...RaidTextBlock[]];
-}
+} & (
+  | { readonly locations: readonly RaidLocation[]; readonly locationInstruction?: never }
+  | { readonly locationInstruction: RaidParagraph; readonly locations?: never }
+);
 
 @Component({
   selector: 'app-regional-raid-selector',
@@ -55,9 +60,13 @@ export interface RegionalRaid {
                 <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [requirements] }" />
               }
               <h4>Ubicaciones</h4>
-              <ul class="locations">@for (location of raid.locations; track location.region) {
-                <li><strong>{{ location.region }}:</strong> {{ location.place }}@if (location.hm; as hm) {<span> — {{ hm }}</span>}.</li>
-              }</ul>
+              @if (raid.locationInstruction; as instruction) {
+                <ng-container *ngTemplateOutlet="renderBlocks(); context: { $implicit: [instruction] }" />
+              } @else {
+                <ul class="locations">@for (location of raid.locations; track location.region) {
+                  <li><strong>{{ location.region }}:</strong> {{ location.place }}@if (location.hm; as hm) {<span> — {{ hm }}</span>}.</li>
+                }</ul>
+              }
               @if (raid.mechanicsIntro || raid.mechanics?.length) {
                 <h4>Mecánicas del jefe</h4>
                 @if (raid.mechanicsIntro; as mechanicsIntro) {

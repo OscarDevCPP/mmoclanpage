@@ -212,8 +212,9 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'Smeargle', href: 'https://mmobreeder.com/pokemon/smeargle', contribution: 'habilidad Experto' },
       { title: 'Pokédex de PokeMMO', href: 'https://mmobreeder.com/pokedex', contribution: 'movimientos y habilidades para consultar las fichas de referencia' },
     ] },
-    { title: 'caav', format: 'annotated', resources: [
-      { title: '2024 XMas Raid Info', href: 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub', contribution: 'ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026' },
+    { title: 'Google Docs', format: 'annotated', resources: [
+      { title: '2024 XMas Raid Info', href: 'https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub', author: 'caav', contribution: 'ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026' },
+      { title: 'Jirachi modo fácil', href: 'https://docs.google.com/document/d/1F5kWdIco9wauatZ11p61hWabvbPYAwxnhrcpyYicP0Y/edit', author: 'iPhobos', contribution: 'referencia de Velocidad y entrenamiento de Volcarona' },
     ] },
     { title: 'YouTube', format: 'annotated', resources: [
       { title: 'Glaceon, incursión 1/12', href: 'https://www.youtube.com/watch?v=3YH3pFkk0mY', author: 'PaludaGameplays' },
@@ -225,11 +226,13 @@ export const NAVIDAD_FOOTER: readonly GuideBlock[] = [
       { title: 'Gardevoir, incursión 11/12', href: 'https://youtu.be/RgYKOX2a-4g?t=215', author: 'PaludaGameplays', contribution: 'Zona Extraña y Espacio Raro en combate' },
       { title: 'PokeMMO Christmas Event 2026: Salamence Raid Guide', href: 'https://youtu.be/JEpoEOW1bZM?t=61', author: 'wsir', contribution: 'Rugido, fases por PS y apoyos' },
       { title: 'Salamence, incursión 12/12', href: 'https://youtu.be/0Fu6RWHLUzM?t=50', author: 'PaludaGameplays', contribution: 'Rugido y Deseo en el combate de 2026' },
+      { title: 'Jirachi 4★ en seis turnos', href: 'https://www.youtube.com/watch?v=QUI7P2Gcp9Y', author: 'iPhobos', contribution: 'mecánicas y referencia de los relevos después del segundo turno' },
+      { title: 'PokeMMO Christmas Event 2026: Jirachi 4 Star Raid Guide', href: 'https://youtu.be/fUGNjla7VjU?t=5', author: 'wsir', contribution: 'límite de nivel y requisito de EO' },
     ] },
     { title: 'Bilibili', format: 'annotated', resources: [
       { title: 'Tabla actualizada de Dream chaser', href: 'https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg', author: 'DiTiao', contribution: 'fichas y secuencia' },
       { title: 'Grabación de la victoria', href: 'https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061', contribution: 'fases y ajustes durante el combate' },
     ] },
   ] },
-  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.'),
+  p('fuentes-consulta', 'Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence y Jirachi, el 1 de enero de 2027.'),
 ];

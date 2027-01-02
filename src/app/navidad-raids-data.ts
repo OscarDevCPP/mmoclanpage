@@ -329,4 +329,29 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       ] },
     ],
   },
+  {
+    name: 'Jirachi', stars: 4,
+    openingLine: '«Quiten las rocas al abrir y hagan suficiente daño en los turnos 2 y 4 para activar los dos Deseos Ocultos.»',
+    requirements: { kind: 'list', id: 'jirachi-requisitos', ordered: false, items: [
+      { id: 'nivel-eo', runs: runs('El combate tiene un límite de nivel 80. Cada jugador debe llevar al menos ', strong('un Pokémon con su EO'), '.') },
+    ] },
+    locationInstruction: { kind: 'paragraph', id: 'jirachi-ubicacion', runs: runs('Usar objeto ', strong('Estrella de deseos'), ', que se forma al derrotar a las 12 raids.') },
+    mechanics: [
+      { id: 'rocas-y-compiescolta', trigger: 'Al inicio', description: 'Jirachi coloca Trampa Rocas★. Hacen falta dos Despejar para retirarlas por completo. Clefairy aparece a la izquierda y reduce el daño que recibe Jirachi con Compiescolta.' },
+      { id: 'deseo-oculto', trigger: 'Alrededor del 80 % de PS', description: 'Jirachi prepara el primer Deseo Oculto★. El golpe llega con retraso, antes de que el equipo pueda actuar en un turno posterior. Jirachi vuelve a prepararlo más adelante.' },
+      { id: 'primera-inversion', trigger: 'Cerca del 60 % de PS', description: 'Jirachi concentra su energía. La efectividad de los tipos se invierte y las inmunidades desaparecen al terminar el turno, no al aparecer el aviso de concentración. Mientras dure la inversión, Psíquico y Roca golpean supereficaz a Jirachi.' },
+      { id: 'segunda-inversion', trigger: 'En el tramo final', description: 'la efectividad vuelve a la normalidad y luego se invierte otra vez. Fíjense en el aviso antes de elegir con qué tipo atacar.' },
+    ],
+    advice: [
+      { kind: 'list', id: 'jirachi-estrategia', ordered: false, items: [
+        { id: 'turno-1', runs: runs(strong('Turno 1 — Quiten las rocas y tumben a Clefairy.'), ' Coloquen a ', strong('Typhlosion en uno de los dos puestos de la izquierda'), ' y usen ', strong('Estallido'), ' para tumbar a Clefairy. Los otros puestos los ocupan ', strong('dos Murkrow con Despejar'), ' y un usuario de ', strong('Truco'), ' para quitarle los ', strong('Restos'), ' a Jirachi. Murkrow es recomendable por su bajo aguante; lleven al usuario de Truco ', strong('sin EV en PS ni en Defensa Especial'), ' para facilitar el relevo. No necesitan buscar un segundo acompañante concreto. ', strong('Reinicien si Clefairy reaparece en el turno 2.')) },
+        { id: 'turno-2', runs: runs(strong('Turno 2 — Activen el primer Deseo Oculto★.'), ' Usen ', strong('cuatro atacantes de Fuego'), ' con objetos que potencien el daño y movimientos fuertes como ', strong('Sofoco'), ' o ', strong('Anillo Ígneo'), '. Bajen a Jirachi hasta ', strong('alrededor del 80 % de PS'), ', donde debe aparecer el aviso de ', strong('Deseo Oculto★'), '. Si los ataques acertaron y no salió el aviso, revisen la potencia de los movimientos y los objetos equipados.') },
+        { id: 'turno-3', runs: runs(strong('Turno 3 — Aguanten el primer Deseo Oculto★.'), ' Entren con atacantes de ', strong('Fuego'), ' con ', strong('Chaleco Asalto'), ' o ', strong('Banda Focus'), '. Los de Banda Focus deben entrar con ', strong('todos sus PS'), '; por eso es importante quitar las rocas al abrir. Después del golpe, sigan con Fuego hasta acercar a Jirachi al ', strong('60 % de PS'), ' y provocar la inversión al final del turno.') },
+        { id: 'turno-4', runs: runs(strong('Turno 4 — Activen el segundo Deseo Oculto★.'), ' Con los tipos invertidos, usen ataques fuertes de ', strong('Psíquico o Roca'), '. Pueden usar ', strong('Starmie, Medicham, Alakazam o Gallade'), '. El objetivo de este turno es que aparezca el ', strong('segundo aviso de Deseo Oculto★'), '. Si no aparece, faltó daño para seguir el guion.') },
+        { id: 'turno-5', runs: runs(strong('Turno 5 — Aguanten el segundo Deseo Oculto★.'), ' Cuando los tipos vuelvan a la normalidad, saquen otro grupo de atacantes de ', strong('Fuego con Banda Focus o Chaleco Asalto'), '. Aguanten el golpe y sigan pegando con Fuego hasta provocar la segunda inversión.') },
+        { id: 'turno-6', runs: runs(strong('Turno 6 — Rematen con los tipos invertidos.'), ' Cuando aparezca el aviso de inversión, vuelvan a usar ', strong('Psíquico o Roca'), '. ', strong('Archeops con Testarazo'), ' es una opción.') },
+      ] },
+      { kind: 'paragraph', id: 'jirachi-preparacion', runs: runs(strong('Preparación:'), ' los atacantes del plan deben superar los ', strong('228 de Velocidad'), ' al nivel 80. Un ', strong('Volcarona'), ' con una naturaleza que no modifique la Velocidad, ', strong('31 IV en Velocidad'), ' y ', strong('252 EV en Ataque Especial, 62 en Defensa Especial y 196 en Velocidad'), ' llega a ', strong('229 de Velocidad'), '.') },
+    ],
+  },
 ];
