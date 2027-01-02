@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.28` · **Estado:** ajuste de la frase de apertura de Salamence aprobado para implementación y verificación local. El resto del contenido conserva lo aprobado en `navidad-2026-v4.27`. La autorización de publicación se gestiona por separado.
+**Versión:** `navidad-2026-v4.30` · **Estado:** preparación de los equipos de Jirachi 5★ aprobada para implementación y verificación local. Se conserva la estrategia de `navidad-2026-v4.29`. La autorización de publicación se gestiona por separado.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -521,6 +521,67 @@ Usar objeto **Estrella de deseos**, que se forma al derrotar a las 12 raids.
 
 **Preparación:** los atacantes del plan deben superar los **228 de Velocidad** al nivel 80. Un **Volcarona** con una naturaleza que no modifique la Velocidad, **31 IV en Velocidad** y **252 EV en Ataque Especial, 62 en Defensa Especial y 196 en Velocidad** llega a **229 de Velocidad**.
 
+#### Jirachi ★★★★★
+
+*«Quiten las rocas en los dos primeros turnos y alternen Fuego, Roca y Psíquico según se inviertan los tipos.»*
+
+**Requisitos de entrada**
+
+- El combate tiene un límite de nivel 100. Cada jugador debe llevar al menos **dos Pokémon con su EO**.
+- Completen primero **Jirachi de 4 estrellas**.
+
+**Ubicaciones**
+
+Usen la **Estrella de deseos**, que se forma al derrotar a las 12 raids, para ir a **Birth Island** y elegir el combate de 5 estrellas.
+
+**Mecánicas del jefe**
+
+- **Al inicio:** Jirachi coloca Trampa Rocas★. Hacen falta dos Despejar para retirarlas por completo.
+- **Alrededor del 85 % de PS:** prepara el primer Deseo Oculto★. El golpe llega con retraso.
+- **Cerca del 60 % de PS:** se invierten las efectividades. Roca y Psíquico pasan a golpear supereficaz a Jirachi.
+- **Alrededor del 50 % de PS:** levanta un escudo protector.
+- **Cerca de un tercio de PS:** prepara el segundo Deseo Oculto★. En el tramo final, fíjense en el aviso de inversión antes de elegir el tipo de ataque.
+
+**Estrategia**
+
+Coordinen los puestos antes de entrar. **Typhlosion va a la izquierda y actúa antes que Ninetales.** Reinicien si Clefairy reaparece, si el Whimsicott de P2 no cae después de usar Despejar en el turno 2 o si algún Volcarona cae antes de atacar en el turno 3.
+
+**Equipo por jugador**
+
+Los IV y EV marcados como recomendados son un punto de partida, no mínimos comprobados. Los EV de Volcarona y del Whimsicott con Despejar se mantienen tal como aparecen en la estrategia original.
+
+**Orden de la apertura:** al nivel 100, Ninetales puede llevar 248 EV en Velocidad frente a los 252 de Typhlosion si ambos tienen 31 IV en Velocidad y la naturaleza modifica esa estadística por igual. Si no, comparen su Velocidad final: **Ninetales debe ser más lento**.
+
+- **P1 — Abre con Typhlosion:** Typhlosion, Charizard, Volcarona, Archeops, Darmanitan y Espeon.
+- **P2 — Abre con Whimsicott (Despejar):** Whimsicott (Despejar), Volcarona, Archeops, Darmanitan, Espeon y Typhlosion.
+- **P3 — Abre con Ninetales:** Ninetales, Charizard, Volcarona, Archeops, Darmanitan y Espeon.
+- **P4 — Abre con Whimsicott (Trapicheo):** Whimsicott (Trapicheo), Charizard, Volcarona, Murkrow, Darmanitan y Espeon.
+
+| Pokémon | Movimiento | Objeto | Habilidad | IV recomendados | EV (exactos si no dice «recomendados») |
+|---|---|---|---|---|---|
+| Typhlosion | Estallido | Gafas Elegidas | — | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
+| Whimsicott (Despejar) | Despejar | Baya Zidra | — | — | 252 PS / 252 Defensa Especial |
+| Ninetales | Sofoco | Gafas Elegidas | Sequía | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 248 Velocidad (recomendados; aplicar el orden de la apertura) |
+| Whimsicott (Trapicheo) | Trapicheo | Llamasfera | — | — | — |
+| Charizard | Sofoco | Vidasfera | Poder Solar | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
+| Volcarona | Sofoco | Chaleco Asalto | — | 31 Ataque Especial / 31 Velocidad / 20–31 PS / 20–31 Defensa Especial | 252 Ataque Especial / 62 Defensa Especial / 196 Velocidad |
+| Archeops | Testarazo | Cinta Elegida | — | 31 Ataque / 31 Velocidad | 252 Ataque / 252 Velocidad (recomendados) |
+| Murkrow | Chirrido | Sin objeto | Bromista | — | — |
+| Darmanitan | Envite Ígneo | Carbón | — | 31 Ataque / 31 Velocidad | 252 Ataque / 252 Velocidad (recomendados) |
+| Espeon | Psíquico | Banda Focus | — | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
+
+**Turno por turno**
+
+| Turno | P1 | P2 | P3 | P4 | Nota del turno |
+|---|---|---|---|---|---|
+| 1 | Typhlosion — Estallido | Whimsicott — Despejar | Ninetales — Sofoco | Whimsicott — Trapicheo (objetivo: Jirachi) | Tumben a Clefairy con Estallido. P4 le pasa la Llamasfera a Jirachi. PS de referencia: ~92 %. |
+| 2 | Charizard — Sofoco | Whimsicott — Despejar | Charizard — Sofoco | Charizard — Sofoco | Completen el segundo Despejar y activen el primer Deseo Oculto★. Whimsicott debe caer después de actuar. PS de referencia: ~77 %. |
+| 3 | Volcarona — Sofoco | Volcarona — Sofoco | Volcarona — Sofoco | Volcarona — Sofoco | Los cuatro Volcarona deben aguantar Deseo Oculto★ y atacar para activar la primera inversión. PS de referencia: ~57 %. |
+| 4 | Archeops — Testarazo | Archeops — Testarazo | Archeops — Testarazo | Murkrow — Chirrido (objetivo: Jirachi) | Usen Chirrido antes de los tres Testarazos. Aparece el escudo y los tipos vuelven a la normalidad al cerrar el turno. PS de referencia: ~42 %. |
+| 5 | Darmanitan — Envite Ígneo | Darmanitan — Envite Ígneo | Darmanitan — Envite Ígneo | Darmanitan — Envite Ígneo | Vuelvan a Fuego para activar el segundo Deseo Oculto★. PS de referencia: ~22 %. |
+| 6 | Espeon — Psíquico | Espeon — Psíquico | Espeon — Psíquico | Espeon — Psíquico | Entren con todos los PS para que Banda Focus aguante Deseo Oculto★. Ataquen con Psíquico bajo la segunda inversión. PS de referencia: ~2 %. |
+| 7 | — | Typhlosion — Estallido | — | — | Si Jirachi sigue en pie, P2 remata con Estallido. |
+
 ### Raid de Suicune Alfa ★★★★★
 
 **Ubicación:** Ruta 37, Johto, al sur de Ciudad Iris.
@@ -644,12 +705,19 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 - **PikaMMO.** [Shiny Charm (+10 %)](https://www.pikammo.fr/Pokemmo/en/items/shiny-charm-10) y [Donator Status Ticket](https://www.pikammo.fr/Pokemmo/en/items/donator-status-ticket---7-days): bonos individuales, duración del amuleto y compra en la Tienda de Regalos; [Dragonite](https://www.pikammo.fr/Pokemmo/en/pokedex/dragonite): compatibilidad con las cuatro MO del ejemplo; [Dive Ocarina](https://www.pikammo.fr/Pokemmo/en/items/dive-ocarina): ejemplo de ocarina para usar una MO fuera de combate sin enseñársela a un Pokémon.
 - **MMOBreeder.** [Smeargle](https://mmobreeder.com/pokemon/smeargle): habilidad Experto; [Pokédex de PokeMMO](https://mmobreeder.com/pokedex): movimientos y habilidades para consultar las fichas de referencia.
 - **Google Docs.** [2024 XMas Raid Info](https://docs.google.com/document/d/e/2PACX-1vRCh5UmtV90xoUisssxcNVyNkE_OfKE-MJHhYYVQRb_bAA8AeyXV0mcTBws4i6Rb4S7wyiBBT5yXZcy/pub) (caav): ejemplos de Pokémon en raids de 2024, no configuraciones confirmadas para 2026; [Jirachi modo fácil](https://docs.google.com/document/d/1F5kWdIco9wauatZ11p61hWabvbPYAwxnhrcpyYicP0Y/edit) (iPhobos): referencia de Velocidad y entrenamiento de Volcarona.
-- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate; [PokeMMO Christmas Event 2026: Salamence Raid Guide](https://youtu.be/JEpoEOW1bZM?t=61) (wsir): Rugido, fases por PS y apoyos; [Salamence, incursión 12/12](https://youtu.be/0Fu6RWHLUzM?t=50) (PaludaGameplays): Rugido y Deseo en el combate de 2026; [Jirachi 4★ en seis turnos](https://www.youtube.com/watch?v=QUI7P2Gcp9Y) (iPhobos): mecánicas y referencia de los relevos después del segundo turno; [PokeMMO Christmas Event 2026: Jirachi 4 Star Raid Guide](https://youtu.be/fUGNjla7VjU?t=5) (wsir): límite de nivel y requisito de EO.
+- **YouTube.** [Glaceon, incursión 1/12](https://www.youtube.com/watch?v=3YH3pFkk0mY) (PaludaGameplays) y [Raichu, incursión 2/12](https://www.youtube.com/watch?v=H4XRNAbXJ5Q) (PaludaGameplays): combates de la edición 2026, publicados el 25 de diciembre; [PokeMMO Christmas Event 2026: Vanilluxe Raid Guide](https://youtu.be/OAUbG3citwA?t=285) (wsir): aparición, regeneración y ruptura de la burbuja protectora de Vanilluxe; [PokeMMO Christmas Event 2026: Togekiss Raid Guide](https://youtu.be/DYnwdSRacKM?t=48) (wsir): fases por PS, Baya Arabol y uso de Anticura; [Combate contra Togekiss](https://youtu.be/0LcfkA2c0Mg?t=40) (PaludaGameplays): arcoíris, Paz Mental y Viento Afín en la raid de 2026; [PokeMMO Christmas Event 2026: Gardevoir Raid Guide](https://youtu.be/WIc9AvsOauk?t=63) (wsir): alternancia de la efectividad y fases por PS; [Gardevoir, incursión 11/12](https://youtu.be/RgYKOX2a-4g?t=215) (PaludaGameplays): Zona Extraña y Espacio Raro en combate; [PokeMMO Christmas Event 2026: Salamence Raid Guide](https://youtu.be/JEpoEOW1bZM?t=61) (wsir): Rugido, fases por PS y apoyos; [Salamence, incursión 12/12](https://youtu.be/0Fu6RWHLUzM?t=50) (PaludaGameplays): Rugido y Deseo en el combate de 2026; [Jirachi 4★ en seis turnos](https://www.youtube.com/watch?v=QUI7P2Gcp9Y) (iPhobos): mecánicas y referencia de los relevos después del segundo turno; [PokeMMO Christmas Event 2026: Jirachi 4 Star Raid Guide](https://youtu.be/fUGNjla7VjU?t=5) (wsir): límite de nivel y requisito de EO; [PokeMMO Christmas Event 2026: Jirachi 5 Star Raid Guide](https://youtu.be/e9xBIftGLiY) (wsir): requisitos, reinicios y combate de nivel 100.
+- **Notion.** [Jirachi 5★](https://app.notion.com/p/Jirachi-5-448f878d8d46801cb54bc2b66a2cfc48) (wsir): fases, equipos por puesto y secuencia de siete turnos.
 - **Bilibili.** [Tabla actualizada de Dream chaser](https://i0.hdslb.com/bfs/new_dyn/9ce6dfdb08b016c5c03e3899d704e35f263205397.jpg) (DiTiao): fichas y secuencia; [Grabación de la victoria](https://www.bilibili.com/video/BV1fd2Bz3Eg2/?t=1061): fases y ajustes durante el combate.
 
-Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence y Jirachi, el 1 de enero de 2027.
+Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; las de Salamence y Jirachi 4★, el 1 de enero de 2027; y las de Jirachi 5★, el 2 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.30 (2 de enero de 2027):** el responsable eligió conservar el reparto de EV de wsir para Volcarona y pidió incorporar lo documentado y aplicar criterio donde falten datos. El reparto ofensivo de los atacantes y el rango 20–31 IV de PS y Defensa Especial para Volcarona se muestran como recomendaciones, no como mínimos de la fuente ni del cliente. El orden Typhlosion → Ninetales sí forma parte del plan; 248 frente a 252 EV de Velocidad es una forma de respetarlo al nivel 100 con los mismos IV y modificador de naturaleza. No se añaden mínimos para los apoyos sin datos, ni se cambian los turnos o las fuentes. No se autorizó publicar.
+
+**Aprobación del v4.29 (2 de enero de 2027):** tras revisar la propuesta de ficha, el responsable respondió «ok, agregalo a la guia». Situar Jirachi 5★ en el selector existente, inmediatamente después de Jirachi 4★, sin tocar esa ficha, el índice, Suicune ni la ruta. Las tablas del manuscrito son un registro de datos: en la página, repartir los sets en cuatro `disclosure` con `builds`, dentro de «Estrategia», y mostrar las acciones y notas con `raid-turns`. Mantener la ubicación en un párrafo y las mecánicas en viñetas. No se autorizó publicar.
+
+**Evidencia del v4.29:** la tabla de wsir documenta el reparto y los EV consignados; su video verifica los requisitos de nivel y EO, los reinicios y las fases en un combate de esta edición con algunas sustituciones de atacantes. Se sigue la alineación de su tabla, no se mezclan variantes, y no se presenta como una prueba propia en el cliente. Los PS de cierre son referencias del plan, no umbrales exactos. La fuente no da IV ni naturalezas; no se rellenan.
 
 **Corrección del v4.28 (1 de enero de 2027):** el responsable pidió añadir a la apertura de Salamence que para el final se necesitan Pokémon más rápidos. Se añadió la indicación sin fijar un umbral de Velocidad ni modificar el resto de la ficha. No se autorizó publicar.
 

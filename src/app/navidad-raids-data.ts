@@ -1,4 +1,5 @@
 import type { InlineRun } from './guide-content';
+import { NAVIDAD_JIRACHI_HARD } from './navidad-jirachi-data';
 import type { RegionalRaid } from './regional-raid-selector';
 
 const strong = (text: string): InlineRun => ({ text, marks: [{ kind: 'strong' }] });
@@ -354,4 +355,5 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
       { kind: 'paragraph', id: 'jirachi-preparacion', runs: runs(strong('Preparación:'), ' los atacantes del plan deben superar los ', strong('228 de Velocidad'), ' al nivel 80. Un ', strong('Volcarona'), ' con una naturaleza que no modifique la Velocidad, ', strong('31 IV en Velocidad'), ' y ', strong('252 EV en Ataque Especial, 62 en Defensa Especial y 196 en Velocidad'), ' llega a ', strong('229 de Velocidad'), '.') },
     ],
   },
+  NAVIDAD_JIRACHI_HARD,
 ];

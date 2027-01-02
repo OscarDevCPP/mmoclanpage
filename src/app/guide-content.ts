@@ -46,7 +46,7 @@ export type GuideHeadingRole = 'section' | 'subsection' | 'sources';
 export type HeadingAdornment = 'pennant' | 'pennant-strip';
 export type GuideBlock =
   | { readonly kind: 'sources'; readonly id: string; readonly sources: readonly GuideSource[] }
-  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[]; readonly focusOnNavigate?: true }
+  | { readonly kind: 'heading'; readonly id: string; readonly level: 2 | 3 | 4 | 5; readonly role: GuideHeadingRole; readonly adornment?: HeadingAdornment; readonly runs: readonly InlineRun[]; readonly focusOnNavigate?: true }
   | { readonly kind: 'note-title'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'paragraph'; readonly id: string; readonly runs: readonly InlineRun[] }
   | { readonly kind: 'table'; readonly id: string; readonly labelledBy: string; readonly columns: readonly [string, string]; readonly rows: readonly { readonly id: string; readonly label: string; readonly runs: readonly InlineRun[] }[] }
