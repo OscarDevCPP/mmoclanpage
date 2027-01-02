@@ -249,7 +249,7 @@ export const NAVIDAD_RAIDS: readonly RegionalRaid[] = [
   },
   {
     name: 'Togekiss', stars: 4,
-    openingLine: '«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪»',
+    openingLine: '«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪ Y entre los cuatro: Viento Afín ×2, Dulce Aroma, Truco y Anticura.»',
     locations: [
       { region: 'Kanto', place: 'Ruta 21', hm: 'Surf' },
       { region: 'Johto', place: 'Ruta 46', hm: 'Treparrocas' },

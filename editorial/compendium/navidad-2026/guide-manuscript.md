@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.25` · **Estado:** Anticura añadido a la frase de apertura de Salamence a petición del responsable. No incluye publicación. El resto del contenido conserva lo aprobado en `navidad-2026-v4.24`.
+**Versión:** `navidad-2026-v4.26` · **Estado:** frase de apertura de Togekiss aprobada para implementación por el responsable. La autorización de la versión de publicación se gestiona por separado. El resto del contenido conserva lo aprobado en `navidad-2026-v4.25`.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -405,7 +405,7 @@ Tangrowth aguanta bien los ataques físicos y lleva una baya equipada.
 
 #### Togekiss ★★★★
 
-*«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪»*
+*«¡Truenos y testarazos, más testarazos que truenos! ♪♪♪ Y entre los cuatro: Viento Afín ×2, Dulce Aroma, Truco y Anticura.»*
 
 **Ubicaciones**
 
@@ -620,6 +620,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; y las de Salamence, el 1 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Corrección del v4.26 (1 de enero de 2027):** el responsable respondió «perfecto agregalo y lancemos a produccion» a la propuesta de mencionar en la apertura de Togekiss dos usuarios de Viento Afín y los apoyos de Dulce Aroma, Truco y Anticura. Velo Sagrado y Pantalla Luz quedan como opciones en la estrategia.
 
 **Corrección del v4.25 (1 de enero de 2027):** el responsable pidió añadir Anticura a la frase de apertura de Salamence. El resto de la frase y la ficha se conservan sin cambios.
 
