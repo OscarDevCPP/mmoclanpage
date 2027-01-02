@@ -9,36 +9,50 @@ const runs = (...parts: (string | InlineRun)[]): readonly InlineRun[] =>
 
 const unknown = { kind: 'unknown' } as const;
 const exact = <T>(value: T) => ({ kind: 'exact', value } as const);
+const recommended = (value: number): NumericRequirement => ({ ...exact(value), recommended: true });
+const bulkIv: NumericRequirement = {
+  kind: 'range', min: { value: 20, inclusive: true }, max: { value: 31, inclusive: true }, recommended: true,
+};
 const unspecifiedStats: Record<Stat, NumericRequirement> = {
   PS: unknown, Ataque: unknown, Defensa: unknown, 'Ataque Especial': unknown, 'Defensa Especial': unknown, Velocidad: unknown,
 };
 
+type TrainingStats = Partial<Record<Stat, NumericRequirement>>;
+const offensiveTraining = (stat: 'Ataque' | 'Ataque Especial', speedEv = 252) => ({
+  iv: { [stat]: recommended(31), Velocidad: recommended(31) },
+  ev: { [stat]: recommended(252), Velocidad: recommended(speedEv) },
+});
+const physicalTraining = offensiveTraining('Ataque');
+const specialTraining = offensiveTraining('Ataque Especial');
+
 function plannedPokemon(
-  name: string, move: string, item: string, options?: { ability?: string; ev?: Partial<Record<Stat, NumericRequirement>> },
+  name: string, move: string, item: string, options?: { ability?: string; iv?: TrainingStats; ev?: TrainingStats; fullIvRanges?: boolean },
 ): { build: PokemonBuild; action: RaidAction } {
   return {
     build: {
       name, moves: [exact(move)], item: exact(item), ability: options?.ability ? exact(options.ability) : unknown,
-      nature: unknown, iv: unspecifiedStats, ev: { ...unspecifiedStats, ...options?.ev },
+      nature: unknown, iv: { ...unspecifiedStats, ...options?.iv }, ev: { ...unspecifiedStats, ...options?.ev },
+      fullIvRanges: options?.fullIvRanges,
     },
     action: { pokemon: name, move },
   };
 }
 
-const typhlosion = plannedPokemon('Typhlosion', 'Estallido', 'Gafas Elegidas');
+const typhlosion = plannedPokemon('Typhlosion', 'Estallido', 'Gafas Elegidas', specialTraining);
 const defog = plannedPokemon('Whimsicott', 'Despejar', 'Baya Zidra', {
   ev: { PS: exact(252), 'Defensa Especial': exact(252) },
 });
-const ninetales = plannedPokemon('Ninetales', 'Sofoco', 'Gafas Elegidas', { ability: 'Sequía' });
+const ninetales = plannedPokemon('Ninetales', 'Sofoco', 'Gafas Elegidas', { ...offensiveTraining('Ataque Especial', 248), ability: 'Sequía' });
 const switcheroo = plannedPokemon('Whimsicott', 'Trapicheo', 'Llamasfera');
-const charizard = plannedPokemon('Charizard', 'Sofoco', 'Vidasfera', { ability: 'Poder Solar' });
+const charizard = plannedPokemon('Charizard', 'Sofoco', 'Vidasfera', { ...specialTraining, ability: 'Poder Solar' });
 const volcarona = plannedPokemon('Volcarona', 'Sofoco', 'Chaleco Asalto', {
+  iv: { ...specialTraining.iv, PS: bulkIv, 'Defensa Especial': bulkIv }, fullIvRanges: true,
   ev: { 'Ataque Especial': exact(252), 'Defensa Especial': exact(62), Velocidad: exact(196) },
 });
-const archeops = plannedPokemon('Archeops', 'Testarazo', 'Cinta Elegida');
+const archeops = plannedPokemon('Archeops', 'Testarazo', 'Cinta Elegida', physicalTraining);
 const murkrow = plannedPokemon('Murkrow', 'Chirrido', 'Sin objeto', { ability: 'Bromista' });
-const darmanitan = plannedPokemon('Darmanitan', 'Envite Ígneo', 'Carbón');
-const espeon = plannedPokemon('Espeon', 'Psíquico', 'Banda Focus');
+const darmanitan = plannedPokemon('Darmanitan', 'Envite Ígneo', 'Carbón', physicalTraining);
+const espeon = plannedPokemon('Espeon', 'Psíquico', 'Banda Focus', specialTraining);
 
 const targetBoss = (action: RaidAction): RaidAction => ({ ...action, target: 'Jirachi' });
 const idle: RaidAction = { pokemon: '', move: '—' };
@@ -88,6 +102,8 @@ export const NAVIDAD_JIRACHI_HARD: RegionalRaid = {
   advice: [
     { kind: 'paragraph', id: 'jirachi-5-plan', runs: runs('Coordinen los puestos antes de entrar. ', strong('Typhlosion va a la izquierda y actúa antes que Ninetales.'), ' Reinicien si Clefairy reaparece, si el Whimsicott de P2 no cae después de usar Despejar en el turno 2 o si algún Volcarona cae antes de atacar en el turno 3.') },
     { kind: 'heading', id: 'jirachi-5-equipos', level: 5, role: 'subsection', runs: runs('Equipo por jugador') },
+    { kind: 'paragraph', id: 'jirachi-5-entrenamiento', runs: runs('Los IV y EV marcados como recomendados son un punto de partida, no mínimos comprobados. Los EV de Volcarona y del Whimsicott con Despejar se mantienen tal como aparecen en la estrategia original.') },
+    { kind: 'paragraph', id: 'jirachi-5-velocidad', runs: runs(strong('Orden de la apertura:'), ' al nivel 100, Ninetales puede llevar 248 EV en Velocidad frente a los 252 de Typhlosion si ambos tienen 31 IV en Velocidad y la naturaleza modifica esa estadística por igual. Si no, comparen su Velocidad final: ', strong('Ninetales debe ser más lento'), '.') },
     ...parties.map(({ lead, team }, index) => ({
       kind: 'disclosure' as const, id: `jirachi-5-p${index + 1}`, title: `P${index + 1} — Abre con ${lead}`, blocks: [
         { kind: 'builds' as const, id: `jirachi-5-fichas-p${index + 1}`, builds: team.map(({ build }) => build), hideUnspecified: true, stackWhenNarrow: true },

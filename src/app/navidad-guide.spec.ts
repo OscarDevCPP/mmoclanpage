@@ -686,6 +686,36 @@ describe('Evento de Navidad 2026', () => {
     expect(panel.querySelector('.turn-note')?.textContent).toContain('P2 remata con Estallido');
   });
 
+  it('distingue los EV publicados de Jirachi 5★ del entrenamiento recomendado', async () => {
+    const { page } = await openGuide();
+    const raid = page.querySelector('details.raid[data-boss="Jirachi"][data-stars="5"]')!;
+    const teams = [...raid.querySelectorAll('.strategy > details')];
+    const build = (seat: number, name: string) => [...teams[seat - 1].querySelectorAll('app-pokemon-build')]
+      .find(card => card.querySelector('.build-name')?.textContent === name)!;
+    const training = (card: Element, stat: string) => [...card.querySelectorAll(`tbody tr:has([aria-label="${stat}"]) td`)]
+      .map(cell => cell.textContent);
+    const special = ['Typhlosion', 'Charizard', 'Espeon'];
+    const physical = ['Archeops', 'Darmanitan'];
+    for (const name of [...special, ...physical]) {
+      const card = build(1, name);
+      const offense = special.includes(name) ? 'Ataque Especial' : 'Ataque';
+      expect(training(card, offense)).toEqual(['31 (recomendado)', '252 (recomendado)']);
+      expect(training(card, 'Velocidad')).toEqual(['31 (recomendado)', '252 (recomendado)']);
+      expect(training(card, 'PS')).toEqual(['-', '-']);
+    }
+    expect(training(build(3, 'Ninetales'), 'Velocidad')).toEqual(['31 (recomendado)', '248 (recomendado)']);
+    expect(raid.querySelector('.strategy > p:nth-of-type(3)')?.textContent).toContain('Ninetales debe ser más lento');
+    const volcarona = build(2, 'Volcarona');
+    expect(training(volcarona, 'PS')).toEqual(['20–31 (recomendado)', '-']);
+    expect(training(volcarona, 'Defensa Especial')).toEqual(['20–31 (recomendado)', '62']);
+    expect(training(volcarona, 'Ataque Especial')).toEqual(['31 (recomendado)', '252']);
+    expect(training(volcarona, 'Velocidad')).toEqual(['31 (recomendado)', '196']);
+    expect(training(build(2, 'Whimsicott'), 'PS')).toEqual(['-', '252']);
+    expect(training(build(2, 'Whimsicott'), 'Defensa Especial')).toEqual(['-', '252']);
+    expect(build(4, 'Whimsicott').querySelector('table')).toBeNull();
+    expect(build(4, 'Murkrow').querySelector('table')).toBeNull();
+  });
+
   it('mantiene la raid especial fuera del selector y muestra la ubicación y los requisitos propios', async () => {
     const { page, harness } = await openGuide();
     const raid = page.querySelector('#raid-suicune')!;

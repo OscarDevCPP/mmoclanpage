@@ -1,6 +1,6 @@
 # Manuscrito: Evento de Navidad 2026
 
-**Versión:** `navidad-2026-v4.29` · **Estado:** ficha de Jirachi 5★ aprobada para implementación y verificación local. El resto del contenido conserva lo aprobado en `navidad-2026-v4.28`. La autorización de publicación se gestiona por separado.
+**Versión:** `navidad-2026-v4.30` · **Estado:** preparación de los equipos de Jirachi 5★ aprobada para implementación y verificación local. Se conserva la estrategia de `navidad-2026-v4.29`. La autorización de publicación se gestiona por separado.
 
 ## PUBLIC — Texto para el Compendio
 
@@ -548,23 +548,27 @@ Coordinen los puestos antes de entrar. **Typhlosion va a la izquierda y actúa a
 
 **Equipo por jugador**
 
+Los IV y EV marcados como recomendados son un punto de partida, no mínimos comprobados. Los EV de Volcarona y del Whimsicott con Despejar se mantienen tal como aparecen en la estrategia original.
+
+**Orden de la apertura:** al nivel 100, Ninetales puede llevar 248 EV en Velocidad frente a los 252 de Typhlosion si ambos tienen 31 IV en Velocidad y la naturaleza modifica esa estadística por igual. Si no, comparen su Velocidad final: **Ninetales debe ser más lento**.
+
 - **P1 — Abre con Typhlosion:** Typhlosion, Charizard, Volcarona, Archeops, Darmanitan y Espeon.
 - **P2 — Abre con Whimsicott (Despejar):** Whimsicott (Despejar), Volcarona, Archeops, Darmanitan, Espeon y Typhlosion.
 - **P3 — Abre con Ninetales:** Ninetales, Charizard, Volcarona, Archeops, Darmanitan y Espeon.
 - **P4 — Abre con Whimsicott (Trapicheo):** Whimsicott (Trapicheo), Charizard, Volcarona, Murkrow, Darmanitan y Espeon.
 
-| Pokémon | Movimiento | Objeto | Habilidad | EV documentados |
-|---|---|---|---|---|
-| Typhlosion | Estallido | Gafas Elegidas | — | — |
-| Whimsicott (Despejar) | Despejar | Baya Zidra | — | 252 PS / 252 Defensa Especial |
-| Ninetales | Sofoco | Gafas Elegidas | Sequía | — |
-| Whimsicott (Trapicheo) | Trapicheo | Llamasfera | — | — |
-| Charizard | Sofoco | Vidasfera | Poder Solar | — |
-| Volcarona | Sofoco | Chaleco Asalto | — | 252 Ataque Especial / 62 Defensa Especial / 196 Velocidad |
-| Archeops | Testarazo | Cinta Elegida | — | — |
-| Murkrow | Chirrido | Sin objeto | Bromista | — |
-| Darmanitan | Envite Ígneo | Carbón | — | — |
-| Espeon | Psíquico | Banda Focus | — | — |
+| Pokémon | Movimiento | Objeto | Habilidad | IV recomendados | EV (exactos si no dice «recomendados») |
+|---|---|---|---|---|---|
+| Typhlosion | Estallido | Gafas Elegidas | — | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
+| Whimsicott (Despejar) | Despejar | Baya Zidra | — | — | 252 PS / 252 Defensa Especial |
+| Ninetales | Sofoco | Gafas Elegidas | Sequía | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 248 Velocidad (recomendados; aplicar el orden de la apertura) |
+| Whimsicott (Trapicheo) | Trapicheo | Llamasfera | — | — | — |
+| Charizard | Sofoco | Vidasfera | Poder Solar | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
+| Volcarona | Sofoco | Chaleco Asalto | — | 31 Ataque Especial / 31 Velocidad / 20–31 PS / 20–31 Defensa Especial | 252 Ataque Especial / 62 Defensa Especial / 196 Velocidad |
+| Archeops | Testarazo | Cinta Elegida | — | 31 Ataque / 31 Velocidad | 252 Ataque / 252 Velocidad (recomendados) |
+| Murkrow | Chirrido | Sin objeto | Bromista | — | — |
+| Darmanitan | Envite Ígneo | Carbón | — | 31 Ataque / 31 Velocidad | 252 Ataque / 252 Velocidad (recomendados) |
+| Espeon | Psíquico | Banda Focus | — | 31 Ataque Especial / 31 Velocidad | 252 Ataque Especial / 252 Velocidad (recomendados) |
 
 **Turno por turno**
 
@@ -708,6 +712,8 @@ Si quieres mejorar tus probabilidades, en la Tienda de Regalos puedes comprar un
 Consultadas el 25 de diciembre de 2026; las referencias de Suicune se consultaron el 29 y el 30 de diciembre de 2026; las de Vanilluxe, Togekiss y Gardevoir, el 31 de diciembre de 2026; las de Salamence y Jirachi 4★, el 1 de enero de 2027; y las de Jirachi 5★, el 2 de enero de 2027.
 
 ## NON-PUBLIC — Recursos, evidencia y revisión
+
+**Aprobación del v4.30 (2 de enero de 2027):** el responsable eligió conservar el reparto de EV de wsir para Volcarona y pidió incorporar lo documentado y aplicar criterio donde falten datos. El reparto ofensivo de los atacantes y el rango 20–31 IV de PS y Defensa Especial para Volcarona se muestran como recomendaciones, no como mínimos de la fuente ni del cliente. El orden Typhlosion → Ninetales sí forma parte del plan; 248 frente a 252 EV de Velocidad es una forma de respetarlo al nivel 100 con los mismos IV y modificador de naturaleza. No se añaden mínimos para los apoyos sin datos, ni se cambian los turnos o las fuentes. No se autorizó publicar.
 
 **Aprobación del v4.29 (2 de enero de 2027):** tras revisar la propuesta de ficha, el responsable respondió «ok, agregalo a la guia». Situar Jirachi 5★ en el selector existente, inmediatamente después de Jirachi 4★, sin tocar esa ficha, el índice, Suicune ni la ruta. Las tablas del manuscrito son un registro de datos: en la página, repartir los sets en cuatro `disclosure` con `builds`, dentro de «Estrategia», y mostrar las acciones y notas con `raid-turns`. Mantener la ubicación en un párrafo y las mecánicas en viñetas. No se autorizó publicar.
 
